@@ -1,6 +1,14 @@
 # Welcome to the RaspberryMatic wiki!
 
+## Open Issues
+* Backup / restore
+* Filesystem structure
+* Install / remove addons
+* Network configuration
+
 ## Change History
+
+*0.2.0 (Not yet released)
 
 *0.1.0 (2016-08-21)
 First development version. There are still broken features like filesystem structure (readonly root file system), backup, restore, install extensions..., but it's possible to teach and controll HomeMatic RF devices.
