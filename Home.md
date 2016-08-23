@@ -5,6 +5,7 @@
 * Filesystem structure
 * Install / remove addons
 * Network configuration
+* ...
 
 ## Change History
 
