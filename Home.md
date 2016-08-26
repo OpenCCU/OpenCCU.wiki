@@ -5,6 +5,7 @@
 * Filesystem structure
 * Install / remove addons
 * Network configuration
+* Homematic IP support
 * ...
 
 ## Change History
