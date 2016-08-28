@@ -5,6 +5,7 @@
 * Filesystem structure
 * Reboot, factory reset, etc (/etc/inittab)
 * Install / remove addons
+* NTP-Setup
 * Network configuration
 * Homematic IP support
 * ...
