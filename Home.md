@@ -3,6 +3,7 @@
 ## Open Issues
 * Backup / restore
 * Filesystem structure
+* Reboot, factory reset, etc (/etc/inittab)
 * Install / remove addons
 * Network configuration
 * Homematic IP support
