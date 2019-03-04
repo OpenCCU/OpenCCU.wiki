@@ -1,6 +1,6 @@
 # Dokumentation
 * Grundlagen
-  * [Über](de/About)
+  * [Über](de-About)
   * [Features](de:Features)
   * [Limitationen](de:Limitations)
 * Administration
