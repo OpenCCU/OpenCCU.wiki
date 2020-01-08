@@ -1,15 +1,30 @@
 # Dokumentation
-* Grundlagen
-  * [Über](de.About)
-  * [Features](de:Features)
-  * [Limitationen](de:Limitations)
+* [Einleitung](Intro)
+  * [Vorraussetzungen](Requirements)
+  * [Features](Features)
+  * [Limitationen](Limitations)
+  * [Lizenz](Lizenz)
+* [Installation](Installation)
+  * [Schnellstart](QuickStart)
+  * nutzbare Hardware:
+    * [RaspberryPi](InstallOnPi)
+    * [Tinkerboard](Tinkerboard)
+    * [Virtualisiert](Virtualized)
+  * [Umstieg von CCU2](CCU2Upgrade)
+  * [Umstieg von CCU3](CCU2Upgrade)
+  * [Deinstallation](Deinstallation)
 * Administration
-  * [Installation](de:Installation)
-  * [Update](de:Update)
-  * [Backup/Restore](de:BackupRestore)
-  * [Deinstallation](de:Deinstallation)
+  * [Update](Update)
+  * [Backup/Restore](BackupRestore)
+  * [Sicherheitshinweise](Sicherheit)
+  * [Erweiterungen/Addons](Addons)
 * Nutzung
-  * [Tipps](de:Tipps)
-  * [FAQ - Frequently asked questions](de:Faq)
-* Spezielle Features
-* Anderes
+  * [WebUI Benutzung](WebUI-Benutzung)
+  * [Tipps](Tipps)
+  * [FAQ - Häufig gestellte Fragen](Faq)
+* Experten-Features
+  * [WLAN/WiFi Unterstützung](WLAN-Nutzung)
+  * [Bluetooth Unterstützung](Bluetooth-Nutzung)
+  * [Log-Level erhöhen für Fehleranalyse](Loglevel)
+* Sonstiges
+  * [Danksagungen](Danksagungen)
