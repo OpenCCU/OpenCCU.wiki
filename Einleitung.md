@@ -39,3 +39,5 @@ oder auf folgender selbst zusammengestellter SBC/Kommunikations Hardware- bzw. u
 | [HM-LGW-O-TW-W-EU](https://www.elv.de/homematic-funk-lan-gateway.html) | LAN RF-Gateway | :heavy_check_mark: |
 | [HMW-LGW-O-DR-GS-EU](https://www.elv.de/homematic-rs485-gateway-1.html) | LAN Wired-Gateway |  | | :heavy_check_mark: |
 | [HmIPW-DRAP](https://www.elv.de/homematic-ip-wired-access-point.html) | LAN HmIP-Wired Access Point | | | | :heavy_check_mark: | RPI-RF-MOD notwendig |
+
+3. Eine microSD/USB-Stick/SSD/eMMC oder virtuelle Festplattengröße von minimal 4 GB.
