@@ -10,8 +10,9 @@
     * [RaspberryPi](Install-RaspberryPi)
     * [Tinkerboard](Install-Tinkerboard)
     * [Virtualisiert/OVA](Install-Virtuell)
+  * [Umstieg von CCU3](CCU3Upgrade)
   * [Umstieg von CCU2](CCU2Upgrade)
-  * [Umstieg von CCU3](CCU2Upgrade)
+  * [Umstieg von CCU1](CCU1Upgrade)
   * [Deinstallation](Deinstallation)
 * Administration
   * [Update](Update)
@@ -24,7 +25,7 @@
   * [FAQ - Häufig gestellte Fragen](Faq)
 * Support
   * [Fehler melden](Bugreports)
-  * [Feature wünschen](FeatureRequests)
+  * [Features wünschen](FeatureRequests)
   * [Hilfe suchen](Hilfe-suchen)
 * Experten-Features
   * [WLAN/WiFi Unterstützung](WLAN-Nutzung)
