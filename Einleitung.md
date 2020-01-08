@@ -6,23 +6,28 @@ RaspberryMatic wird in Form kompletter Images (*.img bzw. *.ova) verteilt die mi
 
 ## Vorraussetzungen
 
-RaspberryMatic lässt sich momentan auf folgenden Hardware- bzw. Virtualisierungsplattformen nutzen:
+RaspberryMatic lässt sich momentan auf folgender, kommerziell erhältlicher Kompletthardware (Rechner + HomeMatic-Kommunikationsmodul) installieren:
 
-Hardware:
-* CCU3 / ELV-Charly
-* RaspberryPi
-* ASUS Tinkerboard
+* CCU3
+* ELV-Charly
 
-Virtualisierungsplattform:
-* vmWare ESXi 6.x
-* Proxmox Virtual Environment 6.0.4
-* Oracle VirtualBox 6.0
-* Synology Virtual Machine Manager 2.5.0
-* QNAP VirtualizationStation 3
-* vmWare Workstation Player 15.5.0
-* QEmu 4.0.0
+oder auf folgender selbst zusammengestellter SBC/Kommunikations Hardware- bzw. unter folgenden Virtualisierungsumgebungen installieren:
 
-Um die Funk- bzw. Wired Kommunikation mit HomeMatic/BidCos-RF/homematicIP bzw. HomeMatic-Wired/homematicIP-Wired Geräten der Firma eQ3/ELV zu ermöglichen muss eine oder mehrere Funk/Wired-Access-Hardware an die ausgewählte Hardware-Plattformen verbunden/angesteckt werden:
+1. Hardware/Virtualisierungsumgebung:
+    * _Hardware_:
+      * RaspberryPi
+      * ASUS Tinkerboard
+
+    * _Virtualisierungsumgebung_:
+      * vmWare ESXi 6.x
+      * Proxmox Virtual Environment 6.0.4
+      * Oracle VirtualBox 6.0
+      * Synology Virtual Machine Manager 2.5.0
+      * QNAP VirtualizationStation 3
+      * vmWare Workstation Player 15.5.0
+      * QEmu 4.0.0
+
+2. Um die Funk- bzw. Wired Kommunikation mit HomeMatic/BidCos-RF/homematicIP bzw. HomeMatic-Wired/homematicIP-Wired Geräten der Firma eQ3/ELV zu ermöglichen muss eine oder mehrere Funk/Wired-Access-Hardware an die ausgewählte Hardware/Virtualisierungsumgebung angeschlossen werden:
 
 |  | | HomeMatic<br/>BidCos-RF | homematicIP | HomeMatic-Wired | homematicIP-Wired | Bemerkung
 | ----------- | ------ | :-------: | :---------: | :-------------: | :---------------: | :---------------: |
