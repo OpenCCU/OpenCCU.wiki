@@ -3,14 +3,13 @@
   * [Vorraussetzungen](Einleitung#vorraussetzungen)
   * [Features](Features)
   * [Limitationen](Limitationen)
-  * [Lizenz](Lizenz)
   * [Kommerzieller Vertrieb](Vertrieb)
 * [Installation](Installation)
   * [Schnellstart](Schnellstart)
   * unterstützte Plattformen:
     * [RaspberryPi](Install-RaspberryPi)
     * [Tinkerboard](Install-Tinkerboard)
-    * [Virtualisiert](Install-Virtuell)
+    * [Virtualisiert/OVA](Install-Virtuell)
   * [Umstieg von CCU2](CCU2Upgrade)
   * [Umstieg von CCU3](CCU2Upgrade)
   * [Deinstallation](Deinstallation)
@@ -28,4 +27,5 @@
   * [Bluetooth Unterstützung](Bluetooth-Nutzung)
   * [Log-Level erhöhen für Fehleranalyse](Loglevel)
 * Sonstiges
+  * [Lizenzbedingungen](Lizenz)
   * [Danksagungen](Danksagungen)
