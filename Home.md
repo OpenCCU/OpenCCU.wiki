@@ -1,15 +1,15 @@
-# Documentation
-* Basics
-  * [About](About)
-  * [Features](Features)
-  * [Limitations](Limitations)
+# Dokumentation
+* Grundlagen
+  * [Über](de.About)
+  * [Features](de:Features)
+  * [Limitationen](de:Limitations)
 * Administration
-  * [Installation](Installation)
-  * [Update](Update)
-  * [Backup/Restore](BackupRestore)
-  * [Deinstallation](Deinstallation)
-* Use
-  * [Tipps](Tipps)
-  * [FAQ - Frequently asked questions](Faq)
-* Special Features
-* Other
+  * [Installation](de:Installation)
+  * [Update](de:Update)
+  * [Backup/Restore](de:BackupRestore)
+  * [Deinstallation](de:Deinstallation)
+* Nutzung
+  * [Tipps](de:Tipps)
+  * [FAQ - Frequently asked questions](de:Faq)
+* Spezielle Features
+* Anderes
