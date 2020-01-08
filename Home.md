@@ -4,6 +4,7 @@
   * [Features](Features)
   * [Limitationen](Limitationen)
   * [Lizenz](Lizenz)
+  * [Kommerzieller Vertrieb](Vertrieb)
 * [Installation](Installation)
   * [Schnellstart](Schnellstart)
   * unterstützte Plattformen:
