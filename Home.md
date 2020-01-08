@@ -22,17 +22,17 @@
 * Nutzung
   * [WebUI Benutzung](WebUI-Benutzung)
   * [Tipps&Tricks](Tipps)
+  * Experten-Features
+    * [WLAN/WiFi Unterstützung](WLAN-Nutzung)
+    * [Bluetooth Unterstützung](Bluetooth-Nutzung)
+    * [LAN-Gateway Betrieb](LAN-Gateway-Betrieb)
+    * [Log-Level erhöhen für Fehleranalyse](Loglevel)
 * Support, Mitarbeit
   * [Hilfe suchen](Hilfe-suchen)
   * [FAQ - Häufig gestellte Fragen](Faq)
   * [Fehler melden](Bugreports)
   * [Features wünschen](FeatureRequests)
-* Experten-Features
-  * [WLAN/WiFi Unterstützung](WLAN-Nutzung)
-  * [Bluetooth Unterstützung](Bluetooth-Nutzung)
-  * [LAN-Gateway Betrieb](LAN-Gateway-Betrieb)
-  * [Log-Level erhöhen für Fehleranalyse](Loglevel)
+  * [Spenden](Spenden)
 * Sonstiges
   * [Lizenzbedingungen](Lizenz)
-  * [Spenden](Spenden)
   * [Danksagungen](Danksagungen)
