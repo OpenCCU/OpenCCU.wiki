@@ -1,4 +1,4 @@
-# Dokumentation
+### Dokumentation
 * [Einleitung](Intro)
   * [Vorraussetzungen](Requirements)
   * [Features](Features)
