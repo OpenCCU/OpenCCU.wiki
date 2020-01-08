@@ -1,6 +1,6 @@
 ### Dokumentation
 * [Einleitung](Einleitung)
-  * [Vorraussetzungen](Vorrausetzungen)
+  * [Vorraussetzungen](Einleitung#vorraussetzungen)
   * [Features](Features)
   * [Limitationen](Limitationen)
   * [Lizenz](Lizenz)
