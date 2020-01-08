@@ -21,12 +21,12 @@
   * [Erweiterungen/Addons](Addons)
 * Nutzung
   * [WebUI Benutzung](WebUI-Benutzung)
-  * [Tipps](Tipps)
-  * [FAQ - Häufig gestellte Fragen](Faq)
+  * [Tipps&Tricks](Tipps)
 * Support
+  * [Hilfe suchen](Hilfe-suchen)
+  * [FAQ - Häufig gestellte Fragen](Faq)
   * [Fehler melden](Bugreports)
   * [Features wünschen](FeatureRequests)
-  * [Hilfe suchen](Hilfe-suchen)
 * Experten-Features
   * [WLAN/WiFi Unterstützung](WLAN-Nutzung)
   * [Bluetooth Unterstützung](Bluetooth-Nutzung)
