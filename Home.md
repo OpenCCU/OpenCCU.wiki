@@ -6,7 +6,7 @@
   * [Lizenz](Lizenz)
 * [Installation](Installation)
   * [Schnellstart](Schnellstart)
-  * nutzbare Hardware:
+  * unterstützte Plattformen:
     * [RaspberryPi](Install-RaspberryPi)
     * [Tinkerboard](Install-Tinkerboard)
     * [Virtualisiert](Install-Virtuell)
