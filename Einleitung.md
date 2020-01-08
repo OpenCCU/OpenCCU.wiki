@@ -13,7 +13,24 @@ Hardware:
 * RaspberryPi
 * ASUS Tinkerboard
 
-Virtualisierungsplattformen:
-* vmWare ESXi
-* Proxmox VE
-* VirtualBox
+Virtualisierungsplattform:
+* vmWare ESXi 6.x
+* Proxmox Virtual Environment 6.0.4
+* Oracle VirtualBox 6.0
+* Synology Virtual Machine Manager 2.5.0
+* QNAP VirtualizationStation 3
+* vmWare Workstation Player 15.5.0
+* QEmu 4.0.0
+
+Um die Funk- bzw. Wired Kommunikation mit HomeMatic/BidCos-RF/homematicIP bzw. HomeMatic-Wired/homematicIP-Wired Geräten der Firma eQ3/ELV zu ermöglichen muss eine oder mehrere Funk/Wired-Access-Hardware an die ausgewählte Hardware-Plattformen verbunden/angesteckt werden:
+
+|  | | HomeMatic<br/>BidCos-RF | homematicIP | HomeMatic-Wired | homematicIP-Wired | Bemerkung
+| ----------- | ------ | :-------: | :---------: | :-------------: | :---------------: | :---------------: |
+| [RPI-RF-MOD](https://www.elv.de/homematic-funk-modulplatine-fuer-raspberry-pi-3-rpi-rf-mod-komplettbausatz.html) | GPIO Radio Module HAT | :heavy_check_mark: | :heavy_check_mark: |
+| [HM-MOD-RPI-PCB](http://www.elv.de/homematic-funkmodul-fuer-raspberry-pi-bausatz.html)<br/>([Installation](https://www.youtube.com/watch?v=xtzXsvOLa_Y)) | GPIO Radio Module HAT | :heavy_check_mark: | :heavy_check_mark: |
+| [HB-RF-USB](https://github.com/alexreinert/PCB/tree/master/HB-RF-USB)<br/> ([Discussion](https://homematic-forum.de/forum/viewtopic.php?f=69&t=47691#p477528)) | USB Radio Module Adapter PCB | :heavy_check_mark: | :heavy_check_mark: | | | RPI-RF-MOD /<br/>HM-MOD-RPI-PCB notwendig |
+| [HmIP-RFUSB](https://www.elv.de/elv-homematic-ip-rf-usb-stick-hmip-rfusb-fuer-alternative-steuerungsplattformen-arr-bausatz.html) | USB Radio Module Stick | | :heavy_check_mark: |
+| [HM-CFG-USB-2](https://wiki.fhem.de/wiki/HM-CFG-USB_USB_Konfigurations-Adapter) | USB Radio Module Stick | :heavy_check_mark: |
+| [HM-LGW-O-TW-W-EU](https://www.elv.de/homematic-funk-lan-gateway.html) | LAN RF-Gateway | :heavy_check_mark: |
+| [HMW-LGW-O-DR-GS-EU](https://www.elv.de/homematic-rs485-gateway-1.html) | LAN Wired-Gateway |  | | :heavy_check_mark: |
+| [HmIPW-DRAP](https://www.elv.de/homematic-ip-wired-access-point.html) | LAN HmIP-Wired Access Point | | | | :heavy_check_mark: | RPI-RF-MOD notwendig |
