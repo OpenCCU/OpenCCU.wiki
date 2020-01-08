@@ -22,9 +22,14 @@
   * [WebUI Benutzung](WebUI-Benutzung)
   * [Tipps](Tipps)
   * [FAQ - Häufig gestellte Fragen](Faq)
+* Support
+  * [Fehler melden](Bugreports)
+  * [Feature wünschen](FeatureRequests)
+  * [Hilfe suchen](Hilfe-suchen)
 * Experten-Features
   * [WLAN/WiFi Unterstützung](WLAN-Nutzung)
   * [Bluetooth Unterstützung](Bluetooth-Nutzung)
+  * [LAN-Gateway Betrieb](LAN-Gateway-Betrieb)
   * [Log-Level erhöhen für Fehleranalyse](Loglevel)
 * Sonstiges
   * [Lizenzbedingungen](Lizenz)
