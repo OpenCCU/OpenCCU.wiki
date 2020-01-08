@@ -22,7 +22,7 @@
 * Nutzung
   * [WebUI Benutzung](WebUI-Benutzung)
   * [Tipps&Tricks](Tipps)
-* Support
+* Support, Mitarbeit
   * [Hilfe suchen](Hilfe-suchen)
   * [FAQ - Häufig gestellte Fragen](Faq)
   * [Fehler melden](Bugreports)
@@ -34,4 +34,5 @@
   * [Log-Level erhöhen für Fehleranalyse](Loglevel)
 * Sonstiges
   * [Lizenzbedingungen](Lizenz)
+  * [Spenden](Spenden)
   * [Danksagungen](Danksagungen)
