@@ -50,10 +50,12 @@ Darüber hinaus bringt RaspberryMatic jedoch eine ganze Reihe von Verbesserungen
 
 Ein Auszug über diese teilweise exklusiven Features die RaspberryMatic gegenüber einer CCU2/CCU3 Zentrale mit sich bringt kann hier eingesehen werden:
 
-* Lauffähig auf **allen** RaspberryPi und ASUS Tinkerboard Single-Board-Computer Modellen
-* Kann als virtualisierte x86 Variante unter Virtualisierungsumgebungen wie vmWare ESXi, Proxmox, VirtualBox, Synology VMM, etc. betrieben werden.
-* Integration der aktuellsten Community-Versionen der Logikengine (ReGaHss) zur Bereitsstellung aktuellster Bugfixes und neuen Features in der WebUI.
-* Integration von inzwischen über 40 zusätzlichen Drittanbieter Modifikationen an der WebUI um die folgenden zusätzlichen Features/Verbesserungen zu erhalten:
+* **Mehr unterstützte Hardwareplattformen:**
+  * Lauffähig auf **allen** RaspberryPi und ASUS Tinkerboard Single-Board-Computer Modellen
+  * Kann als virtualisierte x86 Variante unter Virtualisierungsumgebungen wie vmWare ESXi, Proxmox, VirtualBox, Synology VMM, etc. betrieben werden.
+* **Aktuellere Softwarekomponenten:**
+  * Integration der aktuellsten Community-Versionen der Logikengine (ReGaHss) zur Bereitsstellung aktuellster Bugfixes und neuen Features in der WebUI.
+* **Verbesserte WebUI-Funktionalitäten:** Integration von inzwischen über 40 zusätzlichen Drittanbieter Modifikationen an der WebUI um die folgenden zusätzlichen Features/Verbesserungen zu erhalten:
   * Möglichkeit die Servicemeldungen für ausgewählte Geräte komplett zu deaktivieren/verbergen. Dies erlaubt nicht verwendete Geräte in eine Art "Ruhemodus" zu versetzen, sodass diese nicht dauernd Servicemeldungen bis zu Ihrer Wiederverwendung generieren.
   * Direkte Auflistung von wichtigen Statusmeldungen (z.B. "config pending", "unreach", etc.) innerhalb der WebUI-Geräteliste sowie direkte Darstellung der RSSI Sende/Empfangswerte der angelernten funk-basierten HomeMatic/homematicIP Geräte.
   * Zusätzliche Darstellung des Batterielevels und Ventilöffnungsgrades in der WebUI-Darstellung von Heizkörperventilaktoren (`HM-CC-RT-DN`, `HMIP-eTRV`).
@@ -80,7 +82,11 @@ Ein Auszug über diese teilweise exklusiven Features die RaspberryMatic gegenüb
   * Verschiedenste Layout/Ansichts-Verbesserungen bei sämtlichen Tabellenanzeigen innerhalb der WebUI.
   * Verbesserte bzw. beschleunigte Anzeigen der Sortierung bzw. Filterung in WebUI-Tabellenansichten.
   * Verbesserungen in der "DevConfig" Erweiterung sodass hier korrekterweise nun auch die RSSI Werte von homematicIP Geräten angezeigt werden kann.
-* Verbesserte Sicherheit:
+* **Verbesserte Sicherheit:**
   * Die notwendigen Sicherheitszertifikate für die Nutzung einer verschlüsselten HTTPS-basierten Verbindung werden direkt innerhalb von RaspberryMatic generiert, statt diese Zertifikate auf unsicherem Wege über externe Server generieren zu lassen.
   * Auslieferung einer entsprechenden `robots.txt` Datei um etwaige Web-Crawler davon abzubringen ein System mit in die Suche zu integrieren falls dieses fälschlicherweise über das Internet verfügbar gemacht wurde.
-  * 
+  * Bei nicht mehr verfügbarem/freiem Arbeitsspeicher werden die notwendigen HomeMatic Dienste nun als eines der letzten Diensten vorzeitig beendet, sodass sichergestellt sein sollte das Dienste von etwaigen speicherhungrigen Addons zuerst beendet werden sollten um somit nicht die generelle Stabilität zu gefährden.
+* **Verbesserte Backup/Restore Funktionalitäten:**
+  * Durchführen automatischer nächtlicher Konfigurations-Backups sobald ein USB Stick mit ausreichend Speicherplatz angeschlossen ist.
+  * Möglichkeit die automatischen nächtlichen Konfigurations-Backups auf andere externe Geräten durchführen zu lassen (z.B. angebundenes NAS/NFS-Laufwerk).
+  * Möglichkeit manuelle Konfigurations-Backups mittels der SSH Kommandozeile durchzuführen (`createBackup.sh`, `restoreBackup.sh`)
