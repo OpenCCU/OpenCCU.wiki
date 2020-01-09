@@ -3,7 +3,6 @@
   * [Vorraussetzungen](Einleitung#vorraussetzungen)
   * [Features](Einleitung#features)
   * [Limitationen](Limitationen)
-  * [Kommerzieller Vertrieb](Vertrieb)
 * [Installation](Installation)
   * [Schnellstart](Schnellstart)
   * unterstützte Plattformen:
@@ -33,6 +32,7 @@
   * [Fehler melden](Bugreports)
   * [Features wünschen](FeatureRequests)
   * [Spenden](Spenden)
+  * [Kommerzieller Vertrieb](Vertrieb)
 * Sonstiges
   * [Lizenzbedingungen](Lizenz)
   * [Danksagungen](Danksagungen)
