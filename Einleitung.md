@@ -50,12 +50,32 @@ Darüber hinaus bringt RaspberryMatic jedoch eine ganze Reihe von Verbesserungen
 
 Ein Auszug über diese teilweise exklusiven Features die RaspberryMatic gegenüber einer CCU2/CCU3 Zentrale mit sich bringt kann hier eingesehen werden:
 
-#### Mehr unterstützte Hardwareplattformen
+#### Verbesserte Hardwareintegration
   * Lauffähig auf **allen** RaspberryPi und ASUS Tinkerboard Single-Board-Computer Modellen
   * Kann als virtualisierte x86 Variante unter Virtualisierungsumgebungen wie vmWare ESXi, Proxmox, VirtualBox, Synology VMM, etc. betrieben werden.
+  * Nutzung der onboard-LEDs zur Darstellung des Gesundheitsstatus des laufenden Systems sodass die grüne LED im Normalzustand im Rhythmus der Systemauslastung blinkt und die rote LED entweder beim Hochfahren regelmäßig blinkt oder einen Fehler signalisiert.
+  * Entgegen der Standard-CCU können mit RaspberryMatic mehrere angeschlossene Funkmodule zu einem System kombiniert werden. So kann z.B. ein `HmIP-RFUSB` zusammen mit einem `HM-CFG-USB-2` betrieben werden um jeweils homematicIP und HomeMatic/BidCos-RF Geräte anzusteuern und damit auch ein optimiertes DutyCycle Verhalten zu gewährleisten.
+  * Eine RaspberryMatic Zentrale kann auch in Kombination mit einem `HM-MOD-RPI-PCB` Funkmodul zu einem reinen LAN-Gateway (`HM-LGW-O-TW-W-EU`) umgewandelt werden sodass dieses als zusätzliche LAN Gateway für die HomeMatic/BidCos-RF Kommunikation mit einem Haupt-CCU System genutzt werden kann.
+  * Unterstützung um RaspberryMatic auch komplett ohne GPIO/USB Funkmodul zu betreiben und als reine LAN-basierte Haupt-CCU zu verwenden und somit mit BidCos-RF LAN Gateways (`HM-LGW-O-TW-W-EU`) in einem Netzwerk zu betreiben.
+  * Unterstützung um das System auch via externer USB angeschlossener Geräte (USB-Stick, USB-SSD, etc.) zu betreiben oder auf einem etwaigen internen eMMC Speicher (z.B. ASUS Tinkerboard S) zu installieren.
+  * Mögliche WLAN/WiFi Anbindung mittels der onboard WiFi Funktionalitäten eines RaspberryPi, ASUS Tinkerboard oder via extern angeschlossener USB-WLAN Sticks.
+  * Mögliche Bluetooth Nutzung der onboard Bluetooth Funktionalität eines RaspberryPi, ASUS Tinkerboard oder via extern betriebener USB-Bluetooth Sticks.
+  * Möglichkeit des sogenannten "USB Gadget" Betriebes um einen RaspberryPi Zero bzw. RaspberryPi Zero W via USB Kabel an ein anderes System anzuschliessen (Linux/macOS/Windows) und dieses als Ethernet-Router zu verwenden.
+  * Unterstützung für die Inbetriebnahme einer unterbrechungsfreien Stromversorgung (USV) via folgender Lösungen in Betrieb zu nehmen:
+    * [Network UPS Tools (NUT)](http://networkupstools.org/)– Um eine externe USV via USB oder Netzwerk (z.B. Synology NAS)
+    * GPIO-basierte USV Systeme die direkt auf den GPIO Bus eines RaspberryPi/Tinkerboard gesteckt werden:
+      * [S.USV](http://www.s-usv.de/)
+      * [PiUSV+](https://www.reichelt.de/?ARTICLE=169883)
+      * [PiModules UPS PIco](http://pimodules.com/)
+      * [StromPi2](https://strompi.joy-it.net/strompi-2/) (WARNUNG: StromPi3 wird NICHT unterstützt!)
+   * Unterstützung für folgende sogenannte _Hardware Attached on Top (HAT)_ Boards die auf den GPIO eines RaspberryPi/Tinkerboard gesteckt werden und folgende Zusatzfunktionalität bieten:
+      * [PiDesktop](http://de.farnell.com/element14/pi-desktop/element-14-pi-desktop-hatencl/dp/2687142) – Gehäuse mit HAT uns separatem Power-Button und zusätzliche RTC-Clock (PCF8563)
+      * [PiFace Shim RTC](http://www.piface.org.uk/products/piface_clock/) – RealTimeClock (RTC) HAT für RaspberryPi
+      * [DS3231](https://thepihut.com/products/mini-rtc-module-for-raspberry-pi)DS3231 – RealTimeClock (RTC) HAT für RaspberryPi
+      * [DS1307](https://thepihut.com/products/ds1307-rtc-module-with-battery-for-raspberry-pi) – RealTimeClock (RTC) HAT für RaspberryPi
 
-#### Aktuellere Softwarekomponenten
-  * Integration der aktuellsten Community-Versionen der Logikengine (ReGaHss) zur Bereitsstellung aktuellster Bugfixes und neuen Features in der WebUI.
+#### Verbesserte Softwarekomponenten
+  * Integration der aktuellsten Community-Versionen der Logikengine (ReGaHss) zur Bereitstellung aktuellster Bugfixes und neuer Features in der WebUI Logikschicht.
   * Zusätzlich installierte Hilfsprogramme für die Nutzung z.B. via Kommandozeile:
     * `wiringPi` - GPIO Bibliothek sowie Tools um direkt auf den GPIO Bus zugreifen zu können.
     * `chrony` - Nutzung von Chrony statt ntpd als Haupt-NTP daemon.
@@ -64,6 +84,8 @@ Ein Auszug über diese teilweise exklusiven Features die RaspberryMatic gegenüb
     * `f2fs` - F2FS Dateisystem zur optimierten Nutzung von angebundenen Flash-basierten USB Laufwerken.
     * `triggerAlarm.tcl` – Erlaubt das nutzer spezifische Auslösen von WebUI-Alarmmeldungen
     * `updateAddonContig.tcl` – Vereinfachtes Tool zum Hinzufügen/Entfernen zusätzliche Buttons in der WebUI-Systemsteuerung
+  * Nutzung der jeweils aktuellsten Buildroot/Linux Grundbetriebssystemversion für eine optimierte Systemsicherheit.
+  * Nutzung des jeweils aktuellsten Linux LTS Kernels für eine verbesserte Systemintegration.
 
 #### Verbesserte WebUI-Funktionalitäten
 Integration von inzwischen über 40 zusätzlichen Drittanbieter Modifikationen an der WebUI um die folgenden zusätzlichen Features/Verbesserungen zu erhalten:
@@ -93,6 +115,10 @@ Integration von inzwischen über 40 zusätzlichen Drittanbieter Modifikationen a
   * Verschiedenste Layout/Ansichts-Verbesserungen bei sämtlichen Tabellenanzeigen innerhalb der WebUI.
   * Verbesserte bzw. beschleunigte Anzeigen der Sortierung bzw. Filterung in WebUI-Tabellenansichten.
   * Verbesserungen in der "DevConfig" Erweiterung sodass hier korrekterweise nun auch die RSSI Werte von homematicIP Geräten angezeigt werden kann.
+
+#### Verbesserte CCU Funktionalität
+  * Automatische Generieren eine `DutyCycle` Systemvariablen für das onboard Funkmodul sowie jeden weiteren LAN-RF-Gateway zur direkten Überwachung der vorgeschriebenen Funkauslastung sowie automatische WebUI-Alarmierung falls der DutyCycle Wert über 98% steigt und damit ein vorübergehendes Aussetzen der Funkkommunikation bevorsteht.
+  * 
 
 #### Verbesserte Sicherheitsfunktionen
   * Die notwendigen Sicherheitszertifikate für die Nutzung einer verschlüsselten HTTPS-basierten Verbindung werden direkt innerhalb von RaspberryMatic generiert, statt diese Zertifikate auf unsicherem Wege über externe Server generieren zu lassen.
