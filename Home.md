@@ -1,7 +1,7 @@
 ### Dokumentation
 * [Einleitung](Einleitung)
   * [Vorraussetzungen](Einleitung#vorraussetzungen)
-  * [Features](Features)
+  * [Features](Einleitung#features)
   * [Limitationen](Limitationen)
   * [Kommerzieller Vertrieb](Vertrieb)
 * [Installation](Installation)
