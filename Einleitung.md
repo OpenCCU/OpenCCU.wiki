@@ -41,3 +41,46 @@ oder auf folgender selbst zusammengestellter SBC/Kommunikations Hardware- bzw. u
 | [HmIPW-DRAP](https://www.elv.de/homematic-ip-wired-access-point.html) | LAN HmIP-Wired Access Point | | | | :heavy_check_mark: | RPI-RF-MOD notwendig |
 
 3. Eine microSD/USB-Stick/SSD/eMMC oder virtuelle Festplattengröße von minimal 4 GB.
+
+## Features
+
+RaspberryMatic ist systembedingt zu der Betriebssystemsoftware einer CCU-Zentrale der Firma eQ3/ELV (CCU2/CCU3) (die den gleichen Versionsstand hat) 100% kompatibel. Dies bedeutet, das nicht nur die selben HomeMatic/homematicIP Geräte angelernt/genutzt werden können, auch verhält sich RaspberryMatic in Punkto Funktionalität und WebUI vollkommen kompatibel. Des Weiteren kann die komplette Konfiguration zwischen der Standard Betriebssystemsoftware von eQ3/ELV und RaspberryMatic ausgetauscht werden und ein Wechsel zwischen den beiden Betriebssystemen ist somit jederzeit möglich.
+
+Darüber hinaus bringt RaspberryMatic jedoch eine ganze Reihe von Verbesserungen/Erweiterungen, neuen Features und teilweise bereits integrierten Bugfixes mit sich die entweder _noch_ nicht in der originalen CCU Firmware von der Firma eQ3/ELV übernommen wurde oder aus kommerzieller Sicht nicht übernommen werden soll.
+
+Ein Auszug über diese teilweise exklusiven Features die RaspberryMatic gegenüber einer CCU2/CCU3 Zentrale mit sich bringt kann hier eingesehen werden:
+
+* Lauffähig auf **allen** RaspberryPi und ASUS Tinkerboard Single-Board-Computer Modellen
+* Kann als virtualisierte x86 Variante unter Virtualisierungsumgebungen wie vmWare ESXi, Proxmox, VirtualBox, Synology VMM, etc. betrieben werden.
+* Integration der aktuellsten Community-Versionen der Logikengine (ReGaHss) zur Bereitsstellung aktuellster Bugfixes und neuen Features in der WebUI.
+* Integration von inzwischen über 40 zusätzlichen Drittanbieter Modifikationen an der WebUI um die folgenden zusätzlichen Features/Verbesserungen zu erhalten:
+  * Möglichkeit die Servicemeldungen für ausgewählte Geräte komplett zu deaktivieren/verbergen. Dies erlaubt nicht verwendete Geräte in eine Art "Ruhemodus" zu versetzen, sodass diese nicht dauernd Servicemeldungen bis zu Ihrer Wiederverwendung generieren.
+  * Direkte Auflistung von wichtigen Statusmeldungen (z.B. "config pending", "unreach", etc.) innerhalb der WebUI-Geräteliste sowie direkte Darstellung der RSSI Sende/Empfangswerte der angelernten funk-basierten HomeMatic/homematicIP Geräte.
+  * Zusätzliche Darstellung des Batterielevels und Ventilöffnungsgrades in der WebUI-Darstellung von Heizkörperventilaktoren (`HM-CC-RT-DN`, `HMIP-eTRV`).
+  * Komplett redesignter, verbesserter Skript-Editor auf Basis von "CodeMirror" welche die folgenden Verbesserungen gegenüber dem rudimentären Skripting Editor der Standardsoftware mit sich bringt:
+    * Anzeige der Liniennummern
+    * Syntax-Highlighting
+    * integrierte, RegEx-basierte Such&Ersetzen Funktion sowie anzeige der Matches via Scrollbalken
+    * integrierte "command completion" um beim Editieren von Skripten bereits Vorschläge für Funktionsnamen zu erhalten
+    * Klammer-basiertes Code-folding zur besseren Strukturierung von Skripten
+    * Klammer-Hervorhebungen um die jeweilige öffnende/schliessende Klammer in einem Code Block während des Editierens hervorzuheben
+    * Automatisches hinzufügen schliessende Klammerungen zur Vermeidung von Syntax Fehlern
+    * Aktivierbarer Fullscreen-Modus um größere Skripte innerhalb der WebUI in einer verbesserten Ansicht zu erhalten
+    * Integration zusätzlicher Tastatur-Abkürzungen (z.B. `Ctrl-Q`: Automatisches Folding/Unfolding)
+  * Möglichkeit in WebUI Programmen in Bedingungen zusätzlich "gleich" und "ungleich" Vergleiche durchzuführen.
+  * Möglichkeit direkt von der WebUI aus einen erzwungenen Bootvorgang in das Recovery-System durchzuführen ohne das die Taste des Funkmodules dafür gedrückt sein muss.
+  * Integration von verbesserten Routinen für den Datei Upload/Download größerer Dateien von/zur WebUI.
+  * CCU-Addon Pakete können ohne einen erzwungenen Neustart direkt von der WebUI aus installiert und genutzt werden.
+  * Zusätzliche Anzeige der Anzahl vorher bereits durchgeführten Sicherheitsschlüsseländerungen (wenn diese Funktion aktiviert wurde).
+  * Möglichkeit alle als Nutzerfavoriten hinzugefügten Systemvariablen in der WebUI alphabetisch sortieren zu lassen.
+  * Repariertes Browser-Cache-Handling damit nach einem Firmware-Update nicht mehr ein manuelles Löschen des Browser Caches notwendig ist.
+  * Hinzugefügte "Apple-Touch" Icons Funktionalität um bei Hinzufügen der WebUI als iOS-Favorite auf einem iPad/iPhone ein entsprechendes Icon zu erhalten.
+  * Integration verschiedenen zentraler Bugfixes die ansonsten an verschiedenen Stellen WebUI-Probleme mit genutzten Leerzeichen oder Sonderzeichen hervorrufen.
+  * Systemvariablen können nun trotz einer vorherigen Zuordnung einer Variablen zu einem Gerät noch zusätzlich als Nutzerfavorit konfiguriert und entsprechend angezeigt werden.
+  * Verschiedenste Layout/Ansichts-Verbesserungen bei sämtlichen Tabellenanzeigen innerhalb der WebUI.
+  * Verbesserte bzw. beschleunigte Anzeigen der Sortierung bzw. Filterung in WebUI-Tabellenansichten.
+  * Verbesserungen in der "DevConfig" Erweiterung sodass hier korrekterweise nun auch die RSSI Werte von homematicIP Geräten angezeigt werden kann.
+* Verbesserte Sicherheit:
+  * Die notwendigen Sicherheitszertifikate für die Nutzung einer verschlüsselten HTTPS-basierten Verbindung werden direkt innerhalb von RaspberryMatic generiert, statt diese Zertifikate auf unsicherem Wege über externe Server generieren zu lassen.
+  * Auslieferung einer entsprechenden `robots.txt` Datei um etwaige Web-Crawler davon abzubringen ein System mit in die Suche zu integrieren falls dieses fälschlicherweise über das Internet verfügbar gemacht wurde.
+  * 
