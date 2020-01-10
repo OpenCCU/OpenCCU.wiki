@@ -4,7 +4,7 @@
   * [Features](Einleitung#features)
   * [Limitationen/Einschränkungen](Einleitung#limitationeneinschränkungen)
 * [Installation](Installation)
-  * [Schnellstart](Schnellstart)
+  * [Schnellstart](Installation#schnellstart)
   * unterstützte Plattformen:
     * [RaspberryPi](Install-RaspberryPi)
     * [Tinkerboard](Install-Tinkerboard)
