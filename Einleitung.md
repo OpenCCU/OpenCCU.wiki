@@ -127,3 +127,9 @@ Integration von inzwischen über 40 zusätzlichen Drittanbieter Modifikationen a
   * Durchführen automatischer nächtlicher Konfigurations-Backups sobald ein USB Stick mit ausreichend Speicherplatz angeschlossen ist.
   * Möglichkeit die automatischen nächtlichen Konfigurations-Backups auf andere externe Geräten durchführen zu lassen (z.B. angebundenes NAS/NFS-Laufwerk).
   * Möglichkeit manuelle Konfigurations-Backups mittels der SSH Kommandozeile durchzuführen (`createBackup.sh`, `restoreBackup.sh`)
+
+## Limitationen/Einschränkungen
+
+* Keine web-basierte Konfigurations-/Setupmöglichkeit für die WLAN/Bluetooth Anbindung (WIP)
+* Keine web-basierte Konfigurations-/Setupmöglickkeit für die Inbetriebnahme als reiner LAN-Gateway (WIP)
+* Keine web-basierte Konfigurations-/Setupmöglichkeit für die Konfiguration der NUT-basierten USV Anbindung (WIP)
