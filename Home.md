@@ -2,7 +2,7 @@
 * [Einleitung](Einleitung)
   * [Vorraussetzungen](Einleitung#vorraussetzungen)
   * [Features](Einleitung#features)
-  * [Limitationen](Limitationen)
+  * [Limitationen/Einschränkungen](Einleitung#limitationeneinschränkungen)
 * [Installation](Installation)
   * [Schnellstart](Schnellstart)
   * unterstützte Plattformen:
