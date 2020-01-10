@@ -118,7 +118,6 @@ Integration von inzwischen über 40 zusätzlichen Drittanbieter Modifikationen a
 
 #### Verbesserte CCU Funktionalität
   * Automatische Generieren eine `DutyCycle` Systemvariablen für das onboard Funkmodul sowie jeden weiteren LAN-RF-Gateway zur direkten Überwachung der vorgeschriebenen Funkauslastung sowie automatische WebUI-Alarmierung falls der DutyCycle Wert über 98% steigt und damit ein vorübergehendes Aussetzen der Funkkommunikation bevorsteht.
-  * 
 
 #### Verbesserte Sicherheitsfunktionen
   * Die notwendigen Sicherheitszertifikate für die Nutzung einer verschlüsselten HTTPS-basierten Verbindung werden direkt innerhalb von RaspberryMatic generiert, statt diese Zertifikate auf unsicherem Wege über externe Server generieren zu lassen.
