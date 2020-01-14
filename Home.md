@@ -6,7 +6,7 @@
 * [Installation](Installation)
   * [Schnellstart](Installation#schnellstart)
   * unterstützte Plattformen:
-    * [CCU3](Installation#ccu3)
+    * [CCU3](Installation#ccu3)
     * [ELV-Charly](Installation#elv-charly)
     * [RaspberryPi](Installation#raspberrypi)
     * [Tinkerboard](Installation#tinkerboard)
