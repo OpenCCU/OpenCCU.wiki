@@ -5,7 +5,7 @@
   * [Limitationen/Einschränkungen](Einleitung#limitationeneinschränkungen)
 * [Installation](Installation)
   * [Schnellstart](Installation#schnellstart)
-  * unterstützte Plattformen:
+  * auf Hardware/Plattform:
     * [CCU3](Installation#ccu3)
     * [ELV-Charly](Installation#elv-charly)
     * [RaspberryPi](Installation#raspberrypi)
