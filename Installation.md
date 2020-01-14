@@ -32,7 +32,7 @@ In den folgenden Abschnitte wird beschrieben wie man RaspberryMatic unter Einsat
 
 ### CCU3
 
-Um RaspberryMatic auf der von eQ3/ELV vertriebenen "CCU3" Hardware in Betrieb zu nehmen muss wie folgt vorgegangen werden:
+Um RaspberryMatic auf der von eQ3/ELV vertriebenen "CCU3" Kompletthardware in Betrieb zu nehmen muss wie folgt vorgegangen werden:
 
 1. In die WebUI der bereits gestarteten CCU3 einloggen.
 2. Sicherstellen das man vor dem Upgrade auf RaspberryMatic ein entsprechendes Konfigurationsbackup durchgeführt hat. Dazu sollte man in der WebUI unter `Einstellungen -> Systemsteuerung -> Zentralen-Wartung` mittels Klick auf "Backup erstellen" ein entsprechende Backup erstellt und automatisch als `*.sbk` Datei heruntergeladen haben.
