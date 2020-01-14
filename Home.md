@@ -16,7 +16,7 @@
   * [Umstieg von CCU1](CCU1Upgrade)
   * [Deinstallation](Deinstallation)
 * Administration
-  * [Update](Update)
+  * [Firmware Update via WebUI](Update)
   * [Backup/Restore](BackupRestore)
   * [Sicherheitshinweise](Sicherheit)
   * [Erweiterungen/Addons](Addons)
