@@ -45,7 +45,7 @@ Um RaspberryMatic auf der von eQ3/ELV vertriebenen "CCU3" Kompletthardware in Be
 
 ### ELV-Charly
 
-Setzt man das von ELV vertriebene CCU-Selbstbauset – bestehend aus einem RaspberryPi + Funkmodul + Gehäuse – ein, muss man für die initiale Installation von RaspberryMatic wie folgt vorgehen:
+Setzt man das von ELV vertriebene CCU-Selbstbauset – bestehend aus einem RaspberryPi3 + Funkmodul + Gehäuse – ein, muss man für die initiale Installation von RaspberryMatic wie folgt vorgehen:
 
 1. Unter [Releases](https://github.com/jens-maus/RaspberryMatic/releases/latest) die aktuellste Version für die RaspberryPi3 Hardware als `RaspberryMatic-X.XX.XX.YYYYMMDD-rpi3.zip` Archiv herunterladen.
 2. Das Archiv mittels geeigneter Archivierungstools entpacken bzw. mit einem Doppelklick auf das Archiv alle darin beinhalteten Dateien extrahieren lassen.
