@@ -7,7 +7,7 @@ Für Ungeduldige bzw. für bereits fortgeschrittene CCU/HomeMatic/Linux Nutzer s
 **Bei Einsatz einer CCU3 Hardware:**
 1. Unter [Releases](https://github.com/jens-maus/RaspberryMatic/releases/latest) die aktuellste Version als `RaspberryMatic-X.XX.XX.YYYYMMDD-ccu3.tgz` Archiv herunterladen.
 2. In die WebUI der bereits gestarteten CCU3 einloggen.
-3. Unter `Einstellungen -> Systemsteuerung -> Zentralen-Wartung` die heruntergeladene `*.tgz` Datei wie ein normnales Firmware-Update unter `Choose File` auswählen und dann das Update via `Hochladen` starten.
+3. Unter `Einstellungen -> Systemsteuerung -> Zentralen-Wartung` die heruntergeladene `*.tgz` Datei wie ein standardmäßiges Firmware-Update unter `Choose File` auswählen und dann das Update via `Hochladen` starten.
 4. Danach sollte dann RaspberryMatic auf der CCU3 Hardware installiert sein und kann verwendet werden.
 
 **Bei Einsatz eines eigenen RaspberryPi/Tinkerboard:**
@@ -25,3 +25,34 @@ Für Ungeduldige bzw. für bereits fortgeschrittene CCU/HomeMatic/Linux Nutzer s
 4. Dann die VM starten und danach sollte dann RaspberryMatic normal hochfahren und via WebUI erreichbar sein.  
 
 Detailliertere Installationsanleitungen für alle unterstützen Plattformen findet man in den folgenden Abschnitten.
+
+## Installation auf Hardware / Plattform
+
+In den folgenden Abschnitte wird beschrieben wie man RaspberryMatic unter Einsatz dedizierter Hardware installieren und betreiben kann oder wie man es in einer Virtualisierungsumgebung in Betrieb nimmt.
+
+### CCU3
+
+Um RaspberryMatic auf der von eQ3/ELV vertriebenen "CCU3" Hardware in Betrieb zu nehmen muss wie folgt vorgegangen werden:
+
+1. In die WebUI der bereits gestarteten CCU3 einloggen.
+2. Sicherstellen das man vor dem Upgrade auf RaspberryMatic ein entsprechendes Konfigurationsbackup durchgeführt hat. Dazu sollte man in der WebUI unter `Einstellungen -> Systemsteuerung -> Zentralen-Wartung` mittels Klick auf "Backup erstellen" ein entsprechende Backup erstellt und automatisch als `*.sbk` Datei heruntergeladen haben.
+2. Danach unter [Releases](https://github.com/jens-maus/RaspberryMatic/releases/latest) die aktuellste RaspberryMatic Version als `RaspberryMatic-X.XX.XX.YYYYMMDD-ccu3.tgz` Archiv herunterladen.
+3. Unter `Einstellungen -> Systemsteuerung -> Zentralen-Wartung` die heruntergeladene `*.tgz` Datei wie ein standardmäßiges Firmware-Update unter `Choose File` auswählen und dann das Update via `Hochladen` starten.
+4. Nach dem Upload der `*.tgz` Datei sollte man die darauffolgenden Lizenzbedingungen akzeptieren und das Upgrade erneut quittieren.
+5. Danach sollte die CCU3 automatisch neu starten und mittels Blinken der magentafarbigen LED anzeigen das das Upgrade eingespielt wird.
+6. Danach startet die CCU3 dann automatisch erneut und die gelbe LED blinkt wieder zum signalisieren des normalen Hochfahrens der CCU3.
+7. Danach kann dann wie vorher der bereits eingesetzt Webbrowser dazu verwendet werden sich mit der WebUI zu verbinden. Man sollte dann jedoch links oben ein RaspberryMatic Logo wiederfinden welches darauf hindeutet, dass es korrekt installiert wurde.
+
+### ELV-Charly
+
+Setzt man das von ELV vertriebene CCU-Selbstbauset – bestehend aus einem RaspberryPi + Funkmodul + Gehäuse – ein, muss man für die initiale Installation von RaspberryMatic wie folgt vorgehen:
+
+1. Unter unter [Releases](https://github.com/jens-maus/RaspberryMatic/releases/latest) die aktuellste Version für die RaspberryPi3 Hardware als `RaspberryMatic-X.XX.XX.YYYYMMDD-rpi3.zip` Archiv herunterladen.
+2. Das Archiv mittels geeigneter Archivierungstools (WinZip, WinRar, etc.) entpacken.
+3. Die im Archiv beinhaltete `*.img` Datei mittels Imagingtools wie "Etcher" auf die mitgelieferte microSD-Karte flashen/kopieren lassen.
+4. Die microSD-Karte in den RaspberryPi vorgesehenden microSD Kartenslot schieben.
+5. Nach zusammenlöten des Funkmodules (RPI-RF-MOD) dieses auf den GPIO Bus des RaspberryPi stecken und das Gehäuse schließen.
+6. Danach das dafür vorgesehenen Hohlsteckernetzteil an den Stromanschluss des Funkmodules anschliessen und an den Strom anschließen.
+7. Danach startet der ELV-Charly dann automatisch und die gelbe LED blinkt zum signalisieren des normalen Hochfahrens.
+8. Sobald die LED oben auf dem Gehäuse konstant blau leuchtet und die LED an der Stirnseite des Gehäuses in regelmäßiger Frequenz blinkt ist das System ordnungsgemäß hochgefahren.
+9. Nun kann mittels Eingabe der Zeichenkette – https://homematic-raspi/ – in einem geeignetem Webbrowser auf die WebUI von RaspberryMatic zugegriffen werden.
