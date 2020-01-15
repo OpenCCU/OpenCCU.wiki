@@ -7,8 +7,8 @@ Bei _RaspberryMatic_ handelt es sich um ein alternatives, OpenSource-basiertes B
    * [Vorraussetzungen](Einleitung#vorraussetzungen)
    * [Features](Einleitung#features)
    * [Limitationen/Einschränkungen](Einleitung#limitationeneinschränkungen)
-   * [Lizenzbedingungen](Einleitung#lizenz)
-   * [Kommerzieller Vertrieb](Einleitung#vertrieb)
+   * [Lizenzbedingungen & Haftung](#lizenz--haftung)
+   * [Kommerzieller Vertrieb](Einleitung#kommerzieller-vertrieb)
 2. [Installation](Installation)
    * [Schnellstart](Installation#schnellstart)
    * auf Hardware/Plattform:
