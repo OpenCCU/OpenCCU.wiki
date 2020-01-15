@@ -105,7 +105,7 @@ Möchte man RaspberryMatic auf performanter x86 Hardware einsetzen und hat ggf. 
 Zusätzlich zu den Installationen auf echter Hardware gibt es auch die Möglichkeit RaspberryMatic in modernen Virtualisierungsumgebungen wie vmWare ESXi, Proxmox, VirtualBox, Synology VMM, etc. als virtuelle x86 Maschine zu installieren und zusammen mit einem passenden USB-basierten HomeMatic Funkmodul zu verwenden. Hierbei wird RaspberryMatic als sogenanntes `*.ova` Archiv herausgebracht das man in die gängigen Virtualisierungslösung mit wenigen Klick direkt importieren lassen kann. Dies soll im Folgenden für jede unterstützte Virtualisierungsplattform separat beschrieben werden:
 
 #### vmWare ESXi
-<img src="images/ova/esxi/esxi-schritt0.png" width="250px" align="right">
+<img src="images/ova/esxi/esxi-schritt0.png" width="250px">
 Setzt man als Virtualisierungsumgebung die Software "vmWare ESXi" ab Version 5.0 ein kann man mit folgender Anleitung eine Grundinstallation von RaspberryMatic in ESXi vornehmen:
 
 1. **Download:** Für vmWare ESXi sollte man die `*.ova` Datei zur Installation nutzen. Diese kann man von [Releases](https://github.com/jens-maus/RaspberryMatic/releases/latest) direkt als `*.ova` Datei herunterladen. Bitte hierbei beachten das die `*.zip` Datei nur für spätere WebUI-basierte Updates der virtuellen Maschine benötigt wird. D.h. für die Grundinstallation brauch man für ESXi lediglich einmalig die `*.ova` Datei.
