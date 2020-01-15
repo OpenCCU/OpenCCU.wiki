@@ -15,7 +15,7 @@ Bei _RaspberryMatic_ handelt es sich um ein alternatives, OpenSource-basiertes B
      * [RaspberryPi](Installation#raspberrypi)
      * [Tinkerboard](Installation#tinkerboard)
      * [Virtualisiert/OVA](Installation#virtuell)
-   * Konfigurationsübername:
+   * Konfigurationsübernahme:
      * [von CCU3](CCU3Upgrade)
      * [von CCU2](CCU2Upgrade)
      * [von CCU1](CCU1Upgrade)
