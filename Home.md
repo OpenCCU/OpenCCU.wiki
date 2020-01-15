@@ -11,17 +11,17 @@ Bei _RaspberryMatic_ handelt es sich um ein alternatives, OpenSource-basiertes B
    * [Kommerzieller Vertrieb](Einleitung#kommerzieller-vertrieb)
 2. [Installation](Installation)
    * [Schnellstart](Installation#schnellstart)
-   * auf Hardware/Plattform:
+   * auf Hardware:
      * [CCU3](Installation#ccu3)
      * [ELV-Charly](Installation#elv-charly)
      * [RaspberryPi](Installation#raspberrypi)
      * [Tinkerboard](Installation#tinkerboard)
      * [Intel NUC](Installation#intel-nuc)
-     * [Virtualisiert/OVA](Installation#virtuell)
-       * [vmWare ESXi](Installation#vmware-esxi)
-       * [Proxmox VE](Installation#proxmox-ve)
-       * [Oracle VirtualBox](Installation#oracle-virtualbox)
-       * [Synology VMM](Installation#synology-vmm)
+   * [Virtualisiert](Installation#virtuell--ova)
+     * [vmWare ESXi](Installation#vmware-esxi)
+     * [Proxmox VE](Installation#proxmox-ve)
+     * [Oracle VirtualBox](Installation#oracle-virtualbox)
+     * [Synology VMM](Installation#synology-vmm)
    * Konfigurationsübernahme:
      * [von CCU3](CCU3Upgrade)
      * [von CCU2](CCU2Upgrade)
