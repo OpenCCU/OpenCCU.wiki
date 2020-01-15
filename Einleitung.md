@@ -132,3 +132,13 @@ Integration von inzwischen über 40 zusätzlichen Drittanbieter Modifikationen a
 * Keine web-basierte Konfigurations-/Setupmöglichkeit für die WLAN/Bluetooth Anbindung (WIP)
 * Keine web-basierte Konfigurations-/Setupmöglickkeit für die Inbetriebnahme als reiner LAN-Gateway (WIP)
 * Keine web-basierte Konfigurations-/Setupmöglichkeit für die Konfiguration der NUT-basierten USV Anbindung (WIP)
+
+## Lizenz / Haftung
+
+_RaspberryMatic_ wird als vollwertiges OpenSource Projekt entwickelt und steht unter der Apache-2.0 Lizenz zur Verfügung. Somit kann RaspberryMatic als freie Software von Jedermann unentgeltlich bezogen und zeitlich unbegrenzt eingesetzt werden. Teile der in RaspberryMatic eingesetzten Software stehen jedoch selbst unter anderen OpenSource Lizenzen (wie LPGPL, GPL, BSD, etc.) zur Verfügung und werden somit auch unter den jeweiligen Lizenzbedingungen dieser zusätzlich mit ausgelieferten Software vertrieben. Des Weiteren werden die in RaspberryMatic mit enthaltenen HomeMatic spezifischen Softwarekomponenten, die aus dem von eQ3 im Rahmen des [OCCU](https://github.com/eq-3/occu) Projekt stammen, unter den Bedingungen der [HomeMatic Software Lizenzbedingungen](https://github.com/eq-3/occu/blob/master/LicenseDE.txt) mit ausgeliefert.
+
+## Kommerzieller Vertrieb
+
+Bei RaspberryMatic handelt es sich um ein freies OpenSource Software Projekt das zwar entsprechend der Apache-2.0 Lizenz eine kommerzielle Wiederverwendung bzw. Vermarktung rechtlich erlaubt. Es soll hier jedoch auch erwähnt werden, dass die inzwischen im Internet vielfach verfügbaren kommerziellen Angebote zum Kauf einer kompletten "RaspberryMatic CCU-Zentrale" in keiner weise mit den Entwicklern von RaspberryMatic abgestimmt sind oder gar irgendwelche finanziellen Beteiligungen an den jeweiligen Verkäufen solcher vertriebenen Komplett-RaspberryMatic-Pakete existieren.
+
+Des Weiteren schliessen die RaspberryMatic Entwickler (auch entsprechend der Apache-2.0 Lizenz) jegliche Haftung gegenüber dem Käufer solcher kommerziell vertriebener RaspberryMatic Zentralen aus und behalten sich das Recht vor etwaige Support/Hilfeanfragen mit dem Hinweis zu verweigern, das bei diesen kommerziell erworbenen Zentralenlösungen keine Garantie für die korrekte Funktion gegeben werden kann wenn nicht die offiziellen RaspberryMatic Versionen selbstständig installiert wurden.
