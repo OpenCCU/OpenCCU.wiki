@@ -137,6 +137,22 @@ Integration von inzwischen über 40 zusätzlichen Drittanbieter Modifikationen a
 
 _RaspberryMatic_ wird als vollwertiges OpenSource Projekt entwickelt und steht unter der Apache-2.0 Lizenz zur Verfügung. Somit kann RaspberryMatic als freie Software von Jedermann unentgeltlich bezogen und zeitlich unbegrenzt eingesetzt werden. Teile der in RaspberryMatic eingesetzten Software stehen jedoch selbst unter anderen OpenSource Lizenzen (wie LPGPL, GPL, BSD, etc.) zur Verfügung und werden somit auch unter den jeweiligen Lizenzbedingungen dieser zusätzlich mit ausgelieferten Software vertrieben. Des Weiteren werden die in RaspberryMatic mit enthaltenen HomeMatic spezifischen Softwarekomponenten, die aus dem von eQ3 im Rahmen des [OCCU](https://github.com/eq-3/occu) Projekt stammen, unter den Bedingungen der [HomeMatic Software Lizenzbedingungen](https://github.com/eq-3/occu/blob/master/LicenseDE.txt) mit ausgeliefert.
 
+```
+Copyright 2015-2020 Jens Maus <mail@jens-maus.de> and Contributors
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+```
+
 ## Kommerzieller Vertrieb
 
 Bei RaspberryMatic handelt es sich um ein freies OpenSource Software Projekt das zwar entsprechend der Apache-2.0 Lizenz eine kommerzielle Wiederverwendung bzw. Vermarktung rechtlich erlaubt. Es soll hier jedoch auch erwähnt werden, dass die inzwischen im Internet vielfach verfügbaren kommerziellen Angebote zum Kauf einer kompletten "RaspberryMatic CCU-Zentrale" in keiner weise mit den Entwicklern von RaspberryMatic abgestimmt sind oder gar irgendwelche finanziellen Beteiligungen an den jeweiligen Verkäufen solcher vertriebenen Komplett-RaspberryMatic-Pakete existieren.
