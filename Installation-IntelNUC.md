@@ -1,3 +1,5 @@
+<img src="images/nuc/nuc-schritt0.png" width="250px" align="right">
+
 Möchte man RaspberryMatic auf performanter x86 Hardware einsetzen und hat ggf. für den Betrieb noch ein "intel NUC" System übrig, dann kann man mit der folgenden Anleitung dieses direkt auf einer internen SSD bzw. Festplatte wie folgt installieren:
 
 1. Unter [Releases](https://github.com/jens-maus/RaspberryMatic/releases/latest) die aktuellste Version für die intelNUC-Hardware als `RaspberryMatic-X.XX.XX.YYYYMMDD-intelnuc.zip` Archiv herunterladen.
