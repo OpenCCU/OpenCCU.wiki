@@ -1,0 +1,17 @@
+<img src="images/ova/synology/synology-schritt0.png" width="250px" align="right">
+
+Besitzt man bereits ein von der Firma "Synology" vertriebenes sogenanntes "Diskstation" NAS/RAID System und erlaubt dieses die Installation des Zusatzpaketes "Synology Virtual Machine Manager (VMM)" dann kann man mit folgender Schritt-für-Schritt Anleitung eine Grundinstallation eines virtuellen RaspberryMatic Systemes vornehmen:
+
+
+1. **Download:** Für "Synology VMM" sollte man die `*.ova` Datei zur Installation nutzen. Diese kann man von [Releases](https://github.com/jens-maus/RaspberryMatic/releases/latest) direkt als `*.ova` Datei herunterladen. Bitte hierbei beachten, das die `*.zip` Datei nur für spätere WebUI-basierte Updates der virtuellen Maschine benötigt wird. D.h. für die Grundinstallation braucht man für _Synology VMM_ lediglich einmalig die `*.ova` Datei.
+2. **Virtuelle Maschine importieren:** Hierzu in die Weboberfläche des _Virtual Machine Manager_ gehen und dann mittels "Virtuelle Maschine" -> "Importieren" eine frische/neue virtuelle Maschine anlegen: ![](images/ova/synology/synology-schritt1.png)
+3. **OVA Importformat auswählen:** Zum Importieren im folgenden Dialog das "OVA" Format auswählen: ![](images/ova/synology/synology-schritt2.png)
+4. **Importmethode auswählen:** Im folgenden Dialog "Eine Datei vom PC hochladen" auswählen und dann mit "Durchsuchen" die vorher heruntergeladene `*.ova` Datei auswählen: ![](images/ova/synology/synology-schritt3.png)
+5. **Speicherort auswählen:** Dann den Speicherort der neuen virtuellen Maschine auswählen: ![](images/ova/synology/synology-schritt4.png)
+6. **Konfiguration kontrollieren:** Im darauf folgenden Dialog die importierte Konfiguration kontrollieren und ggf. an die eigenen Wünsche anpassen: ![](images/ova/synology/synology-schritt5.png)
+7. **Virtuelle Festplattengröße einstellen:** Im folgenden Dialog dann die gewünschte initiale Größe der virtuellen Festplatte einstellen (64GB ist Standard, Minumum sollte 4GB sein) und den Haken unten aktivieren: ![](images/ova/synology/synology-schritt6.png)
+8. **Festplattencontroller wählen:** Danach klickt man im selben Dialog auf das Einstellungsymbol (Rad) und stellt als Festplattencontrollertyp `VirtIO SCSI-Controller` wie folgt ein: ![](images/ova/synology/synology-schritt6.1.png)
+9. **Netzwerkinterface konfigurieren:** Im darauf folgenden Dialog sollte man erneut auf das Einstellungssymbol (Rad) klicken um das "Modell" des Netzwerkinterfaces auf `virtio` abzuändern: ![](images/ova/synology/synology-schritt6.2.png)
+10. **USB Controller hinzufügen:** Danach dann unter "andere Einstellungen" noch sicherstellen, das ein USB Controller hinzugefügt ist: ![](images/ova/synology/synology-schritt7.png)
+11. **USB Funkmodul hinzufügen:** Nach dem Hinzufügen des USB Controllers dann in den Einstellungen das jeweilige USB Funkmodul (z.B. ein `HB-RF-USB`) wie folgt hinzufügen: ![](images/ova/synology/synology-schritt8.png)
+12. **Das erste mal starten:** Nach diesen Aktionen sollte es nun möglich sein die virtuelle RaspberryMatic das erste mal zu starten um dann in der virtuellen Konsole/Bildschirm den normalen Bootvorgang zu sehen. Dies sollte dann hoffentlich dazu führen das sich die neue virtuelle CCU/RaspberryMatic dann mit Ihrer neuen IP-Adresse meldet und man ganz normal dann in einem Webbrowser zur WebUI der virtuellen RaspberryMatic gelangen sollte.
