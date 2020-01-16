@@ -26,7 +26,7 @@ Für Ungeduldige bzw. für bereits fortgeschrittene CCU/HomeMatic/Linux Nutzer s
 
 Detailliertere Installationsanleitungen für alle unterstützen Plattformen findet man in den folgenden Abschnitten.
 
-## Grundinstallation auf Hardware / Plattform
+## Grundinstallation (Hardware)
 
 In den folgenden Abschnitte wird beschrieben wie man RaspberryMatic unter Einsatz dedizierter Hardware installieren und betreiben kann oder wie man es in einer Virtualisierungsumgebung in Betrieb nimmt.
 
@@ -100,7 +100,7 @@ Möchte man RaspberryMatic auf performanter x86 Hardware einsetzen und hat ggf. 
 9. **Kopiervorgang durchführen:** Nach starten des Cloning-Prozesses sollte man warten bis dieser wie folgt abgeschlossen ist:
 10. **Das erste mal starten:** Nach Beendigung des Kopiervorganges sollte man dann den intelNUC abschalten, den USB-Stick herausziehen und dann nur mit dem angeschlossenen (ggf. internen) Zielgerät starten. Danach sollte dann x86-RaspberryMatic hoffentlich wie gewohnt hochfahren und wenn man ein USB angeschlossenes Funkmodul (ggf. via HB-RF-USB) auch bereits angeschlossen hat sollte auch dieses korrekt funktionieren und die WebUI nach dem Startvorgang unter http://homematic-raspi/) für die weitere Konfiguration erreichbar sein.
 
-### Virtuell / OVA
+## Grundinstallation (Virtuell)
 
 Zusätzlich zu den Installationen auf echter Hardware gibt es auch die Möglichkeit RaspberryMatic in modernen Virtualisierungsumgebungen wie vmWare ESXi, Proxmox, VirtualBox, Synology VMM, etc. als virtuelle x86 Maschine zu installieren und zusammen mit einem passenden USB-basierten HomeMatic Funkmodul zu verwenden. Hierbei wird RaspberryMatic als sogenanntes `*.ova` Archiv herausgebracht das man in die gängigen Virtualisierungslösung mit wenigen Klick direkt importieren lassen kann. Dies soll im Folgenden für jede unterstützte Virtualisierungsplattform separat beschrieben werden:
 
