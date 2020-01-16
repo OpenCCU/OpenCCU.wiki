@@ -30,6 +30,12 @@ Detailliertere Installationsanleitungen für alle unterstützen Plattformen find
 
 In den folgenden Abschnitte wird beschrieben wie man RaspberryMatic unter Einsatz dedizierter Hardware installieren und betreiben kann oder wie man es in einer Virtualisierungsumgebung in Betrieb nimmt.
 
+* [CCU3](Installation-CCU3)
+* [ELV-Charly](Installation-ELV-Charly)
+* [RaspberryPi](Installation-RaspberryPi)
+* [ASUS Tinkerboard](Installation-Tinkerboard)
+* [Intel NUC](Installation-IntelNUC)
+
 ### CCU3
 
 Um RaspberryMatic auf der von eQ3/ELV vertriebenen "CCU3" Kompletthardware in Betrieb zu nehmen muss wie folgt vorgegangen werden:
