@@ -36,79 +36,17 @@ In den folgenden Abschnitte wird beschrieben wie man RaspberryMatic unter Einsat
 * [ASUS Tinkerboard](Installation-Tinkerboard)
 * [Intel NUC](Installation-IntelNUC)
 
-### CCU3
-
-Um RaspberryMatic auf der von eQ3/ELV vertriebenen "CCU3" Kompletthardware in Betrieb zu nehmen muss wie folgt vorgegangen werden:
-
-1. In die WebUI der bereits gestarteten CCU3 einloggen.
-2. Sicherstellen das man vor dem Upgrade auf RaspberryMatic ein entsprechendes Konfigurationsbackup durchgeführt hat. Dazu sollte man in der WebUI unter `Einstellungen -> Systemsteuerung -> Zentralen-Wartung` mittels Klick auf "Backup erstellen" ein entsprechende Backup erstellt und automatisch als `*.sbk` Datei heruntergeladen haben.
-2. Danach unter [Releases](https://github.com/jens-maus/RaspberryMatic/releases/latest) die aktuellste RaspberryMatic Version als `RaspberryMatic-X.XX.XX.YYYYMMDD-ccu3.tgz` Archiv für die CCU3 herunterladen.
-3. Unter `Einstellungen -> Systemsteuerung -> Zentralen-Wartung` die heruntergeladene `*.tgz` Datei wie ein standardmäßiges Firmware-Update unter `Choose File` auswählen und dann das Update via `Hochladen` starten.
-4. Nach dem Upload der `*.tgz` Datei sollte man die darauffolgenden Lizenzbedingungen akzeptieren und das Upgrade erneut quittieren.
-5. Danach sollte die CCU3 automatisch neu starten und mittels Blinken der magentafarbigen LED anzeigen das das Upgrade eingespielt wird.
-6. Danach startet die CCU3 dann automatisch erneut und die gelbe LED blinkt wieder zum signalisieren des normalen Hochfahrens der CCU3.
-7. Danach kann dann wie vorher der bereits eingesetzt Webbrowser dazu verwendet werden sich mit der WebUI zu verbinden. Man sollte dann jedoch links oben ein RaspberryMatic Logo wiederfinden welches darauf hindeutet, dass es korrekt installiert wurde.
-
-### ELV-Charly
-
-Setzt man das von ELV vertriebene CCU-Selbstbauset – bestehend aus einem RaspberryPi3 + Funkmodul + Gehäuse – ein, muss man für die initiale Installation von RaspberryMatic wie folgt vorgehen:
-
-1. Unter [Releases](https://github.com/jens-maus/RaspberryMatic/releases/latest) die aktuellste Version für die RaspberryPi3 Hardware als `RaspberryMatic-X.XX.XX.YYYYMMDD-rpi3.zip` Archiv herunterladen.
-2. Das Archiv mittels geeigneter Archivierungstools entpacken bzw. mit einem Doppelklick auf das Archiv alle darin beinhalteten Dateien extrahieren lassen.
-3. Die im Archiv beinhaltete `*.img` Datei mittels Imagingtools wie "Etcher" auf die mitgelieferte microSD-Karte flashen/kopieren lassen.
-4. Die microSD-Karte in den RaspberryPi vorgesehenen microSD Kartenslot schieben.
-5. Nach zusammenlöten des Funkmodules (RPI-RF-MOD) dieses auf den GPIO Bus des RaspberryPi stecken und das Gehäuse schließen.
-6. Danach das dafür vorgesehenen Hohlsteckernetzteil an den Stromanschluss des Funkmodules anschliessen und und mit dem Stromnetz verbinden.
-7. Danach startet der ELV-Charly dann automatisch und die gelbe LED blinkt zum signalisieren des normalen Hochfahrens.
-8. Sobald die LED oben auf dem Gehäuse konstant blau leuchtet und die grüne LED an der Stirnseite des Gehäuses in regelmäßiger Frequenz blinkt ist das System ordnungsgemäß hochgefahren.
-9. Nun kann mittels Eingabe der Zeichenkette – https://homematic-raspi/ – in einem geeignetem Webbrowser auf die WebUI von RaspberryMatic zugegriffen werden.
-
-### RaspberryPi
-
-Möchte man eigene RaspberryPi-basierte Hardware für den Betrieb von RaspberryMatic einsetzen, so kann man die grundsätzliche Installation und Betrieb wie folgt vornehmen:
-
-1. Unter [Releases](https://github.com/jens-maus/RaspberryMatic/releases/latest) die aktuellste Version für die eingesetzte RaspberryPi-Hardware als `RaspberryMatic-X.XX.XX.YYYYMMDD-rpiZ.zip` Archiv herunterladen. Hierbei beachten, das es für die verschiedene RaspberryPi Hardware-Generationen auch verschiedene Download-Archive gibt die genutzt werden müssen.
-2. Das Archiv mittels geeigneter Archivierungstools entpacken bzw. mit einem Doppelklick auf das Archiv alle darin beinhalteten Dateien extrahieren lassen.
-3. Die im Archiv beinhaltete `*.img` Datei mittels Imagingtools wie "Etcher" auf eine freie microSD-Karte flashen/kopieren lassen.
-4. Die microSD-Karte in den RaspberryPi vorgesehenen microSD Kartenslot schieben.
-5. Nach zusammenlöten eines geeigneten Funkmodules dieses auf den GPIO Bus des RaspberryPi stecken bzw. via USB anschliessen und das Gehäuse schließen.
-6. Danach das dafür vorgesehenen Steckernetzteil an den Stromanschluss des Funkmodules bzw. den RaspberryPi anschliessen und mit dem Stromnetz verbinden.
-7. Danach startet der RaspberryPi dann automatisch und die rote LED des RaspberryPi sollte in regelmäßigen Abständen blinken um das Hochfahren zu signalisieren.
-8. Sobald die gründe LED an der Stirnseite des RaspberryPi in regelmäßiger Frequenz blinkt ist das System ordnungsgemäß hochgefahren.
-9. Nun kann mittels Eingabe der Zeichenkette – https://homematic-raspi/ – in einem geeignetem Webbrowser auf die WebUI von RaspberryMatic zugegriffen werden.
-
-### Tinkerboard
-
-Bei Einsatz eines ASUS Tinkerboard als Hardwareplattform für RaspberryMatic existiert die Möglichkeit entweder das ursprüngliche "ASUS Tinkerboard" Modell oder das aktuellere, mit einer eMMC vertriebene, "ASUS Tinkerboard S" einzusetzen. Die Grundinstallation unterscheidet sich hierbei nur in ein paar wenigen Punkten und kann wie folgt erfolgen:
-
-1. Unter [Releases](https://github.com/jens-maus/RaspberryMatic/releases/latest) die aktuellste Version für die eingesetzte Tinkerboard-Hardware als `RaspberryMatic-X.XX.XX.YYYYMMDD-tinkerboard.zip` Archiv herunterladen.
-2. Das Archiv mittels geeigneter Archivierungstools entpacken bzw. mit einem Doppelklick auf das Archiv alle darin beinhalteten Dateien extrahieren lassen.
-3. Bei Einsatz eines "Tinkerboard S" Modells (mit integrierter eMMC) kann man nun das Tinkerboard S via microUSB -> USB Adapter an den verwendeten Rechner anschliessen auf dem sich das ausgepackte Archiv befindet.
-4. Nun die im Archiv beinhaltete `*.img` Datei mittels Imagingtools wie "Etcher" auf eine freie microSD-Karte bzw. auf die interne eMMC flashen/kopieren lassen.
-5. Ggf. die microSD-Karte in das Tinkerboard schieben (nicht für "Tinkerboard S" notwendig).
-6. Nach zusammenlöten eines geeigneten Funkmodules dieses auf den GPIO Bus des Tinkerboard stecken bzw. via USB anschliessen und das Gehäuse schließen.
-7. Danach das dafür vorgesehenen Steckernetzteil an den Stromanschluss des Funkmodules bzw. das Tinkerboard anschliessen und mit dem Stromnetz verbinden.
-8. Dann startet das Tinkerboard automatisch und die rote LED des Boards sollte in regelmäßigen Abständen blinken um das Hochfahren zu signalisieren.
-9. Sobald die grüne LED an der Stirnseite des Tinkerboard in regelmäßiger Frequenz blinkt ist das System ordnungsgemäß hochgefahren.
-10. Nun kann mittels Eingabe der Zeichenkette – https://homematic-raspi/ – in einem geeignetem Webbrowser auf die WebUI von RaspberryMatic zugegriffen werden.
-
-### Intel NUC
-
-Möchte man RaspberryMatic auf performanter x86 Hardware einsetzen und hat ggf. für den Betrieb noch ein "intel NUC" System übrig, dann kann man mit der folgenden Anleitung dieses direkt auf einer internen SSD bzw. Festplatte wie folgt installieren:
-
-1. Unter [Releases](https://github.com/jens-maus/RaspberryMatic/releases/latest) die aktuellste Version für die intelNUC-Hardware als `RaspberryMatic-X.XX.XX.YYYYMMDD-intelnuc.zip` Archiv herunterladen.
-2. **Die .zip-Datei entpacken:** Im Folgenden sollte man die `*.zip` Datei dann entsprechend entpacken damit man eine `*.img` Datei erhält die man dann im Folgenden nutzt.
-3. **.img Datei via "Etcher" auf USB Stick flashen:** Danach sollte man dann mittels eines Imaging/Flash-Tools wie "Etcher" (https://www.balena.io/etcher/) die `*.img` Datei auf einen temporären USB-Stick (Mindestgröße 2GB) flashen/kopieren lassen.
-4. **Von USB-Stick boot:** Nach Anschliessen des USB Sticks sollte man nach dem Anschalten des intelNUC die F10 Taste gedrückt halten und dort dann auszuwählen das man vom angeschlossenen USB-Stick direkt booten möchte.
-6. **Via WebUI in CCU-Recovery System umbooten:** Wenn im Folgenden dann der intelNUC erfolgreich hochgefahren ist und man die WebUI über die am Monitor angezeigte IP-Adresse erreichen kann sollte man unmittelbar in das CCU-Recovery System umbooten (`Einstellungen -> Zentralen-Wartung -> Neustart im Recovery Modus`).
-7. **System clonen:** Sobald das System dann in den CCU-Recovery Modus gewechselt hat sollte man sich mit dem Webbrowser mit der Recovery-WebUI verbinden (http://homematic-raspi/) und dort dann `Clone System `auswählen:
-8. **Zielgerät auswählen:** Im Untermenü sollte man dann in der dort angezeigten Drop-Down-Liste alle zusätzlich angeschlossenen (internen) Geräte angezeigt bekommen auf die man das aktuell auf dem USB Stick befindliche System clonen lassen kann. Hier sollte man also das Zielgerät entsprechend auswählen:
-9. **Kopiervorgang durchführen:** Nach starten des Cloning-Prozesses sollte man warten bis dieser wie folgt abgeschlossen ist:
-10. **Das erste mal starten:** Nach Beendigung des Kopiervorganges sollte man dann den intelNUC abschalten, den USB-Stick herausziehen und dann nur mit dem angeschlossenen (ggf. internen) Zielgerät starten. Danach sollte dann x86-RaspberryMatic hoffentlich wie gewohnt hochfahren und wenn man ein USB angeschlossenes Funkmodul (ggf. via HB-RF-USB) auch bereits angeschlossen hat sollte auch dieses korrekt funktionieren und die WebUI nach dem Startvorgang unter http://homematic-raspi/) für die weitere Konfiguration erreichbar sein.
-
 ## Grundinstallation (Virtuell)
 
 Zusätzlich zu den Installationen auf echter Hardware gibt es auch die Möglichkeit RaspberryMatic in modernen Virtualisierungsumgebungen wie vmWare ESXi, Proxmox, VirtualBox, Synology VMM, etc. als virtuelle x86 Maschine zu installieren und zusammen mit einem passenden USB-basierten HomeMatic Funkmodul zu verwenden. Hierbei wird RaspberryMatic als sogenanntes `*.ova` Archiv herausgebracht das man in die gängigen Virtualisierungslösung mit wenigen Klick direkt importieren lassen kann. Dies soll im Folgenden für jede unterstützte Virtualisierungsplattform separat beschrieben werden:
+
+* [vmWare ESXi](Installation-vmWare-ESXi)
+* [Proxmox Virtual Environment](Installation-Proxmox-VE)
+* [Oracle VirtualBox](Installation-VirtualBox)
+* [Synology Virtual Machine Manager](Installation-Synology-VMM)
+* [QNAP VirtualizationStation](Installation-QNAP-VirtualizationStation)
+* [vmWare Workstation Player](Installation-vmWare-Workstation-Player)
+* [QEmu/KVM](Installation-QEmu)
 
 #### vmWare ESXi
 <img src="images/ova/esxi/esxi-schritt0.png" width="250px" align="right">
