@@ -1,4 +1,4 @@
-<img src="images/ova/qemu/qemu_schritt0.jpg" width="250px" align="right">
+<img src="images/ova/qemu/qemu_schritt0.png" width="250px" align="right">
 
 Wenn man als Virtualisierungsumgebung direkt QEmu unter einem Linux System nutzen möchte um ein virtuelles RaspberryMatic System zu betrieben, so kann man mit der folgenden Schritt-für-Schritt Anleitung eine Grundinstallation eines virtuellen RaspberryMatic Systems unter QEmu vornehmen:
 
