@@ -84,3 +84,15 @@ Möchte man von einer älteren CCU2 Zentrale mit Firmware Version 2.x auf Raspbe
 Besitzt man immer noch eine alte CCU1 Hardware und möchte nun den großen Sprung von seiner CCU1 zu RaspberryMatic wagen, so gilt hierfür prinzipiell der selbe/ähnliche Ablauf wie beim [Umstieg von einer CCU2](Installation#umstieg-von-ccu2). Darüberhinaus ist es aber wichtig das man vor dem Umstieg auf die jeweils aktuellste 3.x.x RaspberryMatic Version zuerst sein CCU1 Systembackup (`*.sbk`) in die letzte 2.x.x RaspberryMatic Version installieren lässt. D.h. also man sollte zuerst die letzte als 2.x.x Version freigegebene RaspberryMatic Version ([2.35.16.20180826](https://github.com/jens-maus/RaspberryMatic/releases/tag/2.35.16.20180826)) installieren und dann sein CCU1 Backup darin übernehmen und dann danach dann diese 2.x.x Version von RaspberryMatic auf die jeweils aktuellste 3.x.x Version updaten.
 
 ### Umstieg zu virtuellem RaspberryMatic
+
+Möchte man entweder von seiner älteren CCU2/CCU3 Zentrale oder aber von einem Hardware-basierten RaspberryMatic System direkt auf ein virtuelles RaspberryMatic System wechseln so kann man hierbei wie folgt vorgehen:
+
+1. Zuerst sollte man anhand der [Grundinstallationsanleitung](Installation#grundinstallation-virtuell) in seiner jeweiligen Virtualisierungsumgebung sicherstellen, das das neue virtuellen RaspberryMatic ordnungsgemäß hochfährt und die WebUI entsprechend erreichbar ist.
+2. Danach sollte man in seiner alten Installation/Zentrale ein entsprechendes Systembackup unter `Einstellungen->Systemsteuerung->Sicherheit->Backup` erstellen und herunterladen lassen (*.sbk).
+3. Nun führt man eine manuelle Deinstallation ALLER Zusatzpakete/CCU-Addons unter `Einstellungen->Systemsteuerung->Zusatzsoftware` durch.
+4. Danach erstellt man ein weiteres/neues Systembackup (`*.sbk`) und bewahrt dieses temporär auf.
+5. Nun sollte man die alte CCU Zentrale deaktivieren bzw. vom Strom nehmen da man nicht zwei CCU Zentralen mit gleicher Konfiguration in seiner Umgebung parallel laufen lassen sollte.
+6. Falls man nicht bereits ein USB-basiertes Funkmodul (HB-RF-USB, HmIP-RFUSB, HM-CFG-USB2) mit seinem virtuellen RaspberryMatic System verbunden hat sollte man das nun entsprechend der Installationsanleitung seiner Virtualisierungsumgebung tun.
+7. Danach dann in die WebUI des virtuellen RaspberryMatic Systems einloggen und das Systembackup (ohne CCU-Addons) entsprechend wiederherstellen lassen.
+8. Als letzten Schritt sollte man dann alle vorher manuell deinstallierten CCU Addons wieder manuell installieren (CUxD sollte über die existierende Version drüberinstalliert werden). Zu beachten gilt hierbei, das man die Kompatibilität der CCU Addons bzw. x86 (i686) eines virtuellen RaspberryMatic vorher prüfen sollte.
+9. Danach sollte dann das neue virtuelle RaspberryMatic System mit allen installierten CCU-Addons noch einmal final neugestartet werden. Bitte auch beachten das abhängig von der existierenden Programmierung in seiner CCU beim Hochfahren ein erhöhter DutyCycle (d.h. Funkauslastung) existieren kann und man mitunter >1h warten muss bis Kommunikationsstörungen zu gewissen HomeMatic Geräten verschwinden.
