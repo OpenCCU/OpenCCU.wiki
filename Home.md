@@ -31,11 +31,11 @@ Bei _RaspberryMatic_ handelt es sich um ein alternatives, OpenSource-basiertes B
      * [Umstieg von CCU1](Installation#umstieg-von-ccu1)
      * [Umstieg zu virtuellem RaspberryMatic](Installation#umstieg-zu-virtuellem-raspberrymatic)
    * [Deinstallation](Deinstallation)
-3. Administration
+3. [Administration](Administration)
    * [Firmware Update via WebUI](Update)
    * [Backup/Restore](BackupRestore)
    * [Sicherheitshinweise](Sicherheit)
-   * [Erweiterungen/Addons](Addons)
+   * [Erweiterungen/CCU-Addons](Administration#ccu-addons)
 4. Nutzung
    * [WebUI Benutzung](WebUI-Benutzung)
    * [Tipps&Tricks](Tipps)
