@@ -47,3 +47,21 @@ Zusätzlich zu den Installationen auf echter Hardware gibt es auch die Möglichk
 * [QNAP VirtualizationStation](Installation-QNAP-VirtualizationStation)
 * [vmWare Workstation Player](Installation-vmWare-Workstation-Player)
 * [QEmu/KVM](Installation-QEmu)
+
+## Konfigurationsübernahme
+
+Hat man die Grundinstallation auf der eigenen Hardware oder in seiner Virtualisierungsumgebung erfolgreich abgeschlossen und besitzt man bereits eine andere bzw. ältere CCU Zentrale der Firma eQ3/ELV, so kann man in den folgenden Abschnitten erfahren wie man seine bestehende Konfiguration übernehmen kann.
+
+### Umstieg von CCU3
+
+Auf Grund der weitreichenden Kompatibilität zwischen dem auf der CCU3 eingesetzten Betriebssystem/Firmware und RaspberryMatic sind bei Umstieg von einer CCU3 Firmware zu RaspberryMatic prinzipiell nur dann manuelle Anpassungen notwendig wenn man direkt von seiner CCU3 auf ein virtuelles RaspberryMatic System umsteigt.
+
+Wenn man also anhand der [Installationsanleitung](Installation-CCU3) RaspberryMatic direkt auf seiner bestehenden CCU3 Hardware installieret hat, so sollte automatisch die Konfiguration samt installierter CCU-Addons übernommen worden sein und es sind keine weiteren Schritte notwendig. Wechselt man hingegen von der CCU3 Hardware zu einer anderen ARM-basierten Hardware (RaspberryPi, Tinkerboard) so kann man nach der frischen Grundinstallation auf dieser neuen Hardware das vorher via CCU3 WebUI exportierte Systembackup (`*.sbk`) in das neue RaspberryMatic via WebUI einspielen. Weitere Schritte sind dann nicht mehr notwendig.
+
+Wechselt man hingegen von einer CCU3 zu einem virtuellen RaspberryMatic System so sollte man im folgenden Abschnitt dazu die notwendigen Zusatzinformationen finden.
+
+### Umstieg zu virtuellem RaspberryMatic
+
+### Umstieg von CCU2
+
+### Umstieg von CCU1
