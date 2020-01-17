@@ -54,12 +54,31 @@ Hat man die Grundinstallation auf der eigenen Hardware oder in seiner Virtualisi
 
 ### Umstieg von CCU3
 
-Auf Grund der weitreichenden Kompatibilität zwischen dem auf der CCU3 eingesetzten Betriebssystem/Firmware und RaspberryMatic sind bei Umstieg von einer CCU3 Firmware zu RaspberryMatic prinzipiell nur dann manuelle Anpassungen notwendig wenn man direkt von seiner CCU3 auf ein virtuelles RaspberryMatic System umsteigt. Mehr Infos zum Umstieg auf ein virtuelles RaspberryMatic kann [hier](Umstieg-zu-virtuellem-RaspberryMatic) gefunden werden.
+Auf Grund der weitreichenden Kompatibilität zwischen dem auf der CCU3 eingesetzten Betriebssystem/Firmware und RaspberryMatic sind bei Umstieg von einer CCU3 Firmware zu RaspberryMatic prinzipiell nur dann manuelle Anpassungen notwendig wenn man direkt von seiner CCU3 auf ein virtuelles RaspberryMatic System umsteigt. Mehr Infos zum Umstieg auf ein virtuelles RaspberryMatic kann [hier](Installation#umstieg-zu-virtuellem-raspberryMatic) gefunden werden.
 
 Wenn man also anhand der [Installationsanleitung](Installation-CCU3) RaspberryMatic direkt auf seiner bestehenden CCU3 Hardware installieret hat, so sollte automatisch die Konfiguration samt installierter CCU-Addons übernommen worden sein und es sind keine weiteren Schritte notwendig. Wechselt man hingegen von der CCU3 Hardware zu einer anderen ARM-basierten Hardware (RaspberryPi, Tinkerboard) so kann man nach der frischen Grundinstallation auf dieser neuen Hardware das vorher via CCU3 WebUI exportierte Systembackup (`*.sbk`) in das neue RaspberryMatic via WebUI einspielen. Weitere Schritte sind dann nicht mehr notwendig.
 
-### Umstieg zu virtuellem RaspberryMatic
-
 ### Umstieg von CCU2
 
+Möchte man von einer älteren CCU2 Zentrale mit Firmware Version 2.x auf RaspberryMatic umsteigen gibt es ein paar Dinge zu beachten. Wenn man die oberen Grundinstallationsschritte auf der neuen Hardware, bzw. für das virtuelle RaspberryMatic vorgenommen hat und das neue RaspberryMatic System prinzipiell funktioniert und man sich mit der WebUI verbinde kann, kann man sich an die Datenübernahme von seiner alten CCU2 (auch LXCCU, YAHM, piVCCU2) wie folgt machen:
+
+1. Wenn man von einer CCU2/LXCCU/YAHM/piVCCU2 die Daten übernehmen möchte muss man sicherstellen, dass man als aktuelle CCU2 Firmware eine Firmwareversion verwendet die kleiner oder gleich der RaspberryMatic Version ist.
+2. Auf der alten CCU2 mittels WebUI einloggen und unter `Einstellungen->Systemsteuerung->Sicherheit->Backup erstellen` ein Backup (`*.sbk`) der aktuellen Einstellungen/Konfiguration, etc. durchführen und sicher verwahren falls die folgenden Punkte zu einem Fehler führen.
+3. Alle unter `Einstellungen->Systemsteuerung->Zusatzsoftware` gelisteten Zusatzpakete (CCU-Addons) notieren da diese später (nach fertiger Konfigurationsübernahme zu RaspberryMatic) manuell in einer RaspberryMatic-kompatiblen Version nachinstalliert werden müssen.
+4. Nun unter `Einstellungen->Systemsteuerung->Zusatzsoftware` **ALLE** Zusatzpakete/CCU-Addons (jedoch **NICHT** CUxD - das muss installiert bleiben wenn es vorher installiert war) deinstallieren lassen.
+5. Erneut unter `Einstellungen->Systemsteuerung->Sicherheit->Backup` erstellen ein Backup (`*.sbk`) erstellen und dieses temporär aufbewahren.
+6. Die alte CCU2 nun runterfahren und komplett vom Strom nehmen (_darf nicht parallel zu RaspberryMatic laufen!_).
+7. Den Browser-Cache des aktuell genutzten Browsers komplett löschen, danach den Webbrowser neustarten.
+8. Auf dem neuen RaspberryMatic mittels WebUI einloggen und unter `Einstellungen->Systemsteuerung->Sicherheit->Backup einspielen` das als letztes gesicherte Backup (ohne Zusatzsoftware/Addons – jedoch mit CUxD) einspielen.
+9. Nach dem durch das Backup einspielen erfolgte Neustart sollte man sich mit der RaspberryMatic WebUI wieder verbinden und dort als erstes unter `Einstellungen->Systemsteuerung->Zeit-/Positionseinstellungen->NTP-Server` die folgende NTP-Server Zeichenkette eingeben:
+   ```
+   0.de.pool.ntp.org 1.de.pool.ntp.org 2.de.pool.ntp.org 3.de.pool.ntp.org
+   ```
+   Dies stellt sicher das dann nach dem nächsten Reboot ein valider NTP Server eingetragen ist von dem die aktuelle Uhrzeit beim hochfahren bezogen werden kann.
+10. Nun sollte man (wenn man vorher bereits CUxD eingesetzt hatte) sicherstellen, dass man das CUxD Addon nun neu in der RaspberryMatic Variante unter `Einstellungen->Systemsteuerung->Zusatzsoftware` drüber installiert (nicht vorher deinstallieren!) damit CUxD nach einem weiteren Reboot wieder korrekt funktioniert.
+11. Nun kann man über die WebUI die in Schritt 4 deinstallierten Addons in der jeweiligen RaspberryMatic kompatiblen Version (siehe CCU-Addons) installieren um die vorherigen Funktionen wiederherzustellen.
+12. Als letzten Schritt sollte RaspberryMatic erneut neustarten und danach die WebUI mit dem alten Passwort/Login Daten sowie allen HomeMatic Geräten, Programmen, etc. wieder zur Verfügung stehen. Falls dies wider erwarten nicht klappen sollte kann man nun in seiner alten Installation das erste Backup (vor einer Deinstallation von Addons) wieder zurückspielen und sollte den alten Stand wieder vorfinden. Bitte auch beachten das abhängig von der existierenden Programmierung in seiner CCU beim Hochfahren ein erhöhter DutyCycle (d.h. Funkauslastung) existieren kann und man mitunter >1h warten muss bis Kommunikationsstörungen zu gewissen HomeMatic Geräten verschwinden.
+
 ### Umstieg von CCU1
+
+### Umstieg zu virtuellem RaspberryMatic
