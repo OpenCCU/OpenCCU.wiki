@@ -81,4 +81,6 @@ Möchte man von einer älteren CCU2 Zentrale mit Firmware Version 2.x auf Raspbe
 
 ### Umstieg von CCU1
 
+Besitzt man immer noch eine alte CCU1 Hardware und möchte nun den großen Sprung von seiner CCU1 zu RaspberryMatic wagen, so gilt hierfür prinzipiell der selbe/ähnliche Ablauf wie beim [Umstieg von einer CCU2](Installation#umstieg-von-ccu2). Darüberhinaus ist es aber wichtig das man vor dem Umstieg auf die jeweils aktuellste 3.x.x RaspberryMatic Version zuerst sein CCU1 Systembackup (`*.sbk`) in die letzte 2.x.x RaspberryMatic Version installieren lässt. D.h. also man sollte zuerst die letzte als 2.x.x Version freigegebene RaspberryMatic Version ([2.35.16.20180826](https://github.com/jens-maus/RaspberryMatic/releases/tag/2.35.16.20180826)) installieren und dann sein CCU1 Backup darin übernehmen und dann danach dann diese 2.x.x Version von RaspberryMatic auf die jeweils aktuellste 3.x.x Version updaten.
+
 ### Umstieg zu virtuellem RaspberryMatic
