@@ -27,9 +27,9 @@ Bei _RaspberryMatic_ handelt es sich um ein alternatives, OpenSource-basiertes B
      * [QEmu/KVM](Installation-QEmu)
    * [Konfigurationsübernahme](Installation#konfigurationsübernahme)
      * [Umstieg von CCU3](Installation#umstieg-von-ccu3)
-     * [Umstieg von CCU2](Installation#umstieg-von-ccu3)
-     * [Umstieg von CCU1](Installation#umstieg-von-ccu3)
-     * [Umstieg zu virtuellem RaspberryMatic]()
+     * [Umstieg von CCU2](Installation#umstieg-von-ccu2)
+     * [Umstieg von CCU1](Installation#umstieg-von-ccu1)
+     * [Umstieg zu virtuellem RaspberryMatic](Installation#umstieg-zu-virtuellem-raspberrymatic)
    * [Deinstallation](Deinstallation)
 3. Administration
    * [Firmware Update via WebUI](Update)
