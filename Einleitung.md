@@ -8,15 +8,13 @@ RaspberryMatic wird in Form kompletter Images (*.img bzw. *.ova) verteilt die mi
 
 RaspberryMatic lässt sich momentan auf folgender, kommerziell erhältlicher Kompletthardware (Rechner + HomeMatic-Kommunikationsmodul) installieren:
 
-* CCU3
-* ELV-Charly
+* [CCU3](Installation-CCU3)
+* [ELV-Charly](Installation-ELV-Charly)
 
 oder auf folgender selbst zusammengestellter SBC/Kommunikations Hardware- bzw. unter folgenden Virtualisierungsumgebungen installieren:
 
 1. Hardware/Virtualisierungsumgebung:
     * _Hardware_:
-      * [CCU3](Installation-CCU3)
-      * [ELV-Charly](Installation-ELV-Charly)
       * [RaspberryPi](Installation-RaspberryPi)
       * [ASUS Tinkerboard](Installation-Tinkerboard)
       * [Intel NUC](Installation-IntelNUC)
