@@ -5,7 +5,7 @@ Möchte man eigene RaspberryPi-basierte Hardware für den Betrieb von RaspberryM
 3. Die im Archiv beinhaltete `*.img` Datei mittels Imagingtools wie "Etcher" auf eine freie microSD-Karte flashen/kopieren lassen.
 4. Die microSD-Karte in den RaspberryPi vorgesehenen microSD Kartenslot schieben.
 5. Nach zusammenlöten eines geeigneten Funkmodules dieses auf den GPIO Bus des RaspberryPi stecken bzw. via USB anschliessen und das Gehäuse schließen.
-6. Danach das dafür vorgesehenen Steckernetzteil an den Stromanschluss des Funkmodules bzw. den RaspberryPi anschliessen und mit dem Stromnetz verbinden.
+6. Danach das dafür vorgesehene Steckernetzteil an den Stromanschluss des Funkmodules bzw. den RaspberryPi anschliessen und mit dem Stromnetz verbinden.
 7. Danach startet der RaspberryPi dann automatisch und die rote LED des RaspberryPi sollte in regelmäßigen Abständen blinken um das Hochfahren zu signalisieren.
-8. Sobald die gründe LED an der Stirnseite des RaspberryPi in regelmäßiger Frequenz blinkt ist das System ordnungsgemäß hochgefahren.
+8. Sobald die grüne LED an der Stirnseite des RaspberryPi in regelmäßiger Frequenz blinkt ist das System ordnungsgemäß hochgefahren.
 9. Nun kann mittels Eingabe der Zeichenkette – https://homematic-raspi/ – in einem geeignetem Webbrowser auf die WebUI von RaspberryMatic zugegriffen werden.
