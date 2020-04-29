@@ -47,6 +47,7 @@ Zusätzlich zu den Installationen auf echter Hardware gibt es auch die Möglichk
 * [QNAP VirtualizationStation](Installation-QNAP-VirtualizationStation)
 * [vmWare Workstation Player](Installation-vmWare-Workstation-Player)
 * [QEmu/KVM](Installation-QEmu)
+* [HyperV](Installation-HyperV)
 
 ## Konfigurationsübernahme
 
