@@ -25,6 +25,7 @@ Bei _RaspberryMatic_ handelt es sich um ein alternatives, OpenSource-basiertes B
      * [QNAP VirtualizationStation](Installation-QNAP-VirtualizationStation)
      * [vmWare Workstation Player](Installation-vmWare-Workstation-Player)
      * [QEmu/KVM](Installation-QEmu)
+     * [HyperV](Installation-HyperV)
    * [Konfigurationsübernahme](Installation#konfigurationsübernahme)
      * [Umstieg von CCU3](Installation#umstieg-von-ccu3)
      * [Umstieg von CCU2](Installation#umstieg-von-ccu2)
