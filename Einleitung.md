@@ -15,17 +15,21 @@ oder auf folgender selbst zusammengestellter SBC/Kommunikations Hardware- bzw. u
 
 1. Hardware/Virtualisierungsumgebung:
     * _Hardware_:
-      * RaspberryPi
-      * ASUS Tinkerboard
+      * [CCU3](Installation-CCU3)
+      * [ELV-Charly](Installation-ELV-Charly)
+      * [RaspberryPi](Installation-RaspberryPi)
+      * [ASUS Tinkerboard](Installation-Tinkerboard)
+      * [Intel NUC](Installation-IntelNUC)
 
     * _Virtualisierungsumgebung_:
-      * vmWare ESXi 6.x
-      * Proxmox Virtual Environment 6.0.4
-      * Oracle VirtualBox 6.0
-      * Synology Virtual Machine Manager 2.5.0
-      * QNAP VirtualizationStation 3
-      * vmWare Workstation Player 15.5.0
-      * QEmu 4.0.0
+      * [vmWare ESXi](Installation-vmWare-ESXi)
+      * [Proxmox Virtual Environment](Installation-Proxmox-VE)
+      * [Oracle VirtualBox](Installation-VirtualBox)
+      * [Synology Virtual Machine Manager](Installation-Synology-VMM)
+      * [QNAP VirtualizationStation](Installation-QNAP-VirtualizationStation)
+      * [vmWare Workstation Player](Installation-vmWare-Workstation-Player)
+      * [QEmu/KVM](Installation-QEmu)
+      * [HyperV](Installation-HyperV)
 
 2. Um die Funk- bzw. Wired Kommunikation mit HomeMatic/BidCos-RF/homematicIP bzw. HomeMatic-Wired/homematicIP-Wired Geräten der Firma eQ3/ELV zu ermöglichen muss eine oder mehrere Funk/Wired-Access-Hardware an die ausgewählte Hardware/Virtualisierungsumgebung angeschlossen werden:
 
