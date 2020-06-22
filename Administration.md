@@ -7,3 +7,4 @@
 | [XML-API](https://github.com/jens-maus/XML-API/releases/latest) | 1.2.0 | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
 | [CCU-Historian](https://github.com/mdzio/ccu-historian) | - | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | Ein Installationspaket für alle Plattformen
 | [CCU-Jack](https://github.com/mdzio/ccu-jack) | - | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | Je Plattform ein Installationspaket
+| [Check-MK](https://github.com/alexreinert/homematic_check_mk)| 1.3.0 | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | [Check-MK](https://checkmk.de/) Agent Plugin für das Monitoring des RaspberryMatic
