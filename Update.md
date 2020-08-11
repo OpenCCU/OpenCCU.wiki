@@ -14,4 +14,4 @@ Ein reguläres Firmware-Update findet analog zur CCU2/3 statt: Update herunterla
 Nach dem Update kann es zu Darstellungs- oder Funktionsfehlern in der WebUI kommen, daher nach jedem Update den Browser-Cache löschen.
 
 ## Was tun wenn's schief geht?
-* Vorgehen wie bei einer Neuinstallation (bei Raspberry Pi und Tinkerboard am Besten mit einer neuen SD-Karte, bei OVA ggf. eine neue VM erstellen), anschließend wenn RaspberryMatic hochgefahren ist, das vorher erstellte Backup über _Einstellungen -> Systemsteuerung -> Sicherheit -> Backup_ zurückspielen.
+* Vorgehen wie bei einer [Neuinstallation](../Installation) (bei Raspberry Pi und Tinkerboard am Besten mit einer neuen SD-Karte, bei OVA ggf. eine neue VM erstellen), anschließend wenn RaspberryMatic hochgefahren ist, das vorher erstellte Backup über _Einstellungen -> Systemsteuerung -> Sicherheit -> Backup_ zurückspielen.
