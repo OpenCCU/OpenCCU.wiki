@@ -1,14 +1,14 @@
 Hyper-V ist ein Hypervisor von Microsoft, quasi das Microsoft-Pendant zu VMware ESXi bzw. Workstation.
 Nutzen kann man Hyper-V ab Windows 10 Pro (10 Home hat Hyper-V nicht an Bord) oder den kostenlosen Hyper-V Server, der auf eigener Hardware installiert wird.
 
-**Warnung vorab**: Es ist nicht möglich, USB-Geräte in Hyper-V-VMs zu verbinden. Es muss also zwingend eine Netzwerk-basierte Funklösung her, wie z.B. ein LAN-Gateway (kein HmIP/HmIPW), oder das HB-RF-ETH (Stand August 2020 sind allerdings leider noch keine Treiber für das HB-RF-RTH in RaspberryMatic enthalten).
+**Warnung vorab**: Es ist nicht möglich, USB-Geräte in Hyper-V-VMs zu verbinden. Es muss also zwingend eine Netzwerk-basierte Funklösung her, wie z.B. ein LAN-Gateway (kein HmIP/HmIPW), oder das HB-RF-ETH (Stand August 2020 sind allerdings leider noch keine Treiber für das HB-RF-ETH in RaspberryMatic enthalten).
 
 # Voraussetzungen
 * Hyper-V entweder als Rolle unter Windows 10 (ab Pro) oder als eigenständiger Server
-* Aktuelle OVA-Datei aus dem [Releases-Bereich](../releases) (nicht die ova.zip, die ist dann für spätere Updates!)
+* Aktuelle OVA-Datei aus dem [Releases-Bereich](../../releases) (nicht die ova.zip, die ist dann für spätere Updates!)
 * Auf irgendeine Weise die OVA entpacken (z.B. 7Zip) und die enthaltene VMDK-Datei konvertieren in VHD oder VHDX (z.B. mit dem Startwind V2V Converter)
 
-# Installationsschritte zum Ausetzen einer RaspberryMatic unter Hyper-V
+# Installationsschritte zum Aufsetzen einer RaspberryMatic unter Hyper-V
 1. VHDX-Datei irgendwo auf dem Hyper-V-Server ablegen
 2. Neuen virtuellen Computer in Hyper-V anlegen, Name und Speicherpfad nach Gusto vergeben:
   ![rm-hv-1](https://user-images.githubusercontent.com/2418128/89940255-83b21280-dc19-11ea-9241-639932269589.png)
