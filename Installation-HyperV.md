@@ -11,15 +11,15 @@ Nutzen kann man Hyper-V ab Windows 10 Pro (10 Home hat Hyper-V nicht an Bord) od
 # Installationsschritte zum Aufsetzen einer RaspberryMatic unter Hyper-V
 1. VHDX-Datei irgendwo auf dem Hyper-V-Server ablegen
 2. Neuen virtuellen Computer in Hyper-V anlegen, Name und Speicherpfad nach Gusto vergeben:
-   ![](images/ova/hyperv/hyperv-schritt1.png)
-3. Generation 1 auswählen (RaspberryMatic kann aktuell kein UEFI, was für Gen2-VMs zwingend erforderlich wäre):
    ![](images/ova/hyperv/hyperv-schritt2.png)
+3. Generation 1 auswählen (RaspberryMatic kann aktuell kein UEFI, was für Gen2-VMs zwingend erforderlich wäre):
+   ![](images/ova/hyperv/hyperv-schritt3.png)
 4. "Vorhandene virtuelle Festplatte" auswählen und den Pfad zur vhdx angeben:
-  ![rm-hv-3](https://user-images.githubusercontent.com/2418128/89940248-8280e580-dc19-11ea-9e55-4fe173bdcabd.png)
+   ![](images/ova/hyperv/hyperv-schritt4.png)
 5. VM speichern und gleich nochmal die virtuelle Festplatte bearbeiten:
-  ![rm-hv-4](https://user-images.githubusercontent.com/2418128/89940261-84e33f80-dc19-11ea-86db-efb9fb8d2a6c.png)
+   ![](images/ova/hyperv/hyperv-schritt5.png)
 6. Im folgenden Dialog "Erweitern" auswählen (wir wollen ja dass nachher genügend Speicherplatz für unser System zur Verfügung steht):
-  ![rm-hv-5](https://user-images.githubusercontent.com/2418128/89940260-844aa900-dc19-11ea-9827-a3128b88841f.png)
+   ![](images/ova/hyperv/hyperv-schritt6.png)
 7. Größe anpassen auf die gewünschte Größe (empfehlenswert sind mind. 16GB):
-  ![rm-hv-6](https://user-images.githubusercontent.com/2418128/89940259-844aa900-dc19-11ea-8ad4-78e9a2667b28.png)
+   ![](images/ova/hyperv/hyperv-schritt7.png)
 8. VM starten und freuen.
