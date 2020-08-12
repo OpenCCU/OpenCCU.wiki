@@ -18,7 +18,7 @@ Nutzen kann man Hyper-V ab Windows 10 Pro (10 Home hat Hyper-V nicht an Bord) od
    ![](images/ova/hyperv/hyperv-schritt4.png)
 5. VM speichern und gleich nochmal die virtuelle Festplatte bearbeiten:
    ![](images/ova/hyperv/hyperv-schritt5.png)
-6. Im folgenden Dialog "Erweitern" auswählen (wir wollen ja dass nachher genügend Speicherplatz für unser System zur Verfügung steht):
+6. Im folgenden Dialog "Erweitern" auswählen (sodass nachher genügend Speicherplatz zur Verfügung steht):
    ![](images/ova/hyperv/hyperv-schritt6.png)
 7. Größe anpassen auf die gewünschte Größe (empfehlenswert sind mind. 16GB):
    ![](images/ova/hyperv/hyperv-schritt7.png)
