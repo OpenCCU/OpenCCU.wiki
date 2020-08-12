@@ -11,9 +11,9 @@ Nutzen kann man Hyper-V ab Windows 10 Pro (10 Home hat Hyper-V nicht an Bord) od
 # Installationsschritte zum Aufsetzen einer RaspberryMatic unter Hyper-V
 1. VHDX-Datei irgendwo auf dem Hyper-V-Server ablegen
 2. Neuen virtuellen Computer in Hyper-V anlegen, Name und Speicherpfad nach Gusto vergeben:
-  ![rm-hv-1](https://user-images.githubusercontent.com/2418128/89940255-83b21280-dc19-11ea-9241-639932269589.png)
+   ![](images/ova/hyperv/hyperv-schritt1.png)
 3. Generation 1 auswählen (RaspberryMatic kann aktuell kein UEFI, was für Gen2-VMs zwingend erforderlich wäre):
-  ![rm-hv-2](https://user-images.githubusercontent.com/2418128/89940252-83b21280-dc19-11ea-8936-40d60508b882.png)
+   ![](images/ova/hyperv/hyperv-schritt2.png)
 4. "Vorhandene virtuelle Festplatte" auswählen und den Pfad zur vhdx angeben:
   ![rm-hv-3](https://user-images.githubusercontent.com/2418128/89940248-8280e580-dc19-11ea-9e55-4fe173bdcabd.png)
 5. VM speichern und gleich nochmal die virtuelle Festplatte bearbeiten:
