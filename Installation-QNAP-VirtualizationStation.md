@@ -3,7 +3,9 @@
 Besitzt man ein von der Firma "QNAP" vertriebenes NAS/RAID System und erlaubt dieses die Installation des Zusatzpaketes "VirtualizationStation" dann kann man mit folgender Schritt-für-Schritt Anleitung eine Grundinstallation eines virtuellen RaspberryMatic Systemes vornehmen:
 
 1. **Download:** Für ein QNAP NAS System sollte man die `*.ova` Datei zur Installation nutzen. Diese kann man von [Releases](https://github.com/jens-maus/RaspberryMatic/releases/latest) direkt als `*.ova` Datei herunterladen. Bitte hierbei beachten, das die `*.zip` Datei nur für spätere WebUI-basierte Updates der virtuellen Maschine benötigt wird. D.h. für die Grundinstallation braucht man für _QNAP VirtualizationStation_ lediglich einmalig die `*.ova` Datei.
-2. **Virtuelle Maschine importieren:** Hierzu in das Webinterface der QNAP einloggen, VirtualizationStation öffnen und dann rechts oben "VM importieren": ![](images/ova/qnap/qnap-schritt1.png)
+2. **Virtuelle Maschine importieren:** Hierzu in das Webinterface der QNAP einloggen, VirtualizationStation öffnen und dann rechts oben "VM importieren":
+
+  ![](images/ova/qnap/qnap-schritt1.png)
 3. **Importmethode auswählen:** Im folgenden Dialog "Eine Datei vom PC hochladen" auswählen und dann mit "Durchsuchen" die vorher heruntergeladene *.ova Datei auswählen: ![](images/ova/qnap/qnap-schritt2.png)
 4. **Speicherort auswählen:** Dann im nächsten Schritt den Speicherort der neuen virtuellen Maschine auswählen: ![](images/ova/qnap/qnap-schritt3.png)
 5. **Autostart deaktivieren:** Im selben Dialog dann "Erweiterte Einstellungen" klicken um den automatischen Start nach einem Import zu deaktivieren (es müssen vor einem ersten Start noch Anpassungen im Folgenden vorgenommen werden): ![](images/ova/qnap/qnap-schritt4.png)
