@@ -12,7 +12,7 @@ Das bedeutet, dass jedes HomeMatic-Gerät maximal 36 Sekunden Sendezeit pro Stun
 Der Duty Cycle der HomeMatic-Zentrale ist meist der entscheidende, da diese i.d.R. die meiste Kommunikation übernimmt. Daher wird der Duty Cycle auch auf der Startseite der WebUI für jedes angebundene Funkmodul aufgelistet (internes Funkmodul + LAN Gateways).
 Steht dieser auf 100% darf das Funkmodul vorerst nicht weitersenden und es können z.B. keine Aktoren mehr angesprochen werden oder Quittungspakete an Aktoren/Sensoren versendet werden.
 
-Aktoren und Sensoren zeigen es i.d.R. über eine rote LED an, wenn sie selbst ihren Duty Cycle erreicht haben.
+Viele Aktoren und einige Sensoren zeigen es über eine rote LED an, wenn sie selbst ihren Duty Cycle erreicht haben.
 
 ## Was tun bei hohem Duty Cycle?
 
