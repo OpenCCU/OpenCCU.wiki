@@ -45,6 +45,7 @@ Bei _RaspberryMatic_ handelt es sich um ein alternatives, OpenSource-basiertes B
      * [WLAN/WiFi Unterstützung](Experten-Features#wlanwifi-nutzung)
      * [Bluetooth Unterstützung](Experten-Features#bluetooth-nutzung)
      * [LAN-Gateway Betrieb](Experten-Features#lan-gateway-betrieb)
+     * [USV Client/Server Betrieb](Experten-Features#usv-clientserver-nut)
 5. Support, Mitarbeit
    * [Hilfe suchen](Hilfe-suchen)
    * [FAQ - Häufig gestellte Fragen](Faq)
