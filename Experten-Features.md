@@ -85,11 +85,16 @@ Um RaspberryMatic z.B. als NUT Client in Betrieb zu nehmen (wenn man z.B. seine 
 
 1. SSH Zugang via WebUI freischalten (_Systemsteuerung->Sicherheit->SSH_)
 2. Via SSH Zugang als `root` zur Konsole die Datei `/etc/config/nut/nut.conf` anpassen und dort sicherstellen das der folgende Eintrag vorgenommen wurde (standardmäßig steht da `none`):
+
    ```MODE=netclient```
+
 3. In der Datei `/etc/config/nut/upsmon.conf` sicherstellen das die `MONITOR` Zeile (ganz oben) aaskommentiert ist (entfernen des `#`) und der korrekte Eintrag zum NUT Server wie folgt steht:
+
    ```MONITOR ups@bigserver 1 <USERNAME> <PASSWORD> slave```
+
    Hierbei sollte statt `ups@bigserver` so etwas wie "ups@IP-ADRESSE" stehen und statt `<USERNAME>` und `<PASSWORD>` eben Nutzername+Passwort (für ein Synology NAS muss immer Nutzername: `monuser` und Passwort: `secret` verwendet werden, d.h. es muss kein NAS nutzer oder ähnliches angelegt werden).
 4. Den NUT Dienst mittels folgendem Kommando neustarten:
+
    ```/etc/init.d/S51nut restart```
 
 Danach sollte der NUT Daemon `upsmon` laufen und die USV entsprechend überwachen und dann bei Ausfall der Stromes als erstes eine Alarmmeldung innerhalb des HomeMatic-Systems generieren und dann bei zu langem Ausfall auch RaspberryMatic automatisch geordnet herunterfahren.
