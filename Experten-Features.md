@@ -78,3 +78,20 @@ Danach sollte RaspberryMatic normal hochfahren, jedoch in der Ausgabezeile seine
 
 ### Rückkehr zu "Nicht-LAN-Gateway-Betrieb"
 Möchte man RaspberryMatic nicht mehr im LAN-Gateway Modus betreiben muss man lediglich via SSH/SFTP die Datei `/usr/local/HMLGW` wieder löschen und RaspberryMatic neustarten. Danach sollte es dann im Normalen modus hochfahren und die WebUI dann wieder verfügbar sein.
+
+## USV Client/Server (NUT)
+Nennt man eine unterbrechungsfreie Stromversorgung (USV) sein Eigen kann man seit der beta5 Version von RaspberryMatic dieses entweder als sogenannten Network UPS Tools (NUT) Client mit einem NUT Server verbinden oder aber eine von NUT (http://networkupstools.org/) unterstützte USV direkt via USB an den RaspberryPi anschliessen.
+Um RaspberryMatic z.B. als NUT Client in Betrieb zu nehmen (wenn man z.B. seine USV an ein Synology NAS angeschlossen hat) kann man wie folgt vorgehen:
+
+1. SSH Zugang via WebUI freischalten (_Systemsteuerung->Sicherheit->SSH_)
+2. Via SSH Zugang als `root` zur Konsole die Datei `/etc/config/nut/nut.conf` anpassen und dort sicherstellen das der folgende Eintrag vorgenommen wurde (standardmäßig steht da `none`):
+   ```MODE=netclient```
+3. In der Datei `/etc/config/nut/upsmon.conf` sicherstellen das die `MONITOR` Zeile (ganz oben) aaskommentiert ist (entfernen des `#`) und der korrekte Eintrag zum NUT Server wie folgt steht:
+   ```MONITOR ups@bigserver 1 <USERNAME> <PASSWORD> slave```
+   Hierbei sollte statt `ups@bigserver` so etwas wie "ups@IP-ADRESSE" stehen und statt `<USERNAME>` und `<PASSWORD>` eben Nutzername+Passwort (für ein Synology NAS muss immer Nutzername: `monuser` und Passwort: `secret` verwendet werden, d.h. es muss kein NAS nutzer oder ähnliches angelegt werden).
+4. Den NUT Dienst mittels folgendem Kommando neustarten:
+   ```/etc/init.d/S51nut restart```
+
+Danach sollte der NUT Daemon `upsmon` laufen und die USV entsprechend überwachen und dann bei Ausfall der Stromes als erstes eine Alarmmeldung innerhalb des HomeMatic-Systems generieren und dann bei zu langem Ausfall auch RaspberryMatic automatisch geordnet herunterfahren.
+
+**HINWEIS**: Der Betrieb auch als NUT Server (d.h. direkter Anschluss einer USV via USB) sollte prinzipiell über die Konfigurationsdateien unter `/etc/config/nut` möglich sein, da dies aber noch nicht ausreichend getestet wurde soll hier lediglich auf die [Dokumentation zu NUT](http://networkupstools.org/documentation.html) verwiesen werden da dies analog dazu möglich sein sollte die NUT Konfiguration somit auf seine eigenen Bedürfnisse anzupassen.
