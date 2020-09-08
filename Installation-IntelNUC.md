@@ -4,7 +4,7 @@ Möchte man RaspberryMatic auf performanter x86 Hardware einsetzen und hat ggf. 
 
 1. Unter [Releases](https://github.com/jens-maus/RaspberryMatic/releases/latest) die aktuellste Version für die intelNUC-Hardware als `RaspberryMatic-X.XX.XX.YYYYMMDD-intelnuc.zip` Archiv herunterladen.
 2. **Die .zip-Datei entpacken:** Im Folgenden sollte man die `*.zip` Datei dann entsprechend entpacken damit man eine `*.img` Datei erhält die man dann im Folgenden nutzt.
-3. **.img Datei via "Etcher" auf USB Stick flashen:** Danach sollte man dann mittels eines Imaging/Flash-Tools wie "Etcher" (https://www.balena.io/etcher/) die `*.img` Datei auf einen temporären USB-Stick (Mindestgröße 2GB) flashen/kopieren lassen.
+3. **.img Datei via "Etcher" auf USB Stick flashen:** Danach sollte man dann mittels eines Imaging/Flash-Tools wie "[Etcher](https://www.balena.io/etcher/)" die `*.img` Datei auf einen temporären USB-Stick (Mindestgröße 2GB) flashen/kopieren lassen.
 4. **Von USB-Stick boot:** Nach Anschliessen des USB Sticks sollte man nach dem Anschalten des intelNUC die F10 Taste gedrückt halten und dort dann auszuwählen das man vom angeschlossenen USB-Stick direkt booten möchte.
 6. **Via WebUI in CCU-Recovery System umbooten:** Wenn im Folgenden dann der intelNUC erfolgreich hochgefahren ist und man die WebUI über die am Monitor angezeigte IP-Adresse erreichen kann sollte man unmittelbar in das CCU-Recovery System umbooten (`Einstellungen -> Zentralen-Wartung -> Neustart im Recovery Modus`).
 7. **System clonen:** Sobald das System dann in den CCU-Recovery Modus gewechselt hat sollte man sich mit dem Webbrowser mit der Recovery-WebUI verbinden (http://homematic-raspi/) und dort dann `Clone System `auswählen: ![](images/nuc/nuc-schritt1.png)
