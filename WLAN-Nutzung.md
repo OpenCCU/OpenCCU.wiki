@@ -4,8 +4,8 @@ RaspberryMatic kann auch per WLAN mit dem Netzwerk verbunden werden.
 
 RaspberryMatic unterstützt die folgende getestete WLAN Hardware:
 * Onboard WLAN des RaspberryPi4, RaspberryPi3 bzw. RaspberryPi Zero W
-* Edimax EW-7612UAN V2 – RTL81xx based USB WiFi stick
-* ThePiHut - RT2xx based USB WiFi stick
+* [Edimax EW-7612UAN V2 – RTL81xx based USB WiFi stick](http://www.edimax.com/edimax/merchandise/merchandise_detail/data/edimax/in/wireless_adapters_n300/ew-7612uan_v2/)
+* [ThePiHut - RT2xx based USB WiFi stick](https://thepihut.com/collections/raspberry-pi-wifi/products/usb-wifi-adapter-for-the-raspberry-pi)
 
 Andere WLAN Hardware wurde nicht getestet und es könnte damit prinzipiell gewisse Probleme geben.
 
