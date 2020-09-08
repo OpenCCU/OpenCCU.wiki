@@ -39,7 +39,7 @@ Bei _RaspberryMatic_ handelt es sich um ein alternatives, OpenSource-basiertes B
    * [Erweiterungen/CCU-Addons](Administration#ccu-addons)
 4. Nutzung
    * [WebUI Benutzung](WebUI-Benutzung)
-     * [Log-Level erhöhen für Fehleranalyse](WebUI-Benutzung#loglevel)
+     * [Log-Level erhöhen für Fehleranalyse](WebUI-Benutzung#log-daten-und-log-level)
    * [Tipps&Tricks](Tipps)
    * [Experten-Features](Experten-Features)
      * [WLAN/WiFi Unterstützung](Experten-Features#wlanwifi-nutzung)
