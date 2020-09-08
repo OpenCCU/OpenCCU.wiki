@@ -2,7 +2,7 @@ Zusätzlich zur Standardfunktionalitäten die über die normale Weboberfläche (
 
 Es ist daher bei den hier aufgelisteten Experten-Features etwas Vorsicht geboten, da diese mitunter auch negative Effekte auf die Stabilität/Verfügbarkeit haben können.
 
-## WLAN Nutzung
+## WLAN/WiFi Nutzung
 
 Entgegen der Standardeinstellung RaspberryMatic nur via Ethernet/LAN anzubinden kann man es prinzipiell auch via WLAN mit seinem Heimnetzwerk verbinden.
 
