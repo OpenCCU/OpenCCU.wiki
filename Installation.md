@@ -10,13 +10,13 @@ Für Ungeduldige bzw. für bereits fortgeschrittene CCU/HomeMatic/Linux Nutzer s
 3. Unter `Einstellungen -> Systemsteuerung -> Zentralen-Wartung` die heruntergeladene `*.tgz` Datei wie ein standardmäßiges Firmware-Update unter `Choose File` auswählen und dann das Update via `Hochladen` starten.
 4. Danach sollte dann RaspberryMatic auf der CCU3 Hardware installiert sein und kann verwendet werden.
 
-**Bei Einsatz eines eigenen RaspberryPi/Tinkerboard:**
-1. Unter [Releases](https://github.com/jens-maus/RaspberryMatic/releases/latest) die aktuellste Version als `RaspberryMatic-X.XX.XX.YYYYMMDD-ZZZ.zip` Archiv herunterladen (ZZZ entspricht hierbei der eingesetzten Hardwareplattform - `rpiX` bzw. `tinkerboard`)
+**Bei Einsatz eines eigenen RaspberryPi/ELV-Charly oder Tinkerboard:**
+1. Unter [Releases](https://github.com/jens-maus/RaspberryMatic/releases/latest) die aktuellste Version als `RaspberryMatic-X.XX.XX.YYYYMMDD-ZZZ.zip` Archiv herunterladen (ZZZ entspricht hierbei der eingesetzten Hardwareplattform - `rpiX` bzw. `tinkerboard`, für ELV-Charly nutzt man `rpi3`)
 2. Das Archiv entsprechend mittels geeigneter Archivierungstools entpacken.
-3. Die im Archiv beinhaltete `*.img` Datei mittels Imagingtools wie "Etcher" auf eine geeignete SD-Karte mit mindestens 4 GB Größe flashen oder im Falle des Einsatzes eines "Tinkerboard S" kann nach Anschliessen des Tinkerboardes via USB auch das Image direkt auf die interne eMMC überspielt werden.
-4. Die SD-Karte in den RaspberryPi/Tinkerboard stecken.
+3. Die im Archiv beinhaltete `*.img` Datei mittels Imagingtools wie "[Etcher](https://www.balena.io/etcher/)" auf eine geeignete SD-Karte mit mindestens 4 GB Größe flashen oder im Falle des Einsatzes eines "Tinkerboard S" kann nach Anschliessen des Tinkerboardes via USB auch das Image direkt auf die interne eMMC überspielt werden.
+4. Die SD-Karte in den RaspberryPi/ELV-Charly oder Tinkerboard stecken.
 5. Ein passendes HomeMatic/homematicIP Funkmodul via GPIO oder USB anschliessen.
-6. Danach den RaspberryPi/Tinkerboard an den Strom anschliessen und dann sollte RaspberryMatic entsprechend hochfahren.
+6. Danach den RaspberryPi/ELV-Charly oder Tinkerboard an den Strom anschliessen und dann sollte RaspberryMatic entsprechend hochfahren.
 
 **Bei Einsatz einer Virtualisierungsumgebung (vmWare ESXi, Proxmox, VirtualBox, etc.):**
 1. Unter [Releases](https://github.com/jens-maus/RaspberryMatic/releases/latest) die aktuellste Version als `RaspberryMatic-X.XX.XX.YYYYMMDD.ova` Datei herunterladen (nicht die `*.zip` Datei nutzen!)
