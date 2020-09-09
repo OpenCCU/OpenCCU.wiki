@@ -35,7 +35,7 @@ Bei _RaspberryMatic_ handelt es sich um ein alternatives, OpenSource-basiertes B
 3. [Administration](Administration)
    * [Firmware Update via WebUI](Update)
    * [Backup/Restore](BackupRestore)
-   * [Sicherheitshinweise](Sicherheit)
+   * [Sicherheitshinweise](Administration#sicherheitshinweise)
    * [CCU-Addons / Zusatzsoftware](Administration#ccu-addons--zusatzsoftware)
 4. Nutzung
    * [WebUI Benutzung](WebUI-Benutzung)
