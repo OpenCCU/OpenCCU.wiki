@@ -34,7 +34,7 @@ Bei _RaspberryMatic_ handelt es sich um ein alternatives, OpenSource-basiertes B
    * [Deinstallation](Deinstallation)
 3. [Administration](Administration)
    * [Firmware Update via WebUI](Update)
-   * [Backup/Restore](BackupRestore)
+   * [Backup/Restore](Administration#backup--restore)
    * [Sicherheitshinweise](Administration#sicherheitshinweise)
    * [CCU-Addons / Zusatzsoftware](Administration#ccu-addons--zusatzsoftware)
 4. Nutzung
@@ -47,7 +47,6 @@ Bei _RaspberryMatic_ handelt es sich um ein alternatives, OpenSource-basiertes B
      * [LAN-Gateway Betrieb](Experten-Features#lan-gateway-betrieb)
      * [USV Client/Server Betrieb](Experten-Features#usv-clientserver-nut)
      * [USB-Boot](Experten-Features#usb-boot)
-     * [Backup/Restore via Kommandozeile](Experten-Features#backuprestore-via-kommandozeile)
 5. Support, Mitarbeit
    * [Hilfe suchen](Hilfe-suchen)
    * [FAQ - Häufig gestellte Fragen](Faq)
