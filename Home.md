@@ -53,5 +53,6 @@ Bei _RaspberryMatic_ handelt es sich um ein alternatives, OpenSource-basiertes B
    * [FAQ - Häufig gestellte Fragen](Support#faq)
    * [Fehler melden](Support#bugreports)
    * [Features wünschen](Support#featurerequests)
+   * [Mitarbeit / Weiterentwicklung](Support#mitarbeit--weiterentwicklung)
 6. [Sonstiges](Sonstiges)
    * [Danksagungen](Sonstiges#danksagungen)
