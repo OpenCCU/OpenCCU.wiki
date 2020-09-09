@@ -46,6 +46,8 @@ Bei _RaspberryMatic_ handelt es sich um ein alternatives, OpenSource-basiertes B
      * [Bluetooth Unterstützung](Experten-Features#bluetooth-nutzung)
      * [LAN-Gateway Betrieb](Experten-Features#lan-gateway-betrieb)
      * [USV Client/Server Betrieb](Experten-Features#usv-clientserver-nut)
+     * [USB-Boot](Experten-Features#usb-boot)
+     * [Backup/Restore via Kommandozeile](Experten-Features#backuprestore-via-kommandozeile)
 5. Support, Mitarbeit
    * [Hilfe suchen](Hilfe-suchen)
    * [FAQ - Häufig gestellte Fragen](Faq)
