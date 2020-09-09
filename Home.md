@@ -48,6 +48,7 @@ Bei _RaspberryMatic_ handelt es sich um ein alternatives, OpenSource-basiertes B
      * [USV Client/Server Betrieb](Experten-Features#usv-clientserver-nut)
      * [USB-Boot](Experten-Features#usb-boot)
 5. [Support, Mitarbeit](Support)
+   * [Bekannte Probleme](Support#bekannte-probleme)
    * [Hilfe suchen](Support#hilfe-suchen)
    * [FAQ - Häufig gestellte Fragen](Support#faq)
    * [Fehler melden](Support#bugreports)
