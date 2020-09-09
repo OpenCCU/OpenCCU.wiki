@@ -20,7 +20,7 @@ Ein reguläres Firmware-Update/Upgrade findet analog zur CCU2 bzw. CCU3 wie folg
 
 Sollte es nach dem Update zu Darstellungs- oder Funktionsfehlern in der WebUI kommen, sollte der Browser-Cache gelöscht werden.
 
-### Vorgehen bei fehlgeschlagenem Update via WebUI
+### Vorgehen bei fehlgeschlagenem Update/Upgrade
 Sollte das Firmware Update/Upgrade einmal wieder erwarten schief gehen oder nicht durchgeführt werden können, so kann man das Update auch problemlos über das sogenannte "Recovery System" durchführen lassen. Dieses erreicht man in dem man den BUtton _Einstellungen -> Systemsteuerung -> Zentralen-Wartung -> Neustart in Recovery Modus_ dazu nutzt das System neustarten zu lassen. Danach sollte es dann normal via Webbrowser erreichbar sein, jedoch eine andere WebUI zeigen bei der mann dann auch die Möglichkeit hat Administrative Dinge vorzunehmen um eben auch darüber ein Firmware Update/Upgrade durchführen zu lassen.
 
 Sollte auch dieser Update/Upgrade-Pfad fehlschlagen hat man in jedem Falle dann noch die Möglichkeit wie bei einer [Neuinstallation](Installation) (bei Raspberry Pi und Tinkerboard am Besten mit einer neuen SD-Karte, bei OVA ggf. eine neue VM erstellen) vorzugehen um anschließend wenn RaspberryMatic hochgefahren ist, das vorher sicher verwahrte Backup über _Einstellungen -> Systemsteuerung -> Sicherheit -> Backup_ zurückzuspielen.
