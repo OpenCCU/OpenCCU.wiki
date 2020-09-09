@@ -21,3 +21,10 @@ Im Folgenden findet sich eine Liste mit bekannten Problemen bzw. Bugs und ggf. a
   4. Alle homematicIP Geräte werksresetten und komplett neu anlernen
 
 Weitere gemeldete/verifizierte Probleme bzw. Lösungsansätze können natürlich auch im [Issue-Tracker](https://github.com/jens-maus/RaspberryMatic/issues) gefunden werden. Bitte diesen auch nutzen um neue, verifizierte und reproduzierbare Probleme zu melden.
+
+## Mitarbeit / Weiterentwicklung
+Da es sich bei RaspberryMatic um ein freies, nicht-kommerzielles Community-Projekt handelt ist es natürlich stark auf die Hilfestellung und das Feedback aus der Community angewiesen. Damit auch in Zukunft eine Weiterentwicklung auf hohem Niveau gewährleistet werden kann soll hier explizit zur Beteiligung an der Weiterentwicklung von RaspberryMatic aufgerufen werden, denn es gibt diesbzgl. noch einige Ideen die umgesetzt werden könnten. Neben direkten Weiterentwicklungen kann man sich natürlich auch (falls das KnowHow fehlt) auch auf anderen Wegen an der Entwicklung von RaspberryMatic beteiligen:
+
+* **Direkte Entwicklungsbeteiligung:** Bitte mittels Pull-Requests oder direkten Patches im [RaspberryMatic Projekt auf GitHub](https://github.com/jens-maus/RaspberryMatic) beteiligen.
+* **Melden von Fehlern / Bug reports:** Bitte den [GitHub-Issue-Tracker](https://github.com/jens-maus/RaspberryMatic/issues) des RaspberryMatic Projektes nutzen
+* **Melden von Erweiterung/Featurewünschen:** Bitte den [GitHub-Issue-Tracker](https://github.com/jens-maus/RaspberryMatic/issues) des RaspberryMatic Projektes nutzen
