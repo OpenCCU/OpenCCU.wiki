@@ -47,11 +47,10 @@ Bei _RaspberryMatic_ handelt es sich um ein alternatives, OpenSource-basiertes B
      * [LAN-Gateway Betrieb](Experten-Features#lan-gateway-betrieb)
      * [USV Client/Server Betrieb](Experten-Features#usv-clientserver-nut)
      * [USB-Boot](Experten-Features#usb-boot)
-5. Support, Mitarbeit
-   * [Hilfe suchen](Hilfe-suchen)
-   * [FAQ - Häufig gestellte Fragen](Faq)
-   * [Fehler melden](Bugreports)
-   * [Features wünschen](FeatureRequests)
-   * [Spenden](Spenden)
-6. Sonstiges
-   * [Danksagungen](Danksagungen)
+5. [Support, Mitarbeit](Support)
+   * [Hilfe suchen](Support#hilfe-suchen)
+   * [FAQ - Häufig gestellte Fragen](Support#faq)
+   * [Fehler melden](Support#bugreports)
+   * [Features wünschen](Support#featurerequests)
+6. [Sonstiges](Sonstiges)
+   * [Danksagungen](Sonstiges#danksagungen)
