@@ -100,3 +100,30 @@ Um RaspberryMatic z.B. als NUT Client in Betrieb zu nehmen (wenn man z.B. seine 
 Danach sollte der NUT Daemon `upsmon` laufen und die USV entsprechend überwachen und dann bei Ausfall der Stromes als erstes eine Alarmmeldung innerhalb des HomeMatic-Systems generieren und dann bei zu langem Ausfall auch RaspberryMatic automatisch geordnet herunterfahren.
 
 **HINWEIS**: Der Betrieb auch als NUT Server (d.h. direkter Anschluss einer USV via USB) sollte prinzipiell über die Konfigurationsdateien unter `/etc/config/nut` möglich sein, da dies aber noch nicht ausreichend getestet wurde soll hier lediglich auf die [Dokumentation zu NUT](http://networkupstools.org/documentation.html) verwiesen werden da dies analog dazu möglich sein sollte die NUT Konfiguration somit auf seine eigenen Bedürfnisse anzupassen.
+
+## USB-Boot
+Bei RaspberryMatic ist es mitunter möglich bei Einsatz eines RaspberryPi3 das gesamte System von einem USB-Medium (Memory Stick bzw. USB Festplatte/SSD) zu betreiben. Hierzu ist es notwendig die `*.img` Datei statt auf einer microSD Karte auf einem USB Memory Stick oder USB Festplatte/SSD mit dem selben Imaging Tool (Etcher – https://etcher.io) auf den USB Datenträger zu kopieren und dann diesen an den RaspberryPi3 anzuschliessen.
+
+_Bitte beachten:_
+Die Möglichkeit von USB zu booten kann technisch bedingt momentan NUR ein RaspberryPi3 leisten. Andere Modelle bieten diese Möglichkeit momentan nicht. Wenn der RaspberryPi3 vorher noch NIE via USB gebootet wurde (z.B. fabrikneu) ist es trotzdem notwendig die neueste Version von RaspberryMatic ein einzelnes mal von microSD booten zu lassen. Bei diesem initialen Boot der neuen Version wird dann der RaspberryPi3 so umprogrammiert das die USB Boot Funktion aktiviert wird. Danach kann dann die microSD Karte gegen den USB Stick/Festplatte/SSD getauscht werden (sicherstellen das microSD Karte entfernt wurde!) und der RaspberryPi3 sollte dann von dem USB Medium booten und auch darauf arbeiten.
+Bei Betrieb des RaspberryPi3 via eines USB Mediums gilt zu beachten, dass der RaspberryPi3 lediglich über USB2.0 verfügt und dadurch die Schreib-/Lesegeschwindigkeit nicht dem entspricht welche bei Betrieb via microSD Karte geleistet werden kann. Es muss daher mit einer verminderten Schreib-/Lesegeschwindigkeit gerechnet werden.
+
+## Backup/Restore via Kommandozeile
+In RaspberryMatic existiert die Möglichkeit Backups und Restores von Backups nicht nur über die WebUI anzustoßen/durchzuführen, sondern diese auch mittels Kommandozeilenprogrammen (z.b. über eine SSH Verbindung oder via 'cronjob') durchzuführen. Dies ergibt jedoch lediglich für die Nutzung als CCU Zentrale Sinn. Wenn man RaspberryMatic im LAN Gateway-Modus betreibt ergibt dies keinen Sinn, da hier keinerlei relevanten Daten gespeichert werden die ein Backup notwendig machen.
+
+Hierbei kann man eine Standard *.sbk Backupdatei mit folgendem Kommando generieren lassen:
+
+```/bin/createBackup.sh <BACKUPDIR>```
+
+Standardmäßig wird ohne Angabe von `<BACKUPDIR>` durch diesen Aufruf dann im Verzeichnis `/usr/local/tmp` eine `*.sbk` Datei angelegt die man z.B. dann via SCP herunterladen und entsprechend verwahren kann und die sich dann auch über die WebUI dann normal zurückspielen (restoren) lässt. Gibt man als `<BACKUPDIR>` ein anderes Verzeichnis an wird dort die `*.sbk` Datei angelegt. Somit ist es z.B. möglich einen regelmäßigen cronjob zu generieren der dann auf einem NFS-gemountetem Pfad jede Nacht eine `*.sbk` Datei als Backup ablegt.
+
+Möchte man dann eine `*.sbk` Datei nicht über die WebUI zurückspielen (restoren), sondern dies auch via Kommandozeile/SSH-Zugang tun so kann man folgendes Prozedere anwenden um ein Backup einzuspielen:
+
+1. `*.sbk` Datei via SCP in das `/usr/local/tmp` directory kopieren
+2. Via SSH-Zugang (Nutzer: `root`) einloggen
+3. Folgenden Befehl ausführen:
+
+   ```/bin/restoreBackup.sh /usr/local/tmp/<SBKDATEI>```
+4. RaspberryMatic neustarten (z.B. `reboot` Befehl)
+
+Danach sollte dann RaspberryMatic mit dem entsprechend eingespielten Backup wieder hochfahren und korrekt funktionieren.
