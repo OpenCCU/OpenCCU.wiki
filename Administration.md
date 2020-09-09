@@ -28,7 +28,7 @@ Hier sollte vorher entweder ein USB-Stick mit einem unterstützten Dateisystem e
 
    Wobei `<BACKUPDIR>` ersetzt werden muss durch den eigentlichen Pfad, z.B. `/mnt/usb0`.
 
-### Automatisches Backup auf einen angeschlossenen USB-Stick
+### Automatisches Backup (CronBackup) auf einen angeschlossenen USB-Stick bzw. externes Medium
 
 Ist ein USB-Stick an der RaspberryMatic dauerhaft angeschlossen und mit einem unterstützten Dateisystem formatiert wie FAT32, NTFS, EXT4 oder F2FS, wird automatisch jede Nacht um 00:07 ein Backup auf dem USB-Stick erstellt und dort verwahrt. Ist diese Funktion nicht gewünscht kann man diese durch das anlegen einer leeren Datei `/etc/config/NoCronBackup` dieses automatische, nächtliche Backup deaktivieren. Zusätzlich dazu kann man in einer Datei `/etc/config/CronBackupPath` einen alternativen Pfad angeben wo das nächtliche Backup gespeichert werden soll. Dies bietet sich z.B. dann an wenn man sein NAS System eh via NFS oder CIFS an RaspberryMatic angebunden hat und dort das nächtliche Backup ablegen lassen will. Standardmäßig ist bei diesem sogenannten "CronBackup" eine Rotationszeit von 30 Tagen eingestellt. D.h. er wird nach 30 erfolgten nächtlichen Backups dann die älteste Datei entsprechend überschreiben. Möchte man diese Zeitspanne verändern kann man dies in der Datei `/etc/config/CronBackupMaxBackups` hinterlegen. Das eintragen einer 0 in diese Datei wird dann dafür sorgen das unendlich viele Backups in dem angegebenen Pfad abgelegt werden und keine automatische Löschung durchgeführt wird.
 
