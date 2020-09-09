@@ -31,7 +31,7 @@ Dort startet ihr den Monit Dienst über die Kommandozeile mit dem Befehl: `monit
 
 Solltet ihr einen Schreibfehler in der monit.cfg Datei haben, so wird euch die Kommandozeile drauf hinweisen.
 
-Ihr könnte dann über `vi /usr/local/etc/monit.cfg` wieder die Datei öffnen und den Fehler beheben.
+Ihr könnt dann über `vi /usr/local/etc/monit.cfg` wieder die Datei öffnen und den Fehler beheben.
 
 Jetzt müsst ihr noch in der Firewall den Port 2812 für den Zugriff auf die Monit Prozess-Überwachung freigeben.
 
