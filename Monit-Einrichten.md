@@ -6,9 +6,9 @@ Als erstes müsst ihr euch auf der Raspberrymatic per ssh einloggen.
 
 Dort erstellt ihr die Datei monit.cfg im Verzeichnis /usr/local/etc/.
 
-Am einfachsten rüft ihr den Editor vi über `vi /usr/local/etc/monit.cfg` auf.
+Am einfachsten ruft ihr den Editor vi über `vi /usr/local/etc/monit.cfg` auf.
 
-In diese Datei schreibt ihr fogenden Inhalt wenn ihr die htpasswd nutzen wollt:
+In diese Datei schreibt ihr folgenden Inhalt wenn ihr die htpasswd nutzen wollt:
 
 `
 >         set httpd
@@ -27,16 +27,16 @@ oder wenn ihr einen User angeben wollt:
 
 Nach speichern und beenden von vi kehr ihr zur Kommandozeile zurück.
 
-Dort starter ihr den Monit Dienst über die Kommandozeile mit dem Befehl: `monit reload`
+Dort startet ihr den Monit Dienst über die Kommandozeile mit dem Befehl: `monit reload`
 
-Solltet ihr einen schreibfehler in der monit.cfg Datei haben, so wird euch die Kommandozeile drauf hinweisen.
+Solltet ihr einen Schreibfehler in der monit.cfg Datei haben, so wird euch die Kommandozeile drauf hinweisen.
 
 Ihr könnte dann über `vi /usr/local/etc/monit.cfg` wieder die Datei öffnen und den Fehler beheben.
 
 Jetzt müsst ihr noch in der Firewall den Port 2812 für den Zugriff auf die Monit Prozess-Überwachung freigeben.
 
-Habt ihr eure Arbeiten abgeschlossen, so könnt ihr im Anschluss die Monit Prozess-Überwachungsseite in Eurem Webbrowser a über folgenden Link aufrufen:
+Habt ihr eure Arbeiten abgeschlossen, so könnt ihr im Anschluss die Monit Prozess-Überwachungsseite in Eurem Webbrowser über folgenden Link aufrufen:
 
 `http://ip-der-ccu:2812`
 
-Im Anschluss solte im Webbrowser die Monit Prozess-Überwachungsseite erscheinen.
+Im Anschluss sollte im Webbrowser die Monit Prozess-Überwachungsseite erscheinen.
