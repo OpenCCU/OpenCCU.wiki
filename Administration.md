@@ -1,3 +1,30 @@
+## Firmware Update/Upgrade
+
+### Firmware-Update via WebUI
+
+_Der wichtigste Punkt zuerst:_ Vor jedem Firmware Update/Upgrade [ein Backup erstellen](#backup--restore) und dieses sicher verwahren.
+
+Ein reguläres Firmware-Update/Upgrade findet analog zur CCU2 bzw. CCU3 wie folgt statt:
+1. Auf der alten RaspberryMatic Version mittels WebUI einloggen und unter _Einstellungen -> Systemsteuerung -> Sicherheit -> Backup erstellen_ eein Backup der aktuellen Einstellungen/Konfiguration, etc. durchführen und die heruntergeladene `*.sbk` Datei sicher verwahren.
+2. Über _Einstellungen -> Systemsteuerung -> Zentralen-Wartung -> Herunterladen_ kommt man auf die [Download-Seite](https://github.com/jens-maus/RaspberryMatic/releases/latest) für die Updates. Dort die passende Update-Datei herunterladen.
+   
+   **Achtung:** Darauf achten die richtige Version für die verwendete Plattform herunterzuladen.
+3. Unter _Einstellungen -> Systemsteuerung -> Zentralen-Wartung -> Heruntergeladene Software auswählen_ die Zip-Datei auswählen und dann darunter _Hochladen_ drücken.
+
+   **Achtung:** Sicherstellen das wirklich die `*.zip` Datei hochgeladen wird und kein ausgepacktes Archiv oder ähnliches.
+4. Nun kann es je nach Netzwerkanbindung bis zu 30 - 60 Minuten dauern, bis das Update auf die RaspberryMatic übertragen wurde.
+
+   **Achtung:** Nicht den Browser schließen oder die Seite neu laden.
+5. Wenn das Hochladen fertig ist kann man durch Drücken von _Start Update_ das eigentliche Update anstoßen. Auch das kann ggf. nochmal etliche Minuten dauern und kann auch mitunter mehrere Neustarts erzwingen. Hier kann man aber bei Bedarf nach einigen Minuten einen Refresh der momentan angezeigten WebUI durchführen und sollte dann zu einer Textausgabe kommen die den Status des Firmware-Updates anzeigt oder aber aufgefordert werden zu warten bis RaspberryMatic neu gestartet wurde.
+6. Nach dem Update begrüßt einen irgendwann wieder der Login-Bildschirm der WebUI. Ein weiterer Indikator für ein wieder hochgefahrenes System ist bei RaspberryPi oder Tinkerboard die grüne LED des Boards selbst (nicht des Funkmodules), die bei betriebsbereitem System im sogenannten "Heartbeat"-Modus regelmäßig blinkt. Bei NUC bzw. OVA Variante hilft ggf. ein Blick auf die Konsole.
+
+Sollte es nach dem Update zu Darstellungs- oder Funktionsfehlern in der WebUI kommen, sollte der Browser-Cache gelöscht werden.
+
+### Vorgehen bei fehlgeschlagenem Update via WebUI
+Sollte das Firmware Update/Upgrade einmal wieder erwarten schief gehen oder nicht durchgeführt werden können, so kann man das Update auch problemlos über das sogenannte "Recovery System" durchführen lassen. Dieses erreicht man in dem man den BUtton _Einstellungen -> Systemsteuerung -> Zentralen-Wartung -> Neustart in Recovery Modus_ dazu nutzt das System neustarten zu lassen. Danach sollte es dann normal via Webbrowser erreichbar sein, jedoch eine andere WebUI zeigen bei der mann dann auch die Möglichkeit hat Administrative Dinge vorzunehmen um eben auch darüber ein Firmware Update/Upgrade durchführen zu lassen.
+
+Sollte auch dieser Update/Upgrade-Pfad fehlschlagen hat man in jedem Falle dann noch die Möglichkeit wie bei einer [Neuinstallation](Installation) (bei Raspberry Pi und Tinkerboard am Besten mit einer neuen SD-Karte, bei OVA ggf. eine neue VM erstellen) vorzugehen um anschließend wenn RaspberryMatic hochgefahren ist, das vorher sicher verwahrte Backup über _Einstellungen -> Systemsteuerung -> Sicherheit -> Backup_ zurückzuspielen.
+
 ## Backup & Restore
 Ein Backup enthält alle Nutzungs-/Konfigurationsdaten der RaspberryMatic (Programme, Einstellungen, usw.) sowie alle installierten CCU-AddOns.
 Mittels eines zurückgespielten Backups kann also schnell wieder ein funktionierender Zustand hergestellt werden.
