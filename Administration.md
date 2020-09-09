@@ -21,12 +21,12 @@ Ein reguläres Firmware-Update/Upgrade findet analog zur CCU2 bzw. CCU3 wie folg
 Sollte es nach dem Update zu Darstellungs- oder Funktionsfehlern in der WebUI kommen, sollte der Browser-Cache gelöscht werden.
 
 ### Vorgehen bei fehlgeschlagenem Update/Upgrade
-Sollte das Firmware Update/Upgrade einmal wieder erwarten schief gehen oder nicht durchgeführt werden können, so kann man das Update auch problemlos über das sogenannte "Recovery System" durchführen lassen. Dieses erreicht man in dem man den BUtton _Einstellungen -> Systemsteuerung -> Zentralen-Wartung -> In Recovery Modus neustarten)_ dazu nutzt das System neustarten zu lassen. Danach sollte es dann normal via Webbrowser erreichbar sein, jedoch eine andere WebUI zeigen bei der mann dann auch die Möglichkeit hat Administrative Dinge vorzunehmen um eben auch darüber ein Firmware Update/Upgrade durchführen zu lassen.
+Sollte das Firmware Update/Upgrade einmal wider erwarten schief gehen oder nicht durchgeführt werden können, so kann man das Update auch problemlos über das sogenannte "Recovery System" durchführen lassen. Dieses erreicht man in dem man den Button _Einstellungen -> Systemsteuerung -> Zentralen-Wartung -> In Recovery Modus neustarten)_ dazu nutzt das System neustarten zu lassen. Danach sollte es dann normal via Webbrowser erreichbar sein, jedoch eine andere WebUI zeigen bei der mann dann auch die Möglichkeit hat Administrative Dinge vorzunehmen, um eben auch darüber ein Firmware Update/Upgrade durchführen zu lassen.
 
-Sollte auch dieser Update/Upgrade-Pfad fehlschlagen hat man in jedem Falle dann noch die Möglichkeit wie bei einer [Neuinstallation](Installation) (bei Raspberry Pi und Tinkerboard am Besten mit einer neuen SD-Karte, bei OVA ggf. eine neue VM erstellen) vorzugehen um anschließend wenn RaspberryMatic hochgefahren ist, das vorher sicher verwahrte Backup über _Einstellungen -> Systemsteuerung -> Sicherheit -> Backup_ zurückzuspielen.
+Sollte auch dieser Update/Upgrade-Pfad fehlschlagen, hat man in jedem Falle dann noch die Möglichkeit wie bei einer [Neuinstallation](Installation) (bei Raspberry Pi und Tinkerboard am Besten mit einer neuen SD-Karte, bei OVA ggf. eine neue VM erstellen) vorzugehen, um anschließend wenn RaspberryMatic hochgefahren ist, das vorher sicher verwahrte Backup über _Einstellungen -> Systemsteuerung -> Sicherheit -> Backup_ zurückzuspielen.
 
 ## Backup & Restore
-Ein Backup enthält alle Nutzungs-/Konfigurationsdaten der RaspberryMatic (Programme, Einstellungen, usw.) sowie alle installierten CCU-AddOns.
+Ein Backup enthält alle Nutzungs-/Konfigurationsdaten der RaspberryMatic (Programme, Einstellungen, usw.) sowie alle installierten CCU-Add-Ons.
 Mittels eines zurückgespielten Backups kann also schnell wieder ein funktionierender Zustand hergestellt werden.
 
 _HINWEIS:_
@@ -45,7 +45,7 @@ Backups sollten regelmäßig - mindestens jedoch vor und nach größeren Änderu
 
 ### Manuelles Backup via Kommandozeile (SSH)
 
-Hier sollte vorher entweder ein USB-Stick mit einem unterstützten Dateisystem eingesteckt sein oder anderweitig ein Backup-Speicher gemountet sein (z.B. ein NAS via NFS)
+Hier sollte vorher entweder ein USB-Stick mit einem unterstützten Dateisystem eingesteckt sein oder anderweitig ein Backup-Speicher gemountet sein (z.B. ein NAS via NFS).
 
 1. Wenn noch nicht geschehen SSH über die WebUI _Einstellungen -> Systemsteuerung -> Sicherheit_ aktivieren und ein Passwort setzen
 2. Anmelden als Benutzer `root` per SSH oder direkt auf der Konsole
@@ -53,11 +53,11 @@ Hier sollte vorher entweder ein USB-Stick mit einem unterstützten Dateisystem e
 
    ````/bin/createBackup.sh <BACKUPDIR>````
 
-   Wobei `<BACKUPDIR>` ersetzt werden muss durch den eigentlichen Pfad, z.B. `/mnt/usb0`.
+   Wobei `<BACKUPDIR>` durch den eigentlichen Pfad, z.B. `/mnt/usb0`, ersetzt werden muss.
 
 ### Automatisches Backup (CronBackup) auf USB-Stick / NAS Laufwerk
 
-Ist ein USB-Stick an der RaspberryMatic dauerhaft angeschlossen und mit einem unterstützten Dateisystem formatiert wie FAT32, NTFS, EXT4 oder F2FS, wird automatisch jede Nacht um 00:07 ein Backup auf dem USB-Stick erstellt und dort verwahrt. Ist diese Funktion nicht gewünscht kann man diese durch das anlegen einer leeren Datei `/etc/config/NoCronBackup` dieses automatische, nächtliche Backup deaktivieren. Zusätzlich dazu kann man in einer Datei `/etc/config/CronBackupPath` einen alternativen Pfad angeben wo das nächtliche Backup gespeichert werden soll. Dies bietet sich z.B. dann an wenn man sein NAS System eh via NFS oder CIFS an RaspberryMatic angebunden hat und dort das nächtliche Backup ablegen lassen will. Standardmäßig ist bei diesem sogenannten "CronBackup" eine Rotationszeit von 30 Tagen eingestellt. D.h. er wird nach 30 erfolgten nächtlichen Backups dann die älteste Datei entsprechend überschreiben. Möchte man diese Zeitspanne verändern kann man dies in der Datei `/etc/config/CronBackupMaxBackups` hinterlegen. Das eintragen einer 0 in diese Datei wird dann dafür sorgen das unendlich viele Backups in dem angegebenen Pfad abgelegt werden und keine automatische Löschung durchgeführt wird.
+Ist ein USB-Stick an der RaspberryMatic dauerhaft angeschlossen und mit einem unterstützten Dateisystem formatiert wie FAT32, NTFS, EXT4 oder F2FS, wird automatisch jede Nacht um 00:07 ein Backup auf dem USB-Stick erstellt und dort verwahrt. Ist diese Funktion nicht gewünscht kann man diese durch das Anlegen einer leeren Datei `/etc/config/NoCronBackup` dieses automatische, nächtliche Backup deaktivieren. Zusätzlich dazu kann man in einer Datei `/etc/config/CronBackupPath` einen alternativen Pfad angeben wo das nächtliche Backup gespeichert werden soll. Dies bietet sich z.B. dann an, wenn man sein NAS System sowieso via NFS oder CIFS an RaspberryMatic angebunden hat und dort das nächtliche Backup ablegen lassen will. Standardmäßig ist bei diesem sogenannten "CronBackup" eine Rotationszeit von 30 Tagen eingestellt. D.h. er wird nach 30 erfolgten, nächtlichen Backups dann die älteste Datei entsprechend überschreiben. Möchte man diese Zeitspanne verändern kann man dies in der Datei `/etc/config/CronBackupMaxBackups` hinterlegen. Das eintragen einer 0 in diese Datei wird dann dafür sorgen, dass unendlich viele Backups in dem angegebenen Pfad abgelegt werden und keine automatische Löschung durchgeführt wird.
 
 ## Restore / Wiederherstellung
 
