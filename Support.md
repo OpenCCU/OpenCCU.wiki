@@ -3,7 +3,7 @@ Im Folgenden findet sich eine Liste mit bekannten Problemen bzw. Bugs und ggf. a
 
 * **Schlechte Empfangs/Sendequalität des Funkmodul:**
 
-  Die Antenne des von eQ3/ELV vertriebenen Funkmoduls für den RaspberryPi (HM-MOD-RPI-PCB, RPI-RF-MOD) hat tendenziell eine schlechtere Empfangs/Sendequalität als eine CCU2 selbst. Um somit alle HomeMatic Geräte in einem Haus korrekt zu erreichen kann es mitunter notwendig sein Funkgateways einzusetzen bzw. eine alternative Antennenvariante (siehe http://homematic-forum.de/forum/viewtopic.php?f=27&t=27287) einzusetzen.
+  Die Antenne des von eQ3/ELV vertriebenen Funkmoduls für den RaspberryPi (HM-MOD-RPI-PCB, RPI-RF-MOD) hat tendenziell eine schlechtere Empfangs/Sendequalität als eine CCU2 selbst. Um somit alle HomeMatic Geräte in einem Haus korrekt zu erreichen kann es mitunter notwendig sein Funkgateway bzw. eine alternative Antennenvariante (siehe http://homematic-forum.de/forum/viewtopic.php?f=27&t=27287) einzusetzen.
 
 * **Keine RealTimeClock (RTC) im RaspberryPi:**
 
