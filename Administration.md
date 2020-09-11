@@ -115,4 +115,5 @@ Folgende CCU Addon Pakete sind für die verschiedenen Hardwareversionen von Rasp
 | [Mosquitto](https://github.com/hobbyquaker/ccu-addon-mosquitto/releases/latest) | 1.5.8 | :heavy_check_mark: | :heavy_exclamation_mark: |
 | [HomeMatic Virtual Interface](https://github.com/thkl/Homematic-Virtual-Interface) | - | :heavy_check_mark: | :heavy_exclamation_mark: |
 | [ioBroker Addon](https://github.com/zautrix/hm-iobroker) | - | :heavy_check_mark: | :heavy_exclamation_mark: |
+| [HAP-HomeMatic](https://github.com/thkl/hap-homematic) | 0.0.11 | :heavy_check_mark: | ? |
 | [hm-watchdog](https://github.com/jens-maus/hm-watchdog) | -| :heavy_exclamation_mark: | :heavy_exclamation_mark: | Funktionalität wurde in RaspberryMatic integriert.
