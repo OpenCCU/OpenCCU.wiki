@@ -85,7 +85,7 @@ Danach sollte dann RaspberryMatic neustarten und das ausgewählte Backup entspre
 ## CCU-Addons / Zusatzsoftware
 Folgende CCU Addon Pakete sind für die verschiedenen Hardwareversionen von RaspberryMatic voll- oder nur mit gewissen Einschränkungen kompatibel:
 
-| Addon | min.<br/>Version | RaspberryPi<br/>Tinkerboard | Virtuell/OVA<br/>intelNUC | Bemerkung
+| Addon | min.<br/>Version | CCU3/ELV-Charly<br/>RaspberryPi/Tinkerboard | Virtuell/OVA<br/>intelNUC | Bemerkung
 | ----------- | :------: | :-------: | :---------: | :---------------: |
 | [CUxD](https://github.com/jens-maus/cuxd/releases/latest) | 2.3.3 | :heavy_check_mark: | :heavy_check_mark: | Spezielle Version für x86 (intelNUC + Virtuell)
 | [XML-API](https://github.com/jens-maus/XML-API/releases/latest) | 1.2.0 | :heavy_check_mark: | :heavy_check_mark: | 
