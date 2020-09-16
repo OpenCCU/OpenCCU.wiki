@@ -1,6 +1,20 @@
 <img src="images/nuc/nuc-schritt0.png" width="250px" align="right">
 
-Möchte man RaspberryMatic auf performanter x86 Hardware einsetzen und hat ggf. für den Betrieb noch ein "intel NUC" System übrig, dann kann man mit der folgenden Anleitung dieses direkt auf einer internen SSD bzw. Festplatte wie folgt installieren:
+Möchte man RaspberryMatic auf vollwertiger, performanter x86 Hardware einsetzen und hat ggf. für den Betrieb noch ein "intel NUC" System übrig, dann kann man mit der folgenden Anleitung dieses direkt auf einer internen SSD bzw. Festplatte wie folgt installieren.
+
+#### Unterstützte intelNUC Systeme:
+
+* 10.Gen intelNUC (Comet Lake): [NUC10i3FNK/NUC10i3FNH](https://www.intel.com/content/www/us/en/products/boards-kits/nuc/kits/nuc10i3fnk.html)
+* 8.Gen intelNUC (Coffee Lake): [NUC8i3BEK/NUC8i3BEH](https://www.intel.com/content/www/us/en/products/boards-kits/nuc/kits/nuc8i3bek.html)
+* 7.Gen intelNUC (Kaby Lake): [NUC7i3BNK/NUC7i3BNH](https://www.intel.com/content/www/us/en/products/boards-kits/nuc/kits/nuc7i3bnk.html)
+* 6.Gen intelNUC (Skylake): [NUC6i3SYB/NUC6i5SYB](https://www.intel.com/content/www/us/en/products/boards-kits/nuc/kits/nuc6i3syk.html)
+* 5.Gen intelNUC (Broadwell): [NUC5i3RYB/NUC5i5RYB](http://www.intel.de/content/www/us/en/nuc/nuc-kit-nuc5i3ryk.html)
+* 4.Gen intelNUC (Haswell): [D34010WYB/D54250WYB](http://www.intel.de/content/www/us/en/nuc/nuc-kit-d34010wykh-board-d34010wyb.html)
+* 3.Gen intelNUC (Atom): [DE3815TYBE](http://www.intel.de/content/www/us/en/nuc/nuc-kit-de3815tykhe-board-de3815tybe.html)
+* 2.Gen intelNUC (Ivy Bridge): [D33217GK](http://www.intel.com/content/www/us/en/support/boards-and-kits/intel-nuc-boards/intel-nuc-board-d33217gk.html)
+* 1.Gen intelNUC (Sandy Bridge): [DCP847SKE](http://www.intel.de/content/www/us/en/nuc/nuc-kit-dccp847dye-board-dcp847ske.html)
+
+#### Installationsanleitung:
 
 1. Unter [Releases](https://github.com/jens-maus/RaspberryMatic/releases/latest) die aktuellste Version für die intelNUC-Hardware als `RaspberryMatic-X.XX.XX.YYYYMMDD-intelnuc.zip` Archiv herunterladen.
 2. **Die .zip-Datei entpacken:** Im Folgenden sollte man die `*.zip` Datei dann entsprechend entpacken damit man eine `*.img` Datei erhält die man dann im Folgenden nutzt.
