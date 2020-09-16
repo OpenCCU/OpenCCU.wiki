@@ -110,12 +110,13 @@ Bei Betrieb des RaspberryPi3 via eines USB Mediums gilt zu beachten, dass der Ra
 
 ## Monit-WatchDog Weboberfläche
 
-In neueren RaspberryMatic Versionen ist ja ein sogenannter Software-WatchDog integriert der automatisch abgestürzte oder nicht mehr reagierende Prozesse neustartet um sicherzustellen das alle essentiellen CCU Dienste jederzeit problemlos funktionieren.
+In neueren RaspberryMatic Versionen ist ja ein sogenannter Software-WatchDog names "Monit" integriert der automatisch abgestürzte oder nicht mehr reagierende Prozesse neustartet um sicherzustellen das alle essentiellen CCU Dienste jederzeit problemlos funktionieren.
 
 Normalerweise läuft dieser WatchDog völlig autark im Hintergrund und übernimmt dort die Überwachung. Zusätzlich zum Kommandozeileninterface via SSH existiert jedoch auch die Möglichkeit eine Weboberfläche hierfür anzeigen zu lassen. Um diese Oberfläche in Raspberrymatic zu aktivieren und dessen Webseite freizugeben kann man wie folgt vorgehen:
 
 1. Als erstes müsst ihr euch auf der Raspberrymatic per SSH einloggen.
-2. Dort erstellt man die Datei `monit.cfg` im Verzeichnis `/usr/local/etc/`
+2. Dort erstellt man die Datei `monit.cfg` im Verzeichnis `/usr/local/etc/`.
+
    Am einfachsten ruft man hierfür den Editor `vi` über `vi /usr/local/etc/monit.cfg` auf.
 3. In diese Datei schreibt ihr folgenden Inhalt wenn ihr "Nutzername" und "Passwort" zum zugriff nutzen wollt:
    ```
