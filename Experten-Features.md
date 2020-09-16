@@ -107,3 +107,33 @@ Bei RaspberryMatic ist es mitunter möglich bei Einsatz eines RaspberryPi3 das g
 _Bitte beachten:_
 Die Möglichkeit von USB zu booten kann technisch bedingt momentan NUR ein RaspberryPi3 leisten. Andere Modelle bieten diese Möglichkeit momentan nicht. Wenn der RaspberryPi3 vorher noch NIE via USB gebootet wurde (z.B. fabrikneu) ist es trotzdem notwendig die neueste Version von RaspberryMatic ein einzelnes mal von microSD booten zu lassen. Bei diesem initialen Boot der neuen Version wird dann der RaspberryPi3 so umprogrammiert das die USB Boot Funktion aktiviert wird. Danach kann dann die microSD Karte gegen den USB Stick/Festplatte/SSD getauscht werden (sicherstellen das microSD Karte entfernt wurde!) und der RaspberryPi3 sollte dann von dem USB Medium booten und auch darauf arbeiten.
 Bei Betrieb des RaspberryPi3 via eines USB Mediums gilt zu beachten, dass der RaspberryPi3 lediglich über USB2.0 verfügt und dadurch die Schreib-/Lesegeschwindigkeit nicht dem entspricht welche bei Betrieb via microSD Karte geleistet werden kann. Es muss daher mit einer verminderten Schreib-/Lesegeschwindigkeit gerechnet werden.
+
+## Monit-WatchDog Weboberfläche
+
+In neueren RaspberryMatic Versionen ist ja ein sogenannter Software-WatchDog integriert der automatisch abgestürzte oder nicht mehr reagierende Prozesse neustartet um sicherzustellen das alle essentiellen CCU Dienste jederzeit problemlos funktionieren.
+
+Normalerweise läuft dieser WatchDog völlig autark im Hintergrund und übernimmt dort die Überwachung. Zusätzlich zum Kommandozeileninterface via SSH existiert jedoch auch die Möglichkeit eine Weboberfläche hierfür anzeigen zu lassen. Um diese Oberfläche in Raspberrymatic zu aktivieren und dessen Webseite freizugeben kann man wie folgt vorgehen:
+
+1. Als erstes müsst ihr euch auf der Raspberrymatic per SSH einloggen.
+2. Dort erstellt man die Datei `monit.cfg` im Verzeichnis `/usr/local/etc/`
+   Am einfachsten ruft man hierfür den Editor `vi` über `vi /usr/local/etc/monit.cfg` auf.
+3. In diese Datei schreibt ihr folgenden Inhalt wenn ihr "Nutzername" und "Passwort" zum zugriff nutzen wollt:
+   ```
+   set httpd port 2812
+       allow 192.168.x.x/24 # Dein Netz oder eine/mehrere Host IP's
+       allow user:passwort # Wenn das Passwort Sonderzeichen enthält, muss es in "" gesetzt werden.
+   ```
+   oder man schreibt folgenden Inhalt für die nutzung einer verschlüsselten `htpasswd` datei:
+   ```
+   set httpd port 2812
+       allow 192.168.x.x/24 # Dein Netz oder eine/mehrere Host IP's
+       allow md5 /pfad/zur/htpasswd-datei
+   ```
+4. Nach speichern und beenden von vi kehrt man zur Kommandozeile zurück.
+5. Dort lasst ihr den Monit dienst die Konfigurationsdaten neu einlesen via: `monit reload`
+
+Solltet man einen Schreibfehler in der monit.cfg Datei haben, so wird euch die Kommandozeile drauf hinweisen. Mann könnt dann über `vi /usr/local/etc/monit.cfg` wieder die Datei öffnen und den Fehler beheben. Jetzt muss man noch in der Firewall den Port 2812 für den Zugriff auf die Monit Prozess-Überwachung freigeben.
+
+Danach sollte dann er Zugriff auf die Monit Weboberfläche über folgende URL möglich sein:
+
+`http://ip-der-ccu:2812`
