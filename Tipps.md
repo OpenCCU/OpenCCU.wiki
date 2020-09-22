@@ -1,6 +1,9 @@
 # HomeMatic AccessPoint (HAP) als HmIP-Gateway
 
 Ab Firmware 3.53.30.x kann der HAP als Gateway für die Reichweitenverlängerung von HmIP-Geräten verwendet werden.
+
+**Achtung!** Ein dauerhhaft angeschlossenes Funkmodul RPI-RF-MOD ist zwingende Voraussetzung dafür! Ein HM-MOD-RPI-PCB oder sontige Funkmodule sind nicht kompatibel.
+
 Folgendes Vorgehen dafür:
 
 1. Den AP **zwei mal** resetten:
