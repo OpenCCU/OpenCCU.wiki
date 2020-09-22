@@ -41,6 +41,7 @@ Bei _RaspberryMatic_ handelt es sich um ein alternatives, OpenSource-basiertes B
    * [WebUI Benutzung](WebUI-Benutzung)
      * [Log-Level erhöhen für Fehleranalyse](WebUI-Benutzung#log-daten-und-log-level)
    * [Tipps&Tricks](Tipps)
+      * [HAP als HmIP-Gateway](Tipps#homematic-accesspoint-hap-als-hmip-gateway)
    * [Experten-Features](Experten-Features)
      * [WLAN/WiFi Unterstützung](Experten-Features#wlanwifi-nutzung)
      * [Bluetooth Unterstützung](Experten-Features#bluetooth-nutzung)
