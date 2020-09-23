@@ -2,7 +2,7 @@
 
 Ab Firmware 3.53.30.x kann der HAP als Gateway für die Reichweitenverlängerung von HmIP-Geräten verwendet werden.
 
-**Achtung!** Ein dauerhhaft angeschlossenes Funkmodul RPI-RF-MOD ist zwingende Voraussetzung dafür! Ein HM-MOD-RPI-PCB oder sonstige Funkmodule sind nicht kompatibel.
+**Achtung!** Ein dauerhaft angeschlossenes Funkmodul RPI-RF-MOD ist zwingende Voraussetzung dafür! Ein HM-MOD-RPI-PCB oder sonstige Funkmodule sind nicht kompatibel.
 
 Folgendes Vorgehen dafür:
 
@@ -21,3 +21,25 @@ Folgendes kann man bei Problemen versuchen / prüfen:
 * Wenn man die Firewall der RaspberryMatic nutzt, muss der folgende Port freigegeben werden: 9293
 * Evtl. hilft es bei Problemen, direkt nach Beginn von Schritt 2 dem HAP die Internetverbindung im Router zu sperren.
 * Dem HAP möglichst eine feste IP zuweisen, z.B. über den Router.
+
+# Negierte Bedingungen in Programmen
+
+Ab RaspberryMatic 3.53.x können bestimmte Bedingungen in Programmen negiert werden. D.h. ein Programm löst nur aus wenn die angegebene Bedingung nicht wahr ist.
+
+Zum Beispiel, um auf alle Werte einer Werteliste-Systemvariablen zu reagieren, außer einem bestimmten.
+Oder, um bei einer String-Systemvariablen auf alles außer dem angebenen String zu reagieren.
+
+Siehe auch [HomeMatic-Forum](https://homematic-forum.de/forum/viewtopic.php?f=65&t=58295).
+
+# Zeitmodul mit erweiterter Astro-Funktion (Offset und Limit)
+
+Das Zeitmodul unter RaspberryMatic ab Version 3.51.x kann bei der Astro-Funktion auch mit Offsets und Limits arbeiten. D.h. es ist möglich ein Programm eine bestimmte Zeit vor oder nach Sonnenaufgang auslösen zu lassen. Außerdem kann man ein Limit definieren, d.h. wie lange die Astro-Bedingung gültig ist, anstatt bis zum nächsten Sonnenauf-/-untergang.
+
+Beispiel:
+
+```
+Zeitspanne: Von Sonnenaufgang, versetzt um -30 Minuten, bis Sonnenuntergang, oder für 60 min
+```
+
+Diese Bedingung löst also 30 Minuten **vor** Sonnenaufgang bereits aus, 30 Minuten **nach** Sonnenaufgang wird sie wieder unwahr.
+Ein einfaches Programm das nur diese Bedingung hat führt also 30 Minuten vor Sonnenaufgang das "Dann" aus und 30 Minuten nach Sonnenaufgang das "Sonst".
