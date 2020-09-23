@@ -26,8 +26,31 @@ Folgendes kann man bei Problemen versuchen / prüfen:
 
 Ab RaspberryMatic 3.53.x können bestimmte Bedingungen in Programmen negiert werden. D.h. ein Programm löst nur aus wenn die angegebene Bedingung nicht wahr ist.
 
-Zum Beispiel, um auf alle Werte einer Werteliste-Systemvariablen zu reagieren, außer einem bestimmten.
-Oder, um bei einer String-Systemvariablen auf alles außer dem angebenen String zu reagieren.
+Hierzu gibt es ein neues Dropdown-Feld zwischen Systemvariabler/Gerät und Zustand.
+Dieses ist standardmäßig leer, kann aber alternativ auf "nicht" gesetzt werden, um die Bedingung zu negieren.
+
+Beispiel:
+
+Herkömmliches Programm um mit einem Drehgriffkontakt auf ein nicht geschlossenes Fenster zu reagieren:
+
+```
+Wenn:
+Gerät "Mein Dregriffkontakt" bei "Gekippt" "Bei Änderung auslösen"
+ODER
+Gerät "Mein Dregriffkontakt" bei "Offen" "Bei Änderung auslösen"
+Dann:
+...
+```
+Mit negierter Bedingung ist das nun einfacher:
+```
+Wenn:
+Gerät "Mein Dregriffkontakt" "Nicht" bei "Geschlossen" "Bei Änderung auslösen"
+Dann:
+...
+```
+
+Genau so kann nu auch viel leichter z.B. um auf alle Werte einer Werteliste-Systemvariablen außer einem bestimmten reagiert werden.
+Oder bei einer String-Systemvariablen auf alles außer einem bestimmten String.
 
 Siehe auch [HomeMatic-Forum](https://homematic-forum.de/forum/viewtopic.php?f=65&t=58295).
 
