@@ -49,7 +49,7 @@ Dann:
 ...
 ```
 
-Genau so kann nu auch viel leichter z.B. um auf alle Werte einer Werteliste-Systemvariablen außer einem bestimmten reagiert werden.
+Genau so kann nun auch viel leichter z.B. auf alle Werte einer Werteliste-Systemvariablen außer einem bestimmten reagiert werden.
 Oder bei einer String-Systemvariablen auf alles außer einem bestimmten String.
 
 Siehe auch [HomeMatic-Forum](https://homematic-forum.de/forum/viewtopic.php?f=65&t=58295).
@@ -66,3 +66,5 @@ Zeitspanne: Von Sonnenaufgang, versetzt um -30 Minuten, bis Sonnenuntergang, ode
 
 Diese Bedingung löst also 30 Minuten **vor** Sonnenaufgang bereits aus, 30 Minuten **nach** Sonnenaufgang wird sie wieder unwahr.
 Ein einfaches Programm das nur diese Bedingung hat führt also 30 Minuten vor Sonnenaufgang das "Dann" aus und 30 Minuten nach Sonnenaufgang das "Sonst".
+
+Lässt man den Wert nach "oder für" leer, ist die Bedingung wie bisher gültig bis zum nächsten Wechsel Sonnenauf-/-untergang.
