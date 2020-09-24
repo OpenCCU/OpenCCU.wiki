@@ -104,7 +104,7 @@ Folgende CCU Addon Pakete sind für die verschiedenen Hardwareversionen von Rasp
 | [Velux Addon](https://github.com/j-a-n/homematic-addon-velux) | 0.9.15 | :heavy_check_mark: | :heavy_check_mark: |
 | [LGTV Addon](https://github.com/j-a-n/homematic-addon-lgtv) | 0.8.12 | :heavy_check_mark: | :heavy_check_mark: |
 | [homeputer CL Studio](https://www.cl-control.de/software/downloads.html) | ? | :heavy_check_mark: | :heavy_exclamation_mark: | 
-| [Print / ProgrammeDrucken](https://github.com/litti/hm-print/releases/latest) | 1.2a | :heavy_check_mark: | :heavy_check_mark: | 
+| [Print / ProgrammeDrucken](https://github.com/litti/hm-print/releases/latest) | 1.2a | :heavy_check_mark: | :heavy_check_mark: | Ab Firmware 3.53.x muss eine [angepasste Version](https://github.com/jp112sdl/hm-print/releases) verwendet werden.
 | [Check-MK](https://github.com/alexreinert/homematic_check_mk)| 1.3.0 | :heavy_check_mark: | :heavy_check_mark: | [Check-MK](https://checkmk.de/) Agent Plugin für das Monitoring des RaspberryMatic
 | [hm-tools](https://github.com/fhetty/hm-tools/releases/latest) | 0.5.0 | :heavy_check_mark: | :heavy_check_mark: | 
 | [JB-HB-Devices](https://github.com/jp112sdl/JP-HB-Devices-addon/releases/latest) | - | :heavy_check_mark: | :heavy_check_mark: |
