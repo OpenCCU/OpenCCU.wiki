@@ -26,8 +26,13 @@ Folgendes kann man bei Problemen versuchen / prüfen:
 
 Ab RaspberryMatic 3.53.x können bestimmte Bedingungen in Programmen negiert werden. D.h. ein Programm löst nur aus wenn die angegebene Bedingung nicht wahr ist.
 
-Hierzu gibt es ein neues Dropdown-Feld zwischen Systemvariabler/Gerät und Zustand.
+Hierzu gibt es ein neues Dropdown-Feld zwischen Systemvariable/Gerät und Zustand.
+
+![rm_negation1](https://user-images.githubusercontent.com/2418128/94142031-ea0f8f00-fe6d-11ea-8b46-101abc98b3b5.png)
+
 Dieses ist standardmäßig leer, kann aber alternativ auf "nicht" gesetzt werden, um die Bedingung zu negieren.
+
+![rm_negation2](https://user-images.githubusercontent.com/2418128/94142032-eb40bc00-fe6d-11ea-9cd5-5adf26a37ae5.png)
 
 Beispiel:
 
@@ -60,9 +65,7 @@ Das Zeitmodul unter RaspberryMatic ab Version 3.51.x kann bei der Astro-Funktion
 
 Beispiel:
 
-```
-Zeitspanne: Von Sonnenaufgang, versetzt um -30 Minuten, bis Sonnenuntergang, oder für 60 min
-```
+![tipps_astro_offset](https://user-images.githubusercontent.com/2418128/94141286-cc8df580-fe6c-11ea-88dc-526144cab0a9.png)
 
 Diese Bedingung löst also 30 Minuten **vor** Sonnenaufgang bereits aus, 30 Minuten **nach** Sonnenaufgang wird sie wieder unwahr.
 Ein einfaches Programm das nur diese Bedingung hat führt also 30 Minuten vor Sonnenaufgang das "Dann" aus und 30 Minuten nach Sonnenaufgang das "Sonst".
