@@ -21,6 +21,7 @@ Folgendes kann man bei Problemen versuchen / prüfen:
 * Wenn man die Firewall der RaspberryMatic nutzt, muss der folgende Port freigegeben werden: 9293
 * Evtl. hilft es bei Problemen, direkt nach Beginn von Schritt 2 dem HAP die Internetverbindung im Router zu sperren.
 * Dem HAP möglichst eine feste IP zuweisen, z.B. über den Router.
+* Switches mit Enterprise-Funktionen, die in Multicast-Traffic eingreifen (wie z.B. IGMP Snooping) können wohl auch Probleme verursachen, genauso wie auch DLAN und Konsorten.
 
 # Negierte Bedingungen in Programmen
 
