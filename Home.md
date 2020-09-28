@@ -41,7 +41,7 @@ Bei _RaspberryMatic_ handelt es sich um ein alternatives, OpenSource-basiertes B
    * [WebUI Benutzung](WebUI-Benutzung)
      * [Log-Level erhöhen für Fehleranalyse](WebUI-Benutzung#log-daten-und-log-level)
    * [Tipps&Tricks](Tipps)
-      * [HAP als HmIP-Gateway](Tipps#homematic-accesspoint-hap-als-hmip-gateway)
+      * [HAP als HmIP-Gateway](Tipps#homematicip-accesspoint-hmip-hap-als-hmip-gateway)
       * [Negierte Bedingungen in Programmen](Tipps#negierte-bedingungen-in-programmen)
       * [Zeitmodul mit erweiterter Astro-Funktion](Tipps#zeitmodul-mit-erweiterter-astro-funktion-offset-und-limit)
    * [Experten-Features](Experten-Features)
