@@ -1,4 +1,4 @@
-# HomeMatic AccessPoint (HAP) als HmIP-Gateway
+# homematicIP AccessPoint (HmIP-HAP) als HmIP-Gateway
 
 Ab Firmware 3.53.30.x kann der HAP als Gateway für die Reichweitenverlängerung von **HmIP**-Geräten verwendet werden (und zwar _ausschließlich_ für HmIP-Geräte, für klassisches HM benötigt man ggf. weiterhin ein oder mehrere LAN-Gateways).
 
