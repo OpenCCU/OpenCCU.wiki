@@ -14,7 +14,7 @@ Folgendes Vorgehen dafür:
 2. In der RaspberryMatic sollte unter "Accesspoints mit inkompatibler FW" nun der AP auftauchen -> Firmware Update durchführen.
 3. Wenn das Update fertig ist kann man den AP nun wie ein normales HmIP-Gerät anlernen.
 
-## Bei Problemen beim Anlernen oder Firmwareupdate eines HmIP-HAP
+### Bei Problemen beim Anlernen oder Firmwareupdate eines HmIP-HAP
 
 Folgendes sollte man bei Problemen versuchen bzw. prüfen:
 
@@ -22,6 +22,7 @@ Folgendes sollte man bei Problemen versuchen bzw. prüfen:
 * Evtl. hilft es bei Problemen, direkt nach Beginn von Schritt 2 dem HAP die Internetverbindung im Router zu sperren damit dieser keine Probleme beim Cloud-Software-Update hat und deshalb in einer rot blinkenden LED endet.
 * Dem HAP möglichst eine feste IP zuweisen, z.B. über den Router oder via eQ3 NetFinder Tool.
 * Switches mit Enterprise-Funktionen, die in Multicast-Traffic eingreifen (wie z.B. IGMP Snooping) können auch Probleme verursachen, genauso wie die Nutzung von DLAN/PowerLine Verbindungen zwischen CCU und HmIP-HAP. Bei etwaigen Anlernproblemen sollte daher "IGMP Snooping" in den genutzten Switch-Komponenten komplett deaktiviert werden und/oder auf DLAN/PowerLine komplett verzichtet werden.
+* Wenn der HmIP-HAP nicht sofort im Posteingang auftaucht kann es mitunter notwendig sein die CCU Zentrale 1-2x neuzustarten, danach sollte dann der HmIP-HAP entsprechend im Posteingang landen.
 
 # Negierte Bedingungen in Programmen
 
