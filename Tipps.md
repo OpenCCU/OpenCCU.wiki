@@ -6,13 +6,13 @@ Ab Firmware 3.53.30.x kann der HAP als Gateway für die Reichweitenverlängerung
 
 Folgendes Vorgehen dafür:
 
-1. Den AP **zwei mal** resetten:
-   1. HAP stromlos machen.
-   2. Strom wieder rein und gleichzeitig den Knopf drücken (4 sek.) -> LED blinkt gelb.
+1. Den HmIP-HAP **zwei mal** resetten:
+   1. HmIP-HAP stromlos machen.
+   2. Stromverbindung wieder anschließen und gleichzeitig den Knopf drücken (4 sek.) -> LED blinkt gelb.
    3. Knopf kurz loslassen und wieder drücken (4 sek.) -> LED sollte kurz grün leuchten.
-   4. mindestens 10 Sekunden warten, bis die LED wieder dauerhaft blau leuchtet, dann Schritt i. - iii. wiederholen.
+   4. Mindestens 10 Sekunden warten, bis die LED wieder dauerhaft blau leuchtet, dann Schritt i. - iii. wiederholen.
 2. In der RaspberryMatic sollte unter "Accesspoints mit inkompatibler FW" nun der AP auftauchen -> Firmware Update durchführen.
-3. Wenn das Update fertig ist kann man den AP nun wie ein normales HmIP-Gerät anlernen.
+3. Wenn das Update fertig ist kann man den AP nun wie ein normales HmIP-Gerät anlernen. Ggf. taucht er jedoch erst nach einem Zentralen-Neustart im "Posteingang" auf.
 
 ### Bei Problemen beim Anlernen oder Firmwareupdate eines HmIP-HAP
 
