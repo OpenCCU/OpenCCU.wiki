@@ -18,4 +18,5 @@ Besitzt man ein von der Firma "QNAP" vertriebenes NAS/RAID System und erlaubt di
 10. **USB Funkmodul hinzufügen:** Im darauffolgenden Dialog dann das jeweilige USB Funkmodul auswählen und somit der virtuellen Maschine zuweisen:
 
    ![](images/ova/qnap/qnap-schritt8.png)
+
 11. **Das erste mal starten:** Nach diesen Aktionen sollte es nun möglich sein die virtuelle RaspberryMatic das erste mal zu starten um dann in der virtuellen Konsole/Bildschirm den normalen Bootvorgang zu sehen. Dies sollte dann hoffentlich dazu führen das sich die neue virtuelle CCU/RaspberryMatic dann mit Ihrer neuen IP-Adresse meldet und man ganz normal dann in einem Webbrowser zur WebUI der virtuellen RaspberryMatic gelangen sollte.
