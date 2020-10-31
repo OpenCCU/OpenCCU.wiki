@@ -71,7 +71,8 @@ Ein Auszug über diese teilweise exklusiven Features die RaspberryMatic gegenüb
       * [S.USV](http://www.s-usv.de/)
       * [PiUSV+](https://www.reichelt.de/?ARTICLE=169883)
       * [PiModules UPS PIco](http://pimodules.com/)
-      * [StromPi2](https://strompi.joy-it.net/strompi-2/) (WARNUNG: StromPi3 wird NICHT unterstützt!)
+      * [StromPi2](https://strompi.joy-it.net/strompi-2/)
+      * [StromPi3](https://strompi.joy-it.net/strompi-3/) (muss im sogn. 'Serialless' Modus mit [aktueller Firmware](https://github.com/joy-it/strompi3) betrieben werden)
    * Unterstützung für folgende sogenannte _Hardware Attached on Top (HAT)_ Boards die auf den GPIO eines RaspberryPi/Tinkerboard gesteckt werden und folgende Zusatzfunktionalität bieten:
       * [PiDesktop](http://de.farnell.com/element14/pi-desktop/element-14-pi-desktop-hatencl/dp/2687142) – Gehäuse mit HAT uns separatem Power-Button und zusätzliche RTC-Clock (PCF8563)
       * [PiFace Shim RTC](http://www.piface.org.uk/products/piface_clock/) – RealTimeClock (RTC) HAT für RaspberryPi
