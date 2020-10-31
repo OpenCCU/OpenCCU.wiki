@@ -76,7 +76,7 @@ Ein Auszug über diese teilweise exklusiven Features die RaspberryMatic gegenüb
    * Unterstützung für folgende sogenannte _Hardware Attached on Top (HAT)_ Boards die auf den GPIO eines RaspberryPi/Tinkerboard gesteckt werden und folgende Zusatzfunktionalität bieten:
       * [PiDesktop](http://de.farnell.com/element14/pi-desktop/element-14-pi-desktop-hatencl/dp/2687142) – Gehäuse mit HAT uns separatem Power-Button und zusätzliche RTC-Clock (PCF8563)
       * [PiFace Shim RTC](http://www.piface.org.uk/products/piface_clock/) – RealTimeClock (RTC) HAT für RaspberryPi
-      * [DS3231](https://thepihut.com/products/mini-rtc-module-for-raspberry-pi)DS3231 – RealTimeClock (RTC) HAT für RaspberryPi
+      * [DS3231](https://thepihut.com/products/mini-rtc-module-for-raspberry-pi) – RealTimeClock (RTC) HAT für RaspberryPi
       * [DS1307](https://thepihut.com/products/ds1307-rtc-module-with-battery-for-raspberry-pi) – RealTimeClock (RTC) HAT für RaspberryPi
 
 #### Verbesserte Softwarekomponenten
