@@ -2,7 +2,7 @@ Da es sich bei RaspberryMatic um ein ganzheitliches Betriebssystem handelt, kann
 
 Im Folgenden soll individuell auf die jeweilige Platform/Hardware eingegangen werden von der man RaspberryMatic deinstallieren möchte.
 
-# CCU3 Hardware
+## CCU3 Hardware
 
 Möchte man gerne von RaspberryMatic wieder zur originalen CCU3 Firmware der Firma eQ3 zurückgehen, so sollte man wie folgt vorgehen:
 
@@ -15,14 +15,14 @@ Möchte man gerne von RaspberryMatic wieder zur originalen CCU3 Firmware der Fir
 
 Danach sollte die CCU3 wieder normal hochfahren und die Konfigurationsdaten der vorher installierten RaspberryMatic Version beinhalten.
 
-# Einplatinencomputer (ELV-Charly/RaspberryPi, ASUS Tinkerboard)
+## Einplatinencomputer (ELV-Charly/RaspberryPi, ASUS Tinkerboard)
 
 Um RaspberryMatic von einer Einplatinencomputerinstallation wie RaspberryPi/Tinkerboard oder ELV-Charly zu entfernen muss man lediglich die SD-Karte entfernen und auf diese ein anderes Betriebssystem installieren. Sollte das System, wie z.B. das Tinkerboard, über eine eingebaute eMMC verfügen so muss man hierbei statt der SD Karte diese mit einem anderen Betriebssystem bespielen um RaspberryMatic zu deinstallieren.
 
-# IntelNUC
+## IntelNUC
 
 Wenn man ein intelNUC-basiertes RaspberryMatic einsetzt, so kann zur Deinstallation das genutzte Datenträgermedium mit dem neu gewünschten Betriebssystem überspielen.
 
-# Virtuelle Appliance (OVA)
+## Virtuelle Appliance (OVA)
 
 Zur "Deinstallation" von RaspberryMatic kann die genutzte virtuelle Maschine einfach gelöscht oder mit einem anderen Betriebssystem installiert werden.
