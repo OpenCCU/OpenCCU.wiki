@@ -17,4 +17,4 @@ Wenn man zurück zur CCU3 will, sollte man folgende Vorgehensweise wählen:
 4. Nach dem Zusammenbau der CCU3 die Raspberrymatic neu starten.
 5. Das Backup der CCU3 auf der frisch installierten RaspberryMatic einspielen.
 
-Wenn man zur CCU3 zurück will, muss man die CCU3 im ausgeschalteten Zustand nur zerlegen, um die SD-Karten zu tauschen.
+Wenn man zur CCU3 zurück will, muss man die RaspberryMatic im ausgeschalteten Zustand nur zerlegen, um die SD-Karten zu tauschen.
