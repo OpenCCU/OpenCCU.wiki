@@ -1,4 +1,5 @@
-Um RaspberryMatic auf der von eQ3/ELV vertriebenen "CCU3" Kompletthardware in Betrieb zu nehmen muss wie folgt vorgegangen werden, wenn man **nicht** mehr zurück zur CCU3 will und darauf achten, dass die Firmware-Version der CCU3 die gleiche, oder eine frühere ist, weil sich Backups sonst nicht mehr einspielen lassen.:
+Um RaspberryMatic auf der von eQ3/ELV vertriebenen "CCU3" Kompletthardware in Betrieb zu nehmen muss wie folgt vorgegangen werden, wenn man **nicht** mehr zurück zur CCU3 will. 
+Bitte darauf achten, dass die Firmware-Version der CCU3 die gleiche, oder eine frühere ist, weil sich Backups sonst nicht mehr einspielen lassen.:
 
 1. In die WebUI der bereits gestarteten CCU3 einloggen.
 2. Sicherstellen das man vor dem Upgrade auf RaspberryMatic ein entsprechendes Konfigurationsbackup durchgeführt hat. Dazu sollte man in der WebUI unter `Einstellungen -> Systemsteuerung -> Zentralen-Wartung` mittels Klick auf "Backup erstellen" ein entsprechende Backup erstellt und automatisch als `*.sbk` Datei heruntergeladen haben.
@@ -15,4 +16,5 @@ Wenn man zurück zur CCU3 will, sollte man folgende Vorgehensweise wählen:
 3. Die CCU3 ausschalten, zerlegen und die SD-Karten tauschen.
 4. Nach dem Zusammenbau der CCU3 die Raspberrymatic neu starten.
 5. Das Backup der CCU3 auf der frisch installierten RaspberryMatic einspielen.
+
 Wenn man zur CCU3 zurück will, muss man die CCU3 im ausgeschalteten Zustand nur zerlegen, um die SD-Karten zu tauschen.
