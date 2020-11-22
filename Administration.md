@@ -110,9 +110,9 @@ Folgende CCU Addon Pakete sind für die verschiedenen Hardwareversionen von Rasp
 | [JB-HB-Devices](https://github.com/jp112sdl/JP-HB-Devices-addon/releases/latest) | - | :heavy_check_mark: | :heavy_check_mark: |
 | [HB-UW-Sen-THPL Universalsensor](https://github.com/jp112sdl/Wettersensor/tree/master/Contrib/CCURM) | - | :heavy_check_mark: | :heavy_check_mark: | 
 | [RedMatic](https://github.com/rdmtc/RedMatic/releases/latest) | 7.1.1 | :heavy_check_mark: | :heavy_check_mark: | OVA/IntelNUC Kompatibel ab 3.53.34.20201121
-| [Redis Addon](https://github.com/hobbyquaker/ccu-addon-redis) | - | :heavy_check_mark: | :heavy_exclamation_mark: | 
+| [Redis Addon](https://github.com/hobbyquaker/ccu-addon-redis) | 3.2.11+0 | :heavy_check_mark: | :heavy_exclamation_mark: | 
 | [CCU-Jack](https://github.com/mdzio/ccu-jack/releases/latest) | - | :heavy_check_mark: | :heavy_check_mark: | Je Plattform ein Installationspaket
-| [Mosquitto](https://github.com/hobbyquaker/ccu-addon-mosquitto/releases/latest) | 1.5.8 | :heavy_check_mark: | :heavy_exclamation_mark: |
+| [Mosquitto](https://github.com/hobbyquaker/ccu-addon-mosquitto/releases/latest) | 1.5.8+2 | :heavy_check_mark: | :heavy_exclamation_mark: |
 | [HomeMatic Virtual Interface](https://github.com/thkl/Homematic-Virtual-Interface) | - | :heavy_check_mark: | :heavy_exclamation_mark: |
 | [ioBroker Addon](https://github.com/zautrix/hm-iobroker) | - | :heavy_check_mark: | :heavy_exclamation_mark: |
 | [HAP-HomeMatic](https://github.com/thkl/hap-homematic) | 0.0.11 | :heavy_check_mark: | ? |
