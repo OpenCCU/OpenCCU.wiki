@@ -2,7 +2,6 @@ Ich kann nicht empfehlen als Update einer CCU3 zur RaspberryMatic die Datei Rasp
 Es gab schon mehrmals Probleme, daß auf einer CCU3 mit neuester Firmware ein Update der RaspberryMatic installiert wurde, bei der die Firmware älter war.
 Das liegt daran, daß Jens Maus mit der neuesten Firmware nicht zeitgleich fertig werden kann.
 Wenn man das Update wie oben beschrieben durchgeführt hat, läßt sich ein Backup **nicht** mehr einspielen, weil die Firmware der RaspberryMatic eine ältere ist. _**Wenn man die RaspberryMatic nur ausprobieren möchte, gibt es keinen Weg zurück zur CCU3!**_
-
 Ich würde folgende Vorgehensweise vorschlagen:
 1. Man zieht ein Backup der CCU3
 2. Man flasht eine **neue, am besten eine high endurance oder max endurance micro SD-Karte** mit der neuesten Firmware 
