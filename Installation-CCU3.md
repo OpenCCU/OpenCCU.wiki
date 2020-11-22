@@ -9,4 +9,4 @@ Um RaspberryMatic auf der von eQ3/ELV vertriebenen "CCU3" Kompletthardware in Be
 6. Danach startet die CCU3 dann automatisch erneut und die gelbe LED blinkt wieder zum signalisieren des normalen Hochfahrens der CCU3.
 7. Danach kann dann wie vorher der bereits eingesetzt Webbrowser dazu verwendet werden sich mit der WebUI zu verbinden. Man sollte dann jedoch links oben ein RaspberryMatic Logo wiederfinden welches darauf hindeutet, dass es korrekt installiert wurde.
 
-Sollte man im späteren Verlauf wieder auf die offizielle CCU3 Firmware von der Firma eQ3 zurückgehen wollen muss man wie im Abschnitt [Desinstallation](Deinstallation#ccu3-hardware) entsprechend vorgehen.
+Sollte man im späteren Verlauf wieder auf die offizielle CCU3 Firmware von der Firma eQ3 zurückgehen wollen muss man wie im Abschnitt [Deinstallation](Deinstallation#ccu3-hardware) entsprechend vorgehen.
