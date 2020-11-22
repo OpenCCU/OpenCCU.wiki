@@ -9,4 +9,5 @@ Ich würde folgende Vorgehensweise vorschlagen:
    RaspberryMatic-X.XX.XX.YYYYMMDD.rpi3.zip
 3. Man zerlegt die CCU3 und tauscht die Micro-SD-Karten und startet die frish geflashte RaspberryMatic, nachdem man diese wieder zusammengebaut hat.
 4. Man spielt das Backup wieder ein, das man vorher von der CCU3 gezogen hat.
-   _**Wenn man die RaspberryMatic nur ausprobieren möchte, kann man durch den Tausch der Micro-SD-Karten jederzeit zurück zur CCU3.**_
+  
+    _**Wenn man die RaspberryMatic nur ausprobieren möchte, kann man durch den Tausch der Micro-SD-Karten jederzeit zurück zur CCU3.**_
