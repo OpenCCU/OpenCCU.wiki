@@ -78,7 +78,7 @@ Möchte man von einer älteren CCU2 Zentrale mit Firmware Version 2.x auf Raspbe
    0.de.pool.ntp.org 1.de.pool.ntp.org 2.de.pool.ntp.org 3.de.pool.ntp.org
    ```
    Dies stellt sicher das dann nach dem nächsten Reboot ein valider NTP Server eingetragen ist von dem die aktuelle Uhrzeit beim hochfahren bezogen werden kann.
-10. Nun kann man über die WebUI die in Schritt 3 Addonliste durchgehen und alle Addons in der jeweiligen [RaspberryMatic kompatiblen Version](Administration#ccu-addons--zusatzsoftware) installieren, um die vorherigen Funktionen wiederherzustellen.
+10. Nun kann man über die WebUI die in Schritt 3 notierte Addonliste durchgehen und alle Addons in der jeweiligen [RaspberryMatic kompatiblen Version](Administration#ccu-addons--zusatzsoftware) installieren, um die vorherigen Funktionen wiederherzustellen.
 11. Als letzten Schritt sollte RaspberryMatic erneut neustarten und danach die WebUI mit dem alten Passwort/Login Daten sowie allen HomeMatic Geräten, Programmen, etc. wieder zur Verfügung stehen. Falls dies wider erwarten nicht klappen sollte, kann man nun in seiner alten Installation das erste Backup (vor einer Deinstallation von Add-Ons) wieder zurückspielen und sollte den alten Stand wieder vorfinden. Bitte auch beachten, dass, abhängig von der existierenden Programmierung in seiner CCU, beim Hochfahren ein erhöhter DutyCycle (d.h. Funkauslastung) existieren kann und man mitunter >1h warten muss, bis Kommunikationsstörungen zu gewissen HomeMatic Geräten verschwinden.
 
 ### Umstieg von CCU1
