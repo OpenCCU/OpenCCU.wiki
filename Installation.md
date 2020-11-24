@@ -91,10 +91,12 @@ Möchte man entweder von seiner älteren CCU2/CCU3 Zentrale oder aber von einem 
 
 1. Zuerst sollte man anhand der [Grundinstallationsanleitung](Installation#grundinstallation-virtuell) in seiner jeweiligen Virtualisierungsumgebung sicherstellen, das das neue virtuellen RaspberryMatic ordnungsgemäß hochfährt und die WebUI entsprechend erreichbar ist.
 2. Danach sollte man in seiner alten Installation/Zentrale ein entsprechendes Systembackup unter `Einstellungen->Systemsteuerung->Sicherheit->Backup` erstellen und herunterladen lassen (*.sbk).
-3. Nun führt man eine manuelle Deinstallation **ALLER** Zusatzpakete/CCU-Add-Ons unter `Einstellungen->Systemsteuerung->Zusatzsoftware` durch.
+4. Nun unter `Einstellungen->Systemsteuerung->Zusatzsoftware` die Liste der Zusatzpakete/CCU-Addons durchgehen und grundsätzlich **ALLE** deinstallieren, jedoch die folgenden Addons hiervon ausnehmen da ansonsten deren Konfiguration mit gelöscht wird (diese können später unter Punkt 10 dann wieder "drüber" installiert werden):
+   * [CUxD](https://github.com/jens-maus/cuxd)
+   * [JP-HB-Devices](https://github.com/jp112sdl/JP-HB-Devices-addon)
 4. Danach erstellt man ein weiteres/neues Systembackup (`*.sbk`) und bewahrt dieses temporär auf.
 5. Nun sollte man die alte CCU Zentrale deaktivieren bzw. vom Strom nehmen, da man nicht zwei CCU Zentralen mit gleicher Konfiguration in seiner Umgebung parallel laufen lassen sollte.
 6. Falls man nicht bereits ein USB-basiertes Funkmodul (HB-RF-USB, HmIP-RFUSB, HM-CFG-USB2) mit seinem virtuellen RaspberryMatic System verbunden hat, sollte man das nun entsprechend der Installationsanleitung seiner Virtualisierungsumgebung tun.
 7. Im WebUI des virtuellen RaspberryMatic Systems einloggen und das Systembackup (ohne CCU-Add-Ons) entsprechend wiederherstellen lassen.
-8. Als letzten Schritt sollte man dann alle vorher manuell deinstallierten CCU Add-Ons wieder manuell installieren (CUxD sollte über die existierende Version drüberinstalliert werden). Zu beachten gilt hierbei, dass man die Kompatibilität der CCU Addons bzw. x86 (i686) eines virtuellen RaspberryMatic vorher prüfen sollte.
+8. Als letzten Schritt sollte man dann alle vorher manuell deinstallierten CCU Add-Ons wieder manuell installieren. Zu beachten gilt hierbei, dass man die Kompatibilität der CCU Addons bzw. x86 eines virtuellen RaspberryMatic vorher prüfen sollte.
 9. Schlussendlich sollte das neue, virtuelle RaspberryMatic System, mit allen installierten CCU-Add-Ons, noch einmal final neugestartet werden. Bitte auch beachten, dass, abhängig von der existierenden Programmierung in seiner CCU, beim Hochfahren ein erhöhter DutyCycle (d.h. Funkauslastung) existieren kann und man mitunter >1h warten muss bis Kommunikationsstörungen zu gewissen HomeMatic Geräten verschwinden.
