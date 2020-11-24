@@ -68,7 +68,7 @@ Möchte man von einer älteren CCU2 Zentrale mit Firmware Version 2.x auf Raspbe
 3. Alle unter `Einstellungen->Systemsteuerung->Zusatzsoftware` gelisteten Zusatzpakete (CCU-Addons) notieren da diese später (nach fertiger Konfigurationsübernahme zu RaspberryMatic) manuell in einer RaspberryMatic-kompatiblen Version nachinstalliert werden müssen.
 4. Nun unter `Einstellungen->Systemsteuerung->Zusatzsoftware` die Liste der Zusatzpakete/CCU-Addons durchgehen und grundsätzlich **ALLE** deinstallieren, jedoch die folgenden Addons hiervon ausnehmen da ansonsten deren Konfiguration mit gelöscht wird (diese können später unter Punkt 10 dann wieder "drüber" installiert werden):
    * [CUxD](https://github.com/jens-maus/cuxd)
-   * [JP-HB-Devices](https://github.com/jp112sdl/JP-HB-Devices-addon)
+   * [HB-TM-Devices-AddOn](https://github.com/TomMajor/SmartHome/tree/master/HB-TM-Devices-AddOn)
 5. Erneut unter `Einstellungen->Systemsteuerung->Sicherheit->Backup` erstellen ein Backup (`*.sbk`) erstellen und dieses temporär aufbewahren.
 6. Die alte CCU2 nun runterfahren und komplett vom Strom nehmen (_darf nicht parallel zu RaspberryMatic laufen!_).
 7. Den Browser-Cache des aktuell genutzten Browsers komplett löschen, danach den Webbrowser neustarten.
@@ -93,7 +93,7 @@ Möchte man entweder von seiner älteren CCU2/CCU3 Zentrale oder aber von einem 
 2. Danach sollte man in seiner alten Installation/Zentrale ein entsprechendes Systembackup unter `Einstellungen->Systemsteuerung->Sicherheit->Backup` erstellen und herunterladen lassen (*.sbk).
 4. Nun unter `Einstellungen->Systemsteuerung->Zusatzsoftware` die Liste der Zusatzpakete/CCU-Addons durchgehen und grundsätzlich **ALLE** deinstallieren, jedoch die folgenden Addons hiervon ausnehmen da ansonsten deren Konfiguration mit gelöscht wird (diese können später unter Punkt 10 dann wieder "drüber" installiert werden):
    * [CUxD](https://github.com/jens-maus/cuxd)
-   * [JP-HB-Devices](https://github.com/jp112sdl/JP-HB-Devices-addon)
+   * [HB-TM-Devices-AddOn](https://github.com/TomMajor/SmartHome/tree/master/HB-TM-Devices-AddOn)
 4. Danach erstellt man ein weiteres/neues Systembackup (`*.sbk`) und bewahrt dieses temporär auf.
 5. Nun sollte man die alte CCU Zentrale deaktivieren bzw. vom Strom nehmen, da man nicht zwei CCU Zentralen mit gleicher Konfiguration in seiner Umgebung parallel laufen lassen sollte.
 6. Falls man nicht bereits ein USB-basiertes Funkmodul (HB-RF-USB, HmIP-RFUSB, HM-CFG-USB2) mit seinem virtuellen RaspberryMatic System verbunden hat, sollte man das nun entsprechend der Installationsanleitung seiner Virtualisierungsumgebung tun.
