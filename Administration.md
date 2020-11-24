@@ -109,6 +109,7 @@ Folgende CCU Addon Pakete sind für die verschiedenen Hardwareversionen von Rasp
 | [hm-tools](https://github.com/fhetty/hm-tools/releases/latest) | 0.5.0 | :heavy_check_mark: | :heavy_check_mark: | 
 | [JB-HB-Devices](https://github.com/jp112sdl/JP-HB-Devices-addon/releases/latest) | - | :heavy_check_mark: | :heavy_check_mark: |
 | [HB-UW-Sen-THPL Universalsensor](https://github.com/jp112sdl/Wettersensor/tree/master/Contrib/CCURM) | - | :heavy_check_mark: | :heavy_check_mark: | 
+| [HB-TM-Devices](https://github.com/TomMajor/SmartHome/tree/master/HB-TM-Devices-AddOn) | - | :heavy_check_mark: | :heavy_check_mark: | 
 | [RedMatic](https://github.com/rdmtc/RedMatic/releases/latest) | 7.1.1 | :heavy_check_mark: | :heavy_check_mark: | OVA/IntelNUC Kompatibel ab 3.53.34.20201121
 | [Redis Addon](https://github.com/hobbyquaker/ccu-addon-redis) | 3.2.11+0 | :heavy_check_mark: | :heavy_exclamation_mark: | 
 | [CCU-Jack](https://github.com/mdzio/ccu-jack/releases/latest) | - | :heavy_check_mark: | :heavy_check_mark: | Je Plattform ein Installationspaket
