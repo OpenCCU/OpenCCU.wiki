@@ -8,8 +8,8 @@ Möchte man gerne von RaspberryMatic wieder zur originalen CCU3 Firmware der Fir
 
 1. Ein [System-Backup](Administration#backup--restore) der aktuellen RaspberryMatic Konfiguration durchführen.
 2. Die CCU3 herunterfahren, demontieren und die SD-Karte entfernen.
-3. Das von folgender URL zur Verfügung gestellte CCU3-Grund-Image herunterladen: https://raspberrymatic.de/ccu3-3.0.16.img.zip
-4. Das heruntergeladene Image nun mit geeigneten "Imaging-Tools" wie z.B. Etcher (https://www.balena.io/etcher/) auf die SD-Karte flashen
+3. Das folgende CCU3-Grund-Image herunterladen: https://raspberrymatic.de/ccu3-3.0.16.img.zip
+4. Das heruntergeladene Image nun mit geeigneten "Imaging-Tools" wie z.B. Etcher (https://www.balena.io/etcher/) auf die SD-Karte flashen.
 5. Die CCU3 wieder zusammenbauen und starten, dann booten lassen und im Grundsystem die zum aktuellen Backup kompatible CCU3 Firmwareversion installieren lassen.
 6. Dann das unter Punkt (1) erstellte Backup zurückspielen. Hierbei gilt zu beachten, das zur Zeit des Einspielens des Backups die installierte CCU3 Firmwareversion gleich oder größer als die der zurvor unter RaspberryMatic installierten sein muss.
 
