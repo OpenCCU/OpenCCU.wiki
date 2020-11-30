@@ -20,6 +20,10 @@ Im Folgenden findet sich eine Liste mit bekannten Problemen bzw. Bugs und ggf. a
   3. Probieren ob nach dem neuen Hochfahren der homematicIP-Anlernmodus wieder funktioniert
   4. Alle homematicIP Geräte werksresetten und komplett neu anlernen
 
+* **Status für die Firmware Updates nicht einsehbar:**
+
+  Das RaspberryMatic-System überträgt die Firmware-Daten im Hintergrund an die Geräte. Da diese Funktionalität komplett im Closed Source HMIPServer.jar von eQ3 ist, kann RaspberryMatic keine Fortschrittsanzeige oder ähnliches implementieren. Sollte EQ3 den HMIPServer.jar in Zukunft ebenfalls im Quellcode freigeben, kann an diesem Fall gearbeitet werden.
+
 Weitere gemeldete/verifizierte Probleme bzw. Lösungsansätze können natürlich auch im [Issue-Tracker](https://github.com/jens-maus/RaspberryMatic/issues) gefunden werden. Bitte diesen auch nutzen um neue, verifizierte und reproduzierbare Probleme zu melden.
 
 ## Mitarbeit / Weiterentwicklung
