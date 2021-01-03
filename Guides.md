@@ -12,5 +12,5 @@ The Guides & How-To section contains a collection of slightly more complex commo
      * [Automation Rules: Trigger shields-up](How-To-setup-an-alarm-system#Automation-Rules:-Trigger-shields-up)
      * [Automation Rules: Trigger max-shields](How-To-setup-an-alarm-system#Automation-Rules:-Trigger-max-shields)
    * [Trigger actions](How-To-setup-an-alarm-system#Trigger-actions)
-   * [Additional inspirations](How-To-setup-an-alarm-system#Additional inspirations)
+   * [Additional inspirations](How-To-setup-an-alarm-system#Additional-inspirations)
      * ff
