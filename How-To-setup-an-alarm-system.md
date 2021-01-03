@@ -58,8 +58,45 @@ AND the alarm modus is not already in the state "max-shields" (ON)
 THEN change the alarm modus to "max-shields" with a 2-minutes delay to give you some time to do whatever before the related actions get triggered (example: leave the house & close the front door, before the alarm is active)
 ```
 
-In order to keep the system easy to maintain we will use this rule only to add more triggers and conditions related to changeing the alarm modi. The actual actions the system needs to perform when the active modus is changed, are stored in another automation rule that we will create next.  
+In order to keep the system easy to maintain we will use this rule only to add more triggers and conditions related to changing the alarm modi. The actual actions the system needs to perform when the active modus is changed, are stored in another automation rule that we will create next.  
 
 ### Automation Rules: modus actions
 
-WIP
+Most likely you would like your automation system to take certain actions based on the fact that that alarm modus has just changed. For example: turning all lights off when you go bed, Turn down the heating while you are not at home, etc. This is what the next rule is for. It will listen to the system variable "alarm_status" which you manipulate in the previous automation rule.
+
+Go to _Programs and Connections --> Programs and RaspMatic connections_ and create a new automation rule as per below screenshots:  
+<img src="images/guides/alarm/alarmmodi_auto-action1.png" width="512px" align="left">  
+<img src="images/guides/alarm/alarmmodi_auto-action2.png" width="512px" align="left">  
+<img src="images/guides/alarm/alarmmodi_auto-action3.png" width="512px" align="left">  
+
+**Name:** ALARM - ModeActions  
+**Description:** Actions taken when Mode is changed  
+
+The text explanation of what this rule does is as follows:
+```
+IF system variable "alarm_status" is changed to "shields-down"
+THEN take certain actions like:
+        - turn heating back to automatic
+        - disable the burglar siren (just in case it was triggered and you turn off the alarm due to this)
+        - switch some indicator light to green
+        - send a text message
+        - etc...
+
+IF system variable "alarm_status" is changed to "shields-up"
+THEN take certain actions like:
+        - turn heating modus to manual (and a certain setpoint temperature)
+        - switch some indicator light to red
+        - turn off all (or specific) lights in the building
+        - send a text message
+        - etc...
+
+IF system variable "alarm_status" is changed to "max-shields"
+THEN take certain actions like:
+        - turn heating modus to manual (and a certain setpoint temperature)
+        - switch some indicator light to red
+        - turn off all (or specific) lights in the building
+        - send a text message
+        - etc...
+```
+
+This gives you the flexibility to take different kinds of actions based on the type of alarm modus you are setting. For example, you might not want to turn the heating to manual/off when you set "shields-up" and are sleeping in the building, but you might like to do this only when you use "max-shields" and no one is left inside the building.
