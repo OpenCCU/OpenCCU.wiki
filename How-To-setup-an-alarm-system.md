@@ -152,10 +152,32 @@ Go to _Programs and Connections --> Programs and RaspMatic connections_ and crea
 **Name:** ALARM - Alarm detection for max-shields  
 **Description:** how to detect that the alarm should trigger  
 
-The text explanation of what this rule does is as follows:
+The text explanation of what this rule does is as follows:  
 ```
 IF list of device or system states you want the alarm to trigger
 AND "alarm_status" is set to "max-shields"
 THEN change the system variable for the "alarm_trigger" to active
 ```
 
+## Trigger actions
+
+So, so far we have a way to SET an alarm modus, and to take actions on the set mode, as well as being able to detect if the alarm is being triggered by something. The logical next thing to do is to create a set of actions for the system to execute when the alarm is triggered. We will do this with yet another automation rule.  
+
+
+Go to _Programs and Connections --> Programs and RaspMatic connections_ and create a new automation rule as per below screenshots:  
+<img src="images/guides/alarm/alarmtrigger_auto-triggeractions.png" width="512px" align="left">  
+
+**Name:** ALARM - isTriggered  
+**Description:** what happens when the alarm is tripped  
+
+The text explanation of what this rule does is as follows:  
+```
+IF "alarm_trigger" system variable is changed to "activ"
+THEN do stuff like:
+        - activate the burglar siren (1 or more)
+        - turn on the lights, I have a slight delay to maximize the effect (also useful for yourself so you can see something when you arrive on the scene)
+        - send a text message to phone/laptop etc..
+```
+**NOTE:** you might have to take note of some local laws here, for example in Germany you are only allowed to run your outside mounted burglar alarm for 180 seconds, so you might want to add a delayed action to this rule to turn off your outside siren after such time.
+
+## Additional inspirations
