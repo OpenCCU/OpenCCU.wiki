@@ -11,3 +11,4 @@ The Guides & How-To section contains a collection of slightly more complex commo
      * [System Variable: alarm trigger](How-To-setup-an-alarm-system#System-Variable:-alarm-trigger)
      * [Automation Rules: Trigger shields-up](How-To-setup-an-alarm-system#Automation-Rules:-Trigger-shields-up)
      * [Automation Rules: Trigger max-shields](How-To-setup-an-alarm-system#Automation-Rules:-Trigger-max-shields)
+  * [Trigger actions](How-To-setup-an-alarm-system#Trigger-actions)
