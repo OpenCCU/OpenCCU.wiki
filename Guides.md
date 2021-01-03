@@ -13,4 +13,5 @@ The Guides & How-To section contains a collection of slightly more complex commo
      * [Automation Rules: Trigger max-shields](How-To-setup-an-alarm-system#Automation-Rules:-Trigger-max-shields)
    * [Trigger actions](How-To-setup-an-alarm-system#Trigger-actions)
    * [Additional inspirations](How-To-setup-an-alarm-system#Additional-inspirations)
-     * ff
+     * [Alarm reset](How-To-setup-an-alarm-system#Alarm-reset)
+     * [Repeating text messages](How-To-setup-an-alarm-system#Repeating-text-messages)
