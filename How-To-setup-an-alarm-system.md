@@ -4,6 +4,22 @@ This section will cover the setup of a versatile yet fairly basic alarm system o
 
 In this how-to, we will document how to setup a common scenario using a basic template that can be expanded upon as per your own needs. Some of the things documented here (like: the actions included in the example automation rules) are subject to your own personal setup and probably will need to be changed to fit your specific setup/needs. However, the basic framework of the setup I documented here should provide you a good starting point as well as some inspiration and best practices.
 
+## Index:
+* [Overview](How-To-setup-an-alarm-system#Overview)
+* [Alarm Modi](How-To-setup-an-alarm-system#Alarm-Modi)
+  * [System Variable: alarm status](How-To-setup-an-alarm-system#System-Variable:-alarm-status)
+  * [Automation Rules: set modus](How-To-setup-an-alarm-system#Automation-Rules:-set-modus)
+  * [Automation Rules: modus actions](How-To-setup-an-alarm-system#Automation-Rules:-modus-actions)
+* [Alarm Triggers](How-To-setup-an-alarm-system#Alarm-Triggers)
+  * [System Variable: alarm trigger](How-To-setup-an-alarm-system#System-Variable:-alarm-trigger)
+  * [Automation Rules: Trigger shields-up](How-To-setup-an-alarm-system#Automation-Rules:-Trigger-shields-up)
+  * [Automation Rules: Trigger max-shields](How-To-setup-an-alarm-system#Automation-Rules:-Trigger-max-shields)
+* [Trigger actions](How-To-setup-an-alarm-system#Trigger-actions)
+* [Additional inspirations](How-To-setup-an-alarm-system#Additional-inspirations)
+  * [Alarm reset](How-To-setup-an-alarm-system#Alarm-reset)
+  * [Repeating text messages](How-To-setup-an-alarm-system#Repeating-text-messages)
+  * [Timebased turn off](How-To-setup-an-alarm-system#Timebased-turn-off)
+
 ## Overview
 
 The Alarm system in this example will be based on 3 different modi (excuse the star-trek references):
