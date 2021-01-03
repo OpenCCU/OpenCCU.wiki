@@ -82,7 +82,7 @@ THEN take certain actions like:
         - send a text message
         - etc...
 
-IF system variable "alarm_status" is changed to "shields-up"
+ELSE IF system variable "alarm_status" is changed to "shields-up"
 THEN take certain actions like:
         - turn heating modus to manual (and a certain setpoint temperature)
         - switch some indicator light to red
@@ -90,7 +90,7 @@ THEN take certain actions like:
         - send a text message
         - etc...
 
-IF system variable "alarm_status" is changed to "max-shields"
+ELSE IF system variable "alarm_status" is changed to "max-shields"
 THEN take certain actions like:
         - turn heating modus to manual (and a certain setpoint temperature)
         - switch some indicator light to red
