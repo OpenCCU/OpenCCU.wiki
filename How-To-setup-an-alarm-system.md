@@ -181,3 +181,27 @@ THEN do stuff like:
 **NOTE:** you might have to take note of some local laws here, for example in Germany you are only allowed to run your outside mounted burglar alarm for 180 seconds, so you might want to add a delayed action to this rule to turn off your outside siren after such time.
 
 ## Additional inspirations
+
+Some additional things you could do with this way of setting up your alarm system, that can be used as-is or as additional inspiration for your own application. If these inspire you for cool applications that are not yet documented here, I would appreciate if you add your solutions/ideas to this document.  
+
+### Alarm reset
+
+This automation rule gives you a way to reset the alarm without disabling the actual alarm. For example, you have opened a window by accident, and you only want to turn off the loud noise, but leave the alarm on for the rest of the night.
+
+<img src="images/guides/alarm/alarmadditional_reset.png" width="512px" align="left">  
+
+### Repeating text messages
+
+If you are like me, and you are likely to miss the alarm message on Telegram (even though I use a group for the complete family to receive these), you can also setup a repeating message every 30sec like so
+
+<img src="images/guides/alarm/alarmadditional_repeatingmessage.png" width="512px" align="left"> 
+
+### Timebased turn off
+
+When I'm at home (alarm modus: shields-up) I like the alarm to turn off automatically just before I wake up in the morning. This is also easy to setup like so:
+
+<img src="images/guides/alarm/alarmadditional_offtime.png" width="512px" align="left">   
+
+
+with the time schedule:
+<img src="images/guides/alarm/alarmadditional_offtime2.png" width="512px" align="left"> 
