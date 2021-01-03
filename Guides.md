@@ -15,3 +15,4 @@ The Guides & How-To section contains a collection of slightly more complex commo
    * [Additional inspirations](How-To-setup-an-alarm-system#Additional-inspirations)
      * [Alarm reset](How-To-setup-an-alarm-system#Alarm-reset)
      * [Repeating text messages](How-To-setup-an-alarm-system#Repeating-text-messages)
+     * [Timebased turn off](How-To-setup-an-alarm-system#Timebased-turn-off)
