@@ -9,6 +9,7 @@
   * [Backup/Restore](BackupRestore)
   * [Deinstallation](Deinstallation)
 * Use
+  * [Guides & How-To's](Guides)
   * [Tipps](Tipps)
   * [FAQ - Frequently asked questions](Faq)
 * Special Features
