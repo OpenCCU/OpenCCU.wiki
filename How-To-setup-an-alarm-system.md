@@ -27,9 +27,9 @@ Go to _settings --> system variables_ and create a new variable as per below scr
 <img src="images/guides/alarm/alarmmodi_sysvar.png" width="250px" align="left">  
 
 
-Name: **alarm_status**  
-Type: **Value list**  
-Values: **shields-down; shields-up; max-shields**  
+**Name:** alarm_status  
+**Type:** Value list  
+**Values:** shields-down; shields-up; max-shields  
 
 ### Automation Rules: set modus
 
@@ -40,8 +40,8 @@ Go to _Programs and Connections --> Programs and RaspMatic connections_ and crea
 <img src="images/guides/alarm/alarmmodi_auto-set2.png" width="512px" align="left">  
 <img src="images/guides/alarm/alarmmodi_auto-set3.png" width="512px" align="left">  
 
-Name: **ALARM - setMode**  
-Description: **Triggers that change the ALARM modus**  
+**Name:** ALARM - setMode  
+**Description:** Triggers that change the ALARM modus  
 
 The text explanation of what this rule does is as follows:
 ```
