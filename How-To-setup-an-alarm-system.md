@@ -28,3 +28,32 @@ Go to _settings --> system variables_ and create a new variable as per below scr
 Name: **alarm_status**  
 Type: **Value list**  
 Values: **shields-down; shields-up; max-shields**  
+
+### Automation Rules: set modi
+
+The first Automation rule would be required in order to set the currently active alarm modus.  
+
+Go to _Programs and Connections --> Programs and RaspMatic connections_ and create a new automation rule as per below screenshots:  
+<img src="images/guides/alarm/alarmmodi_auto-set1.png" width="512px" align="left">  
+<img src="images/guides/alarm/alarmmodi_auto-set2.png" width="512px" align="left">  
+<img src="images/guides/alarm/alarmmodi_auto-set3.png" width="512px" align="left">  
+
+Name: **ALARM - setMode** 
+Description: **Triggers that change the ALARM modus** 
+
+The text explanation of what this rule does is as follows:
+```
+IF a button is pressed on a device (example: remote control) (in this case a virtual device) (allowing both short & long press)
+AND the alarm is not already in state "shields-down" (OFF)
+THEN change the alarm modus immediately to "shields-down"
+
+ELSE IF another button is pressed on a device (allowing both short & long press)
+AND the alarm modus is not already in the state "shields-up" (ON)
+THEN change the alarm modus immediately to "shields-up"
+
+ELSE IF another button is pressed on a device (allowing both short & long press)
+AND the alarm modus is not already in the state "max-shields" (ON)
+THEN change the alarm modus immediately to "max-shields"
+```
+
+In order to keep the system easy to maintain we will use this rule only to add more triggers that can change the alarm modus. The actual actions the system needs to perform when the modus gets changes are stored in another automation rule that we will create next.  
