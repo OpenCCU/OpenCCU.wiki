@@ -29,7 +29,7 @@ Name: **alarm_status**
 Type: **Value list**  
 Values: **shields-down; shields-up; max-shields**  
 
-### Automation Rules: set modi
+### Automation Rules: set modus
 
 The first Automation rule would be required in order to set the currently active alarm modus.  
 
@@ -57,3 +57,7 @@ THEN change the alarm modus immediately to "max-shields"
 ```
 
 In order to keep the system easy to maintain we will use this rule only to add more triggers that can change the alarm modus. The actual actions the system needs to perform when the modus gets changes are stored in another automation rule that we will create next.  
+
+### Automation Rules: modus actions
+
+yay
