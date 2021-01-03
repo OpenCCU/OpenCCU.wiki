@@ -19,7 +19,7 @@ The basic idea behind this setup is to create a couple of system variables, and 
 
 ## Alarm Modi
 
-### System Variable
+### System Variable: alarm status
 
 The very first thing we will have to do is to create a system variable to store the current state of the alarm.
 
@@ -104,3 +104,58 @@ THEN take certain actions like:
 ```
 
 This gives you the flexibility to take different kinds of actions based on the type of alarm modus you are setting. For example, you might not want to turn the heating to manual/off when you set "shields-up" and are sleeping in the building, but you might like to do this only when you use "max-shields" and no one is left inside the building.
+
+## Alarm Triggers
+
+Now that we have a way to set an alarm modus (state), we will need a way to trigger the alarm. We will again use a system variable for this as this gives us the flexibility to add a delay in triggering the alarm, and also to link other existing automation rules to be triggered by this system variable.  
+
+### System Variable: alarm trigger
+
+Let's create a system variable to store the current state of the alarm trigger.
+
+Go to _settings --> system variables_ and create a new variable as per below screenshot:  
+<img src="images/guides/alarm/alarmtrigger_sysvar.png" width="250px" align="left">  
+
+
+**Name:** alarm_trigger  
+**Type:** Alarm 
+**Values:** true=activ, false=inaktiv  
+
+With the system variable giving us a way to store the current state of the alarm trigger, we will now create a way for the system to detect if the alarm should be triggered or not. We will split this into 2 separate rules so we can define different conditions for "shields-up" and "max-shields".  
+
+### Automation Rules: Trigger shields-up  
+
+This rule is to trigger the alarm in "shields-up" modus, This should contain all trigger conditions that relate to devices on the outside of the building only. (example: camera movements on the perimeter, door/window sensors, etc..)
+
+Go to _Programs and Connections --> Programs and RaspMatic connections_ and create a new automation rule as per below screenshots:  
+<img src="images/guides/alarm/alarmtrigger_auto-shieldsup.png" width="512px" align="left">  
+
+**Name:** ALARM - Alarm detection for shields-up  
+**Description:** how to detect that the alarm should trigger  
+
+The text explanation of what this rule does is as follows:
+```
+IF list of device or system states you want the alarm to trigger
+AND "alarm_status" is set to "max-shields"
+THEN change the system variable for the "alarm_trigger" to active
+```
+
+If you are one of these people that want often open a door or window only to realize that the alarm is still set, you could add a delay here allowing you to close the window again before the alert is actually triggered.  
+
+### Automation Rules: Trigger max-shields  
+
+We should do the same for the "max-shields" protection mode, with the difference to also include the indoor presence/movement detectors or in-house door/window sensors etc that would trip the alarm when there is any activity inside the building.  
+
+Go to _Programs and Connections --> Programs and RaspMatic connections_ and create a new automation rule as per below screenshots:  
+<img src="images/guides/alarm/alarmtrigger_auto-maxshields.png" width="512px" align="left">  
+
+**Name:** ALARM - Alarm detection for max-shields  
+**Description:** how to detect that the alarm should trigger  
+
+The text explanation of what this rule does is as follows:
+```
+IF list of device or system states you want the alarm to trigger
+AND "alarm_status" is set to "max-shields"
+THEN change the system variable for the "alarm_trigger" to active
+```
+
