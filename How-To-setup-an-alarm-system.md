@@ -45,15 +45,19 @@ Go to _Programs and Connections --> Programs and RaspMatic connections_ and crea
 
 The text explanation of what this rule does is as follows:
 ```
-IF a button is pressed on a device (example: remote control) (in this case a virtual device) (allowing both short & long press)
+IF a button is pressed on a remote control device (short press)
+  OR a button is pressed on a remote control device (long press)
 AND the alarm is not already in state "shields-down" (OFF)
 THEN change the alarm modus immediately to "shields-down"
 
-ELSE IF another button is pressed on a device (allowing both short & long press)
+IF a button is pressed on a remote control device (short press)
+  OR a button is pressed on a remote control device (long press)
+  OR a button is pressed on a light switch (long press)
 AND the alarm modus is not already in the state "shields-up" (ON)
 THEN change the alarm modus to "shields-up" with a 1-minute delay to give you some time to do whatever before the related actions get triggered (example: go upstairs before the lights are turned off)
 
-ELSE IF another button is pressed on a device (allowing both short & long press)
+IF a button is pressed on a remote control device (short press)
+  OR a button is pressed on a remote control device (long press)
 AND the alarm modus is not already in the state "max-shields" (ON)
 THEN change the alarm modus to "max-shields" with a 2-minutes delay to give you some time to do whatever before the related actions get triggered (example: leave the house & close the front door, before the alarm is active)
 ```
