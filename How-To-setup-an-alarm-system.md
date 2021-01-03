@@ -51,11 +51,11 @@ THEN change the alarm modus immediately to "shields-down"
 
 ELSE IF another button is pressed on a device (allowing both short & long press)
 AND the alarm modus is not already in the state "shields-up" (ON)
-THEN change the alarm modus immediately to "shields-up"
+THEN change the alarm modus to "shields-up" with a 1-minute delay to give you some time to do whatever before the related actions get triggered (example: go upstairs before the lights are turned off)
 
 ELSE IF another button is pressed on a device (allowing both short & long press)
 AND the alarm modus is not already in the state "max-shields" (ON)
-THEN change the alarm modus immediately to "max-shields"
+THEN change the alarm modus to "max-shields" with a 2-minutes delay to give you some time to do whatever before the related actions get triggered (example: leave the house & close the front door, before the alarm is active)
 ```
 
 In order to keep the system easy to maintain we will use this rule only to add more triggers that can change the alarm modus. The actual actions the system needs to perform when the modus gets changes are stored in another automation rule that we will create next.  
