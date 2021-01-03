@@ -9,3 +9,5 @@ The Guides & How-To section contains a collection of slightly more complex commo
      * [Automation Rules: modus actions](How-To-setup-an-alarm-system#Automation-Rules:-modus-actions)
    * [Alarm Triggers](How-To-setup-an-alarm-system#Alarm-Triggers)
      * [System Variable: alarm trigger](How-To-setup-an-alarm-system#System-Variable:-alarm-trigger)
+     * [Automation Rules: Trigger the alarm](How-To-setup-an-alarm-system#Automation-Rules:-Trigger-the-alarm)
+ 
