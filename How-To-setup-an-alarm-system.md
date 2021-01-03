@@ -58,7 +58,7 @@ AND the alarm modus is not already in the state "max-shields" (ON)
 THEN change the alarm modus to "max-shields" with a 2-minutes delay to give you some time to do whatever before the related actions get triggered (example: leave the house & close the front door, before the alarm is active)
 ```
 
-In order to keep the system easy to maintain we will use this rule only to add more triggers that can change the alarm modus. The actual actions the system needs to perform when the modus gets changes are stored in another automation rule that we will create next.  
+In order to keep the system easy to maintain we will use this rule only to add more triggers and conditions related to changeing the alarm modi. The actual actions the system needs to perform when the active modus is changed, are stored in another automation rule that we will create next.  
 
 ### Automation Rules: modus actions
 
