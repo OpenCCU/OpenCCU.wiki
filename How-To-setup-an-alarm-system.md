@@ -1,5 +1,3 @@
-**NOTE: i'm aware the pictures are missing, I'm running out of time right now and will add these later today**  
-
 This section will cover the setup of a versatile yet fairly basic alarm system on your _RaspberryMatic_. Out of the box, the _RaspberryMatic_ installation comes without any logic for the alarm system allowing you to setup a system that behaves exactly as required for your own unique situation.  
 
 In this how-to, we will document how to setup a common scenario using a basic template that can be expanded upon as per your own needs. Some of the things documented here (like: the actions included in the example automation rules) are subject to your own personal setup and probably will need to be changed to fit your specific setup/needs. However, the basic framework of the setup I documented here should provide you a good starting point as well as some inspiration and best practices.
