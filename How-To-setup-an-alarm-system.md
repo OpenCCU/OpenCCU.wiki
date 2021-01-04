@@ -42,7 +42,7 @@ The basic idea behind this setup is to create a couple of system variables, and 
 The very first thing we will have to do is to create a system variable to store the current state of the alarm.
 
 Go to _settings --> system variables_ and create a new variable as per below screenshot:  
-<img src="images/guides/alarm/alarmmodi_sysvar.png" width="250px" align="left">  
+![](https://gitlab.kamaradski.com/kamaradski1/pub/-/raw/master/raspberrymatic/alarm/alarmmodi%20_sysvar.png)
 
 
 **Name:** alarm_status  
@@ -54,9 +54,9 @@ Go to _settings --> system variables_ and create a new variable as per below scr
 The first Automation rule would be required in order to set the currently active alarm modus.  
 
 Go to _Programs and Connections --> Programs and RaspMatic connections_ and create a new automation rule as per below screenshots:  
-<img src="images/guides/alarm/alarmmodi_auto-set1.png" width="512px" align="left">  
-<img src="images/guides/alarm/alarmmodi_auto-set2.png" width="512px" align="left">  
-<img src="images/guides/alarm/alarmmodi_auto-set3.png" width="512px" align="left">  
+![](https://gitlab.kamaradski.com/kamaradski1/pub/-/raw/master/raspberrymatic/alarm/alarmmodi_auto-set1.png)
+![](https://gitlab.kamaradski.com/kamaradski1/pub/-/raw/master/raspberrymatic/alarm/alarmmodi_auto-set2.png)
+![](https://gitlab.kamaradski.com/kamaradski1/pub/-/raw/master/raspberrymatic/alarm/alarmmodi_auto-set3.png)
 
 **Name:** ALARM - setMode  
 **Description:** Triggers that change the ALARM modus  
@@ -87,9 +87,9 @@ In order to keep the system easy to maintain we will use this rule only to add m
 Most likely you would like your automation system to take certain actions based on the fact that that alarm modus has just changed. For example: turning all lights off when you go bed, Turn down the heating while you are not at home, etc. This is what the next rule is for. It will listen to the system variable "alarm_status" which you manipulate in the previous automation rule.
 
 Go to _Programs and Connections --> Programs and RaspMatic connections_ and create a new automation rule as per below screenshots:  
-<img src="images/guides/alarm/alarmmodi_auto-action1.png" width="512px" align="left">  
-<img src="images/guides/alarm/alarmmodi_auto-action2.png" width="512px" align="left">  
-<img src="images/guides/alarm/alarmmodi_auto-action3.png" width="512px" align="left">  
+![](https://gitlab.kamaradski.com/kamaradski1/pub/-/raw/master/raspberrymatic/alarm/alarmmodi_auto-action1.png)
+![](https://gitlab.kamaradski.com/kamaradski1/pub/-/raw/master/raspberrymatic/alarm/alarmmodi_auto-action2.png)
+![](https://gitlab.kamaradski.com/kamaradski1/pub/-/raw/master/raspberrymatic/alarm/alarmmodi_auto-action3.png)
 
 **Name:** ALARM - ModeActions  
 **Description:** Actions taken when Mode is changed  
@@ -132,8 +132,7 @@ Now that we have a way to set an alarm modus (state), we will need a way to trig
 Let's create a system variable to store the current state of the alarm trigger.
 
 Go to _settings --> system variables_ and create a new variable as per below screenshot:  
-<img src="images/guides/alarm/alarmtrigger_sysvar.png" width="250px" align="left">  
-
+![](https://gitlab.kamaradski.com/kamaradski1/pub/-/raw/master/raspberrymatic/alarm/alarmtrigger_sysvar.png)
 
 **Name:** alarm_trigger  
 **Type:** Alarm 
@@ -146,7 +145,7 @@ With the system variable giving us a way to store the current state of the alarm
 This rule is to trigger the alarm in "shields-up" modus, This should contain all trigger conditions that relate to devices on the outside of the building only. (example: camera movements on the perimeter, door/window sensors, etc..)
 
 Go to _Programs and Connections --> Programs and RaspMatic connections_ and create a new automation rule as per below screenshots:  
-<img src="images/guides/alarm/alarmtrigger_auto-shieldsup.png" width="512px" align="left">  
+![](https://gitlab.kamaradski.com/kamaradski1/pub/-/raw/master/raspberrymatic/alarm/alarmtrigger_auto-shieldsup.png)
 
 **Name:** ALARM - Alarm detection for shields-up  
 **Description:** how to detect that the alarm should trigger  
@@ -165,7 +164,7 @@ If you are one of these people that want often open a door or window only to rea
 We should do the same for the "max-shields" protection mode, with the difference to also include the indoor presence/movement detectors or in-house door/window sensors etc that would trip the alarm when there is any activity inside the building.  
 
 Go to _Programs and Connections --> Programs and RaspMatic connections_ and create a new automation rule as per below screenshots:  
-<img src="images/guides/alarm/alarmtrigger_auto-maxshields.png" width="512px" align="left">  
+![](https://gitlab.kamaradski.com/kamaradski1/pub/-/raw/master/raspberrymatic/alarm/alarmtrigger_auto-maxshields.png)
 
 **Name:** ALARM - Alarm detection for max-shields  
 **Description:** how to detect that the alarm should trigger  
@@ -183,7 +182,7 @@ So, so far we have a way to SET an alarm modus, and to take actions on the set m
 
 
 Go to _Programs and Connections --> Programs and RaspMatic connections_ and create a new automation rule as per below screenshots:  
-<img src="images/guides/alarm/alarmtrigger_auto-triggeractions.png" width="512px" align="left">  
+![](https://gitlab.kamaradski.com/kamaradski1/pub/-/raw/master/raspberrymatic/alarm/alarmtrigger_auto-triggeractions.png)
 
 **Name:** ALARM - isTriggered  
 **Description:** what happens when the alarm is tripped  
@@ -207,19 +206,22 @@ Some additional things you could do with this way of setting up your alarm syste
 
 This automation rule gives you a way to reset the alarm without disabling the actual alarm. For example, you have opened a window by accident, and you only want to turn off the loud noise, but leave the alarm on for the rest of the night.  
 
-<img src="images/guides/alarm/alarmadditional_reset.png" width="512px" align="left">  
+![](https://gitlab.kamaradski.com/kamaradski1/pub/-/raw/master/raspberrymatic/alarm/alarmadditional_reset.png)
   
 ### Repeating text messages  
 
 If you are like me, and you are likely to miss the alarm message on Telegram (even though I use a group for the complete family to receive these), you can also setup a repeating message every 30sec like so.  
 
-<img src="images/guides/alarm/alarmadditional_repeatingmessage.png" width="512px" align="left">  
-  
+![](https://gitlab.kamaradski.com/kamaradski1/pub/-/raw/master/raspberrymatic/alarm/alarmadditional_repeatingmessage.png)
+
+with the time schedule:  
+![](https://gitlab.kamaradski.com/kamaradski1/pub/-/raw/master/raspberrymatic/alarm/alarmadditional_repeatingmessage2.png) 
+
 ### Timebased turn off  
 
 When I'm at home (alarm modus: shields-up) I like the alarm to turn off automatically just before I wake up in the morning. This is also easy to setup like so:  
 
-<img src="images/guides/alarm/alarmadditional_offtime.png" width="512px" align="left">   
+![](https://gitlab.kamaradski.com/kamaradski1/pub/-/raw/master/raspberrymatic/alarm/alarmadditional_offtime.png) 
 
 with the time schedule:  
-<img src="images/guides/alarm/alarmadditional_offtime2.png" width="512px" align="left">   
+![](https://gitlab.kamaradski.com/kamaradski1/pub/-/raw/master/raspberrymatic/alarm/alarmadditional_offtime2.png) 
