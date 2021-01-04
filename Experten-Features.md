@@ -110,6 +110,28 @@ Bei Betrieb des RaspberryPi3 via eines USB Mediums gilt zu beachten, dass der Ra
 
 Bei Einsatz eines RaspberryPi4 zum USB-Boot muss beachtet werden, dass dieser über eine notwendigerweise aktuelle EEPROM Firmware verfügt. Dazu kann es notwendig sein diesen RaspberryPi4 einmalig via RaspberryPiOS zu booten damit dieses EEPROM aktualisiert wird (siehe [Zusatzinfos](https://www.raspberrypi.org/documentation/hardware/raspberrypi/bcm2711_bootloader_config.md#usbmassstorageboot)). Zusätzlich wird dann beim Booten von RaspberryMatic via USB sichergestellt das die jeweils aktuellste EEPROM Version installiert ist. Des Weiteren kann es notwendig sein, beim Booten ohne installierte SD Karte die Option `sd_poll_once=on` bei `dtparam` in der `/boot/config.txt` Datei zu vermerken. Dies sollte dann ausgegebene Warnungen wie `mmc0: timeout waiting for hardware interrupt` vermeiden. Sollte das Booten via USB mit einem RaspberryPi4 mit der aktuellen RaspberryMatic Version nicht funktionieren, kann das mitunter and fehlenden Anpassungen für die genutzte SSD liegen (siehe hierzu[Finding the VID and PID of your USB SSD](https://www.raspberrypi.org/forums/viewtopic.php?t=245931)). Wenn dann die passende Adapter-ID dann gefunden ist können diese "quirks" Parameter in der `/boot/cmdline.txt` hinterlegt werden.
 
+_Weitere Hinweise zum USB-Boot:_
+* die beste Performance bekommt man mit einem Pi4B und einer mittels USB3 --> SATA Adapter angeschlossenen SSD (am USB3 Port angeschlossen)
+* USB3 --> SATA Adapter mit ASM1053 / ASM1153 Chipsatz sind zu empfehlen
+* USB3 --> SATA Adapter mit JMSxxx Chipsatz sind problematisch, können aber mittels Anpassungen in der `/boot/cmdline.txt` (siehe oben) funktionieren
+* USB2/3 Sticks funktionieren, bringen aber keinen Vorteil und sind nicht zu empfehlen
+
+_Einschränkungen / Limitierungen beim USB-Boot:_
+
+Grundsätzlich sollte nur das USB-Bootmedium angesteckt sein. Ein weiteres USB-Medium ist nicht notwendig da alle Benutzerdaten im /usr - Bereich auf dem Bootmedium gespeichert werden. Möchte man doch ein zweites USB-Medium nutzen sollte man folgendes beachten.
+* der Pi4B bootet immer korrekt vom richtigen USB-Medium (das 2. USB-Medium darf natürlich nicht bootfähig sein)
+* der Pi3B(+) bootet nicht korrekt wenn das 2. USB-Medium mit FAT / FAT32 / NTFS formatiert ist. Mit FSFS Formatierung wird gebootet.
+
+_Tweaks für USB-Boot:_
+
+Systembedingt kann die rote Raspi-LED nicht die Aktivität (lesen/schreiben) des USB-Bootmediums (wie bei der SD-Karte) anzeigen.
+Man kann aber einen anderen "Trigger" für die LED wählen.
+* ist einzig das Bootmedium an USB angeschlossen bietet sich `usb-host` an. Per ssh setzen mit `echo usb-host >/sys/class/leds/led1/trigger` 
+* sind mehrere USB-Geräte angeschlossen (USB-Platine, USV etc.) bietet sich `activity` an. Per ssh setzen mit `echo activity >/sys/class/leds/led1/trigger`
+
+Zum automatischen setzen des Triggers nach Reboot kann man ein WebUI-Programm mit leerem WENN anlegen. In das DANN kommt ein Einzeilerscript:
+z.B. `system.Exec("echo usb-host >/sys/class/leds/led1/trigger");`
+
 ## Monit-WatchDog Weboberfläche
 
 In neueren RaspberryMatic Versionen ist ja ein sogenannter Software-WatchDog names "Monit" integriert der automatisch abgestürzte oder nicht mehr reagierende Prozesse neustartet um sicherzustellen das alle essentiellen CCU Dienste jederzeit problemlos funktionieren.
