@@ -1,4 +1,10 @@
+# WIP
+
 *Work In Progress* - This is not an official platform yet!
+
+See [issue](https://github.com/jens-maus/RaspberryMatic/issues/786)
+
+Your test is welcomed to ensure is stable for an official release. Until then the official docker images are available please install with: `CCU_OCI_REPO="ghcr.io/angelnu/raspberrymatic" CCU_OCI_TAG="snapshot-oci" ./buildroot-external/board/oci/deploy.sh`. You can the deploy.sh from [here](https://github.com/jens-maus/RaspberryMatic/blob/689505060a7f565c1cd839d25393270f4a4fcff6/buildroot-external/board/oci/deploy.sh)
 
 # Docker on Debian-based Linux
 
