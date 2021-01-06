@@ -12,10 +12,12 @@ Your test is welcomed to ensure is stable for an official release.
 
 1. Ensure you installed docker:
    - `sudo apt install docker`
-2. Download the `RaspberryMatic-<version>-deploy-container.sh` from the releases page.
-   - you need to ensure it has execution rights: `chmod 755 RaspberryMatic-<version>-deploy-container.sh`
-3. Execute the script: `sudo ./RaspberryMatic-<version>-deploy-container.sh`
-   - the script will install the [pivccu-modules-dkms](https://github.com/alexreinert/piVCCU) the first time
+2. Download `deploy.sh`:
+   - `wget https://raw.githubusercontent.com/jens-maus/RaspberryMatic/master/buildroot-external/board/oci/deploy.sh`
+   - `chmod 755 deploy.sh`
+3. Execute the script:
+   - `sudo ./deploy.sh`
+   - the script will install all dependencies (including [pivccu-modules-dkms](https://github.com/alexreinert/piVCCU)) on first run.
    - the container will start the container in daemon mode with default settings
 
 ### Quick start (manual installation)
