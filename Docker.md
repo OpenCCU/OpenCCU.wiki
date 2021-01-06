@@ -28,8 +28,7 @@ Your test is welcomed to ensure is stable for an official release.
    - `docker run -ti --name ccu -v ccu_data:/usr/local -p 8080:80 --privileged --restart=always --hostname homematic-raspi ghcr.io/jens-maus/raspberrymatic:snapshot`
 
 #### Migration from angelnu/ccu
-If you come from [angelnu docker CCU](https://github.com/angelnu/docker-ccu) you can update following the same install instructions as above. Your data will be preserved.
-- if you changed the default data volume or container name please see the additional settings below to adjust.
+If you come from [angelnu docker CCU](https://github.com/angelnu/docker-ccu) you can update following the same install instructions as above. Your data will be preserved. If you previously changed the default data volume or container name please see the additional settings below to adjust.
 
 #### Update
 - from Host (the recommended "docker way") - same instructions as the original deploy - it will refresh the image according to the selected tag and re-create the container
