@@ -6,6 +6,7 @@
 * Administration
   * [Installation](Installation)
      * [Docker](Docker)
+     * [Kubernetes](Kubernetes)
   * [Update](Update)
   * [Backup/Restore](BackupRestore)
   * [Deinstallation](Deinstallation)
