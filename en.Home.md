@@ -5,6 +5,7 @@
   * [Limitations](Limitations)
 * Administration
   * [Installation](Installation)
+     * [Docker](Docker)
   * [Update](Update)
   * [Backup/Restore](BackupRestore)
   * [Deinstallation](Deinstallation)
