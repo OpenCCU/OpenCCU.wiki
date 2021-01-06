@@ -1,5 +1,3 @@
-# Docker / Container
-
 **Work In Progress** - This is not an official platform yet. Any information here is subject to change!
 
 See [issue](https://github.com/jens-maus/RaspberryMatic/issues/786) for reporting your experience with the new docker platform.
