@@ -36,7 +36,7 @@ If you come from [angelnu docker CCU](https://github.com/angelnu/docker-ccu) you
 - from Host (the recommended "docker way") - same instructions as the original deploy - it will refresh the image according to the selected tag and re-create the container
 - from the Web UI - follow the regular RaspberryMatic update instructions
 
-## Additional deploy settings
+### Additional deploy settings
 
 You can pass variables to change the defaults in the script:
 - `CCU_REGA_HTTPS_PORT`
