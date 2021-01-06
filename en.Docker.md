@@ -12,7 +12,7 @@
    - the script will install the (pivccu-modules-dkms)[https://github.com/alexreinert/piVCCU] the first time
    - the container will start the container in daemon mode with the default settings
 
-## Additional install settings
+## Additional deploy settings
 
 You can pass variables to change the defaults in the script:
 - CCU_REGA_HTTPS_PORT
