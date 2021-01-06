@@ -10,7 +10,11 @@ Beim Einsatz von "VirtualBox" als Virtualisierungsumgebung kann man anhand folge
 
    ![](images/ova/virtualbox/vbox-schritt3.png)
 5. **Festplatte vergrößern:** In dem Dialog sollte man dann auf die `RaspberryMatic.vdi` Datei mittels "Eigenschaften" gehen und dort mit dem Schieberegler die Festplattengröße auf seine Wunschgröße vergrößern (z.B. 64GB): ![](images/ova/virtualbox/vbox-schritt4.png)
-6. **VM Einstellungen anpassen:** Danach muss noch kurz bei der VM auf "Bearbeiten" gegangen werden und einfach die Einstellungen mit "OK" wieder übernommen werden damit er gewisse Grundeinstellungen vornimmt und danach die VM dann korrekt starten kann:
+6. **VM Einstellungen anpassen:** Danach sollte noch bei der VM auf "Bearbeiten" gegangen werden. Der wichtigste Punkt ist hierbei der Bereich USB. Hier sollte der USB 2.0 (OHCI + EHCI)-Kontroller ausgewählt sein. Stand 01/2021 kann die virtuelle RaspberryMatic nur mit dem HmIP-RFUSB oder einem der beiden Funkmodule auf einer USB-Platine (HB-RF-USB / HB-RF-USB-2) genutzt werden. Um diese an die VM durchzureichen klickt man rechts auf den USB-Stecker mit dem + und wählt das entsprechende Gerät aus. 
+Hinweis: Unter Windows wird die USB-Platine nicht immer korrekt erkannt (z.B. nach StandBy oder Reboot). Hier kann es hilfreich sein zusätzlich den USB-HUB oder das (unbekannte)FTDI Gerät hinzuzufügen.
+Beispielbild unter Windows:
+
+Anschließend die Einstellungen mit "OK" übernehmen. Damit sind die Grundeinstellungen abgeschlossen und die VM kann gestartet werden:
 
    ![](images/ova/virtualbox/vbox-schritt5.png)
 7. **Das erste mal starten:** Nach diesen Aktionen sollte es nun möglich sein die virtuelle RaspberryMatic das erste mal zu starten um dann in der virtuellen Konsole/Bildschirm den normalen Bootvorgang zu sehen. Dies sollte dann hoffentlich dazu führen das sich die neue virtuelle CCU/RaspberryMatic dann mit Ihrer neuen IP-Adresse meldet und man ganz normal dann in einem Webbrowser zur WebUI der virtuellen RaspberryMatic gelangen sollte.
