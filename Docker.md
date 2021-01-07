@@ -47,6 +47,31 @@ Please note, that for using a homematic RF module like the RPI-RF-MOD or HM-MOD-
 5. Run the raspberrymatic docker using cmd-line:
    - `docker run -ti --name ccu -v ccu_data:/usr/local -p 8080:80 --privileged --restart=always --hostname homematic-raspi ghcr.io/jens-maus/raspberrymatic:snapshot`
 
+### Quick start (using docker compose)
+
+1. Ensure you installed docker:
+   - `sudo apt install docker`
+2. Add the following to your `docker-compose.yml`:
+   ```
+services:
+  raspberrymatic:
+    image: ghcr.io/jens-maus/raspberrymatic:snapshot
+    container_name: ccu
+    hostname: homematic-raspi
+    privileged: true
+    volumes:
+      - ccu_data:/usr/local
+    ports:
+      - "8080:80"
+      - "2001:2001"
+      - "2010:2010"
+      - "9292:9292"
+    restart: unless-stopped
+```
+3. Install the [pivccu-modules-dkms](https://github.com/alexreinert/piVCCU) kernel modules and load the `eq3loop` kernel module as documented in the manual installation step above
+4. Start your docker compose environment:
+   - `docker-compose up -d`
+
 #### Migration from angelnu/ccu
 If you come from [angelnu docker CCU](https://github.com/angelnu/docker-ccu) you can update following the same install instructions as above. Your data will be preserved. If you previously changed the default data volume or container name please see the additional settings below to adjust.
 
