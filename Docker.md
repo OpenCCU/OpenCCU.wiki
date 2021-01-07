@@ -5,6 +5,7 @@ See [issue](https://github.com/jens-maus/RaspberryMatic/issues/786) for reportin
 Your test is welcomed to ensure is stable for an official release.
 
 **DEPENDENY NOTICE**
+
 Please note, that for using a homematic RF module like the RPI-RF-MOD or HM-MOD-RPI-PCB the installation of dedicated kernel modules on the host system is required. This can be either performed using a distributed `deploy.sh` installation script or manually. In either cases, kernel modules are installed that are kindly developed and distributed by the author of the [piVCCU](https://githuh.com/alexreinert/piVCCU]) (@alexreinert). In addition, please note that the current version of the `deploy.sh` directly applies changes to the host system where the docker container is started, thus care should be taken when executing it via `sudo`/root rights.
 
 ## Debian/Ubuntu-based Linux
