@@ -29,7 +29,8 @@ Please note, that for using a homematic RF module like the RPI-RF-MOD or HM-MOD-
 2. Pull docker image:
    - `docker pull ghcr.io/jens-maus/raspberrymatic:snapshot`
 3. Install [pivccu-modules-dkms](https://github.com/alexreinert/piVCCU) kernel modules (required for RPI-RF-MOD/HM-MOD-RPI-PCB use):
-   ```wget -q -O - https://www.pivccu.de/piVCCU/public.key | sudo apt-key add -
+   ```
+   wget -q -O - https://www.pivccu.de/piVCCU/public.key | sudo apt-key add -
    sudo bash -c 'echo "deb https://www.pivccu.de/piVCCU stable main" > /etc/apt/sources.list.d/pivccu.list'
    sudo apt update
    sudo apt install build-essential bison flex libssl-dev
