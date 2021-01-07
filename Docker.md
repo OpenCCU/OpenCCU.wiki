@@ -14,7 +14,7 @@ Your test is welcomed to ensure is stable for an official release.
    - `wget https://raw.githubusercontent.com/jens-maus/RaspberryMatic/master/buildroot-external/board/oci/deploy.sh`
    - `chmod 755 deploy.sh`
 3. Execute the script:
-   - `sudo ./deploy.sh`
+   - `sudo CCU_OCI_TAG="snapshot" ./deploy.sh`
    - the script will install all dependencies (including [pivccu-modules-dkms](https://github.com/alexreinert/piVCCU)) on first run.
    - the container will start the container in daemon mode with default settings
 
