@@ -34,8 +34,14 @@ Please note, that for using a homematic RF module like the RPI-RF-MOD or HM-MOD-
    sudo apt update
    sudo apt install build-essential bison flex libssl-dev
    sudo apt install pivccu-modules-dkms
+   sudo service pivccu-dkms start
    ```
-4. Run the raspberrymatic docker using cmd-line:
+4. Install/Load `eq3loop` kernel module:
+   ```
+   echo eq3_char_loop >/etc/modules-load.d/eq3_char_loop.conf
+   modprobe eq3_char_loop
+   ```
+5. Run the raspberrymatic docker using cmd-line:
    - `docker run -ti --name ccu -v ccu_data:/usr/local -p 8080:80 --privileged --restart=always --hostname homematic-raspi ghcr.io/jens-maus/raspberrymatic:snapshot`
 
 #### Migration from angelnu/ccu
