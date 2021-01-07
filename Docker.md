@@ -52,22 +52,23 @@ Please note, that for using a homematic RF module like the RPI-RF-MOD or HM-MOD-
 1. Ensure you installed docker:
    - `sudo apt install docker`
 2. Add the following to your `docker-compose.yml`:
+   ```yaml
+   services:
+     raspberrymatic:
+       image: ghcr.io/jens-maus/raspberrymatic:snapshot
+       container_name: ccu
+       hostname: homematic-raspi
+       privileged: true
+       volumes:
+         - ccu_data:/usr/local
+       ports:
+         - "8080:80"
+         - "2001:2001"
+         - "2010:2010"
+         - "9292:9292"
+         - "8181:8181"
+       restart: unless-stopped
    ```
-services:
-  raspberrymatic:
-    image: ghcr.io/jens-maus/raspberrymatic:snapshot
-    container_name: ccu
-    hostname: homematic-raspi
-    privileged: true
-    volumes:
-      - ccu_data:/usr/local
-    ports:
-      - "8080:80"
-      - "2001:2001"
-      - "2010:2010"
-      - "9292:9292"
-    restart: unless-stopped
-```
 3. Install the [pivccu-modules-dkms](https://github.com/alexreinert/piVCCU) kernel modules and load the `eq3loop` kernel module as documented in the manual installation step above
 4. Start your docker compose environment:
    - `docker-compose up -d`
