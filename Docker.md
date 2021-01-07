@@ -15,8 +15,10 @@ Please note, that for using a homematic RF module like the RPI-RF-MOD or HM-MOD-
 1. Ensure you installed docker:
    - `sudo apt install docker`
 2. Download `deploy.sh`:
-   - `wget https://raw.githubusercontent.com/jens-maus/RaspberryMatic/master/buildroot-external/board/oci/deploy.sh`
-   - `chmod 755 deploy.sh`
+   ```
+   wget https://raw.githubusercontent.com/jens-maus/RaspberryMatic/master/buildroot-external/board/oci/deploy.sh
+   chmod 755 deploy.sh
+   ```
 3. Execute the script:
    - `sudo CCU_OCI_TAG="snapshot" ./deploy.sh`
    - the script will install all dependencies (including [pivccu-modules-dkms](https://github.com/alexreinert/piVCCU)) on first run.
