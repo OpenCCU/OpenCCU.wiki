@@ -24,16 +24,16 @@ Please note, that for using a homematic RF module like the RPI-RF-MOD or HM-MOD-
 
 ### Quick start (manual installation)
 
-1. Ensure you install docker
+1. Ensure you installed docker:
    - `sudo apt install docker`
 2. Pull docker image:
    - `docker pull ghcr.io/jens-maus/raspberrymatic:snapshot`
 3. Install [pivccu-modules-dkms](https://github.com/alexreinert/piVCCU) kernel modules:
-   - `wget -q -O - https://www.pivccu.de/piVCCU/public.key | sudo apt-key add -`
-   - `sudo bash -c 'echo "deb https://www.pivccu.de/piVCCU stable main" > /etc/apt/sources.list.d/pivccu.list'`
-   - `sudo apt update`
-   - `sudo apt install build-essential bison flex libssl-dev`
-   - `sudo apt install pivccu-modules-dkms`
+   ```wget -q -O - https://www.pivccu.de/piVCCU/public.key | sudo apt-key add -
+   sudo bash -c 'echo "deb https://www.pivccu.de/piVCCU stable main" > /etc/apt/sources.list.d/pivccu.list'
+   sudo apt update
+   sudo apt install build-essential bison flex libssl-dev
+   sudo apt install pivccu-modules-dkms```
 4. Run the raspberrymatic docker using cmd-line:
    - `docker run -ti --name ccu -v ccu_data:/usr/local -p 8080:80 --privileged --restart=always --hostname homematic-raspi ghcr.io/jens-maus/raspberrymatic:snapshot`
 
