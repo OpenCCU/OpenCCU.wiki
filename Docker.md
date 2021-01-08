@@ -45,7 +45,7 @@ Please note, that for using a homematic RF module like the RPI-RF-MOD or HM-MOD-
    modprobe eq3_char_loop
    ```
 5. Run the raspberrymatic docker using cmd-line:
-   - `docker run -ti --name ccu -v ccu_data:/usr/local -p 8080:80 --privileged --restart=always --stop-timeout=30 --hostname homematic-raspi ghcr.io/jens-maus/raspberrymatic:snapshot`
+   - `docker run --tty --interactive --name ccu --volume=ccu_data:/usr/local --publish=8080:80 --privileged --restart=always --stop-timeout=30 --hostname homematic-raspi ghcr.io/jens-maus/raspberrymatic:snapshot`
 
 ### Quick start (using docker compose)
 
