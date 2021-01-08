@@ -70,6 +70,7 @@ Please note, that for using a homematic RF module like the RPI-RF-MOD or HM-MOD-
          - "9292:9292"
          - "8181:8181"
        restart: unless-stopped
+       stop_grace_period: 30s
    ```
 3. Install the [pivccu-modules-dkms](https://github.com/alexreinert/piVCCU) kernel modules and load the `eq3loop` kernel module as documented in the manual installation step above
 4. Start your docker compose environment:
