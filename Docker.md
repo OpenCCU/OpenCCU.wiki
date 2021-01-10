@@ -113,6 +113,9 @@ You can pass variables to change the defaults in the script:
 - `CCU_DOCKER_OPTIONS`
   - Additional options for docker run
   - Default: ""
+- `CCU_DOCKER_STOP_TIMEOUT`
+  - time allowed to stop the container before Docker kills it
+  - Default: 30 (seconds)
 
 ## Docker on WSL
 TBD - It should be able to follow the above instructions
