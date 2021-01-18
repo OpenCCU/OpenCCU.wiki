@@ -10,10 +10,11 @@ Beim Einsatz von "VirtualBox" als Virtualisierungsumgebung kann man anhand folge
 
    ![](images/ova/virtualbox/vbox-schritt3.png)
 5. **Festplatte vergrößern:** In dem Dialog sollte man dann auf die `RaspberryMatic.vdi` Datei mittels "Eigenschaften" gehen und dort mit dem Schieberegler die Festplattengröße auf seine Wunschgröße vergrößern (z.B. 64GB): ![](images/ova/virtualbox/vbox-schritt4.png)
-6. **VM Einstellungen anpassen:** Danach sollte noch bei der VM auf "Bearbeiten" gegangen werden. Der wichtigste Punkt ist hierbei der Bereich USB. Hier sollte der USB 2.0 (OHCI + EHCI)-Kontroller ausgewählt sein. Stand 01/2021 kann die virtuelle RaspberryMatic nur mit dem HmIP-RFUSB oder einem der beiden Funkmodule auf einer USB-Platine (HB-RF-USB / HB-RF-USB-2) genutzt werden. Um diese an die VM durchzureichen klickt man rechts auf den USB-Stecker mit dem + und wählt das entsprechende Gerät aus. 
-Hinweis: Unter Windows wird die USB-Platine nicht immer korrekt erkannt (z.B. nach StandBy oder Reboot). Hier kann es hilfreich sein zusätzlich den USB-HUB oder das (unbekannte)FTDI Gerät hinzuzufügen.
+6. **VM Einstellungen anpassen:** Danach sollte noch bei der VM auf "Bearbeiten" gegangen werden. Der wichtigste Punkt ist hierbei der Bereich USB. Hier sollte der USB 2.0 (OHCI + EHCI)-Controller ausgewählt sein. Wenn die OVA Variante von RaspberryMatic mit einem HmIP-RFUSB oder einem Funkmodule das mit den HB-RF-USB bzw. HB-RF-USB-2 Adapterplatinen genutzt wird müssen diese noch an VirtualBox durchgereicht werden. Um dies zu erledigen klickt man rechts auf den USB-Stecker mit dem + und wählt das entsprechende Gerät aus. 
+Hinweis: Unter Windows wird die USB-Platine nicht immer korrekt erkannt (z.B. nach StandBy oder Reboot). Hier kann es hilfreich sein zusätzlich den USB-HUB oder das FTDI Gerät hinzuzufügen.
 
    ![](images/ova/virtualbox/vbox-schritt6.png)
+
    Anschließend die Einstellungen mit "OK" übernehmen. Damit sind die Grundeinstellungen abgeschlossen und die VM kann gestartet werden:
 
    ![](images/ova/virtualbox/vbox-schritt5.png)
