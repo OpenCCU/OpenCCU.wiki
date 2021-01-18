@@ -5,7 +5,7 @@ Nutzen kann man Hyper-V ab Windows 10 Pro (10 Home hat Hyper-V nicht an Bord) od
 
 # Voraussetzungen / Vorarbeiten
 * Hyper-V entweder als Rolle unter Windows 10 (ab Pro) oder als eigenständiger Server
-* Aktuelle OVA-Datei aus dem [Releases-Bereich](../../releases) (nicht die ova.zip, die ist dann für spätere Updates!)
+* Aktuelle OVA-Datei aus dem [Releases-Bereich](../releases) (nicht die ova.zip, die ist dann für spätere Updates!)
 * Da Hyper-V mit OVA- bzw. den darin enthaltenen VMDK-Dateien nichts anfangen kann, muss diese vorher in das Microsoft-Format VHD bzw. VHDX konvertiert werden. Dazu die heruntergeladene OVA entpacken (z.B. mit 7Zip) und die enthaltene VMDK-Datei konvertieren in VHD oder VHDX (z.B. mit dem Startwind V2V Converter).
 
 # Installationsschritte zum Aufsetzen einer RaspberryMatic unter Hyper-V
@@ -26,4 +26,4 @@ Nutzen kann man Hyper-V ab Windows 10 Pro (10 Home hat Hyper-V nicht an Bord) od
 7. **Erster Start:** Über die Hyper-V-Konsole sieht man nach dem Boot nur einen blinkenden Cursor auf schwarzem Grund, mit der Tastenkombination ALT+F2 kann man sich aber weitere Infos zum Bootvorgang anzeigen lassen und ggf. Fehlern auf die Spur kommen.
 
 # Updates
-Updates werden [ganz normal über die WebUI](../Administration#firmware-updateupgrade) durchgeführt, hierzu die `...ova.zip`-Datei aus dem Download-Bereich verwenden.
+Updates werden [ganz normal über die WebUI](Administration#firmware-updateupgrade) durchgeführt, hierzu die `...ova.zip`-Datei aus dem Download-Bereich verwenden.
