@@ -43,20 +43,20 @@ oder auf folgender selbst zusammengestellter SBC/Kommunikations Hardware- bzw. u
    | [HM-CFG-LAN](https://wiki.fhem.de/wiki/HM-CFG-LAN_LAN_Konfigurations-Adapter)<br/><sub>(obsolete)</sub> | LAN Radio Module | :heavy_check_mark: | :heavy_multiplication_x: | :heavy_multiplication_x: | :heavy_multiplication_x: |
    | [HM-CFG-USB-2](https://wiki.fhem.de/wiki/HM-CFG-USB_USB_Konfigurations-Adapter)<br/><sub>(obsolete)</sub> | USB Radio Module Stick | :heavy_check_mark: | :heavy_multiplication_x: | :heavy_multiplication_x: | :heavy_multiplication_x: |
 
-   **Wired/RS485 LAN-Gateways:**
-
-   |  | | HomeMatic<br/>Funk | homematicIP<br/>Funk | HomeMatic<br/>Wired | homematicIP<br/>Wired
-   | ----------- | ------ | :-------: | :---------: | :-------------: | :---------------: |
-   | [HmIPW-DRAP](https://de.elv.com/homematic-ip-wired-access-point-drap-vde-zertifiziert-152465) | LAN HmIP-Wired Access Point | :heavy_multiplication_x: | :heavy_multiplication_x: | :heavy_multiplication_x: | :heavy_check_mark:<br/><sub>+ RPI-RF-MOD</sub> |
-   | [HMW-LGW-O-DR-GS-EU](https://de.elv.com/homematic-wired-rs485-lan-gateway-hutschienenmontage-hmw-lgw-o-dr-gs-eu-fuer-smart-home-hausautomation-103755) | LAN Wired-Gateway | :heavy_multiplication_x: | :heavy_multiplication_x: | :heavy_check_mark: | :heavy_multiplication_x: |
-
-   **USB/LAN Adapter Platinen:**
+   **USB/LAN Adapter Platinen (für RPI-RF-MOD / HM-MOD-RPI-PCB):**
 
    |  | | HomeMatic<br/>Funk | homematicIP<br/>Funk | HomeMatic<br/>Wired | homematicIP<br/>Wired
    | ----------- | ------ | :-------: | :---------: | :-------------: | :---------------: |
    | [HB-RF-USB](https://smartkram.de/produkt/platine-hb-rf-usb-tk/)<br/><sub>([Discussion](https://homematic-forum.de/forum/viewtopic.php?f=69&t=47691#p477528))</sub> | USB Radio Module Adapter | :heavy_check_mark:<br/><sub>+<br/>RPI-RF-MOD<br/>HM-MOD-RPI-PCB</sub> | :heavy_check_mark:<br/><sub>+<br/>RPI-RF-MOD<br/>HM-MOD-RPI-PCB</sub> | :heavy_check_mark:<br/><sub>+<br/>RPI-RF-MOD<br/>HM-MOD-RPI-PCB</sub> | :heavy_check_mark:<br/><sub>+<br/>RPI-RF-MOD</sub> |
    | [HB-RF-USB-2](https://smartkram.de/produkt/platine-hb-rf-usb-2/)<br/><sub>([Discussion](https://homematic-forum.de/forum/viewtopic.php?f=76&t=58988#p583815))</sub> | USB Radio Module Adapter | :heavy_check_mark:<br/><sub>+<br/>RPI-RF-MOD<br/>HM-MOD-RPI-PCB</sub> | :heavy_check_mark:<br/><sub>+<br/>RPI-RF-MOD<br/>HM-MOD-RPI-PCB</sub> | :heavy_check_mark:<br/><sub>+<br/>RPI-RF-MOD<br/>HM-MOD-RPI-PCB</sub> | :heavy_check_mark:<br/><sub>+<br/>RPI-RF-MOD</sub> |
    | [HB-RF-ETH](https://smartkram.de/produkt/platine-hb-rf-eth/)<br/><sub>([Discussion](https://homematic-forum.de/forum/viewtopic.php?f=76&t=60150))</sub> | LAN Radio Module Adapter | :heavy_check_mark:<br/><sub>+<br/>RPI-RF-MOD<br/>HM-MOD-RPI-PCB</sub> | :heavy_check_mark:<br/><sub>+<br/>RPI-RF-MOD<br/>HM-MOD-RPI-PCB</sub> | :heavy_check_mark:<br/><sub>+<br/>RPI-RF-MOD<br/>HM-MOD-RPI-PCB</sub> | :heavy_check_mark:<br/><sub>+<br/>RPI-RF-MOD</sub> |
+
+   **Wired/RS485 LAN-Gateways:**
+
+   |  | | HomeMatic<br/>Funk | homematicIP<br/>Funk | HomeMatic<br/>Wired | homematicIP<br/>Wired
+   | ----------- | ------ | :-------: | :---------: | :-------------: | :---------------: |
+   | [HmIPW-DRAP](https://de.elv.com/homematic-ip-wired-access-point-drap-vde-zertifiziert-152465) | LAN HmIP-Wired Access Point | :heavy_multiplication_x: | :heavy_multiplication_x: | :heavy_multiplication_x: | :heavy_check_mark:<br/><sub>+ RPI-RF-MOD</sub> |
+   | [HMW-LGW-O-DR-GS-EU](https://de.elv.com/homematic-wired-rs485-lan-gateway-hutschienenmontage-hmw-lgw-o-dr-gs-eu-fuer-smart-home-hausautomation-103755) | LAN Wired-Gateway | :heavy_multiplication_x: | :heavy_multiplication_x: | :heavy_check_mark: | :heavy_multiplication_x: |
 
    **RF-/Funk LAN-Access-Gateway (Repeater):**
 
