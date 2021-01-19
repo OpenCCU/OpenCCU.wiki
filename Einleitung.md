@@ -39,6 +39,7 @@ oder auf folgender selbst zusammengestellter SBC/Kommunikations Hardware- bzw. u
    | [HB-RF-USB-2](https://smartkram.de/produkt/platine-hb-rf-usb-2/)<br/> ([Discussion](https://homematic-forum.de/forum/viewtopic.php?f=76&t=58988#p583815)) | USB Radio Module Adapter PCB | :heavy_check_mark: | :heavy_check_mark: | | | RPI-RF-MOD oder<br/>HM-MOD-RPI-PCB notwendig |
    | [HB-RF-ETH](https://smartkram.de/produkt/platine-hb-rf-eth/)<br/> ([Discussion](https://homematic-forum.de/forum/viewtopic.php?f=76&t=60150)) | LAN Radio Module Adapter PCB | :heavy_check_mark: | :heavy_check_mark: | | | RPI-RF-MOD oder<br/>HM-MOD-RPI-PCB notwendig |
    | [HmIP-RFUSB](https://www.elv.de/elv-homematic-ip-rf-usb-stick-hmip-rfusb-fuer-alternative-steuerungsplattformen-arr-bausatz.html) | USB Radio Module Stick | | :heavy_check_mark: |
+   | [HM-CFG-LAN](https://wiki.fhem.de/wiki/HM-CFG-LAN_LAN_Konfigurations-Adapter) | LAN Radio Module | :heavy_check_mark: |
    | [HM-CFG-USB-2](https://wiki.fhem.de/wiki/HM-CFG-USB_USB_Konfigurations-Adapter) | USB Radio Module Stick | :heavy_check_mark: |
    | [HM-LGW-O-TW-W-EU](https://de.elv.com/homematic-funk-lan-gateway-hm-lgw-o-tw-w-eu-fuer-smart-home-hausautomation-104029) | LAN RF-Gateway | :heavy_check_mark: |
    | [HMW-LGW-O-DR-GS-EU](https://de.elv.com/homematic-wired-rs485-lan-gateway-hutschienenmontage-hmw-lgw-o-dr-gs-eu-fuer-smart-home-hausautomation-103755) | LAN Wired-Gateway |  | | :heavy_check_mark: |
