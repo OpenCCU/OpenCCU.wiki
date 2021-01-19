@@ -51,11 +51,11 @@ oder auf folgender selbst zusammengestellter SBC/Kommunikations Hardware- bzw. u
    | [HB-RF-USB-2](https://smartkram.de/produkt/platine-hb-rf-usb-2/)<br/><sub>([Discussion](https://homematic-forum.de/forum/viewtopic.php?f=76&t=58988#p583815))</sub> | USB Radio Module Adapter | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:<br/><sub>+ HMW-LGW</sub> | :heavy_check_mark:<br/><sub>+ RPI-RF-MOD<br/>+ HmIPW-DRAP</sub> |
    | [HB-RF-ETH](https://smartkram.de/produkt/platine-hb-rf-eth/)<br/><sub>([Discussion](https://homematic-forum.de/forum/viewtopic.php?f=76&t=60150))</sub> | LAN Radio Module Adapter | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:<br/><sub>+ HMW-LGW</sub> | :heavy_check_mark:<br/><sub>+ RPI-RF-MOD<br/>+ HmIPW-DRAP</sub> |
 
-   **Wired/RS485 LAN-Gateways:**
+   **Wired/RS485 LAN-Access-Gateway:**
 
    |  | | HomeMatic<br/>Funk | homematicIP<br/>Funk | HomeMatic<br/>Wired | homematicIP<br/>Wired
    | ----------- | ------ | :-------: | :---------: | :-------------: | :---------------: |
-   | [HmIPW-DRAP](https://de.elv.com/homematic-ip-wired-access-point-drap-vde-zertifiziert-152465) | LAN HmIP-Wired Access Point | :heavy_multiplication_x: | :heavy_multiplication_x: | :heavy_multiplication_x: | :heavy_check_mark:<br/><sub>+ RPI-RF-MOD</sub> |
+   | [HmIPW-DRAP](https://de.elv.com/homematic-ip-wired-access-point-drap-vde-zertifiziert-152465) | LAN Wired Access Point | :heavy_multiplication_x: | :heavy_multiplication_x: | :heavy_multiplication_x: | :heavy_check_mark:<br/><sub>+ RPI-RF-MOD</sub> |
    | [HMW-LGW-O-DR-GS-EU](https://de.elv.com/homematic-wired-rs485-lan-gateway-hutschienenmontage-hmw-lgw-o-dr-gs-eu-fuer-smart-home-hausautomation-103755) | LAN Wired-Gateway | :heavy_multiplication_x: | :heavy_multiplication_x: | :heavy_check_mark: | :heavy_multiplication_x: |
 
    **RF-/Funk LAN-Access-Gateway (Repeater):**
