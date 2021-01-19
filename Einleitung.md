@@ -33,8 +33,8 @@ oder auf folgender selbst zusammengestellter SBC/Kommunikations Hardware- bzw. u
 
    |  | | HomeMatic<br/>Funk | homematicIP<br/>Funk | HomeMatic<br/>Wired | homematicIP<br/>Wired
    | ----------- | ------ | :-------: | :---------: | :-------------: | :---------------: |
-   | [RPI-RF-MOD](https://www.elv.de/homematic-funk-modulplatine-fuer-raspberry-pi-3-rpi-rf-mod-komplettbausatz.html) | GPIO Radio Module HAT | :heavy_check_mark: | :heavy_check_mark: | |
-   | [HM-MOD-RPI-PCB](http://www.elv.de/homematic-funkmodul-fuer-raspberry-pi-bausatz.html)<br/>([Installation](https://www.youtube.com/watch?v=xtzXsvOLa_Y)) | GPIO Radio Module HAT | :heavy_check_mark: | :heavy_check_mark: |
+   | [RPI-RF-MOD](https://www.elv.de/homematic-funk-modulplatine-fuer-raspberry-pi-3-rpi-rf-mod-komplettbausatz.html) | GPIO Radio Module HAT | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: |
+   | [HM-MOD-RPI-PCB](http://www.elv.de/homematic-funkmodul-fuer-raspberry-pi-bausatz.html)<br/>([Installation](https://www.youtube.com/watch?v=xtzXsvOLa_Y)) | GPIO Radio Module HAT | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | |
    | [HB-RF-USB](https://smartkram.de/produkt/platine-hb-rf-usb-tk/)<br/> ([Discussion](https://homematic-forum.de/forum/viewtopic.php?f=69&t=47691#p477528)) | USB Radio Module Adapter PCB | :heavy_check_mark: | :heavy_check_mark: | | |
    | [HB-RF-USB-2](https://smartkram.de/produkt/platine-hb-rf-usb-2/)<br/> ([Discussion](https://homematic-forum.de/forum/viewtopic.php?f=76&t=58988#p583815)) | USB Radio Module Adapter PCB | :heavy_check_mark: | :heavy_check_mark: | | |
    | [HB-RF-ETH](https://smartkram.de/produkt/platine-hb-rf-eth/)<br/> ([Discussion](https://homematic-forum.de/forum/viewtopic.php?f=76&t=60150)) | LAN Radio Module Adapter PCB | :heavy_check_mark: | :heavy_check_mark: | | |
