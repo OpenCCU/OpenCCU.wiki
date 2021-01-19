@@ -37,10 +37,11 @@ oder auf folgender selbst zusammengestellter SBC/Kommunikations Hardware- bzw. u
    | [HM-MOD-RPI-PCB](http://www.elv.de/homematic-funkmodul-fuer-raspberry-pi-bausatz.html)<br/>([Installation](https://www.youtube.com/watch?v=xtzXsvOLa_Y)) | GPIO Radio Module HAT | :heavy_check_mark: | :heavy_check_mark: |
    | [HB-RF-USB](https://smartkram.de/produkt/platine-hb-rf-usb-tk/)<br/> ([Discussion](https://homematic-forum.de/forum/viewtopic.php?f=69&t=47691#p477528)) | USB Radio Module Adapter PCB | :heavy_check_mark: | :heavy_check_mark: | | | RPI-RF-MOD oder<br/>HM-MOD-RPI-PCB notwendig |
    | [HB-RF-USB-2](https://smartkram.de/produkt/platine-hb-rf-usb-2/)<br/> ([Discussion](https://homematic-forum.de/forum/viewtopic.php?f=76&t=58988#p583815)) | USB Radio Module Adapter PCB | :heavy_check_mark: | :heavy_check_mark: | | | RPI-RF-MOD oder<br/>HM-MOD-RPI-PCB notwendig |
+   | [HB-RF-ETH](https://smartkram.de/produkt/platine-hb-rf-eth/)<br/> ([Discussion](https://homematic-forum.de/forum/viewtopic.php?f=76&t=60150)) | LAN Radio Module Adapter PCB | :heavy_check_mark: | :heavy_check_mark: | | | RPI-RF-MOD oder<br/>HM-MOD-RPI-PCB notwendig |
    | [HmIP-RFUSB](https://www.elv.de/elv-homematic-ip-rf-usb-stick-hmip-rfusb-fuer-alternative-steuerungsplattformen-arr-bausatz.html) | USB Radio Module Stick | | :heavy_check_mark: |
    | [HM-CFG-USB-2](https://wiki.fhem.de/wiki/HM-CFG-USB_USB_Konfigurations-Adapter) | USB Radio Module Stick | :heavy_check_mark: |
-   | [HM-LGW-O-TW-W-EU](https://www.elv.de/homematic-funk-lan-gateway.html) | LAN RF-Gateway | :heavy_check_mark: |
-   | [HMW-LGW-O-DR-GS-EU](https://www.elv.de/homematic-rs485-gateway-1.html) | LAN Wired-Gateway |  | | :heavy_check_mark: |
+   | [HM-LGW-O-TW-W-EU](https://de.elv.com/homematic-funk-lan-gateway-hm-lgw-o-tw-w-eu-fuer-smart-home-hausautomation-104029) | LAN RF-Gateway | :heavy_check_mark: |
+   | [HMW-LGW-O-DR-GS-EU](https://de.elv.com/homematic-wired-rs485-lan-gateway-hutschienenmontage-hmw-lgw-o-dr-gs-eu-fuer-smart-home-hausautomation-103755) | LAN Wired-Gateway |  | | :heavy_check_mark: |
    | [HmIPW-DRAP](https://de.elv.com/homematic-ip-wired-access-point-drap-vde-zertifiziert-152465) | LAN HmIP-Wired Access Point | | | | :heavy_check_mark: | RPI-RF-MOD notwendig |
    | [HmIP-HAP](https://de.elv.com/homematic-ip-access-point-hmip-hap-fuer-smart-home-hausautomation-140887) | LAN HmIP Access Point | | :heavy_check_mark: | | | ab 3.53.30.x, RPI-RF-MOD notwendig |
 
