@@ -27,7 +27,7 @@ Bei _RaspberryMatic_ handelt es sich um ein alternatives, OpenSource-basiertes B
      * [QEmu/KVM](Installation-QEmu)
      * [HyperV](Installation-HyperV)
      * [Docker/OCI](Installation-Docker-OCI)
-     * [Kubernetes](Installation-Kubernetes)
+     * [Kubernetes/K8s](Installation-Kubernetes)
    * [Konfigurationsübernahme](Installation#konfigurationsübernahme)
      * [Umstieg von CCU3](Installation#umstieg-von-ccu3)
      * [Umstieg von CCU2](Installation#umstieg-von-ccu2)
