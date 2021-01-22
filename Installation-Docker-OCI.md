@@ -56,7 +56,7 @@ Please note that the current version of the `deploy.sh` script directly applies 
    ```sh
    ./deploy.sh
    ```
-   - the script will install all dependencies (including [pivccu-modules-dkms](https://github.com/alexreinert/piVCCU)) on first run.
+   - the script will make sure all dependencies are installed (incl. [pivccu-modules-dkms](https://github.com/alexreinert/piVCCU)).
    - the script will start the container in daemon mode with default settings
 
 #### Using `docker pull`:
