@@ -15,7 +15,9 @@ RaspberryMatic unterstützt die folgende getestete WLAN Hardware:
 
 Andere WLAN Hardware wurde nicht getestet und es könnte damit prinzipiell gewisse Probleme geben.
 
-Um RaspberryMatic mittels WLAN an sein Netzwerk anzubinden müssen folgende Schritte vorgenommen werden:
+**Hinweis**: Ein paralleler Betrieb von LAN und WLAN Anschluss ist nicht möglich. D.h. man muss das Ethernet-Kabel abgezogen haben wenn RaspberryMatic hochfährt damit er das WLAN als präferiertes Netzwerk überhaupt initialisiert.
+
+### WLAN nachträglich auf einer bestehenden Installation aktivieren
 
 1. SSH Zugang via WebUI freischalten (_Systemsteuerung -> Sicherheit -> SSH_) bzw. auf einem RaspberryPi Zero W einen Monitor+Tastatur anschliessen und ALT+F2 drücken, dann dort als 'root' einloggen.
 2. Folgendes Kommando ausführen um die WLAN Schnittstelle zur Nutzung bzw. zur Suche der zur Verfügung stehenden WLANs in der Umgebung freizuschalten:
@@ -50,7 +52,18 @@ Um RaspberryMatic mittels WLAN an sein Netzwerk anzubinden müssen folgende Schr
 
 Nach diesen Schritten sollte RaspberryMatic dann neustarten und sich beim Hochfahren mit dem WLAN verbinden (ggf. mit ALT+F2 auf die Konsole wechseln und den Verbindungsversuch beobachten).
 
-**Hinweis**: Ein paralleler Betrieb von LAN und WLAN Anschluss ist nicht möglich. D.h. man muss das Ethernet-Kabel abgezogen haben wenn RaspberryMatic hochfährt damit er das WLAN als präferiertes Netzwerk überhaupt initialisiert.
+### WLAN auf einer frischen Installation beim ersten Start automatisch einrichten
+
+Wenn man bei einer frischen Installation möchte, dass sich der Raspberry gleich beim allerersten Boot mit dem WLAN verbindet, muss eine Datei namens `SetupWIFI` (Groß-/Kleinschreibung beachten, keine Dateiendung!) mit folgendem Inhalt unter `/boot` angelegt werden (das ist die Partition die man auch z.B. in Windows nach dem Flashen der SD-Karte sieht):
+
+```
+meineSSID
+meinWLAN-Schlüssel
+```
+
+D.h. es gibt nur 2 Zeilen in der Datei, in der ersten steht der Name (SSID) des WLANs, in der zweiten Zeile der passende PreShared Key.
+
+RaspberryMatic legt dann automatisch beim ersten Hochfahren eine passende `wpa_supplicant.conf` an.
 
 ## Bluetooth-Nutzung
 
