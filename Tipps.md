@@ -73,3 +73,22 @@ Diese Bedingung löst also 30 Minuten **vor** Sonnenaufgang bereits aus, 30 Minu
 Ein einfaches Programm das nur diese Bedingung hat führt also 30 Minuten vor Sonnenaufgang das "Dann" aus und 30 Minuten nach Sonnenaufgang das "Sonst".
 
 Lässt man den Wert nach "oder für" leer, ist die Bedingung wie bisher gültig bis zum nächsten Wechsel Sonnenauf-/-untergang.
+
+# Überwachung der Internet-Verbindung deaktivieren
+
+Standardmäßig liefert RaspberryMatic Alarmmeldungen, wenn das Internet für eine gewisse Zeit nicht erreichbar ist (Server google.com wird geprüft). In der UI lassen sich die Meldungen nicht deaktivieren. Es gibt jedoch einen Umweg: Hierzu muss folgende Datei _/etc/config/internetCheckDisabled_ erstellt werden.
+
+Wer nicht per SSH auf das Gerät gehen möchte, kann das ganze wie folgt lösen:
+Zum Deaktivieren der Internet-Überwachung ein "Programm" in der CCU erstellen: Ohne Bedingung, mit einem Skript als Aktion:
+
+```
+! DISABLE (ENABLE) INTERNET MONITORING ON CCU3
+! Source: https://homematic-forum.de/forum/viewtopic.php?f=65&p=616782#p616782
+system.Exec("touch /etc/config/internetCheckDisabled"); ! // to disable
+! system.Exec("rm /etc/config/internetCheckDisabled"); ! // to enable
+
+! restart:
+system.Exec("monit restart internetCheck");
+```
+
+Dann Skript einmal ausführen / testen.
