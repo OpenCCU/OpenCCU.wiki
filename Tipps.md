@@ -76,7 +76,7 @@ Lässt man den Wert nach "oder für" leer, ist die Bedingung wie bisher gültig 
 
 # Überwachung der Internet-Verbindung deaktivieren
 
-Standardmäßig liefert RaspberryMatic Alarmmeldungen, wenn das Internet für eine gewisse Zeit nicht erreichbar ist (Server google.com wird geprüft). In der UI lassen sich die Meldungen nicht deaktivieren. Es gibt jedoch einen Umweg: Hierzu muss folgende Datei _/etc/config/internetCheckDisabled_ erstellt werden.
+Standardmäßig liefert RaspberryMatic Alarmmeldungen, wenn das Internet für eine gewisse Zeit nicht erreichbar ist ("No internet connection detected"). In der UI lassen sich die Meldungen nicht deaktivieren. Es gibt jedoch einen Umweg: Hierzu muss folgende Datei _/etc/config/internetCheckDisabled_ erstellt werden.
 
 Wer nicht per SSH auf das Gerät gehen möchte, kann das ganze wie folgt lösen:
 Zum Deaktivieren der Internet-Überwachung ein "Programm" in der CCU erstellen: Ohne Bedingung, mit einem Skript als Aktion:
