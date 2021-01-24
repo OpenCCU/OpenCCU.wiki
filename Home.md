@@ -47,6 +47,7 @@ Bei _RaspberryMatic_ handelt es sich um ein alternatives, OpenSource-basiertes B
       * [Negierte Bedingungen in Programmen](Tipps#negierte-bedingungen-in-programmen)
       * [Zeitmodul mit erweiterter Astro-Funktion](Tipps#zeitmodul-mit-erweiterter-astro-funktion-offset-und-limit)
       * [Alarm System HowTo](Tipps-AlarmSystem)
+      * [Überwachung der Internet-Verbindung deaktivieren](Tipps#%C3%9Cberwachung-der-internet-verbindung-deaktivieren)
    * [Experten-Features](Experten-Features)
      * [WLAN/WiFi Unterstützung](Experten-Features#wlanwifi-nutzung)
      * [Bluetooth Unterstützung](Experten-Features#bluetooth-nutzung)
