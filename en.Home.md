@@ -5,7 +5,7 @@
   * [Limitations](Limitations)
 * Administration
   * [Installation](Installation)
-     * [Docker](Docker)
+     * [Docker](Installation-Docker-OCI)
      * [Kubernetes](Kubernetes)
   * [Update](Update)
   * [Backup/Restore](BackupRestore)
