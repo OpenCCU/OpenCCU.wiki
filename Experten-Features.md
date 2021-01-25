@@ -6,7 +6,7 @@ Es ist daher bei den hier aufgelisteten Experten-Features etwas Vorsicht geboten
 
 Entgegen der Standardeinstellung RaspberryMatic nur via Ethernet/LAN anzubinden kann man es prinzipiell auch via WLAN mit seinem Heimnetzwerk verbinden.
 
-**Warnung**: Dieser Weg wird aber ausdrücklich nicht empfohlen, da WLAN nicht die Stabilität eines verkabelten Netzes erreicht und es zu Problemen beim Zugriff oder auch bei Abfragen von externen Ressourcen kommen kann. Daher sollte die Anbindung via WLAN nur erfolgen wenn es keine andere Möglichkeit gibt.
+**Warnung**: Dieser Weg wird aber ausdrücklich nicht empfohlen, da WLAN/WiFi nicht die Stabilität eines kabelgebundenen Netzwerkes erreicht und es zu Problemen beim Zugriff oder auch bei Abfragen von externen Ressourcen kommen kann. Daher sollte die Anbindung via WLAN nur erfolgen wenn es keinerlei andere Möglichkeit gibt.
 
 RaspberryMatic unterstützt die folgende getestete WLAN Hardware:
 * Onboard WLAN des RaspberryPi4, RaspberryPi3 bzw. RaspberryPi Zero W
@@ -17,53 +17,18 @@ Andere WLAN Hardware wurde nicht getestet und es könnte damit prinzipiell gewis
 
 **Hinweis**: Ein paralleler Betrieb von LAN und WLAN Anschluss ist nicht möglich. D.h. man muss das Ethernet-Kabel abgezogen haben wenn RaspberryMatic hochfährt damit er das WLAN als präferiertes Netzwerk überhaupt initialisiert.
 
-### WLAN nachträglich auf einer bestehenden Installation aktivieren
+### WLAN/WiFi Verbindung einrichten
 
-1. SSH Zugang via WebUI freischalten (_Systemsteuerung -> Sicherheit -> SSH_) bzw. auf einem RaspberryPi Zero W einen Monitor+Tastatur anschliessen und ALT+F2 drücken, dann dort als 'root' einloggen.
-2. Folgendes Kommando ausführen um die WLAN Schnittstelle zur Nutzung bzw. zur Suche der zur Verfügung stehenden WLANs in der Umgebung freizuschalten:
-
-   ````rfkill unblock wifi````
-3. Danach via Konsole das folgende Kommando ausführen um zu überprüfen ob das WLAN interface prinzipiell die NetzwerkID (SSID) des WLANs in das man sich verbinden möchte sehen kann:
-
-   ````iw wlan0 scan````
-
-   Das Kommando sollte daraufhin alle SSIDs ausgeben das das WLAN interface sieht oder eben eine Fehlermeldung bzw. keine Meldung wenn es keinerlei WLAN-Netzwerke sehen kann.
-4. Wenn die eigene SSID gefunden wird kann folgendes Kommando ausgeführt werden um die Standardkonfigurationsdatei zu installieren:
-
-    ````cp /etc/config_templates/wpa_supplicant.conf /etc/config/````
-
-5. Dann folgenden Befehl ausführen:
-
-   ````wpa_passphrase 'SSID' 'PASSWORT' >>/etc/config/wpa_supplicant.conf````
-
-   Hierbei dann statt SSID den Namen des WLAN angeben und unter PASSWORT eben das Zugangspasswort des WLAN (_einfache_ Anführungszeichen verwenden!). Dieses Kommando hängt dann an die Datei `/etc/config/wpa_supplicant.conf` einen `network={}`-Abschnitt an, der der eingegebenen WLAN Konfiguration entspricht und in etwa wie folgt aussehen sollte:
-
-   ````
-   network={
-        ssid="MeinWLAN"
-        #psk="MeinP@$$w0rt"
-        psk=b2d598e41aab96cbf9bfbeba890d45a15d05b9fe05c893d98b5dc53a100fedf9
-   }
-   ````
-
-6. Nun die `/etc/config/wpa_supplicant.conf` Datei in einem Editor (z.B. 'vi') öffnen (oder z.B. per SCP runterladen und extern bearbeiten) und dort kontrollieren dass nur ein aktiver `network={}`-Abschnitt dort zu finden ist und ggf. den anderen Bereich mit "#"-Zeichen am Anfang auskommentieren.
-7. Nun die Konfigdatei speichern bzw. in das `/etc/config/` Verzeichnis in RaspberryMatic zurückspielen.
-8. RaspberryMatic neustarten (ggf. `reboot` Befehl eingeben) und das LAN-Kabel dann unmittelbar abziehen und nicht wieder verbinden.
-
-Nach diesen Schritten sollte RaspberryMatic dann neustarten und sich beim Hochfahren mit dem WLAN verbinden (ggf. mit ALT+F2 auf die Konsole wechseln und den Verbindungsversuch beobachten).
-
-### WLAN auf einer frischen Installation beim ersten Start automatisch einrichten
-
-Wenn man bei einer frischen Installation möchte, dass sich der Raspberry gleich beim allerersten Boot mit dem WLAN verbindet, muss eine Datei namens `SetupWIFI` (Groß-/Kleinschreibung beachten, keine Dateiendung!) mit folgendem Inhalt unter `/boot` angelegt werden (das ist die Partition die man auch z.B. in Windows nach dem Flashen der SD-Karte sieht):
+Möchte man trotzdem dafür sorgen, dass sich RaspberryMatic statt mit einem kabelgebunden Netzwerk, mit einem existierenden WLAN/WiFi Router/Hotspot verbindet, kann man das genutzte Medium (z.B. die SD-Karte) an einen normalen PC anbinden und dort unter der FAT32-basierten Boot-Partition (`/boot`) eine Datei `SetupWIFI` (Groß-/Kleinschreibung beachten, keine Dateiendung!) mit den folgenden zwei Zeilen anlegen:
 
 ```
-meineSSID
-meinWLAN-Schlüssel
+SSID
+WLAN-Passwort
 ```
 
-D.h. es gibt nur 2 Zeilen in der Datei, in der ersten steht der Name (SSID) des WLANs, in der zweiten Zeile der passende PreShared Key.
+D.h. es darf nur 2 Zeilen in der Datei existieren. In der ersten steht der Name (SSID) des WLANs, in der zweiten Zeile der passende _PreShared Key_ (WLAN-Passwort). Führt man dann einen Start von diesem Medium aus und lässt das Ethernet-Kabel abgesteckt, so erkennt RaspberryMatic automatisch beim Hochfahren die Existenz dieser Datei und versucht sich dann mit dem angegeben WLAN-Netzwerk zu verbinden.
 
-RaspberryMatic legt dann automatisch beim ersten Hochfahren eine passende `wpa_supplicant.conf` an.
+Alternativ kann das auch bei einem bereits installierten/lauffähigen System durchgeführt werden. Statt die `SetupWIFI` Datei auf der `/boot` Partition anzulegen, kann man diese einfach unter `/etc/config` anlegen und führt einen normalen Neustart der Zentrale durch. Wird die Datei dann unter `/etc/config` gefunden, so legt RaspberryMatic auch hierbei die passende `/etc/config/wpa_supplicant.conf` Datei an, die dann die notwendigen Daten (SSID, WLAN-Passwort) des WLAN/WiFi Netzwerkes beinhaltet.
 
 ## Bluetooth-Nutzung
 
