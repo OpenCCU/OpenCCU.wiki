@@ -93,6 +93,7 @@ Please note that the current version of the `deploy.sh` script directly applies 
 
 1. Add the following to your `docker-compose.yml`:
    ```yaml
+   version: "3.8"
    services:
      raspberrymatic:
        image: ghcr.io/jens-maus/raspberrymatic:latest
@@ -109,6 +110,8 @@ Please note that the current version of the `deploy.sh` script directly applies 
          - "8181:8181"
        restart: unless-stopped
        stop_grace_period: 30s
+   volumes:
+     ccu_data:
    ```
 2. Start your docker compose environment:
    ```sh
