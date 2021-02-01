@@ -1,5 +1,3 @@
-Seit Version 3.55.10 gibt es die Möglichkeit RaspberryMatic auch als Docker/OCI Container auf existierender amd64, aarch64/arm64 oder arm-basierten Systemen auszuführen. Durch das Docker
-
 Since version 3.55.10, it is possible to run RaspberryMatic also as a docker/OCI container on existing amd64, aarch64/arm64 or arm-based systems. While the docker version comes with almost all functionality that a "normal" RaspberryMatic system provides, some functionality like, e.g. the network setup or WebUI-based update mechanism has been explicitly disabled since these operations are usually performed on the system hosting the docker container itself rather than within the container.
 
 Furthermore, while almost the same hardware requirements in terms of homematic rf-modules apply like with a standard RaspberryMatic system, the kernel drivers for, e.g. the RPI-RF-MOD or HM-MOD-RPI-PCB as well as for the HB-RF-USB/HB-RF-USB-2 and the HB-RF-ETH have to be installed on the hosting machine rather than within the container. The container then just uses these preloaded kernel drivers. 
@@ -11,7 +9,7 @@ This driver installation can be either performed using a dedicated `deploy.sh` i
 
 1. Ensure you installed docker:
    ```sh
-   sudo apt install docker
+   sudo apt install docker.io
    ```
 2. Make sure to add the user under which the docker should run to the `docker` group:
    ```sh
