@@ -65,7 +65,8 @@ Please note that the current version of the `deploy.sh` script directly applies 
    ```
 2. Run the raspberrymatic docker using cmd-line:
    ```sh
-   docker run --tty --interactive --name ccu --volume=ccu_data:/usr/local \
+   docker run --tty --interactive --name ccu \
+              --volume=ccu_data:/usr/local:rw --volume=/lib/modules:/lib/modules:ro \
               --publish=8080:80 --privileged --restart=always --stop-timeout=30 \
               --hostname homematic-raspi ghcr.io/jens-maus/raspberrymatic:latest
    ```
@@ -82,7 +83,8 @@ Please note that the current version of the `deploy.sh` script directly applies 
    ```
 3. Run the raspberrymatic docker using cmd-line:
    ```sh
-   docker run --tty --interactive --name ccu --volume=ccu_data:/usr/local \
+   docker run --tty --interactive --name ccu \
+              --volume=ccu_data:/usr/local:rw --volume=/lib/modules:/lib/modules:ro \
               --publish=8080:80 --privileged --restart=always --stop-timeout=30 \
               --hostname homematic-raspi raspberrymatic:amd64-latest
    ```
@@ -98,16 +100,17 @@ Please note that the current version of the `deploy.sh` script directly applies 
        container_name: ccu
        hostname: homematic-raspi
        privileged: true
+       restart: unless-stopped
+       stop_grace_period: 30s
        volumes:
-         - ccu_data:/usr/local
+         - ccu_data:/usr/local:rw
+         - /lib/modules:/lib/modules:ro
        ports:
          - "8080:80"
          - "2001:2001"
          - "2010:2010"
          - "9292:9292"
          - "8181:8181"
-       restart: unless-stopped
-       stop_grace_period: 30s
    volumes:
      ccu_data:
    ```
