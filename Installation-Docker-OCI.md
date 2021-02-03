@@ -27,7 +27,7 @@ This driver installation can be either performed using a dedicated `deploy.sh` i
    sudo apt install build-essential bison flex libssl-dev
    sudo apt install pivccu-modules-dkms
    ```
-4. If you are using a RaspberryPi and want to use a RPI-RF-MOD/HM-MOD-RPI-PCB connected to your GPIO:
+4. If you are using a RaspberryPi and want to use a RPI-RF-MOD/HM-MOD-RPI-PCB connected to your GPIO (not necessary if you want to use a HB-RF-USB/HB-RF-USB-2/HB-RF-ETH):
    1. Install the necessary device tree patches:
       ```sh
       sudo apt install pivccu-modules-raspberrypi
