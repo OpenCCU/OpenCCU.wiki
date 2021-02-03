@@ -26,13 +26,29 @@ This driver installation can be either performed using a dedicated `deploy.sh` i
    sudo apt update
    sudo apt install build-essential bison flex libssl-dev
    sudo apt install pivccu-modules-dkms
-
    ```
-4. Install `eq3_char_loop` kernel module to automatic module load section:
+4. If you are using a RaspberryPi and want to use a RPI-RF-MOD/HM-MOD-RPI-PCB connected to your GPIO:
+   1. Install the necessary device tree patches:
+      ```sh
+      sudo apt install pivccu-modules-raspberrypi
+      ```
+   2. Disable bluetooth:
+      ```sh
+      sudo bash -c 'cat <<EOT >>/boot/config.txt
+      dtoverlay=pi3-disable-bt
+      EOT'
+      sudo systemctl disable hciuart.service
+      ```
+   3. Disable serial console
+      ```sh
+      sudo sed -i /boot/cmdline.txt -e "s/console=serial0,[0-9]\+ //"
+      sudo sed -i /boot/cmdline.txt -e "s/console=ttyAMA0,[0-9]\+ //"
+      ```
+5. Install `eq3_char_loop` kernel module to automatic module load section:
    ```sh
    sudo sh -c 'echo eq3_char_loop >/etc/modules-load.d/eq3_char_loop.conf'
    ```
-5. Start+Load all necessary kernel modules on host:
+6. Start+Load all necessary kernel modules on host:
    ```sh
    sudo service pivccu-dkms start
    sudo modprobe eq3_char_loop
