@@ -30,6 +30,7 @@ oder auf folgender selbst zusammengestellter SBC/Kommunikations Hardware- bzw. u
       * [HyperV](Installation-HyperV)
       * [Docker/OCI](Installation-Docker-OCI)
       * [Kubernetes/K8s](Installation-Kubernetes)
+      * [Home Assistant Add-on](Installation-HomeAssistant)
 
 2. Eine microSD/USB-Stick/SSD/eMMC oder virtuelle Festplattengröße von minimal 8 GB.
 3. Um die Kommunikation mit HomeMatic/BidCos-RF/homematicIP bzw. HomeMatic-Wired/homematicIP-Wired Geräten der Firma eQ3/ELV zu ermöglichen, muss eine oder eine Kombination der folgenden Funk/Wired-Access-Hardware zum Einsatz kommen:
