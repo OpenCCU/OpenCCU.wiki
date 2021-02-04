@@ -19,6 +19,42 @@ The basic installation of the Home Assistant Add-on of RaspberryMatic requires t
 6. **Configure additional API ports:** If you would like to configure network access to the standard API network ports RaspberryMatic provides to access and query configures HomeMatic/homematicIP devices you can do so by switching to the `Configuration` tab on the add-on info page: ![](images/ha/ha-addon-step6.png)
 7. **Access to CCU WebUI:** After startup of the RaspberryMatic add-on you can press on the `RaspberryMatic` entry in the sidebar of the Home Assistant user interface to access the standard CCU WebUI: ![](images/ha/ha-addon-step7.png)
 
-## Installation of Home Assistant "HomeMatic integration"
+After having performed the above steps you can now add or configure your HomeMatic/homematicIP devices in a similar way like you would do with a real RaspberryMatic system. Thus, you should be able to import and existing configuration, start to teach-in HomeMatic/homematicIP devices (depending on the RF/Wired hardware you are using), etc.
 
-https://www.home-assistant.io/integrations/homematic/
+## Home Assistant Integration Setup
+When the RaspberryMatic Add-on has been correctly installed and your embedded RaspberryMatic WebUI shows existing HomeMatic/homematicIP devices, you still have to setup the general [HomeMatic integration](https://www.home-assistant.io/integrations/homematic/). Only this step will then integrate the HomeMatic/homematicIP devices (which the RaspberryMatic Add-on shows) in the general Home Assistant user interface, thus making them usable within Home Assistant.
+
+For this to happen, you have to add the following configuration entries to the `configuration.yaml` file in Home Assistant:
+
+```yml
+homematic:
+  interfaces:
+    rf:
+      host: 5422eb72-raspberrymatic
+      port: 2001
+      username: Admin
+      password: 1234
+    wired:
+      host: 5422eb72-raspberrymatic
+      port: 2000
+      username: Admin
+      password: 1234
+    hmip:
+      host: 5422eb72-raspberrymatic
+      port: 2010
+      username: Admin
+      password: 1234
+    groups:
+      host: 5422eb72-raspberrymatic
+      port: 9292
+      username: Admin
+      password: 1234
+      path: /groups
+  hosts:
+    raspberrymatic:
+      host: 5422eb72-raspberrymatic
+      username: Admin
+      password: 1234 
+```
+
+Please note, that the `5422eb72-raspberrymatic` hostname in this example should be replaced by the hostname of the RapberryMatic add-on installed in your Home Assistant. To identify the correct hostname, you can e.g. login to your RaspberryMatic system via SSH and then use `hostname` to query for the actual hostname. In addition, please make sure that you have setup the firewall rules in RaspberryMatic itself to either "relaxed mode" or that you added the IP address of the Home Assistant system itself to the allowed ip addresses section.
