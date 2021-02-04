@@ -1,4 +1,5 @@
-![](images/logo.png)
+![](images/logo.png)<br>
+<sub>[Hier drücken für 🇩🇪🇦🇹🇨🇭 deutschsprachige Dokumentation](Home)</sub>
 
 🚧 **WORK-IN-PROGRESS** 🚧 <br/>
 Please help to translate the mostly [german documentation](Home) to english!
