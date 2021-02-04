@@ -14,7 +14,8 @@ The basic installation of the Home Assistant Add-on of RaspberryMatic requires t
 1. **Open Add-on Repository setup:** For the Add-on to appear in the Home Assistant web interface, log into your preinstalled Home Assistant (e.g. `http://homeassistant.local:8123/`) with your favorite web browser. Then navigate to `Supervisor -> Add-on Store` and press the three vertical `⋮` (dots) at the top right corner. Then select "Repositories": ![](images/ha/ha-addon-step1.png)
 2. **Add 'RaspberryMatic' Add-on repository:** Add the `https://github.com/jens-maus/RaspberryMatic` url as an additional Home Assistant Add-on repository: ![](images/ha/ha-addon-step2.png)
 3. **Navigate to the RaspberryMatic Add-on configuration:** Close the "Manage add-on repositories" window and close down to the newly added "Home Assistant RaspberryMatic Add-on" section. Then select the RaspberryMatic add-on there: ![](images/ha/ha-addon-step3.png)
-4. **Install the Add-on:** Click on 'INSTALL' to permanently install the RaspberryMatic Add-on in your Home Assistent system: ![](images/ha/ha-addon-step4.png)
+4. **Install the Add-on:** Press `INSTALL` to permanently install the RaspberryMatic Add-on in your Home Assistent system: ![](images/ha/ha-addon-step4.png)
+5. **Install to Sidebar and Start Add-on:** As soon as the add-on is installed, buttons will appear in the Add-on info page. Click on `Show in sidebar` to be able to directly access the RaspberryMatic WebUI from within the Home Assistant user interface. Afterwards, press `START` to actually start RaspberryMatic. After starting it, you can view the progress of the startup in the `Log` tab of the Add-on info page. ![](images/ha/ha-addon-step5.png)
 
 ## Installation of Home Assistant "HomeMatic integration"
 
