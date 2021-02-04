@@ -1,9 +1,5 @@
 ![](images/logo.png)
-[Dokumentation](Home) | [Documentation](en.Home)
-<p align="center">
-  <a href="https://github.com/jens-maus/RaspberryMatic/wiki/en.Home">🇺🇸</a> |
-  <a href="https://github.com/jens-maus/RaspberryMatic/wiki/Home">🇩🇪</a>
-</p>
+[Dokumentation 🇩🇪](Home) | [Documentation 🇺🇸](en.Home)
 
 1. [Einleitung](Einleitung) | [Introduction](en.Introduction)
 2. [Installation](Installation) | [Installation](en.Installation)
