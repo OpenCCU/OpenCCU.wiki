@@ -1,4 +1,4 @@
-<img src="images/ha/ha-addon-step0.png" width="350px" align="right">
+<img src="images/ha/ha-addon-step0.png" width="400px" align="right">
 
 Since version 3.55.10+, RaspberryMatic can be installed as a [Home Assistant](https://www.home-assistant.io/) Add-on. By doing so, it will run as a virtual appliance (based on Docker) within the Home Assistant's own operating system called [Home Assistant OS](https://www.home-assistant.io/hassio/installation/). Similar to the installation of RaspberryMatic on real hardware, this Home Assistant OS can be installed on a wide variety of systems, starting from e.g. a RaspberryPi to intelNUC systems or also as a pure virtual OVA-based appliance under, e.g. vmWare ESXi or Proxmox, etc.
 
