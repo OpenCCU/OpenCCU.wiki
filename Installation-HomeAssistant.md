@@ -32,21 +32,25 @@ homematic:
     rf:
       host: 5422eb72-raspberrymatic
       port: 2001
+      resolvenames: json
       username: Admin
       password: 1234
     wired:
       host: 5422eb72-raspberrymatic
       port: 2000
+      resolvenames: json
       username: Admin
       password: 1234
     hmip:
       host: 5422eb72-raspberrymatic
       port: 2010
+      resolvenames: json
       username: Admin
       password: 1234
     groups:
       host: 5422eb72-raspberrymatic
       port: 9292
+      resolvenames: json
       username: Admin
       password: 1234
       path: /groups
@@ -54,7 +58,7 @@ homematic:
     raspberrymatic:
       host: 5422eb72-raspberrymatic
       username: Admin
-      password: 1234 
+      password: 1234
 ```
 
 Please note, that the `5422eb72-raspberrymatic` hostname in this example should be replaced by the hostname of the RapberryMatic add-on installed in your Home Assistant. To identify the correct hostname, you can e.g. login to your RaspberryMatic system via SSH and then use `hostname` to query for the actual hostname. In addition, please make sure that you have setup the firewall rules in RaspberryMatic itself to either "relaxed mode" or that you added the IP address of the Home Assistant system itself to the allowed ip addresses section.
