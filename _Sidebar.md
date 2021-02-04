@@ -1,5 +1,5 @@
 ![](images/logo.png)
-[Dokumentation](https://github.com/jens-maus/RaspberryMatic/wiki)
+[Dokumentation](https://github.com/jens-maus/RaspberryMatic/wiki)|[Documentation](https://github.com/jens-maus/RaspberryMatic/wiki/en.Home)
 <p align="center">
   <a href="https://github.com/jens-maus/RaspberryMatic/wiki/en.Home">🇺🇸</a> |
   <a href="https://github.com/jens-maus/RaspberryMatic/wiki/Home">🇩🇪</a>
