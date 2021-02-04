@@ -1,4 +1,4 @@
-![](images/logo.png)
+![](images/logo.png)<br/>
 <sub>[Hier drücken für 🇩🇪🇦🇹🇨🇭 deutschsprachiges ReadMe](en.Home)</sub>
 
 Bei _RaspberryMatic_ handelt es sich um ein alternatives, OpenSource-basiertes Betriebssystem für den Betrieb einer unabhängigen _HomeMatic-CCU-Zentrale_ zur Cloud-freien Steuerung/Verwaltung von HomeMatic/BidCos-RF bzw. homematicIP SmartHome/IoT Hardware der Firmengruppe eQ3/ELV.
