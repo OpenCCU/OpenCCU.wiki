@@ -1,7 +1,7 @@
 ![](images/logo.png)
 
 🚧 **WORK-IN-PROGRESS** 🚧 <br/>
-Please help to translate the mostly german documentation to english!
+Please help to translate the mostly [german documentation](Home) to english!
 
 _RaspberryMatic_ is an alternative, open source based operating system for running an independent cloud-less _HomeMatic control center (CCU)_ for configuring/using HomeMatic/homematicIP IoT devices developed by eQ3/ELV.
 
