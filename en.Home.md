@@ -1,3 +1,9 @@
+![](images/logo.png)
+
+**! WORK-IN-PROGRESS !**
+
+Please help to translate the mostly german documentation to english!
+
 # Documentation
 * Basics
   * [About](About)
