@@ -9,7 +9,10 @@ By directly installing RaspberryMatic as a Home Assistant Add-on, rather than in
 Please note, that the add-on is still currently in experimental beta phase. While all the major WebUI-based functionality is completely integrated and already working, the use of GPIO-based RF modules (RPI-RF-MOD, HM-MOD-RPI-PCB) is still currently not smoothly integrated yet because the necessary linux kernel modules need to integrated into Home Assistant OS. Thus, this is still WIP and currently limited to cases where only HomeMatic/BidCos-RF devices are going to be used via a standard HomeMatic LAN-Gateway.
 
 ## Basic Installation
+The basic installation of the Home Assistant Add-on of RaspberryMatic requires that a standard [Home Assistant OS](https://www.home-assistant.io/hassio/installation/) has already been preinstalled on the platform that the Add-on should be installed. If this requirement is already fulfilled the following steps can be performed for the basic Add-on installation:
 
+1. **Open Add-on Repository setup:** For the Add-on to appear in the Home Assistant web interface, log into your preinstalled Home Assistant (e.g. `http://homeassistant.local:8123/`) with your favorite web browser. Then navigate to `Supervisor -> Add-on Store` and press the three vertical `...` (dots) at the top right corner. Then select `Repositories`: ![](images/ha/ha-addon-step1.png)
+2. **Add 'RaspberryMatic' Add-on repository:** Make sure to add the `https://github.com/jens-maus/RaspberryMatic` url as an additional Home Assistant Add-on repository: ![](images/ha/ha-addon-step2.png)
 
 ## Installation of Home Assistant "HomeMatic integration"
 
