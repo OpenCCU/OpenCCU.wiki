@@ -29,7 +29,7 @@ Bei _RaspberryMatic_ handelt es sich um ein alternatives, OpenSource-basiertes B
      * [HyperV](Installation-HyperV)
      * [Docker/OCI](Installation-Docker-OCI)
      * [Kubernetes/K8s](Installation-Kubernetes)
-     * [HomeAssistant Add-on](Installation-HomeAssistant)
+     * [Home Assistant Add-on](Installation-HomeAssistant)
    * [Konfigurationsübernahme](Installation#konfigurationsübernahme)
      * [Umstieg von CCU3](Installation#umstieg-von-ccu3)
      * [Umstieg von CCU2](Installation#umstieg-von-ccu2)
