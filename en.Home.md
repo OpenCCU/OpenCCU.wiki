@@ -32,7 +32,7 @@ _RaspberryMatic_ is an alternative, open source based operating system for runni
      * [HyperV](en.Installation-HyperV)
      * [Docker/OCI](en.Installation-Docker-OCI)
      * [Kubernetes/K8s](en.Installation-Kubernetes)
-     * [HomeAssistant Add-on](en.Installation-HomeAssistant)
+     * [Home Assistant Add-on](en.Installation-HomeAssistant)
    * [Configuration Upgrade](en.Installation#config-upgrade)
      * [Upgrade from CCU3](en.Installation#upgrade-from-ccu3)
      * [Upgrade from CCU2](en.Installation#upgrade-from-ccu2)
