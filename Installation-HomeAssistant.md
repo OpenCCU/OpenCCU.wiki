@@ -4,9 +4,8 @@ Since version 3.55.10+, RaspberryMatic can be installed as a [Home Assistant](ht
 
 By directly installing RaspberryMatic as a Home Assistant Add-on, rather than installing it exclusively on an own hardware or separate virtual appliance, the full functionality of RaspberryMatic is directly embedded into the standard Home Assistant user interface and thus can run in parallel with other Home Assistant provided IoT integrations like Philips HUE, SONOS, etc. This provides some superior features including the standard snapshotting functionality of Home Assistant OS.  
 
-🚧 **WORK IN PROGRESS** 🚧 
-
-Please note, that the add-on is still currently in experimental beta phase. While all the major WebUI-based functionality is completely integrated and already working, the use of GPIO-based RF modules (RPI-RF-MOD, HM-MOD-RPI-PCB) is still currently not smoothly integrated yet because the necessary linux kernel modules need to integrated into Home Assistant OS. Thus, this is still WIP and currently limited to cases where only HomeMatic/BidCos-RF devices are going to be used via a standard HomeMatic LAN-Gateway.
+🚧 **WORK-IN-PROGRESS** 🚧<br/>
+This add-on tries to provide all features of a standard, e.g. RaspberryPi or OVA-based RaspberryMatic CCU system. **Please note:** due to the restrictive docker-based nature of Home Assistant, some of the features require additional operating system modules which are **not yet** available. This currently limits the HomeMatic/homematicIP connectivity to the use of the HmIP-RFUSB, HM-LGW-O-TW-W-EU, HM-CFG-USB-2, HM-CFG-LAN and HMW-LGW-O-DR-GS-EU. Support for e.g. the GPIO-based RF modules (RPI-RF-MOD, HM-MOD-RPI-PCB) is currently *under development*.
 
 ## Basic Installation
 The basic installation of the Home Assistant Add-on of RaspberryMatic requires that a standard [Home Assistant OS](https://www.home-assistant.io/hassio/installation/) has already been preinstalled on the platform that the Add-on should be installed. If this requirement is already fulfilled the following steps can be performed for the basic Add-on installation:
