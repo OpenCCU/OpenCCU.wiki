@@ -160,7 +160,7 @@ Es empfiehlt sich auch, immer _aufmerksam die Changelogs von RaspberryMatic zu l
 1. Dem HB-RF-ETH eine feste IP-Adresse verpassen (entweder über den Router (DHCP-Reservierung) oder direkt in der Weboberfläche des HB-RF-ETH)
 2. SSH-Zugang zur RaspberryMatic freischalten, falls noch nicht geschehen
 3. Auf der RaspberryMativ per SSH anmelden (z.B. per Putty oder anderem SSH-Client, unter Linux oder aktuellen Windows-Versionen geht das auch einfach per `ssh root@<ip-der-raspberrymatic>`)
-3. Anlegen einer Datei `hb_rf_eth` in der als einziger Inhalt die IP-Adresse des HB-RF-ETH steht, z.B. mit folgenden Kommandos (wenn 192.168.1.30 die IP-Adresse des HB-RF-ETH ist):
+3. Anlegen einer Datei `hb_rf_eth` unter `/etc/config/` in der als einziger Inhalt die IP-Adresse des HB-RF-ETH steht, z.B. mit folgenden Kommandos (wenn 192.168.1.30 die IP-Adresse des HB-RF-ETH ist):
    ```
    cd /etc/config/
    echo 192.168.1.30 > hb_rf_eth
