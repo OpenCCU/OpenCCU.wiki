@@ -141,9 +141,9 @@ Danach sollte dann er Zugriff auf die Monit Weboberfläche über folgende URL m�
 
 `http://ip-der-ccu:2812`
 
-# HB-RF-ETH
+# HB-RF-ETH Anbindung
 
-Mit dem [HB-RF-ETH von Alexander Reinert](https://github.com/alexreinert/PCB#hb-rf-eth) (siehe auch [Einleitung -> Voraussetzungen](Einleitung#vorraussetzungen)) ist es ab Firmware 3.55.10.20210213 möglich ein Funkmodul (RPI-RF-MOD oder HM-MOD-RPI-PCB) über das Netzwerk abgesetzt betreiben, z.B. mit virtualisierter RaspberryMatic oder um es vom Störnebel eines Raspberry Pi entfernt zu betreiben.
+Mit dem [HB-RF-ETH von Alexander Reinert](https://github.com/alexreinert/PCB#hb-rf-eth) (siehe auch [Einleitung -> Voraussetzungen](Einleitung#vorraussetzungen)) ist es ab Firmware 3.55.10.20210213 möglich ein Funkmodul (RPI-RF-MOD oder HM-MOD-RPI-PCB) über das Netzwerk abgesetzt zu betreiben, z.B. mit virtualisierter RaspberryMatic oder um es vom Störnebel eines RaspberryPi/Tinkerboard, etc. entfernt zu betreiben.
 
 **Warnung:** Der Support für das HB-RF-ETH ist _experimentell_, es kann nicht ausgeschlossen werden dass es im Betrieb zu Fehlfunktionen kommt.
 Daher ist der Einsatz nur für geübte Benutzer empfohlen, die sich im Zweifel auch zu helfen wissen.
@@ -151,23 +151,22 @@ Es empfiehlt sich auch, immer _aufmerksam die Changelogs von RaspberryMatic zu l
 
 **Hinweise:**
 
-* Das HB-RF-ETH sollte ausschließlich per verkabeltem Netzwerk an der RaspberryMatic betrieben werden, ein Betrieb über WLAN oder gar VPN wird auf Grund der zu hohen Latenzen nicht oder nicht zuverlässig funktionieren.
-* Es kann nie mehr als ein Funkmodul an der RaspberryMatic betrieben werden! Es funktioniert also z.B. nicht ein RPI-RF-MOD direkt auf den GPIO-Ports zu betreiben und an der gleichen RaspberryMatic ein weiteres per HB-RF-ETH abgesetzt. Die Reichweitenverlängerung kann wie gehabt ggf. per LAN-Gateway (HM) und/oder HAP (HmIP) erfolgen.
-* Beim Start und im Betrieb der RaspberryMatic muss das HB-RF-ETH mit Funkmodul im Netzwerk stabil erreichbar sein. Bei Unterbrechung der Verbindung wird ein Alarm auf der RaspberryMatic generiert. Zur Wiederinbetriebnahme die RaspberryMatic neustarten.
+* Das HB-RF-ETH sollte ausschließlich per verkabeltem Netzwerk betrieben werden. Ein Betrieb über WLAN/WiFi oder gar VPN kann auf Grund der zu hohen Latenzen nicht oder nicht zuverlässig funktionieren.
+* Es kann nie mehr als ein über ein HB-RF-ETH angebundenes Funkmodul genutzt werden. Es ist zwar prinzipiell möglich ein RPI-RF-MOD z.B. am GPIO und eins via HB-RF-ETH anzubinden, allerdings wird dann ein Funkmodul nur für HomeMatic (BidCos-RF) und das andere nur für homematicIP verwendet werden. D.h. eine gewünschte Reichweitenverlängerung muss wie gehabt ggf. per LAN-Gateway (HomeMatic/BidCos-RF) und/oder HAP (homematicIP) erfolgen.
+* Beim Start und im Betrieb der RaspberryMatic muss das HB-RF-ETH mit Funkmodul im Netzwerk stabil erreichbar sein. Bei Unterbrechung der Verbindung wird ein Alarm auf der RaspberryMatic generiert. Zur Wiederinbetriebnahme muss die RaspberryMatic mitunter neugestartet werden.
 
 ## Einbinden in RaspberryMatic
 
-1. Dem HB-RF-ETH eine feste IP-Adresse verpassen (entweder über den Router (DHCP-Reservierung) oder direkt in der Weboberfläche des HB-RF-ETH)
-2. SSH-Zugang zur RaspberryMatic freischalten, falls noch nicht geschehen
-3. Auf der RaspberryMativ per SSH anmelden (z.B. per Putty oder anderem SSH-Client, unter Linux oder aktuellen Windows-Versionen geht das auch einfach per `ssh root@<ip-der-raspberrymatic>`)
-3. Anlegen einer Datei `hb_rf_eth` unter `/etc/config/` in der als einziger Inhalt die IP-Adresse des HB-RF-ETH steht, z.B. mit folgenden Kommandos (wenn 192.168.1.30 die IP-Adresse des HB-RF-ETH ist):
+1. Dem HB-RF-ETH eine feste IP-Adresse verpassen (entweder über den Router (DHCP-Reservierung) oder direkt in der Weboberfläche des HB-RF-ETH).
+2. SSH-Zugang zur RaspberryMatic freischalten, falls noch nicht geschehen.
+3. Auf der RaspberryMatic per SSH einloggen (z.B. per Putty oder anderem SSH-Client, unter Linux oder aktuellen Windows-Versionen geht das auch einfach per `ssh root@<ip-der-raspberrymatic>`)
+4. Anlegen einer Datei `hb_rf_eth` unter `/etc/config/` in der als einziger Inhalt die IPv4-Adresse des HB-RF-ETH steht, z.B. mit folgenden Kommandos (wenn 192.168.1.30 die IP-Adresse des HB-RF-ETH ist):
+   ```sh
+   echo 192.168.1.30 >/etc/config>/hb_rf_eth
    ```
-   cd /etc/config/
-   echo 192.168.1.30 > hb_rf_eth
-   ```
-4. Reboot der RaspberryMatic (via WebUI oder SSH mit dem Kommando `reboot`), oder falls nun erst noch das Funkmodul umgebaut werden muss, RaspberryMatic herunterfahren, Funkmodul auf das HB-RF-ETH umbauen, HB-RF-ETH in Betrieb nehmen und erst dann die RaspberryMatic wieder hochfahren.
+5. Danach RaspberryMatic neustarten (via WebUI oder SSH mit dem Kommando `reboot`). Oder falls nun erst noch das Funkmodul umgebaut werden muss, RaspberryMatic herunterfahren (`poweroff`), Funkmodul auf das HB-RF-ETH umbauen, HB-RF-ETH in Betrieb nehmen und erst dann RaspberryMatic wieder hochfahren.
 
 ## Anbindung wieder entfernen
 
-1. Datei `hb_rf_eth` löschen
-2. RaspberryMatic neustarten
+1. Datei `/etc/config/hb_rf_eth` löschen (z.B. via `rm -f /etc/config/hb_rf_eth` Kommando).
+2. RaspberryMatic neustarten.
