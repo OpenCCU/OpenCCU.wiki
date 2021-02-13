@@ -57,6 +57,7 @@ Bei _RaspberryMatic_ handelt es sich um ein alternatives, OpenSource-basiertes B
      * [USV Client/Server Betrieb](Experten-Features#usv-clientserver-nut)
      * [USB-Boot](Experten-Features#usb-boot)
      * [Monit-WatchDog Weboberfläche](Experten-Features#monit-watchdog-weboberfl%C3%A4che)
+     * [HB-RF-ETH anbinden](Experten-Features#hb-rf-eth)
 5. [Support, Mitarbeit](Support)
    * [Bekannte Probleme](Support#bekannte-probleme)
    * [Hilfe suchen](Support#hilfe-suchen)
