@@ -162,7 +162,7 @@ Es empfiehlt sich auch, immer _aufmerksam die Changelogs von RaspberryMatic zu l
 3. Auf der RaspberryMatic per SSH einloggen (z.B. per Putty oder anderem SSH-Client, unter Linux oder aktuellen Windows-Versionen geht das auch einfach per `ssh root@<ip-der-raspberrymatic>`)
 4. Anlegen einer Datei `hb_rf_eth` unter `/etc/config/` in der als einziger Inhalt die IPv4-Adresse des HB-RF-ETH steht, z.B. mit folgenden Kommandos (wenn 192.168.1.30 die IP-Adresse des HB-RF-ETH ist):
    ```sh
-   echo 192.168.1.30 >/etc/config>/hb_rf_eth
+   echo '192.168.1.30' >/etc/config/hb_rf_eth
    ```
 5. Danach RaspberryMatic neustarten (via WebUI oder SSH mit dem Kommando `reboot`). Oder falls nun erst noch das Funkmodul umgebaut werden muss, RaspberryMatic herunterfahren (`poweroff`), Funkmodul auf das HB-RF-ETH umbauen, HB-RF-ETH in Betrieb nehmen und erst dann RaspberryMatic wieder hochfahren.
 
