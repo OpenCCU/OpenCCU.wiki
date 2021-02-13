@@ -152,7 +152,7 @@ Es empfiehlt sich auch, immer _aufmerksam die Changelogs von RaspberryMatic zu l
 **Hinweise:**
 
 * Das HB-RF-ETH sollte ausschließlich per verkabeltem Netzwerk an der RaspberryMatic betrieben werden, ein Betrieb über WLAN oder gar VPN wird auf Grund der zu hohen Latenzen nicht oder nicht zuverlässig funktionieren.
-* Es kann nie mehr als ein Funkmodul an der RaspberryMatic betrieben werden! Es funktioniert also z.B. nicht eiun RPI-RF-MOD direkt auf den GPIO-Port5s zu betreiben und an der gleichen RaspberryMatci ein weiteres per HB-RF-ETH abgesetzt. Die Reichweitenverlängerung kann wie gehabt ggf. per LAN-Gateway (HM) und/oder HAP (HmIP, nur mit Funkmlodul RPI-RF-MOD) erfolgen.
+* Es kann nie mehr als ein Funkmodul an der RaspberryMatic betrieben werden! Es funktioniert also z.B. nicht ein RPI-RF-MOD direkt auf den GPIO-Ports zu betreiben und an der gleichen RaspberryMatic ein weiteres per HB-RF-ETH abgesetzt. Die Reichweitenverlängerung kann wie gehabt ggf. per LAN-Gateway (HM) und/oder HAP (HmIP) erfolgen.
 * Beim Start und im Betrieb der RaspberryMatic muss das HB-RF-ETH mit Funkmodul im Netzwerk stabil erreichbar sein. Bei Unterbrechung der Verbindung wird ein Alarm auf der RaspberryMatic generiert. Zur Wiederinbetriebnahme die RaspberryMatic neustarten.
 
 ## Einbinden in RaspberryMatic
