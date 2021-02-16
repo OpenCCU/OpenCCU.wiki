@@ -135,7 +135,7 @@ Normalerweise läuft dieser WatchDog völlig autark im Hintergrund und übernimm
 4. Nach speichern und beenden von vi kehrt man zur Kommandozeile zurück.
 5. Dort lasst ihr den Monit dienst die Konfigurationsdaten neu einlesen via: `monit reload`
 
-Solltet man einen Schreibfehler in der monit.cfg Datei haben, so wird euch die Kommandozeile drauf hinweisen. Mann könnt dann über `vi /usr/local/etc/monit.cfg` wieder die Datei öffnen und den Fehler beheben. Jetzt muss man noch in der Firewall den Port 2812 für den Zugriff auf die Monit Prozess-Überwachung freigeben.
+Sollte man einen Schreibfehler in der monit.cfg Datei haben, so wird euch die Kommandozeile drauf hinweisen. Man kann über `vi /usr/local/etc/monit.cfg` die Datei dann wieder öffnen und den Fehler beheben. Jetzt muss man noch in der Firewall den Port 2812 für den Zugriff auf die Monit Prozess-Überwachung freigeben.
 
 Danach sollte dann er Zugriff auf die Monit Weboberfläche über folgende URL möglich sein:
 
