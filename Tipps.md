@@ -79,7 +79,7 @@ Lässt man den Wert nach "oder für" leer, ist die Bedingung wie bisher gültig 
 Standardmäßig liefert der in RaspberryMatic integrierte Watchdog Alarmmeldungen, wenn die Internetverbindung für eine gewisse Zeit nicht verfügbar ist ("No internet connection detected"). In der WebUI lassen sich diese Meldungen nicht deaktivieren. Es gibt jedoch einen Weg über die Kommandozeile um explizit die Überwachung der Internetverbindung zu deaktivieren. Hierzu muss lediglich eine Datei `/etc/config/internetCheckDisabled` auf der RaspberryMatic Zentrale erstellt werden.
 
 **Bitte beachten:**
-Eine CCU-Zentrale benötigt systembedingt zumindest für das Anlernen von homematicIP Geräten eine funktionierende Internetverbindung weil hierbei Verschlüsselungskeys mit den Servern von eQ3 ausgetauscht werden. Des Weiteren ist auch eine funktioniernde Internetverbindung notwendig wenn man das Funkmodul seiner Zentrale einmal wechseln, da auch hierbei Verschlüsselungskeys via der Server von eQ3 erneuert werden müssen.
+Eine CCU-Zentrale benötigt systembedingt zumindest für das Anlernen von homematicIP Geräten eine funktionierende Internetverbindung weil hierbei Verschlüsselungskeys mit den Servern von eQ3 ausgetauscht werden. Des Weiteren ist auch eine funktioniernde Internetverbindung notwendig wenn man das Funkmodul seiner Zentrale einmal wechselt, da auch hierbei Verschlüsselungskeys via der Server von eQ3 erneuert werden müssen.
 
 - **via SSH-Zugang:**
    Wer den SSH Zugang in der WebUI Oberfläche bereits freigeschalten hat, kann sich einfach via SSH in die Zentrale einloggen und dann den folgenden Befehl eingeben:
@@ -87,7 +87,7 @@ Eine CCU-Zentrale benötigt systembedingt zumindest für das Anlernen von homema
    touch /etc/config/internetCheckDisabled
    ```
    Daraufhin sollte dann die Internetüberwachung unmittelbar beendet werden und auch in Zukunft nicht mehr entsprechend via Alarmierung über den Ausfall der Internetverbindung informiert werden.
-   Zum wiederherstellen der Internetüberwachung kann man folgende Kommandosequenz auführen:
+   Zum wiederherstellen der Internetüberwachung kann man folgende Kommandosequenz ausführen:
    ```sh
    rm -f /etc/config/internetCheckDisabled
    monit monitor internetCheck
