@@ -169,7 +169,7 @@ You can pass variables to change the defaults in the script:
 - `CCU_PORTS_TO_OPEN`
   - Additional ports to open
   - Default: "2001 2010 8181"
-- `CCU_DATA_VOLUMEN`
+- `CCU_DATA_VOLUME`
   - Name of the docker volume where CCU data will persist. It can be a local location as well such as a mounted NAS folder, cluster fs (glusterfs), etc.
   - Default: "ccu_data"
 - `CCU_OCI_REPO`
