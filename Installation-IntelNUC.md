@@ -2,8 +2,9 @@
 
 Möchte man RaspberryMatic auf vollwertiger, performanter x86 Hardware einsetzen und hat ggf. für den Betrieb noch ein "intel NUC" System übrig, dann kann man mit der folgenden Anleitung dieses direkt auf einer internen SSD bzw. Festplatte wie folgt installieren.
 
-#### Getestete intelNUC Systeme:
+#### intelNUC Systeme:
 
+* 11.Gen intelNUC (Panther Canyon): [NUC11xAKix](https://www.intel.de/content/www/de/de/products/details/nuc/kits.html)
 * 10.Gen intelNUC (Comet Lake): [NUC10i3FNK/NUC10i3FNH](https://www.intel.com/content/www/us/en/products/boards-kits/nuc/kits/nuc10i3fnk.html)
 * 8.Gen intelNUC (Coffee Lake): [NUC8i3BEK/NUC8i3BEH](https://www.intel.com/content/www/us/en/products/boards-kits/nuc/kits/nuc8i3bek.html)
 * 7.Gen intelNUC (Kaby Lake): [NUC7i3BNK/NUC7i3BNH](https://www.intel.com/content/www/us/en/products/boards-kits/nuc/kits/nuc7i3bnk.html)
