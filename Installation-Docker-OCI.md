@@ -178,12 +178,18 @@ You can pass variables to change the defaults in the script:
 - `CCU_OCI_TAG`
   - Container image tag to use
   - Default: "latest"
-- `CCU_OCI_TAG`
+- `CCU_CONTAINER_NAME`
   - Name of the container instance (by default uses same as [angelnu/ccu](https://github.com/angelnu/docker-ccu) for easier migration)
   - Default: "ccu"
-- `CCU_DOCKER_OPTIONS`
+- `CCU_DOCKER_RUN_OPTIONS`
   - Additional options for docker run
   - Default: ""
+- `CCU_DOCKER_PULL_OPTIONS`
+  - Additional options for docker pull run
+  - Default: ""
+- `CCU_DOCKER_PULL_REFRESH`
+  - Do a docker pull to refresh image
+  - Default: "true"
 - `CCU_DOCKER_STOP_TIMEOUT`
   - time allowed to stop the container before Docker kills it
   - Default: 30 (seconds)
