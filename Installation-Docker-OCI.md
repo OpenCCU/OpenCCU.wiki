@@ -179,7 +179,7 @@ You can pass variables to change the defaults in the script:
   - Container image tag to use
   - Default: "latest"
 - `CCU_CONTAINER_NAME`
-  - Name of the container instance (by default uses same as [angelnu/ccu](https://github.com/angelnu/docker-ccu) for easier migration)
+  - Name of the container instance (by default uses same as [angelnu/ccu](https://github.com/angelnu/docker-ccu) for easier migration). Will also be used as `--hostname` parameter for docker run.
   - Default: "ccu"
 - `CCU_DOCKER_RUN_OPTIONS`
   - Additional options for docker run
