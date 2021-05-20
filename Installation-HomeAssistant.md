@@ -11,6 +11,23 @@ This add-on tries to provide all features of a standard, e.g. RaspberryPi or OVA
 Depending on the actual use-case of the Home Assistant RaspberryMatic Add-on you might have to perform certain pre-installation steps so that the Add-on can work correctly on your selected platform.
 
 1. **Installation of HomeAssistant OS 6.0**: To make sure that the Add-on works correctly within Home Assistant OS, it is necessary that you make sure that you are using HomeAssistant OS version 6.0 or higher. To do so, please make sure to download+install HAos version 6.0+ from https://github.com/home-assistant/operating-system/releases
+2. If you use a RaspberryPi, Tinkerboard or ODROID and want to use a `RPI-RF-MOD`/`HM-MOD-RPI-PCB` directly connected to the GPIO bus, make sure to...
+    * either mount the flashed sd card / emmc locally to be able to access the `config.txt`/`haos-config.txt` file located on the boot partition.
+    * or use a [SSH Login](https://github.com/adamoutler/HassOSConfigurator#hassos-ssh-port-22222-configurator) later on to log in via SSH remotely
+    * or connect a HDMI Monitor+keyboard and `login` in the console
+    * *On RaspberryPi*: edit the `/mnt/boot/config.txt` file and uncomment the following lines at the bottom:
+    ```sh
+    # Uncomment this to enable GPIO support for RPI-RF-MOD/HM-MOD-RPI-PCB
+    enable_uart=1
+    dtparam=i2c_arm=on
+    dtoverlay=miniuart-bt
+    dtoverlay=rpi-rf-mod
+    ```
+    * *On Tinkerboard or ODROID*: edit the `/mnt/boot/haos-config.txt` file and uncomment the following lines at the bottom:
+    ```sh
+    # Uncomment this to enable GPIO support for RPI-RF-MOD/HM-MOD-RPI-PCB
+    overlays=rpi-rf-mod
+    ```
 
 ## Add-on Installation Steps
 The basic Home Assistant Add-on installation of RaspberryMatic requires that a standard [Home Assistant OS](https://www.home-assistant.io/hassio/installation/) has already been preinstalled on the platform that the Add-on should be installed. If this requirement is already fulfilled the following steps can be performed for the basic Add-on installation:
