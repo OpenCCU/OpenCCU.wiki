@@ -13,18 +13,18 @@ Depending on the actual use-case of the Home Assistant RaspberryMatic Add-on you
     * or use a [SSH Login](https://github.com/adamoutler/HassOSConfigurator#hassos-ssh-port-22222-configurator) later on to log in via SSH remotely
     * or connect a HDMI Monitor+keyboard and `login` in the console
     * *On RaspberryPi*: edit the `/mnt/boot/config.txt` file and uncomment the following lines at the bottom:
-    ```sh
-    # Uncomment this to enable GPIO support for RPI-RF-MOD/HM-MOD-RPI-PCB
-    enable_uart=1
-    dtparam=i2c_arm=on
-    dtoverlay=miniuart-bt
-    dtoverlay=rpi-rf-mod
-    ```
+      ```sh
+      # Uncomment this to enable GPIO support for RPI-RF-MOD/HM-MOD-RPI-PCB
+      enable_uart=1
+      dtparam=i2c_arm=on
+      dtoverlay=miniuart-bt
+      dtoverlay=rpi-rf-mod
+      ```
     * *On Tinkerboard or ODROID*: edit the `/mnt/boot/haos-config.txt` file and uncomment the following lines at the bottom:
-    ```sh
-    # Uncomment this to enable GPIO support for RPI-RF-MOD/HM-MOD-RPI-PCB
-    overlays=rpi-rf-mod
-    ```
+      ```sh
+      # Uncomment this to enable GPIO support for RPI-RF-MOD/HM-MOD-RPI-PCB
+      overlays=rpi-rf-mod
+      ```
 
 ## Add-on Installation Steps
 The basic Home Assistant Add-on installation of RaspberryMatic requires that a standard [Home Assistant OS](https://www.home-assistant.io/hassio/installation/) has already been preinstalled on the platform that the Add-on should be installed. If this requirement is already fulfilled the following steps can be performed for the basic Add-on installation:
