@@ -4,14 +4,11 @@ RaspberryMatic can be installed as a [Home Assistant](https://www.home-assistant
 
 By directly installing RaspberryMatic as a Home Assistant Add-on, rather than installing it exclusively on an own hardware or separate virtual appliance, the full functionality of RaspberryMatic is directly embedded into the standard Home Assistant user interface and thus can run in parallel with other Home Assistant provided IoT integrations like Philips HUE, SONOS, etc. This provides some superior features including the standard snapshotting functionality of Home Assistant OS.  
 
-🚧 **WORK-IN-PROGRESS** 🚧<br/>
-This add-on tries to provide all features of a standard, e.g. RaspberryPi or OVA-based RaspberryMatic CCU system.<br/>**Please note:** due to the restrictive docker-based nature of Home Assistant, some of the features require additional operating system modules which are **not yet** available. This currently limits the HomeMatic/homematicIP connectivity to the use of the HmIP-RFUSB, HM-LGW-O-TW-W-EU, HM-CFG-USB-2, HM-CFG-LAN and HMW-LGW-O-DR-GS-EU. Support for e.g. the GPIO-based RF modules (RPI-RF-MOD, HM-MOD-RPI-PCB) is currently *under development* (see [#1087](https://github.com/jens-maus/RaspberryMatic/issues/1087)).
-
 ## Pre-Installation Steps
 Depending on the actual use-case of the Home Assistant RaspberryMatic Add-on you might have to perform certain pre-installation steps so that the Add-on can work correctly on your selected platform.
 
 1. **Installation of HomeAssistant OS 6.0**: To make sure that the Add-on works correctly within Home Assistant OS, it is necessary that you make sure that you are using HomeAssistant OS version 6.0 or higher. To do so, please make sure to download+install HAos version 6.0+ from https://github.com/home-assistant/operating-system/releases
-2. If you use a RaspberryPi, Tinkerboard or ODROID and want to use a `RPI-RF-MOD`/`HM-MOD-RPI-PCB` directly connected to the GPIO bus, make sure to...
+2. **Enable GPIO bus support in HAos**: If you use a RaspberryPi, Tinkerboard or ODROID and want to use a `RPI-RF-MOD`/`HM-MOD-RPI-PCB` directly connected to the GPIO bus, make sure to...
     * either mount the flashed sd card / emmc locally to be able to access the `config.txt`/`haos-config.txt` file located on the boot partition.
     * or use a [SSH Login](https://github.com/adamoutler/HassOSConfigurator#hassos-ssh-port-22222-configurator) later on to log in via SSH remotely
     * or connect a HDMI Monitor+keyboard and `login` in the console
