@@ -43,7 +43,10 @@ After having performed the above steps you can now add or configure your HomeMat
 ## Home Assistant Integration Setup
 When the RaspberryMatic Add-on has been correctly installed and your embedded RaspberryMatic WebUI shows existing HomeMatic/homematicIP devices, you still have to setup the general [HomeMatic integration](https://www.home-assistant.io/integrations/homematic/). Only this step will then integrate the HomeMatic/homematicIP devices (which the RaspberryMatic Add-on shows) in the general Home Assistant user interface, thus making them usable within Home Assistant.
 
-For this to happen, you have to add the following configuration entries to the `configuration.yaml` file in Home Assistant:
+For this to happen, the following configurations must be implemented:
+
+### Add the raspberrymatic addon to `configuration.yaml`
+
 
 ```yml
 homematic:
@@ -81,3 +84,50 @@ homematic:
 ```
 
 Please note, that the `5422eb72-raspberrymatic` hostname in this example should be replaced by the hostname of the RapberryMatic add-on installed in your Home Assistant. To identify the correct hostname, you can e.g. login to your RaspberryMatic system via SSH and then use `hostname` to query for the actual hostname. In addition, please make sure that you have setup the firewall rules in RaspberryMatic itself to either "relaxed mode" or that you added the IP address of the Home Assistant system itself to the allowed ip addresses section.
+
+### Add a home assistant automation to connect to the raspberrymatic addon
+To reach the raspberrymatic addon after it has been started correctly, a HA automation has to be implemented.
+
+(source: https://www.home-assistant.io/integrations/homematic/#detecting-lost-connections)
+
+1. Create a **string** variable `V_Last_Reboot` on the CCU
+
+2. Creat a new programm on the raspberrymatic addon without any conditions, which executes the following HM-Script with a delay of 30 seconds. The Script needs to be implemented within the section `Activity: Then`
+```javascript
+var obj = dom.GetObject("V_Last_Reboot");
+string now = system.Date("%d.%m.%Y %H:%M:%S");
+obj.State(now);
+```
+The raspberrymatic addon will execute all active programs which meet their conditions (none in this case) on every reboot.
+
+3. Set up a template sensor in Home Assistants `configuration.yml`, which contains the value of the system variable:
+```yml
+sensor:
+  - platform: template
+    sensors:
+      raspberrymatic_last_reboot:
+        value_template: "{{ state_attr('homematic.raspberrymatic', 'V_Last_Reboot') or '01.01.1970 00:00:00' }}"
+        icon_template: "mdi:clock"
+        entity_id: homematic.raspberrymatic
+```
+Attention: You have to change your `entity_id` and the same value in `value_template` if you changed the entity_id of your raspberrymatic addon.
+
+4. Set up an automation which calls homematic.reconnect whenever the sensor variable changes:
+```yml
+automation:
+  - id: 'raspberrymatic_reboot_detection'
+    alias: "Raspberrymatic CCU Reboot"
+    trigger:
+      platform: state
+      entity_id: sensor.raspberrymatic_last_reboot
+    action:
+      service: homematic.reconnect
+```
+
+Now you can see your raspberrymatic devices in HA after a reboot for the configuration to take effect. 
+
+If you want to see the value of the raspberrymatic variable (step 1) in HA you can e.g. add a new sensor to your dashboard:
+```yml
+type: sensor
+entity: sensor.raspberrymatic_last_reboot
+```
