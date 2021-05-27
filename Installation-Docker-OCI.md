@@ -145,7 +145,7 @@ If this happens, please make sure to...
      "cpu-rt-runtime": 950000
    }
    ```
-   Afterwards, make sure you restart the docker daemon accordingly (e.g. `systemctl restart dockerd`).
+   Afterwards, make sure you restart the docker daemon accordingly (e.g. `sudo systemctl restart docker`).
 2. Depending on the method you are using to start the RaspberryMatic docker container make sure to either
    1. If using `deploy.sh`:
 
