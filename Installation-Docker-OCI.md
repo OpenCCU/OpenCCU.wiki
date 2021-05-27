@@ -83,11 +83,10 @@ Please note that the current version of the `deploy.sh` script directly applies 
 2. Run the raspberrymatic docker using cmd-line:
    ```sh
    docker run --tty --interactive --name ccu \
-              --volume=ccu_data:/usr/local:rw --volume=/lib/modules:/lib/modules:ro \
-              --publish=8080:80 --privileged --restart=always --stop-timeout=30 \
+              --volume ccu_data:/usr/local:rw --volume /lib/modules:/lib/modules:ro \
+              --publish 8080:80 --privileged --restart always --stop-timeout 30 \
               --hostname homematic-raspi ghcr.io/jens-maus/raspberrymatic:latest
    ```
-
 #### Using `docker load`:
 
 1. Download the latest docker/oci image version of RaspberryMatic:
@@ -101,11 +100,10 @@ Please note that the current version of the `deploy.sh` script directly applies 
 3. Run the raspberrymatic docker using cmd-line:
    ```sh
    docker run --tty --interactive --name ccu \
-              --volume=ccu_data:/usr/local:rw --volume=/lib/modules:/lib/modules:ro \
-              --publish=8080:80 --privileged --restart=always --stop-timeout=30 \
+              --volume ccu_data:/usr/local:rw --volume /lib/modules:/lib/modules:ro \
+              --publish 8080:80 --privileged --restart always --stop-timeout 30 \
               --hostname homematic-raspi raspberrymatic:amd64-latest
    ```
-
 #### Using `docker compose`
 
 1. Add the following to your `docker-compose.yml`:
@@ -136,6 +134,36 @@ Please note that the current version of the `deploy.sh` script directly applies 
    docker-compose up -d
    ```
 
+### Potential container startup errors
+If during container startup you receive `cpu.rt_runtime_us == 0` errors in the `docker logs ccu` output of your RaspberryMatic startup, your host system is using a linux kernel with `CONFIG_RT_GROUP_SCHED` real-time scheduling capabilities and did not assign enough real-time shares to the docker daemon, thus the RaspberryMatic container.
+
+If this happens, please make sure to...
+
+1. Modify/Create the `/etc/docker/daemon.json` file to contain/look like:
+   ```json
+   {
+     "cpu-rt-runtime": 950000
+   }
+   ```
+   Afterwards, make sure you restart the docker daemon accordingly (e.g. `systemctl restart dockerd`).
+2. Depending on the method you are using to start the RaspberryMatic docker container make sure to either
+   1. If using `deploy.sh`:
+
+      No action required as the latest `deploy.sh` script should automatically set the necessary additional command-line options.
+   2. If using `docker pull` or `docker load`:
+
+      add the following command-line options to the corresponding `docker run ...` command:
+      ```sh
+      --cpu-rt-runtime 950000 --ulimit rtprio=99
+      ```
+   3. If using `docker compose`:
+
+      add the following options to your `docker-compose.yml` file:
+      ```yml
+      cpu_rt_runtime: 950000
+      ulimits:
+        rtprio: 99
+      ```
 ### WebUI access to container
 After startup, point your web browser to the IP of your hosting system and with port `:8080` and you should see the usual CCU WebUI:
 ```
