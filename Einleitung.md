@@ -44,6 +44,8 @@ oder auf folgender selbst zusammengestellter SBC/Kommunikations Hardware- bzw. u
    | [HmIP-RFUSB](https://www.elv.de/elv-homematic-ip-rf-usb-stick-hmip-rfusb-fuer-alternative-steuerungsplattformen-arr-bausatz.html) | USB Radio Module Stick | :heavy_multiplication_x: | :heavy_check_mark: | :heavy_multiplication_x: | :heavy_multiplication_x: |
    | [HM-CFG-LAN](https://wiki.fhem.de/wiki/HM-CFG-LAN_LAN_Konfigurations-Adapter)<br/><sub>(obsolete)</sub> | LAN Radio Module | :heavy_check_mark: | :heavy_multiplication_x: | :heavy_multiplication_x: | :heavy_multiplication_x: |
    | [HM-CFG-USB-2](https://wiki.fhem.de/wiki/HM-CFG-USB_USB_Konfigurations-Adapter)<br/><sub>(obsolete)</sub> | USB Radio Module Stick | :heavy_check_mark: | :heavy_multiplication_x: | :heavy_multiplication_x: | :heavy_multiplication_x: |
+   | [PB-HULIP](https://www.piotek.de/PB-HULIP)/[TRXC2-USB](https://shop.busware.de/product_info.php/products_id/128)<br/><sub>(unsupported! [see here](https://homematic-forum.de/forum/viewtopic.php?f=65&t=68238))</sub> | USB Radio Module Stick | :heavy_multiplication_x: | :heavy_multiplication_x: | :heavy_multiplication_x: | :heavy_multiplication_x: |
+   | [PB-HUL](https://www.piotek.de/PB-HUL)/[HB-OCCU-USB](https://shop.busware.de/product_info.php/products_id/129)<br/><sub>(unsupported! [see here](https://homematic-forum.de/forum/viewtopic.php?f=65&t=68238))</sub> | USB Radio Module Stick | :heavy_multiplication_x: | :heavy_multiplication_x: | :heavy_multiplication_x: | :heavy_multiplication_x: |
 
    **USB/LAN Adapter Platinen (für RPI-RF-MOD / HM-MOD-RPI-PCB):**
 
