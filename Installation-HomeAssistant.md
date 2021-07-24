@@ -34,7 +34,7 @@ The basic Home Assistant Add-on installation of RaspberryMatic requires that a s
 2. **Add 'RaspberryMatic' Add-on repository:** Add the `https://github.com/jens-maus/RaspberryMatic` url as an additional Home Assistant Add-on repository: ![](images/ha/ha-addon-step2.png)
 3. **Navigate to the RaspberryMatic Add-on configuration:** Close the "Manage add-on repositories" window and close down to the newly added "Home Assistant RaspberryMatic Add-on" section. Then select the RaspberryMatic add-on there: ![](images/ha/ha-addon-step3.png)
 4. **Install the Add-on:** Press `INSTALL` to permanently install the RaspberryMatic Add-on in your Home Assistent system: ![](images/ha/ha-addon-step4.png)
-5. **Install to sidebar, disable protection mode and start Add-on:** As soon as the add-on is installed, buttons will appear in the Add-on info page. Click on `Show in sidebar` to be able to directly access the RaspberryMatic WebUI from within the Home Assistant user interface. Furthermore, make sure you disable the `protection mode` so that the add-on is able to access the necessary system resources to work correctly. Afterwards, press `START` to actually start RaspberryMatic. After starting it, you can view the progress of the startup in the `Log` tab of the Add-on info page. ![](images/ha/ha-addon-step5.png)
+5. **Install to sidebar, disable protection mode and start Add-on:** As soon as the add-on is installed, buttons will appear in the Add-on info page. Click on `Show in sidebar` to be able to directly access the RaspberryMatic WebUI from within the Home Assistant user interface. Furthermore, make sure you disable the `protection mode` so that the add-on is able to access the necessary system resources to work correctly. Afterwards, press `START` to actually start RaspberryMatic. After starting it, you can view the progress of the startup in the `Log` tab of the Add-on info page. And you can see Hostname, CPU Usage and RAM Usage. ![](images/ha/ha-addon-step5.png)
 6. **Configure additional API ports:** If you would like to configure network access to the standard API network ports RaspberryMatic provides to access and query configures HomeMatic/homematicIP devices you can do so by switching to the `Configuration` tab on the add-on info page: ![](images/ha/ha-addon-step6.png)
 7. **Access to CCU WebUI:** After startup of the RaspberryMatic add-on you can press on the `RaspberryMatic` entry in the sidebar of the Home Assistant user interface to access the standard CCU WebUI: ![](images/ha/ha-addon-step7.png)
 
@@ -83,7 +83,10 @@ homematic:
       password: 1234
 ```
 
-Please note, that the `5422eb72-raspberrymatic` hostname in this example should be replaced by the hostname of the RapberryMatic add-on installed in your Home Assistant. To identify the correct hostname, you can e.g. login to your RaspberryMatic system via SSH and then use `hostname` to query for the actual hostname. In addition, please make sure that you have setup the firewall rules in RaspberryMatic itself to either "relaxed mode" or that you added the IP address of the Home Assistant system itself to the allowed ip addresses section.
+Please note, that the `5422eb72-raspberrymatic` hostname in this example should be replaced by the hostname of the RapberryMatic add-on installed in your Home Assistant. To identify the correct hostname, you can look at the Installed add-ons RaspberryMatic CCU again. After you started the add-on it indicates Hostname, CPU Usage and RAM Usage.
+Or you can e.g. login to your RaspberryMatic system via SSH and then use `hostname` to query for the actual hostname. In addition, please make sure that you have setup the firewall rules in RaspberryMatic itself to either "relaxed mode" or that you added the IP address of the Home Assistant system itself to the allowed ip addresses section.
+
+Please note, that the '#' sign is used for comments. Therefore do not use it in a password.
 
 ### Add a home assistant automation to connect to the raspberrymatic addon
 To reach the raspberrymatic addon after it has been started correctly, a HA automation has to be implemented.
