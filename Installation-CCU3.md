@@ -7,7 +7,7 @@ Vor der Installation auf einer CCU3 muss man sicherstellen, das zur Zeit der Ums
 ***Installationsschritte:***
 
 1. In die WebUI der bereits laufenden CCU3 einloggen.
-2. Sicherstellen das man ein entsprechendes Konfigurationsbackup durchführt. Dazu sollte man in der WebUI unter `Einstellungen -> Systemsteuerung -> Zentralen-Wartung` mittels Klick auf "Backup erstellen" ein Backup erstellen und automatisch als `*.sbk` Datei herunterladen lassen.
+2. Sicherstellen das man ein entsprechendes Konfigurationsbackup durchführt. Dazu sollte man in der WebUI unter `Einstellungen -> Systemsteuerung -> Sicherheit` mittels Klick auf "Backup erstellen" ein Backup erstellen und automatisch als `*.sbk` Datei herunterladen lassen.
 3. Danach unter [Releases](https://github.com/jens-maus/RaspberryMatic/releases/latest) die aktuellste RaspberryMatic Version als `RaspberryMatic-3.x.y.YYYYMMDD-ccu3.tgz` Archiv für die CCU3 herunterladen.
 4. Unter `Einstellungen -> Systemsteuerung -> Zentralen-Wartung` die heruntergeladene `*.tgz` Datei wie ein standardmäßiges Firmware-Update unter `Choose File` auswählen und dann das Update via `Hochladen` starten.
 5. Nach dem Upload der `*.tgz` Datei sollte man die darauffolgenden Lizenzbedingungen akzeptieren und das Upgrade quittieren.
@@ -15,7 +15,7 @@ Vor der Installation auf einer CCU3 muss man sicherstellen, das zur Zeit der Ums
 7. Danach startet die CCU3 automatisch erneut und die gelbe LED blinkt wieder zum signalisieren des normalen Hochfahrens.
 8. Ist dies abgeschlossen, kann dann wie gewohnt den bereits eingesetztem Webbrowser dazu verwendet werden sich mit der WebUI zu verbinden. Man sollte dann jedoch links oben ein RaspberryMatic Logo wiederfinden welches darauf hindeutet, dass es korrekt installiert wurde.
 9. Nun geht man auf `Systemsteuerung -> Sicherheit -> System-Reset` und führt einen Werksreset durch. Dieser ist notwendig und wird dazu führen, das die Nutzerpartition automatisch auf die maximale Größe der SD-Karte vergrößert wird.
-10. Nach dem erfolgten Werksreset erneut in die WebUI einloggen und dann unter `Systemsteuerung -> Zentralen-Wartung -> Backup einspielen` das vorher unter Punkt 2 erstellte Backup zurückspielen lassen.
+10. Nach dem erfolgten Werksreset erneut in die WebUI einloggen und dann unter `Systemsteuerung -> Sicherheit -> Backup einspielen` das vorher unter Punkt 2 erstellte Backup zurückspielen lassen.
 11. Danach sollte die CCU3 dann mit dem installierten RaspberryMatic normal hochfahren und wie gewohnt als CCU nutzbar sein.
 
 Sollte man ggf. wieder auf die offizielle CCU3 Firmware der Firma eQ3 zurückgehen wollen, muss man wie im Abschnitt [Deinstallation](Deinstallation#ccu3-hardware) entsprechend vorgehen.
