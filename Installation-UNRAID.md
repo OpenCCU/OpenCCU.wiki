@@ -1,7 +1,7 @@
 <img src="images/ova/qemu/qemu-schritt0.png" width="250px" align="right">
 
 
-Hier wird erklärt wie man [unraid](https://unraid.net/) nutzen kann um RaspberryMatic als VM Gast zu laden. Da unraid QEmu nutzt wird in diesem Tutorial auch von QEmu gesprochen. Man kann mit den folgenden Schritten eine Grundinstallation eines virtuellen RaspberryMatic Systems unter unraid vornehmen:
+Hier wird erklärt wie man [UNRAID](https://unraid.net/) nutzen kann um RaspberryMatic als VM Gast zu laden. Da UNRAID QEmu nutzt wird in diesem Tutorial auch von QEmu gesprochen. Man kann mit den folgenden Schritten eine Grundinstallation eines virtuellen RaspberryMatic Systems unter UNRAID vornehmen:
 
 1. **Terminal starten:** die Installation kann nicht per WebUI erfolgen, somit müsst ihr die Installation in einer Konsole vornehmen. Ihr könnt hierfür Putty verwenden oder im WebUI auf das >_ Symbol oben rechts klicken und kommt somit direkt in das Terminal.
 2. **Download:** Bei Nutzung von "QEmu KVM" sollte man die `*.ova` Datei zur Installation nutzen. Diese kann man von [Releases](https://github.com/jens-maus/RaspberryMatic/releases/latest) direkt als `*.ova` Datei herunterladen. Bitte hierbei beachten, das die `*.zip` Datei nur für spätere WebUI-basierte Updates der virtuellen Maschine benötigt wird. D.h. für die Grundinstallation braucht man lediglich einmalig die `*.ova` Datei.
