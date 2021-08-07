@@ -27,8 +27,7 @@ Depending on the actual use-case of the Home Assistant RaspberryMatic Add-on you
       ```
     * Reboot host machine and proceed with the add-on installation.
 
-**Home Assistant Supervised**
-Home Assistant Supervised does not include necessary drivers for communication with the RF modules. Steps 4 to 7 from [Installation-Docker-OCI](https://github.com/jens-maus/RaspberryMatic/wiki/Installation-Docker-OCI) cover the installation process of these drivers.
+**Home Assistant Supervised** does not include necessary drivers for communication with the RF modules. Steps 4 to 7 from [Installation-Docker-OCI](https://github.com/jens-maus/RaspberryMatic/wiki/Installation-Docker-OCI) cover the installation process of these drivers.
 
 ## Add-on Installation Steps
 The basic Home Assistant Add-on installation of RaspberryMatic requires that a standard [Home Assistant OS](https://www.home-assistant.io/hassio/installation/) has already been preinstalled on the platform that the Add-on should be installed. If this requirement is already fulfilled the following steps can be performed for the basic Add-on installation:
