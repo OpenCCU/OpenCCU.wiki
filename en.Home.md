@@ -29,6 +29,7 @@ _RaspberryMatic_ is an alternative, open source based operating system for runni
      * [QNAP VirtualizationStation](en.Installation-QNAP-VirtualizationStation)
      * [vmWare Workstation Player](en.Installation-vmWare-Workstation-Player)
      * [QEmu/KVM](en.Installation-QEmu)
+     * [UNRAID](en.Installation-UNRAID)
      * [HyperV](en.Installation-HyperV)
      * [Docker/OCI](en.Installation-Docker-OCI)
      * [Kubernetes/K8s](en.Installation-Kubernetes)
