@@ -185,7 +185,6 @@ Wurde die Datei angelegt und mit einem passenden Verzeichnis ausgefüllt ist ein
 
 Verzeichnisse die nicht standardmäßig auf der Zentrale verfügbar sind bindet man idealerweise mit Hilfe der `rc.prelocal` ein. 
 Siehe nächster Abschnitt...
-
    
   
 # Aktionen während / nach dem Bootvorgang ausführen (Startup-Scripte)
