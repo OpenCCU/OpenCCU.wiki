@@ -172,4 +172,24 @@ Es empfiehlt sich auch, immer _aufmerksam die Changelogs von RaspberryMatic zu l
 2. RaspberryMatic neustarten.
 
 # Individuelles Userdaten-Verzeichnis - CustomStoragePath
-* coming soon...
+Mit der anzulegenden Datei `usr/local/etc/config/CustomStoragePath` kann man das Standard-Speicherverzeichnis für Diagramme und Backups (regulär der USB-Stick bei Raspberry's bzw. `/usr/local/sdcard` bei USB-Boot / .ova Systemen) auf ein verfügbares nutzbares Verzeichnis abändern. Lokale Verzeichnisse sind genauso möglich wie gemountete Netzwerk-Verzeichnisse.
+
+Dazu wird in die `usr/local/etc/config/CustomStoragePath` nur das zu nutzende Verzeichnis eingetragen.
+
+* Beispiel A: `/mnt` (für ein gemountetes Netzlaufwerk)
+* Beispiel B: `/dev/sdb1` (für eine zusätzliche SSD/HDD)  
+
+Wurde die Datei angelegt und mit einem passenden Verzeichnis ausgefüllt ist ein Reboot der Zentrale nötig damit die Option greift.
+
+**Hinweis:**
+
+Verzeichnisse die nicht standardmäßig auf der Zentrale verfügbar sind bindet man idealerweise mit Hilfe der `rc.prelocal` ein. 
+Siehe nächster Abschnitt...
+
+   
+  
+# Aktionen während / nach dem Bootvorgang ausführen (Startup-Scripte)
+  ### Aktionen während des Bootvorganges - rc.prelocal
+TBD
+  ### Aktionen nach dem Bootvorgang - rc.local 
+TBD
