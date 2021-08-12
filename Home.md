@@ -59,6 +59,7 @@ Bei _RaspberryMatic_ handelt es sich um ein alternatives, OpenSource-basiertes B
      * [USB-Boot](Experten-Features#usb-boot)
      * [Monit-WatchDog Weboberfläche](Experten-Features#monit-watchdog-weboberfl%C3%A4che)
      * [HB-RF-ETH Anbindung](Experten-Features#hb-rf-eth-anbindung)
+     * [CustomStoragePath](Experten-Features#CustomStoragePath-individuelles-Userdaten-Verzeichnis)
 5. [Support, Mitarbeit](Support)
    * [Bekannte Probleme](Support#bekannte-probleme)
    * [Hilfe suchen](Support#hilfe-suchen)
