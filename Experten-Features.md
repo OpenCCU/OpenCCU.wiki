@@ -171,5 +171,5 @@ Es empfiehlt sich auch, immer _aufmerksam die Changelogs von RaspberryMatic zu l
 1. Datei `/etc/config/hb_rf_eth` löschen (z.B. via `rm -f /etc/config/hb_rf_eth` Kommando).
 2. RaspberryMatic neustarten.
 
-# CustomStoragePath - Individuelles Userdaten-Verzeichnis
+# Individuelles Userdaten-Verzeichnis - CustomStoragePath
 * coming soon...
