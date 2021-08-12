@@ -188,7 +188,33 @@ Siehe nächster Abschnitt...
    
   
 # Aktionen während / nach dem Bootvorgang ausführen (Startup-Scripte)
+Es gibt 2 Möglichkeiten eigene Scripte, Mounts usw. während bzw. nach dem Bootvorgang auszuführen.
+ 
   ### Aktionen während des Bootvorganges - rc.prelocal
-TBD
-  ### Aktionen nach dem Bootvorgang - rc.local 
-TBD
+Um eigene Aktionen während des Bootvorganges auszuführen legt man die Datei `/usr/local/etc/rc.prelocal` an, macht sie ausführbar und befüllt sie mit den entsprechenden Befehlen. Primär ist die Datei zum etablieren von Netzwerk oder lokalen Mounts gedacht damit diese rechtzeitig der Zentrale zur Verfügung stehen.
+
+* Beispiel A - mounten einer lokalen Partition nach `/media/usb1`:
+
+```
+#!/bin/sh
+mount /dev/sda4 /media/usb1
+```
+* Beispiel B - mounten eines Netzwerkverzeichnisses nach `/usr/local/fritz_mount`:
+```
+#!/bin/sh
+mount -t cifs -o noserverino,vers=3.11,username=USER,password=PASS //192.168.1.1/fritz.nas/test/RM_B /usr/local/fritz_mount
+```
+**Hinweis:**
+
+Aktionen aus der `rc.prelocal` heraus werden beim booten unmittelbar vor dem Starten der Add-Ons und vor dem Starten der HomeMatic-Dienste ausgeführt.
+
+  ### Aktionen nach dem Bootvorgang - rc.local
+Um eigene Aktionen am Ende Bootvorganges auszuführen legt man die Datei `/usr/local/etc/rc.local` an, macht sie ausführbar und befüllt sie mit den entsprechenden Befehlen.
+
+* Beispiel - eigenes Shell-Script ausführen und die grüne RPi-LED AUSschalten:
+
+```
+#!/bin/sh
+/usr/local/addons/test/testscript.sh
+echo none >/sys/class/leds/led0/trigger
+```
