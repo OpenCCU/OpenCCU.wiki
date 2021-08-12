@@ -60,6 +60,7 @@ Bei _RaspberryMatic_ handelt es sich um ein alternatives, OpenSource-basiertes B
      * [Monit-WatchDog Weboberfläche](Experten-Features#monit-watchdog-weboberfl%C3%A4che)
      * [HB-RF-ETH Anbindung](Experten-Features#hb-rf-eth-anbindung)
      * [Individuelles Userdaten-Verzeichnis - CustomStoragePath](Experten-Features#individuelles-userdaten-verzeichnis---customstoragepath)
+     * [Aktionen während / nach dem Bootvorgang ausführen (Startup-Scripte)](Experten-Features#aktionen-w%C3%A4hrend--nach-dem-bootvorgang-ausf%C3%BChren-startup-scripte)
 5. [Support, Mitarbeit](Support)
    * [Bekannte Probleme](Support#bekannte-probleme)
    * [Hilfe suchen](Support#hilfe-suchen)
