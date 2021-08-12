@@ -209,7 +209,7 @@ mount -t cifs -o noserverino,vers=3.11,username=USER,password=PASS //192.168.1.1
 Aktionen aus der `rc.prelocal` heraus werden beim booten unmittelbar vor dem Starten der Add-Ons und vor dem Starten der HomeMatic-Dienste ausgeführt.
 
   ### Aktionen nach dem Bootvorgang - rc.local
-Um eigene Aktionen am Ende Bootvorganges auszuführen legt man die Datei `/usr/local/etc/rc.local` an, macht sie ausführbar und befüllt sie mit den entsprechenden Befehlen.
+Um eigene Aktionen am Ende des Bootvorganges auszuführen legt man die Datei `/usr/local/etc/rc.local` an, macht sie ausführbar und befüllt sie mit den entsprechenden Befehlen.
 
 * Beispiel - eigenes Shell-Script ausführen und die grüne RPi-LED AUSschalten:
 
