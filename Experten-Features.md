@@ -181,8 +181,7 @@ Dazu wird in die `/etc/config/CustomStoragePath` der zu nutzende absolute Pfad z
 Wurde die Datei angelegt und mit einem passenden Verzeichnis ausgefüllt ist ein Reboot der Zentrale nötig damit die Option greift.
 
 **Hinweis:**
-
-Verzeichnisse die nicht standardmäßig auf der Zentrale verfügbar sind und erst beim Hochfahren angebunden (gemountet) werden müssen bindet man idealerweise mit Hilfe der sogn. [`rc.prelocal`](#rc.prelocal) Datei beim hochfahren an, damit man sie dann via `CustomStoragePath` daraufhin nutzen kann.
+Verzeichnisse die nicht standardmäßig auf der Zentrale verfügbar sind und erst beim Hochfahren angebunden (gemountet) werden müssen bindet man idealerweise mit Hilfe der sogn. [`rc.prelocal`](#anbinden-eines-externen-nas-nfscifs-netzwerk-laufwerkes) Datei beim hochfahren an, damit man sie dann via `CustomStoragePath` daraufhin nutzen kann.
   
 # Eigene Aktionen während des Bootvorgangs
 Möchte man beim hochfahren der Zentrale zu bestimmten Zeitpunkten des Bootvorganges eigene Aktionen im Rahmen von Linux Shell-Kommandos ausführen (um ggf. ein NAS Verzeichnis anzubinden) gibt es die möglichkeit über das anlegen sogn. "rc-Skripte" eigene Shell-Kommandos auszuführen. Existieren diese rc-Skripte nicht, so wird deren Ausführung übergangen. Die folgende Tabelle stellt hierbei die unterstützten rc-Skripte mit der beschreibung des jeweiligen Zeitpunktes der Ausführzeit dieser Skripte dar:
