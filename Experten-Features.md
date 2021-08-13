@@ -171,50 +171,54 @@ Es empfiehlt sich auch, immer _aufmerksam die Changelogs von RaspberryMatic zu l
 1. Datei `/etc/config/hb_rf_eth` löschen (z.B. via `rm -f /etc/config/hb_rf_eth` Kommando).
 2. RaspberryMatic neustarten.
 
-# Individuelles Userdaten-Verzeichnis - CustomStoragePath
-Mit der anzulegenden Datei `usr/local/etc/config/CustomStoragePath` kann man das Standard-Speicherverzeichnis für Diagramme und Backups (regulär der USB-Stick bei Raspberry's bzw. `/usr/local/sdcard` bei USB-Boot / .ova Systemen) auf ein verfügbares nutzbares Verzeichnis abändern. Lokale Verzeichnisse sind genauso möglich wie gemountete Netzwerk-Verzeichnisse.
+# Individueller Diagramm/Backup-Speicherpfad
+Mit der anzulegenden Datei `/etc/config/CustomStoragePath` kann man das Standard-Speicherverzeichnis für Diagramme und Backups (regulär ein genutzter USB-Stick bei einem RaspberryPi bzw. `/usr/local/sdcard` bei USB-Boot und .ova-basierten Systemen) auf ein beliebiges Nutzerverzeichnis abändern. Lokale Verzeichnisse sind hierbei genauso möglich wie bereits gemountete Netzwerk-Verzeichnisse, z.B. von NAS Systemen.
 
-Dazu wird in die `usr/local/etc/config/CustomStoragePath` nur das zu nutzende Verzeichnis eingetragen.
+Dazu wird in die `/etc/config/CustomStoragePath` der zu nutzende absolute Pfad zum Nutzerverzeichnis wie folgt eingetragen.
 
-* Beispiel A: `/mnt` (für ein gemountetes Netzlaufwerk)
-* Beispiel B: `/dev/sdb1` (für eine zusätzliche SSD/HDD)  
+* `/mnt` (z.B. für ein gemountetes Netzwerklaufwerk)
 
 Wurde die Datei angelegt und mit einem passenden Verzeichnis ausgefüllt ist ein Reboot der Zentrale nötig damit die Option greift.
 
 **Hinweis:**
 
-Verzeichnisse die nicht standardmäßig auf der Zentrale verfügbar sind bindet man idealerweise mit Hilfe der `rc.prelocal` ein. 
-Siehe nächster Abschnitt...
-   
+Verzeichnisse die nicht standardmäßig auf der Zentrale verfügbar sind und erst beim Hochfahren angebunden (gemountet) werden müssen bindet man idealerweise mit Hilfe der sogn. [`rc.prelocal`](#rc.prelocal) Datei beim hochfahren an, damit man sie dann via `CustomStoragePath` daraufhin nutzen kann.
   
-# Aktionen während / nach dem Bootvorgang ausführen (Startup-Scripte)
-Es gibt 2 Möglichkeiten eigene Scripte, Mounts usw. während bzw. nach dem Bootvorgang auszuführen.
- 
-  ### Aktionen während des Bootvorganges - rc.prelocal
-Um eigene Aktionen während des Bootvorganges auszuführen legt man die Datei `/usr/local/etc/rc.prelocal` an, macht sie ausführbar und befüllt sie mit den entsprechenden Befehlen. Primär ist die Datei zum etablieren von Netzwerk oder lokalen Mounts gedacht damit diese rechtzeitig der Zentrale zur Verfügung stehen.
+# Eigene Aktionen während des Bootvorgang ausführen
+Möchte man beim hochfahren der Zentrale zu bestimmten Zeitpunkten des Bootvorganges eigene Aktionen im Rahmen von Linux Shell-Kommandos ausführen (um ggf. ein NAS Verzeichnis anzubinden) gibt es die möglichkeit über das anlegen sogn. "rc-Skripte" eigene Shell-Kommandos auszuführen. Existieren diese rc-Skripte nicht, so wird deren Ausführung übergangen. Die folgende Tabelle stellt hierbei die unterstützten rc-Skripte mit der beschreibung des jeweiligen Zeitpunktes der Ausführzeit dieser Skripte dar:
 
-* Beispiel A - mounten einer lokalen Partition nach `/media/usb1`:
+| #   | Skriptpfad                   | Ausführzeitpunkt                                      |
+| :-: | :--------------------------: | :---------------------------------------------------: |
+| (1) | `/usr/local/etc/rc.init`     | VOR der grundlegenden Initialisierung des Systems     |
+| (2) | `/usr/local/etc/rc.postinit` | NACH der Initialisierung des Systems                  |
+| (3) | `/usr/local/etc/rc.prelocal` | VOR dem Start aller zentralen HomeMatic Dienste       |
+| (4) | `/usr/local/etc/rc.local`    | NACH dem Start aller Addon, am Ende des Bootvorganges |
 
-```
+Eine Besonderheit bei der Nutzung dieser rc-Skripte ist, das deren Ausführung unterdrückt wird sobald man die Zentrale via WebUI oder Recovery System in den "abgesicherten Modus" booten lässt. Das soll verhindern, das ein Nutzer ausversehen in diesen selbst definierbaren Shell-Skripten Dinge ausführen lässt die es verhindern, das die Zentrale korrekt hochfährt. Des Weiteren ist es wichtig das diese Skripte/Dateien **immer** mit dem folgenden sogn. shell-"shebang" (`#!/bin/sh`) anfangen und sich syntaktisch an die sognannte `ash` bzw. `dash` shell anlehnen. D.h. die oft in der Linux-Welt übliche `bash` steht standardmäßig nicht zur Verfügung und folglich dürfen die auszuführenden Shell-Kommandos und die Shell-Syntax keine `bash`-Besonderheiten aufweisen. Auch ist es wichtig das diese rc-Skripte mit ausführbaren Rechten angelegt werden. D.h. nach dem anlegen der Dateien **muss** man sicherstellen das mittels kommando `chmod a+rx <DATEI>` die jeweilige rc-Datei vollumfänglihc mit lese+ausführrechten ausgestattet ist. Es wird daher angeraten diese Skripte erst innerhalb einer interaktiven SSH/Konsolen-Verbindung zu testen damit nicht ungewollte Fehlermeldungen beim Starten der Zentrale auftreten.
+
+Im folgenden sollen kurze Beispiel einer üblichen Nutzung dieser rc-Skripte gegeben werden die gerade für Nutzer mit weniger Linux/Unix-Erfahrung Ansatzpunkte für eine effektive Nutzung dieser Skripte geben soll:
+
+### Anbinden eines externen NAS (NFS/CIFS) Netzwerk-Laufwerkes:
+
+Mounten/Anbinden des NAS Pfades `/fritz.nas/test/RM_B` an `/mnt` vom NAS/CIFS Server `192.168.1.1` via `/usr/local/etc/rc.prelocal` Skript:
+```sh
 #!/bin/sh
-mount /dev/sda4 /media/usb1
+mount -t cifs -o noserverino,vers=3.11,username=USER,password=PASS //192.168.1.1/fritz.nas/test/RM_B /mnt
 ```
-* Beispiel B - mounten eines Netzwerkverzeichnisses nach `/usr/local/fritz_mount`:
-```
-#!/bin/sh
-mount -t cifs -o noserverino,vers=3.11,username=USER,password=PASS //192.168.1.1/fritz.nas/test/RM_B /usr/local/fritz_mount
-```
+
 **Hinweis:**
+Aktionen in der `rc.prelocal` werden beim Hochfahren unmittelbar vor dem Starten der CCU Add-Ons, vor dem Starten der zentralen HomeMatic-Dienste ausgeführt und mit bereits verfügbarem Netzwerk ausgeführt.
 
-Aktionen aus der `rc.prelocal` heraus werden beim booten unmittelbar vor dem Starten der Add-Ons und vor dem Starten der HomeMatic-Dienste ausgeführt.
-
-  ### Aktionen nach dem Bootvorgang - rc.local
-Um eigene Aktionen am Ende des Bootvorganges auszuführen legt man die Datei `/usr/local/etc/rc.local` an, macht sie ausführbar und befüllt sie mit den entsprechenden Befehlen.
-
-* Beispiel - eigenes Shell-Script ausführen und die grüne RPi-LED AUSschalten:
-
-```
+### Anbinden einer lokalen Partition (z.B. zusätzliche USB-SSD):
+Mounten/Anbinden einer vorformatierten, lokalen Festplatte/SSD (z.B. `/dev/sda4`) an `/mnt` via `/usr/local/etc/rc.postinit` Skript:
+```sh
 #!/bin/sh
-/usr/local/addons/test/testscript.sh
+mount /dev/sda4 /mnt
+```
+
+### Ausschalten der grünen RaspberryPi-LED am Ende des Bootvorganges:
+Um die grüne LED eines RaspberryPi, die normal im Heartbeat-Modus blinkt, dauerhaft nach hochfahren abzuschalten kann man die folgende `/usr/local/etc/rc.local` Datei nutzen:
+```sh
+#!/bin/sh
 echo none >/sys/class/leds/led0/trigger
 ```
