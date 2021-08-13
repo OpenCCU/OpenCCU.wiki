@@ -19,7 +19,7 @@ This driver installation can be either performed using a dedicated `deploy.sh` i
    ```sh
    docker run hello-world
    ```
-3. Install [pivccu-modules-dkms](https://github.com/alexreinert/piVCCU) kernel modules (required for RPI-RF-MOD/HM-MOD-RPI-PCB use):
+4. Install [pivccu-modules-dkms](https://github.com/alexreinert/piVCCU) kernel modules (required for RPI-RF-MOD/HM-MOD-RPI-PCB use):
    ```sh
    sudo apt install wget ca-certificates
    wget -q -O - https://www.pivccu.de/piVCCU/public.key | sudo apt-key add -
@@ -28,7 +28,7 @@ This driver installation can be either performed using a dedicated `deploy.sh` i
    sudo apt install build-essential bison flex libssl-dev
    sudo apt install pivccu-modules-dkms
    ```
-4. If you are using a RaspberryPi and want to use a RPI-RF-MOD/HM-MOD-RPI-PCB connected to your GPIO (not necessary if you want to use a HB-RF-USB/HB-RF-USB-2/HB-RF-ETH):
+5. If you are using a RaspberryPi and want to use a RPI-RF-MOD/HM-MOD-RPI-PCB connected to your GPIO (not necessary if you want to use a HB-RF-USB/HB-RF-USB-2/HB-RF-ETH):
    1. Install the necessary device tree patches:
       ```sh
       sudo apt install pivccu-modules-raspberrypi
@@ -45,11 +45,11 @@ This driver installation can be either performed using a dedicated `deploy.sh` i
       sudo sed -i /boot/cmdline.txt -e "s/console=serial0,[0-9]\+ //"
       sudo sed -i /boot/cmdline.txt -e "s/console=ttyAMA0,[0-9]\+ //"
       ```
-5. Install `eq3_char_loop` kernel module to automatic module load section:
+6. Install `eq3_char_loop` kernel module to automatic module load section:
    ```sh
    sudo sh -c 'echo eq3_char_loop >/etc/modules-load.d/eq3_char_loop.conf'
    ```
-6. Start+Load all necessary kernel modules on host:
+7. Start+Load all necessary kernel modules on host:
    ```sh
    sudo service pivccu-dkms start
    sudo modprobe eq3_char_loop
