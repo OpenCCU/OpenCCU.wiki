@@ -184,7 +184,9 @@ Wurde die Datei angelegt und mit einem passenden Verzeichnis ausgefüllt ist ein
 Verzeichnisse die nicht standardmäßig auf der Zentrale verfügbar sind und erst beim Hochfahren angebunden (gemountet) werden müssen bindet man idealerweise mit Hilfe der sogn. [`rc.prelocal`](#anbinden-eines-externen-nas-nfscifs-netzwerk-laufwerkes) Datei beim hochfahren an, damit man sie dann via `CustomStoragePath` daraufhin nutzen kann.
   
 # Eigene Aktionen während des Bootvorgangs
-Möchte man beim hochfahren der Zentrale zu bestimmten Zeitpunkten des Bootvorganges eigene Aktionen im Rahmen von Linux Shell-Kommandos ausführen (um ggf. ein NAS Verzeichnis anzubinden) gibt es die möglichkeit über das anlegen sogn. "rc-Skripte" eigene Shell-Kommandos auszuführen. Existieren diese rc-Skripte nicht, so wird deren Ausführung übergangen. Die folgende Tabelle stellt hierbei die unterstützten rc-Skripte mit der beschreibung des jeweiligen Zeitpunktes der Ausführzeit dieser Skripte dar:
+Möchte man beim Hochfahren der Zentrale zu bestimmten Zeitpunkten des Bootvorganges eigene Aktionen via Linux Shell-Kommandos ausführen (um ggf. ein NAS Verzeichnis anzubinden) gibt es die Möglichkeit über das Anlegen sogn. "rc-Skripte" eigene Shell-Kommandos auszuführen. Existieren diese rc-Skripte nicht, so wird deren Ausführung übergangen.
+
+Die folgende Tabelle stellt hierbei die unterstützten rc-Skripte mit der Beschreibung des jeweiligen Zeitpunktes der Ausführzeit dieser Skripte dar:
 
 | #   | Skriptpfad                   | Ausführzeitpunkt                                      |
 | :-- | :--------------------------- | :---------------------------------------------------- |
@@ -193,9 +195,11 @@ Möchte man beim hochfahren der Zentrale zu bestimmten Zeitpunkten des Bootvorga
 | (3) | `/usr/local/etc/rc.prelocal` | VOR dem Start aller zentralen HomeMatic Dienste       |
 | (4) | `/usr/local/etc/rc.local`    | NACH dem Start aller Addon, am Ende des Bootvorganges |
 
-Eine Besonderheit bei der Nutzung dieser rc-Skripte ist, das deren Ausführung unterdrückt wird sobald man die Zentrale via WebUI oder Recovery System in den "abgesicherten Modus" booten lässt. Das soll verhindern, das ein Nutzer ausversehen in diesen selbst definierbaren Shell-Skripten Dinge ausführen lässt die es verhindern, das die Zentrale korrekt hochfährt. Des Weiteren ist es wichtig das diese Skripte/Dateien **immer** mit dem folgenden sogn. shell-"shebang" (`#!/bin/sh`) anfangen und sich syntaktisch an die sognannte `ash` bzw. `dash` shell anlehnen. D.h. die oft in der Linux-Welt übliche `bash` steht standardmäßig nicht zur Verfügung und folglich dürfen die auszuführenden Shell-Kommandos und die Shell-Syntax keine `bash`-Besonderheiten aufweisen. Auch ist es wichtig das diese rc-Skripte mit ausführbaren Rechten angelegt werden. D.h. nach dem anlegen der Dateien **muss** man sicherstellen das mittels kommando `chmod a+rx <DATEI>` die jeweilige rc-Datei vollumfänglihc mit lese+ausführrechten ausgestattet ist. Es wird daher angeraten diese Skripte erst innerhalb einer interaktiven SSH/Konsolen-Verbindung zu testen damit nicht ungewollte Fehlermeldungen beim Starten der Zentrale auftreten.
+Eine Besonderheit bei der Nutzung dieser rc-Skripte ist, das deren Ausführung unterdrückt wird sobald man die Zentrale via WebUI oder Recovery System in den "abgesicherten Modus" booten lässt. Das soll verhindern, das ein Nutzer ausversehen in diesen selbst definierbaren Shell-Skripten Dinge ausführen lässt die es verhindern, das die Zentrale korrekt hochfährt.
 
-Im folgenden sollen kurze Beispiel einer üblichen Nutzung dieser rc-Skripte gegeben werden die gerade für Nutzer mit weniger Linux/Unix-Erfahrung Ansatzpunkte für eine effektive Nutzung dieser Skripte geben soll:
+Des Weiteren ist es wichtig das diese Skripte/Dateien **immer** mit dem folgenden sogn. shell-"shebang" (`#!/bin/sh`) anfangen und sich syntaktisch an die sognannte `ash` bzw. `dash` shell anlehnen. D.h. die oft in der Linux-Welt übliche `bash` steht standardmäßig nicht zur Verfügung und folglich dürfen die auszuführenden Shell-Kommandos und die Shell-Syntax keine `bash`-Besonderheiten aufweisen. Auch ist es wichtig das diese rc-Skripte mit ausführbaren Rechten angelegt werden. D.h. nach dem anlegen der Dateien **muss** man sicherstellen das mittels kommando `chmod a+rx <DATEI>` die jeweilige rc-Datei vollumfänglich mit Lese+Ausführrechten ausgestattet ist. Es wird daher angeraten diese Skripte erst innerhalb einer interaktiven SSH/Konsolen-Verbindung zu testen damit nicht ungewollte Fehlermeldungen beim Starten der Zentrale auftreten.
+
+Im Folgenden sollen kurze Beispiele einer gängigen Nutzung dieser rc-Skripte gegeben werden die gerade für Nutzer mit weniger Linux/Unix-Erfahrung Ansatzpunkte für eine effektive Nutzung dieser Skripte geben soll:
 
 ### Anbinden eines externen NAS (NFS/CIFS) Netzwerk-Laufwerkes:
 
@@ -206,7 +210,7 @@ mount -t cifs -o noserverino,vers=3.11,username=USER,password=PASS //192.168.1.1
 ```
 
 **Hinweis:**
-Aktionen in der `rc.prelocal` werden beim Hochfahren unmittelbar vor dem Starten der CCU Add-Ons, vor dem Starten der zentralen HomeMatic-Dienste ausgeführt und mit bereits verfügbarem Netzwerk ausgeführt.
+Aktionen in der `rc.prelocal` werden beim Hochfahren unmittelbar vor dem Starten der CCU Add-Ons, vor dem Starten der zentralen HomeMatic-Dienste und mit bereits verfügbarem Netzwerk ausgeführt.
 
 ### Anbinden einer lokalen Partition (z.B. zusätzliche USB-SSD):
 Mounten/Anbinden einer vorformatierten, lokalen Festplatte/SSD (z.B. `/dev/sda4`) an `/mnt` via `/usr/local/etc/rc.postinit` Skript:
@@ -216,7 +220,7 @@ mount /dev/sda4 /mnt
 ```
 
 ### Ausschalten der grünen RaspberryPi-LED am Ende des Bootvorganges:
-Um die grüne LED eines RaspberryPi, die normal im Heartbeat-Modus blinkt, dauerhaft nach hochfahren abzuschalten kann man die folgende `/usr/local/etc/rc.local` Datei nutzen:
+Um die grüne LED eines RaspberryPi, die normal im Heartbeat-Modus blinkt, dauerhaft nach hochfahren abzuschalten kann man das folgende `/usr/local/etc/rc.local` Skript nutzen:
 ```sh
 #!/bin/sh
 echo none >/sys/class/leds/led0/trigger
