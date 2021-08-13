@@ -27,7 +27,7 @@ Bei _RaspberryMatic_ handelt es sich um ein alternatives, OpenSource-basiertes B
      * [vmWare Workstation Player](Installation-vmWare-Workstation-Player)
      * [QEmu/KVM](Installation-QEmu)
      * [UNRAID](Installation-UNRAID)
-     * [XCP-ng/Xen](Installation-XCPng)
+     * [XCP-ng/XenServer](Installation-XCPng)
      * [HyperV](Installation-HyperV)
      * [Docker/OCI](Installation-Docker-OCI)
      * [Kubernetes/K8s](Installation-Kubernetes)
