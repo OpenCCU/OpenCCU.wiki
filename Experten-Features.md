@@ -184,11 +184,11 @@ Wurde die Datei angelegt und mit einem passenden Verzeichnis ausgefüllt ist ein
 
 Verzeichnisse die nicht standardmäßig auf der Zentrale verfügbar sind und erst beim Hochfahren angebunden (gemountet) werden müssen bindet man idealerweise mit Hilfe der sogn. [`rc.prelocal`](#rc.prelocal) Datei beim hochfahren an, damit man sie dann via `CustomStoragePath` daraufhin nutzen kann.
   
-# Eigene Aktionen während des Bootvorgang ausführen
+# Eigene Aktionen während des Bootvorgangs
 Möchte man beim hochfahren der Zentrale zu bestimmten Zeitpunkten des Bootvorganges eigene Aktionen im Rahmen von Linux Shell-Kommandos ausführen (um ggf. ein NAS Verzeichnis anzubinden) gibt es die möglichkeit über das anlegen sogn. "rc-Skripte" eigene Shell-Kommandos auszuführen. Existieren diese rc-Skripte nicht, so wird deren Ausführung übergangen. Die folgende Tabelle stellt hierbei die unterstützten rc-Skripte mit der beschreibung des jeweiligen Zeitpunktes der Ausführzeit dieser Skripte dar:
 
 | #   | Skriptpfad                   | Ausführzeitpunkt                                      |
-| :-: | :--------------------------: | :---------------------------------------------------: |
+| :-- | :--------------------------- | :---------------------------------------------------- |
 | (1) | `/usr/local/etc/rc.init`     | VOR der grundlegenden Initialisierung des Systems     |
 | (2) | `/usr/local/etc/rc.postinit` | NACH der Initialisierung des Systems                  |
 | (3) | `/usr/local/etc/rc.prelocal` | VOR dem Start aller zentralen HomeMatic Dienste       |
