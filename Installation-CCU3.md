@@ -15,7 +15,7 @@ Vor der Installation auf einer CCU3 muss man sicherstellen, das zur Zeit der Ums
 7. Danach startet die CCU3 automatisch erneut und die gelbe LED blinkt wieder zum signalisieren des normalen Hochfahrens.
 8. Ist dies abgeschlossen, kann dann wie gewohnt den bereits eingesetztem Webbrowser dazu verwendet werden sich mit der WebUI zu verbinden. Man sollte dann jedoch links oben ein RaspberryMatic Logo wiederfinden welches darauf hindeutet, dass es korrekt installiert wurde.
 9. Nun geht man auf `Systemsteuerung -> Sicherheit -> System-Reset` und führt einen Werksreset durch. Dieser ist notwendig und wird dazu führen, das die Nutzerpartition automatisch auf die maximale Größe der SD-Karte vergrößert wird.
-10. Nach dem erfolgten Werksreset erneut in die WebUI einloggen und dann unter `Systemsteuerung -> Sicherheit -> Backup einspielen` das vorher unter Punkt 2 erstellte Backup zurückspielen lassen. Alternativ kann das Backup auch per `ssh` auf die CCU3 kopiert und mit `restoreBackup.sh` eingespielt werden.
+10. Nach dem erfolgten Werksreset erneut in die WebUI einloggen und dann unter `Systemsteuerung -> Sicherheit -> Backup einspielen` das vorher unter Punkt 2 erstellte Backup zurückspielen lassen.
 11. Danach sollte die CCU3 dann mit dem installierten RaspberryMatic normal hochfahren und wie gewohnt als CCU nutzbar sein.
 
 Sollte man ggf. wieder auf die offizielle CCU3 Firmware der Firma eQ3 zurückgehen wollen, muss man wie im Abschnitt [Deinstallation](Deinstallation#ccu3-hardware) entsprechend vorgehen.
