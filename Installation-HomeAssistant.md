@@ -7,7 +7,8 @@ By directly installing RaspberryMatic as a Home Assistant Add-on, rather than in
 ## Pre-Installation Steps
 Depending on the actual use-case of the Home Assistant RaspberryMatic Add-on you might have to perform certain pre-installation steps so that the Add-on can work correctly on your selected platform.
 
-1. **Installation of HomeAssistant OS 6.0**: To make sure that the Add-on works correctly within Home Assistant OS, it is necessary that you make sure that you are using HomeAssistant OS version 6.0 or higher. To do so, please make sure to download+install HAos version 6.0+ from https://github.com/home-assistant/operating-system/releases
+### Using HomeAssistant OS:
+1. **Installation of HomeAssistant OS**: To make sure that the Add-on works correctly within Home Assistant OS, it is necessary that you make sure that you are using HomeAssistant OS version 6.0 or higher. To do so, please make sure to download+install HAos version 6.0+ from https://github.com/home-assistant/operating-system/releases
 2. **Enable GPIO bus support in HAos**: If you use a RaspberryPi, Tinkerboard or ODROID as a host hardware and want to use a `RPI-RF-MOD`/`HM-MOD-RPI-PCB` directly connected to the GPIO bus (**not** required if you use a HB-RF-XXX adapter), make sure to...
     * either mount the flashed sd card / emmc locally to be able to access the `config.txt`/`haos-config.txt` file located on the `/mnt/boot` boot partition.
     * or use a [SSH Login](https://github.com/adamoutler/HassOSConfigurator#hassos-ssh-port-22222-configurator) later on to log in via SSH remotely
@@ -27,7 +28,44 @@ Depending on the actual use-case of the Home Assistant RaspberryMatic Add-on you
       ```
     * Reboot host machine and proceed with the add-on installation.
 
-**Home Assistant Supervised** does not include necessary drivers for communication with the RF modules. Steps 4 to 7 from [Installation-Docker-OCI](https://github.com/jens-maus/RaspberryMatic/wiki/Installation-Docker-OCI) cover the installation process of these drivers.
+### Using HomeAssistant Supervised
+If you are using a **Home Assistant Supervised** installation, thus not use HomeAssistant OS for running HomeAssistant but directly using the HA supervisor on an existing Linux system you have to perform the following minimal steps to support the use of the RPI-RF-MOD/HM-MOD-RPI-PCB rf modules and the HB-RF-XXX adapters:
+
+1. Install [pivccu-modules-dkms](https://github.com/alexreinert/piVCCU) kernel modules:
+   ```sh
+   sudo apt install wget ca-certificates
+   wget -q -O - https://www.pivccu.de/piVCCU/public.key | sudo apt-key add -
+   sudo sh -c 'echo "deb https://www.pivccu.de/piVCCU stable main" >/etc/apt/sources.list.d/pivccu.list'
+   sudo apt update
+   sudo apt install build-essential bison flex libssl-dev
+   sudo apt install pivccu-modules-dkms
+   ```
+2. If you are using a RaspberryPi and want to use a RPI-RF-MOD/HM-MOD-RPI-PCB connected to your GPIO (not necessary if you want to use a HB-RF-USB/HB-RF-USB-2/HB-RF-ETH):
+   1. Install the necessary device tree patches:
+      ```sh
+      sudo apt install pivccu-modules-raspberrypi
+      ```
+   2. Disable bluetooth:
+      ```sh
+      sudo bash -c 'cat <<EOT >>/boot/config.txt
+      dtoverlay=pi3-disable-bt
+      EOT'
+      sudo systemctl disable hciuart.service
+      ```
+   3. Disable serial console
+      ```sh
+      sudo sed -i /boot/cmdline.txt -e "s/console=serial0,[0-9]\+ //"
+      sudo sed -i /boot/cmdline.txt -e "s/console=ttyAMA0,[0-9]\+ //"
+      ```
+3. Install `eq3_char_loop` kernel module to automatic module load section:
+   ```sh
+   sudo sh -c 'echo eq3_char_loop >/etc/modules-load.d/eq3_char_loop.conf'
+   ```
+4. Start+Load all necessary kernel modules on host:
+   ```sh
+   sudo service pivccu-dkms start
+   sudo modprobe eq3_char_loop
+   ```  
 
 ## Add-on Installation Steps
 The basic Home Assistant Add-on installation of RaspberryMatic requires that a standard [Home Assistant OS](https://www.home-assistant.io/hassio/installation/) has already been preinstalled on the platform that the Add-on should be installed. If this requirement is already fulfilled the following steps can be performed for the basic Add-on installation:
