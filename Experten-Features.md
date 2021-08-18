@@ -184,6 +184,9 @@ Wurde die Datei angelegt und mit einem passenden Verzeichnis ausgefüllt ist ein
 Verzeichnisse die nicht standardmäßig auf der Zentrale verfügbar sind und erst beim Hochfahren angebunden (gemountet) werden müssen bindet man idealerweise mit Hilfe der sogn. [`rc.prelocal`](#anbinden-eines-externen-nas-nfscifs-netzwerk-laufwerkes) Datei beim hochfahren an, damit man sie dann via `CustomStoragePath` daraufhin nutzen kann.
   
 # Eigene Aktionen während des Bootvorgangs
+
+Achtung: die Nachfolgenden Optionen funktionieren nur mit der letzten Nightly version, siehe auch [Issue#1377](https://github.com/jens-maus/RaspberryMatic/issues/1377)
+
 Möchte man beim Hochfahren der Zentrale zu bestimmten Zeitpunkten des Bootvorganges eigene Aktionen via Linux Shell-Kommandos ausführen (um ggf. ein NAS Verzeichnis anzubinden) gibt es die Möglichkeit über das Anlegen sogn. "rc-Skripte" eigene Shell-Kommandos auszuführen. Existieren diese rc-Skripte nicht, so wird deren Ausführung übergangen.
 
 Die folgende Tabelle stellt hierbei die unterstützten rc-Skripte mit der Beschreibung des jeweiligen Zeitpunktes der Ausführzeit dieser Skripte dar:
