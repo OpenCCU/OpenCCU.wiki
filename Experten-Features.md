@@ -185,7 +185,7 @@ Verzeichnisse die nicht standardmäßig auf der Zentrale verfügbar sind und ers
   
 # Eigene Aktionen während des Bootvorgangs
 
-Achtung: die Nachfolgenden Optionen funktionieren nur mit der letzten Nightly version, siehe auch [Issue#1377](https://github.com/jens-maus/RaspberryMatic/issues/1377)
+Achtung: das nachfolgend genannte rc-Skript `rc.prelocal` ist erst ab RM-Nightly 3.59.6.20210815-84481c verfügbar, siehe auch [Issue#1377](https://github.com/jens-maus/RaspberryMatic/issues/1377)
 
 Möchte man beim Hochfahren der Zentrale zu bestimmten Zeitpunkten des Bootvorganges eigene Aktionen via Linux Shell-Kommandos ausführen (um ggf. ein NAS Verzeichnis anzubinden) gibt es die Möglichkeit über das Anlegen sogn. "rc-Skripte" eigene Shell-Kommandos auszuführen. Existieren diese rc-Skripte nicht, so wird deren Ausführung übergangen.
 
@@ -198,7 +198,7 @@ Die folgende Tabelle stellt hierbei die unterstützten rc-Skripte mit der Beschr
 | (3) | `/usr/local/etc/rc.prelocal` | VOR dem Start aller zentralen HomeMatic Dienste       |
 | (4) | `/usr/local/etc/rc.local`    | NACH dem Start aller Addons, am Ende des Bootvorganges |
 
-Eine Besonderheit bei der Nutzung dieser rc-Skripte ist, dass deren Ausführung unterdrückt wird, sobald man die Zentrale via WebUI oder Recovery System in den "abgesicherten Modus" booten lässt. Das soll verhindern, dass ein Nutzer ausversehen in diesen selbst definierbaren Shell-Skripten Dinge ausführen lässt die es verhindern, dass die Zentrale korrekt hochfährt.
+Eine Besonderheit bei der Nutzung dieser rc-Skripte ist, dass deren Ausführung unterdrückt wird, sobald man die Zentrale via WebUI oder Recovery System in den "abgesicherten Modus" booten lässt. Das soll verhindern, dass ein Nutzer aus versehen in diesen selbst definierbaren Shell-Skripten Dinge ausführen lässt die es verhindern, dass die Zentrale korrekt hochfährt.
 
 Des Weiteren ist es wichtig, dass diese Skripte/Dateien **immer** mit dem folgenden sogn. shell-"shebang" (`#!/bin/sh`) anfangen und sich syntaktisch an die sognannte `ash` bzw. `dash` shell anlehnen. D.h. die oft in der Linux-Welt übliche `bash` steht standardmäßig nicht zur Verfügung und folglich dürfen die auszuführenden Shell-Kommandos und die Shell-Syntax keine `bash`-Besonderheiten aufweisen. Auch ist es wichtig, dass diese rc-Skripte mit ausführbaren Rechten angelegt werden. D.h. nach dem Anlegen der Dateien **muss** man sicherstellen das mittels Kommando `chmod a+rx <DATEI>` die jeweilige rc-Datei vollumfänglich mit Lese+Ausführrechten ausgestattet ist. Es wird daher angeraten, diese Skripte erst innerhalb einer interaktiven SSH/Konsolen-Verbindung zu testen, damit nicht ungewollte Fehlermeldungen beim Starten der Zentrale auftreten.
 
