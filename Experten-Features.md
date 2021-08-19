@@ -185,8 +185,6 @@ Verzeichnisse die nicht standardmäßig auf der Zentrale verfügbar sind und ers
   
 # Eigene Aktionen während des Bootvorgangs
 
-Achtung: das nachfolgend genannte rc-Skript `rc.prelocal` ist erst ab RM-Nightly 3.59.6.20210815-84481c verfügbar, siehe auch [Issue#1377](https://github.com/jens-maus/RaspberryMatic/issues/1377)
-
 Möchte man beim Hochfahren der Zentrale zu bestimmten Zeitpunkten des Bootvorganges eigene Aktionen via Linux Shell-Kommandos ausführen (um ggf. ein NAS Verzeichnis anzubinden) gibt es die Möglichkeit über das Anlegen sogn. "rc-Skripte" eigene Shell-Kommandos auszuführen. Existieren diese rc-Skripte nicht, so wird deren Ausführung übergangen.
 
 Die folgende Tabelle stellt hierbei die unterstützten rc-Skripte mit der Beschreibung des jeweiligen Zeitpunktes der Ausführzeit dieser Skripte dar:
@@ -197,6 +195,8 @@ Die folgende Tabelle stellt hierbei die unterstützten rc-Skripte mit der Beschr
 | (2) | `/usr/local/etc/rc.postinit` | NACH der Initialisierung des Systems                  |
 | (3) | `/usr/local/etc/rc.prelocal` | VOR dem Start aller zentralen HomeMatic Dienste       |
 | (4) | `/usr/local/etc/rc.local`    | NACH dem Start aller Addons, am Ende des Bootvorganges |
+
+**Bitte beachten**: Die Möglichkeit das rc-Skript `rc.prelocal` zu nutzen ist erst seit nightly snapshot Version 3.59.6.20210815-84481c möglich (cf. [Issue#1377](https://github.com/jens-maus/RaspberryMatic/issues/1377))
 
 Eine Besonderheit bei der Nutzung dieser rc-Skripte ist, dass deren Ausführung unterdrückt wird, sobald man die Zentrale via WebUI oder Recovery System in den "abgesicherten Modus" booten lässt. Das soll verhindern, dass ein Nutzer aus versehen in diesen selbst definierbaren Shell-Skripten Dinge ausführen lässt die es verhindern, dass die Zentrale korrekt hochfährt.
 
