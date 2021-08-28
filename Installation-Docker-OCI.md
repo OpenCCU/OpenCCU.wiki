@@ -9,7 +9,8 @@ This driver installation can be either performed using a dedicated `deploy.sh` i
 
 1. Ensure you installed docker:
    ```sh
-   sudo apt install docker.io
+   curl -fsSL https://get.docker.com -o get-docker.sh
+   sudo sh get-docker.sh
    ```
 2. Make sure to add the user under which the docker should run to the `docker` group:
    ```sh
