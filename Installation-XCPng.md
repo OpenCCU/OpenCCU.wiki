@@ -1,4 +1,4 @@
-<img src="images/ova/qemu/qemu-schritt0.png" width="250px" align="right">
+<img src="images/ova/xen/xen-schritt0.png" width="250px" align="right">
 
 Setzt man als Virtualisierungsumgebung eine [XenServer](https://xenproject.org/)-basierte Hypervisorlösung wie [XCP-ng](https://xcp-ng.org/) ein und möchte darauf RaspberryMatic als virtuelles System laufen lassen, so kann man mit der folgenden Schritt-für-Schritt Anleitung eine Grundinstallation eines solchen Systems vornehmen. Da es in der Xen-Welt verschiedenen Wege gibt eine virtuelle Maschine in Betrieb zu nehmen, soll sich diese Anleitung auf die Schritte bei einem XCP-ng basierten XenServer in Kombination mit der [Xen Orchestra (XOA) Oberfläche](https://xen-orchestra.com/) zum web-basierten Administrieren der virtuellen Maschinen beschränken:
 
