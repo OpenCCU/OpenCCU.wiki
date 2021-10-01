@@ -55,7 +55,13 @@ RaspberryMatic kann man prinzipiell auch als reiner _BidCos LAN-Gateway_ betreib
 Danach sollte RaspberryMatic normal hochfahren, jedoch in der Ausgabezeile seiner Versionsnummer dann den String `LAN-GW Mode (<IP-Adresse>)` unter Angabe seiner IP-Adresse ausgeben. Diese IP-Adresse kann dann in der eigentlichen CCU bzw. im Haupt-RaspberryMatic bei der Einrichtung des LAN-Gateway angegeben werden.
 
 ### Rückkehr zu "Nicht-LAN-Gateway-Betrieb"
-Möchte man RaspberryMatic nicht mehr im LAN-Gateway Modus betreiben muss man lediglich via SSH/SFTP die Datei `/usr/local/HMLGW` wieder löschen und RaspberryMatic neustarten. Danach sollte es dann im Normalen modus hochfahren und die WebUI dann wieder verfügbar sein.
+Möchte man RaspberryMatic nicht mehr im LAN-Gateway Modus betreiben muss man lediglich via SSH/SFTP die Datei `/usr/local/HMLGW` wieder löschen und RaspberryMatic neustarten. Danach sollte es dann im Normalen modus hochfahren und die WebUI dann wieder verfügbar sein. Alternativ kann man auch einen Monitor+Tastatur anschließen und muss dann lediglich nach dem hochfahren ALT+F2 drücken und dort dann als `root` sich einloggen. 
+
+Danach kann man dann via SSH oder lokalem Login einfach folgenden Befehl eingeben und danach sollte das System dann unmittelbar wieder in den normalen Modus umbooten:
+
+```
+rm -f /usr/local/HMLGW && reboot
+```
 
 ## USV Client/Server (NUT)
 Nennt man eine unterbrechungsfreie Stromversorgung (USV) sein Eigen kann man seit der beta5 Version von RaspberryMatic dieses entweder als sogenannten Network UPS Tools (NUT) Client mit einem NUT Server verbinden oder aber eine von NUT (http://networkupstools.org/) unterstützte USV direkt via USB an den RaspberryPi anschliessen.
