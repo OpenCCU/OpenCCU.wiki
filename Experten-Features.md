@@ -104,7 +104,7 @@ _Einschränkungen / Limitierungen beim USB-Boot:_
 
 Grundsätzlich sollte nur das USB-Bootmedium angesteckt sein. Ein weiteres USB-Medium ist nicht notwendig da alle Benutzerdaten im /usr - Bereich auf dem Bootmedium gespeichert werden. Möchte man doch ein zweites USB-Medium nutzen sollte man folgendes beachten.
 * der Pi4B bootet immer korrekt vom richtigen USB-Medium (das 2. USB-Medium darf natürlich nicht bootfähig sein)
-* der Pi3B(+) bootet nicht korrekt wenn das 2. USB-Medium mit FAT / FAT32 / NTFS formatiert ist. Mit FSFS Formatierung wird gebootet.
+* der Pi3B(+) bootet nicht korrekt wenn das 2. USB-Medium mit FAT / FAT32 / NTFS formatiert ist. Mit F2FS Formatierung wird gebootet.
 
 _Tweaks für USB-Boot:_
 
