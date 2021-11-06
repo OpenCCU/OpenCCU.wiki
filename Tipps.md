@@ -76,7 +76,7 @@ Lässt man den Wert nach "oder für" leer, ist die Bedingung wie bisher gültig 
 
 # Überwachung der Internet-Verbindung deaktivieren
 
-_Seit Firmwareversion 3.59.6.20211009 obsolet, kann nun unter "Startseite > Einstellungen > Systemsteuerung: |erweiterte Einstellungen| ganz einfach per checkbox an- und ausgeschaltet werden_
+**Hinweis:** Seit Firmwareversion 3.59.6.20211009 und neuer sind die folgenden manuellen Aktionen nicht mehr notwendig, da ab diesen Versionen nun unter `Startseite -> Einstellungen -> Systemsteuerung -> Erweiterte Einstellungen` die Überwachung der Internet-Verbindung direkt in der WebUI aktiviert/deaktiviert werden kann.
 
 Standardmäßig liefert der in RaspberryMatic integrierte Watchdog Alarmmeldungen, wenn die Internetverbindung für eine gewisse Zeit nicht verfügbar ist ("No internet connection detected"). In der WebUI lassen sich diese Meldungen nicht deaktivieren. Es gibt jedoch einen Weg über die Kommandozeile um explizit die Überwachung der Internetverbindung zu deaktivieren. Hierzu muss lediglich eine Datei `/etc/config/internetCheckDisabled` auf der RaspberryMatic Zentrale erstellt werden.
 
