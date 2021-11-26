@@ -20,7 +20,7 @@ Depending on the actual use-case of the Home Assistant RaspberryMatic Add-on you
       dtparam=i2c_arm=on
       dtoverlay=miniuart-bt
       dtoverlay=rpi-rf-mod
-    * if you are using an rasperry pi with windows and not very familiar you may also plug in the sd card or ssd drive into your windows machine and edit the     `config.txt`with your windows machine
+    * if you are using an rasperry pi with Windows and not very familiar with Linux you may also plug in the sd card or ssd drive into your windows machine and edit the     `config.txt`with your windows machine
       ```
     * *On Tinkerboard or ODROID*: edit the `/mnt/boot/haos-config.txt` file and uncomment the following lines at the bottom:
       ```sh
