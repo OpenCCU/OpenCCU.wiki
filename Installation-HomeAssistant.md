@@ -36,8 +36,8 @@ If you are using a **Home Assistant Supervised** installation, thus not use Home
 1. Install [pivccu-modules-dkms](https://github.com/alexreinert/piVCCU) kernel modules:
    ```sh
    sudo apt install wget ca-certificates
-   wget -q -O - https://www.pivccu.de/piVCCU/public.key | sudo apt-key add -
-   sudo sh -c 'echo "deb https://www.pivccu.de/piVCCU stable main" >/etc/apt/sources.list.d/pivccu.list'
+   wget -qO - https://www.pivccu.de/piVCCU/public.key | gpg --dearmor | sudo tee /usr/share/keyrings/pivccu-archive-keyring.gpg >/dev/null
+   sudo sh -c 'echo "deb [signed-by=/usr/share/keyrings/pivccu-archive-keyring.gpg] https://www.pivccu.de/piVCCU stable main" >/etc/apt/sources.list.d/pivccu.list'
    sudo apt update
    sudo apt install build-essential bison flex libssl-dev
    sudo apt install pivccu-modules-dkms
