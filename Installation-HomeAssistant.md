@@ -177,3 +177,5 @@ If you want to see the value of the raspberrymatic variable (step 1) in HA you c
 type: sensor
 entity: sensor.raspberrymatic_last_reboot
 ```
+### Known limitations
+At the moment it is not possible to run the add on with `HMIPW DRAP` see also https://github.com/jens-maus/RaspberryMatic/issues/1373
