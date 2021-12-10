@@ -60,14 +60,14 @@ oder auf folgender selbst zusammengestellter SBC/Kommunikations Hardware- bzw. u
 
    |  | | HomeMatic<br/>Funk | homematicIP<br/>Funk | HomeMatic<br/>Wired | homematicIP<br/>Wired
    | ----------- | ------ | :-------: | :---------: | :-------------: | :---------------: |
-   | [HmIPW-DRAP](https://de.elv.com/homematic-ip-wired-access-point-drap-vde-zertifiziert-152465) | LAN Wired Access Point | :heavy_multiplication_x: | :heavy_multiplication_x: | :heavy_multiplication_x: | :heavy_check_mark:<br/><sub>+ RPI-RF-MOD / HmIP-RFUSB</sub> |
+   | [HmIPW-DRAP](https://de.elv.com/homematic-ip-wired-access-point-drap-vde-zertifiziert-152465) | LAN Wired Access Point | :heavy_multiplication_x: | :heavy_multiplication_x: | :heavy_multiplication_x: | :heavy_check_mark:<br/><sub>+ RPI-RF-MOD<br/>/ HmIP-RFUSB</sub> |
    | [HMW-LGW-O-DR-GS-EU](https://de.elv.com/homematic-wired-rs485-lan-gateway-hutschienenmontage-hmw-lgw-o-dr-gs-eu-fuer-smart-home-hausautomation-103755) | LAN Wired-Gateway | :heavy_multiplication_x: | :heavy_multiplication_x: | :heavy_check_mark: | :heavy_multiplication_x: |
 
    **RF-/Funk LAN/Access-Gateway (Repeater):**
 
    |  | | HomeMatic<br/>Funk | homematicIP<br/>Funk | HomeMatic<br/>Wired | homematicIP<br/>Wired
    | ----------- | ------ | :-------: | :---------: | :-------------: | :---------------: |
-   | [HmIP-HAP](https://de.elv.com/homematic-ip-access-point-hmip-hap-fuer-smart-home-hausautomation-140887)<br/><sub>mind. 3.53.30+</sub> | LAN HmIP Access Point | :heavy_multiplication_x: | :heavy_check_mark:<br/><sub>+ RPI-RF-MOD / HmIP-RFUSB</sub> | :heavy_multiplication_x: | :heavy_multiplication_x: |
+   | [HmIP-HAP](https://de.elv.com/homematic-ip-access-point-hmip-hap-fuer-smart-home-hausautomation-140887)<br/><sub>mind. 3.53.30+</sub> | LAN HmIP Access Point | :heavy_multiplication_x: | :heavy_check_mark:<br/><sub>+ RPI-RF-MOD<br/>/ HmIP-RFUSB</sub> | :heavy_multiplication_x: | :heavy_multiplication_x: |
    | [HM-LGW-O-TW-W-EU](https://de.elv.com/homematic-funk-lan-gateway-hm-lgw-o-tw-w-eu-fuer-smart-home-hausautomation-104029) | LAN RF-Gateway | :heavy_check_mark: | :heavy_multiplication_x: | :heavy_multiplication_x: | :heavy_multiplication_x: |
 
 ## Features
