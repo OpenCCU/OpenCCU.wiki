@@ -148,13 +148,11 @@ The raspberrymatic addon will execute all active programs which meet their condi
 
 3. Set up a template sensor in Home Assistants `configuration.yml`, which contains the value of the system variable:
 ```yml
-sensor:
-  - platform: template
-    sensors:
-      raspberrymatic_last_reboot:
-        value_template: "{{ state_attr('homematic.raspberrymatic', 'V_Last_Reboot') or '01.01.1970 00:00:00' }}"
-        icon_template: "mdi:clock"
-        entity_id: homematic.raspberrymatic
+template:
+  - sensor:
+    - name: Raspberrymatic last reboot
+      state: "{{ state_attr('homematic.raspberrymatic', 'V_Last_Reboot') or '01.01.1970 00:00:00' }}"
+      icon: "mdi:clock"
 ```
 Attention: You have to change your `entity_id` and the same value in `value_template` if you changed the entity_id of your raspberrymatic addon.
 
