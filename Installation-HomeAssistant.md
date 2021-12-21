@@ -35,11 +35,10 @@ If you are using a **Home Assistant Supervised** installation, thus not use Home
 
 1. Install [pivccu-modules-dkms](https://github.com/alexreinert/piVCCU) kernel modules:
    ```sh
-   sudo apt install wget ca-certificates
+   sudo apt install wget ca-certificates build-essential bison flex libssl-dev gpg
    wget -qO - https://www.pivccu.de/piVCCU/public.key | gpg --dearmor | sudo tee /usr/share/keyrings/pivccu-archive-keyring.gpg >/dev/null
    sudo sh -c 'echo "deb [signed-by=/usr/share/keyrings/pivccu-archive-keyring.gpg] https://www.pivccu.de/piVCCU stable main" >/etc/apt/sources.list.d/pivccu.list'
    sudo apt update
-   sudo apt install build-essential bison flex libssl-dev
    sudo apt install pivccu-modules-dkms
    ```
 2. If you are using a RaspberryPi and want to use a RPI-RF-MOD/HM-MOD-RPI-PCB connected to your GPIO (not necessary if you want to use a HB-RF-USB/HB-RF-USB-2/HB-RF-ETH):
