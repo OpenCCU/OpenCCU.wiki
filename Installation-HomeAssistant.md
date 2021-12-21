@@ -11,7 +11,7 @@ Depending on the actual use-case of the Home Assistant RaspberryMatic Add-on you
 1. **Installation of HomeAssistant OS**: To make sure that the Add-on works correctly within Home Assistant OS, it is necessary that you make sure that you are using HomeAssistant OS version 6.0 or higher. To do so, please make sure to download+install HAos version 6.0+ from https://github.com/home-assistant/operating-system/releases
 2. **Enable GPIO bus support in HAos**: If you use a RaspberryPi, Tinkerboard or ODROID as a host hardware and want to use a `RPI-RF-MOD`/`HM-MOD-RPI-PCB` directly connected to the GPIO bus (**not** required if you use a HB-RF-XXX adapter), make sure to...
     * either mount the flashed sd card / emmc locally to be able to access the `config.txt`/`haos-config.txt` file located on the `/mnt/boot` boot partition.
-    * or use a [SSH Login](https://developers.home-assistant.io/docs/operating-system/debugging/#ssh-access-to-the-host) later on to log in via SSH remotely
+    * or use a [SSH Login](https://developers.home-assistant.io/docs/operating-system/debugging/#ssh-access-to-the-host) later on to log in via SSH remotely (see also [SSH port 22222 configurator](https://github.com/adamoutler/HassOSConfigurator#hassos-ssh-port-22222-configurator)
     * or connect a HDMI Monitor+keyboard and `login` in the console
     * *On RaspberryPi*: edit the `/mnt/boot/config.txt` file and uncomment the following lines at the bottom:
       ```sh
@@ -20,8 +20,8 @@ Depending on the actual use-case of the Home Assistant RaspberryMatic Add-on you
       dtparam=i2c_arm=on
       dtoverlay=miniuart-bt
       dtoverlay=rpi-rf-mod
-
-    * if you are using an rasperry pi with Windows and not very familiar with Linux you may also plug in the sd card or ssd drive into your windows machine and edit the     `config.txt`with your windows machine
+      ```
+      (if you are not very familiar with Linux you can also plug in the sd card or ssd drive into your PC and edit the `config.txt` file with your favorite editor)
      
     * *On Tinkerboard or ODROID*: edit the `/mnt/boot/haos-config.txt` file and uncomment the following lines at the bottom:
       ```sh
@@ -176,4 +176,4 @@ type: sensor
 entity: sensor.raspberrymatic_last_reboot
 ```
 ### Known limitations
-At the moment it is not possible to run the add on with `HMIPW DRAP` see also https://github.com/jens-maus/RaspberryMatic/issues/1373
+It is currently **not** possible to teach-in / use a HmIPW-DRAP gateway to control homematicIP-Wired devices (cf. https://github.com/jens-maus/RaspberryMatic/issues/1373)
