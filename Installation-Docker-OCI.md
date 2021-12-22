@@ -1,6 +1,6 @@
-Since version 3.55.10, it is possible to run RaspberryMatic also as a docker/OCI container on existing amd64, aarch64/arm64 or arm-based systems. While the docker version comes with almost all functionality that a "normal" RaspberryMatic system provides, some functionality like, e.g. the network setup or WebUI-based update mechanism has been explicitly disabled since these operations are usually performed on the system hosting the docker container itself rather than within the container.
+It is possible to run RaspberryMatic also as a docker/OCI container on existing amd64, aarch64/arm64 or arm-based systems. While the docker version comes with almost all functionality that a "normal" RaspberryMatic system provides, some functionality like, e.g. the network setup or WebUI-based update mechanism has been explicitly disabled since these operations are usually performed on the system hosting the docker container itself rather than within the container.
 
-Furthermore, while almost the same hardware requirements in terms of homematic rf-modules apply like with a standard RaspberryMatic system, the kernel drivers for, e.g. the RPI-RF-MOD or HM-MOD-RPI-PCB as well as for the HB-RF-USB/HB-RF-USB-2 and the HB-RF-ETH have to be installed on the hosting machine rather than within the container. The container then just uses these preloaded kernel drivers. 
+Furthermore, while almost the same hardware requirements in terms of homematic rf-modules apply like with a standard RaspberryMatic system, the kernel drivers for, e.g. the `RPI-RF-MOD`, `HM-MOD-RPI-PCB` or `HmIP-RFUSB` as well as for the `HB-RF-USB`/`HB-RF-USB-2` and the `HB-RF-ETH` have to be installed on the hosting machine rather than within the container. The container then just uses these preloaded kernel drivers.
 This driver installation can be either performed using a dedicated `deploy.sh` installation script or manually. In either cases, kernel modules are installed that are kindly developed and distributed by the author of [piVCCU](https://github.com/alexreinert/piVCCU) (@alexreinert). 
 
 ## Debian/Ubuntu-based Host system
@@ -20,7 +20,7 @@ This driver installation can be either performed using a dedicated `deploy.sh` i
    ```sh
    docker run hello-world
    ```
-4. Install [pivccu-modules-dkms](https://github.com/alexreinert/piVCCU) kernel modules (required for `RPI-RF-MOD`/`HM-MOD-RPI-PCB` use):
+4. Install [pivccu-modules-dkms](https://github.com/alexreinert/piVCCU) kernel modules (required for `RPI-RF-MOD`, `HM-MOD-RPI-PCB` or `HmIP-RFUSB` use):
    ```sh
    sudo apt install wget ca-certificates build-essential bison flex libssl-dev gpg
    wget -qO - https://www.pivccu.de/piVCCU/public.key | gpg --dearmor | sudo tee /usr/share/keyrings/pivccu-archive-keyring.gpg >/dev/null
@@ -28,7 +28,7 @@ This driver installation can be either performed using a dedicated `deploy.sh` i
    sudo apt update
    sudo apt install pivccu-modules-dkms
    ```
-5. If you are using a RaspberryPi and want to use a RPI-RF-MOD/HM-MOD-RPI-PCB connected to your GPIO (not necessary if you want to use a HB-RF-USB/HB-RF-USB-2/HB-RF-ETH):
+5. If you are using a RaspberryPi and want to use a `RPI-RF-MOD` or `HM-MOD-RPI-PCB` connected to GPIO (**not** necessary if you want to use a `HB-RF-USB`, `HB-RF-USB-2`, `HB-RF-ETH` or `HmIP-RFUSB`):
    1. Install the necessary device tree patches:
       ```sh
       sudo apt install pivccu-modules-raspberrypi

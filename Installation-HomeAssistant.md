@@ -9,8 +9,8 @@ Depending on the actual use-case of the Home Assistant RaspberryMatic Add-on you
 
 ### Using HomeAssistant OS:
 1. **Installation of HomeAssistant OS**: To make sure that the Add-on works correctly within Home Assistant OS, it is necessary that you make sure that you are using HomeAssistant OS version 6.0 or higher. To do so, please make sure to download+install HAos version 6.0+ from https://github.com/home-assistant/operating-system/releases
-2. **Enable GPIO bus support in HAos**: If you use a RaspberryPi, Tinkerboard or ODROID as a host hardware and want to use a `RPI-RF-MOD`/`HM-MOD-RPI-PCB` directly connected to the GPIO bus (**not** required if you use a HB-RF-XXX adapter), make sure to...
-    * either mount the flashed sd card / emmc locally to be able to access the `config.txt`/`haos-config.txt` file located on the `/mnt/boot` boot partition.
+2. **Enable GPIO bus support in HAos**: If you use a RaspberryPi, Tinkerboard or ODROID as a host hardware and you want to use a `RPI-RF-MOD` or `HM-MOD-RPI-PCB` directly connected to the GPIO bus (**not** required if you use a `HB-RF-USB`, `HB-RF-USB-2`, `HB-RF-ETH` or `HmIP-RFUSB`), make sure to...
+    * either mount the flashed sd card / eMMC locally to be able to access the `config.txt`/`haos-config.txt` file located on the `/mnt/boot` boot partition.
     * or use a [SSH Login](https://developers.home-assistant.io/docs/operating-system/debugging/#ssh-access-to-the-host) later on to log in via SSH remotely (see also [SSH port 22222 configurator](https://github.com/adamoutler/HassOSConfigurator#hassos-ssh-port-22222-configurator))
     * or connect a HDMI Monitor+keyboard and `login` in the console
     * *On RaspberryPi*: edit the `/mnt/boot/config.txt` file and uncomment the following lines at the bottom:
@@ -31,7 +31,7 @@ Depending on the actual use-case of the Home Assistant RaspberryMatic Add-on you
     * Reboot host machine and proceed with the add-on installation.
 
 ### Using HomeAssistant Supervised
-If you are using a **Home Assistant Supervised** installation, thus not use HomeAssistant OS for running HomeAssistant but directly using the HA supervisor on an existing Linux system you have to perform the following minimal steps to support the use of the RPI-RF-MOD/HM-MOD-RPI-PCB rf modules and the HB-RF-XXX adapters:
+If you are using a **Home Assistant Supervised** installation, thus not a full HomeAssistant OS for running HomeAssistant but directly the HA supervisor on an existing Linux system you have to perform the following minimal steps to support the use of a `RPI-RF-MOD`, `HM-MOD-RPI-PCB` or `HmIP-RFUSB` rf module and the `HB-RF-USB`, `HB-RF-USB-2` or `HB-RF-ETH` adapters:
 
 1. Install [pivccu-modules-dkms](https://github.com/alexreinert/piVCCU) kernel modules:
    ```sh
@@ -41,7 +41,7 @@ If you are using a **Home Assistant Supervised** installation, thus not use Home
    sudo apt update
    sudo apt install pivccu-modules-dkms
    ```
-2. If you are using a RaspberryPi and want to use a RPI-RF-MOD/HM-MOD-RPI-PCB connected to your GPIO (not necessary if you want to use a HB-RF-USB/HB-RF-USB-2/HB-RF-ETH):
+2. If you are using a RaspberryPi and want to use a `RPI-RF-MOD` or `HM-MOD-RPI-PCB` directly connected to GPIO (**not** necessary if you use a `HB-RF-USB`, `HB-RF-USB-2`, `HB-RF-ETH` or `HmIP-RFUSB`):
    1. Install the necessary device tree patches:
       ```sh
       sudo apt install pivccu-modules-raspberrypi
@@ -69,9 +69,9 @@ If you are using a **Home Assistant Supervised** installation, thus not use Home
    ```  
 
 ## Add-on Installation Steps
-The basic Home Assistant Add-on installation of RaspberryMatic requires that a standard [Home Assistant OS](https://www.home-assistant.io/hassio/installation/) has already been preinstalled on the platform that the Add-on should be installed. If this requirement is already fulfilled the following steps can be performed for the basic Add-on installation:
+The basic Home Assistant Add-on installation of RaspberryMatic requires that a standard [Home Assistant OS](https://www.home-assistant.io/hassio/installation/) or HA Supverised installation has already been preinstalled on the platform that the Add-on should be installed. If this requirement is already fulfilled the following steps can be performed for the basic Add-on installation:
 
-1. **Uninstall "Homematic CCU" Addon:** Make sure you have **uninstalled** the "Homematic CCU" Addon, which is provided by the default Addon store of HomeAssistant. The old legacy "Homematic CCU" Addon is **NOT** meant to be installed/used in parallel to the "RaspberryMatic CCU" Addon you are going to install here. Also note, that the functionality the "RaspberryMatic CCU" Addon provides is superior to the old "Homematic CCU" Addon and that there is almost no reason to use it anymore.
+1. **Uninstall "Homematic CCU" Addon:** Make sure you have **uninstalled** the legacy "Homematic CCU" HomeAssistant Add-on, which is provided by the standard Add-on store of HomeAssistant. The old legacy "Homematic CCU" Addon is **NOT** meant to be installed/used in parallel to the "RaspberryMatic CCU" Addo-n you are going to install here. Also note, that the functionality the "RaspberryMatic CCU" Add-on provides is superior to the old "Homematic CCU" Addon and that there is almost no reason to use it anymore.
 2. **Open Add-on Repository setup:** For the Add-on to appear in the Home Assistant web interface, log into your preinstalled Home Assistant (e.g. `http://homeassistant.local:8123/`) with your favorite web browser. Then navigate to `Supervisor -> Add-on Store` and press the three vertical `⋮` (dots) at the top right corner. Then select "Repositories": ![](images/ha/ha-addon-step1.png)
 3. **Add 'RaspberryMatic' Add-on repository:** Add the `https://github.com/jens-maus/RaspberryMatic` url as an additional Home Assistant Add-on repository: ![](images/ha/ha-addon-step2.png)
 4. **Navigate to the RaspberryMatic Add-on configuration:** Close the "Manage add-on repositories" window and close down to the newly added "Home Assistant RaspberryMatic Add-on" section (you have to scroll-down to the bottom of the add-on section). Then select the RaspberryMatic add-on there: ![](images/ha/ha-addon-step3.png)
@@ -153,7 +153,7 @@ template:
       state: "{{ state_attr('homematic.raspberrymatic', 'V_Last_Reboot') or '01.01.1970 00:00:00' }}"
       icon: "mdi:clock"
 ```
-Attention: You have to change your `entity_id` and the same value in `value_template` if you changed the entity_id of your raspberrymatic addon.
+Attention: You have to change your `entity_id` and the same value in `value_template` if you changed the `entity_id` of your raspberrymatic addon.
 
 4. Set up an automation which calls homematic.reconnect whenever the sensor variable changes:
 ```yml
@@ -175,4 +175,4 @@ type: sensor
 entity: sensor.raspberrymatic_last_reboot
 ```
 ### Known limitations
-It is currently **not** possible to teach-in / use a HmIPW-DRAP gateway to control homematicIP-Wired devices (cf. https://github.com/jens-maus/RaspberryMatic/issues/1373)
+Due to a limitation in the abilities to use multicast UDP network routing in HomeAssistant, it is currently **not** possible to teach-in / use a `HmIPW-DRAP` gateway to control homematicIP-Wired devices (cf. https://github.com/jens-maus/RaspberryMatic/issues/1373)
