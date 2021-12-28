@@ -45,12 +45,13 @@ RaspberryMatic kann man prinzipiell auch als reiner _BidCos LAN-Gateway_ betreib
 * Wie bei einem originalen LAN-Gateway (HM-LGW-O-TW-W-EU) wird keinerlei WebUI oder ähnliches beim Hochfahren im LAN-GW Modus in Betrieb genommen. 
 
 ### Einrichtung
-1. SSH Zugang via WebUI freischalten (Systemsteuerung->Sicherheit->SSH)
-2. Via SSH Zugang als Nutzer 'root' zur Konsole das folgende Kommando ausführen:
+1. Firewall für _Homematic XML-RPC API_ via WebUI freigegeben (Systemsteuerung->Firewall komfigureren)
+2. SSH Zugang via WebUI freischalten (Systemsteuerung->Sicherheit->SSH)
+3. Via SSH Zugang als Nutzer 'root' zur Konsole das folgende Kommando ausführen:
 
    ```touch /usr/local/HMLGW```
 
-3. RaspberryMatic neustarten (ggf. `reboot` Befehl eingeben)
+4. RaspberryMatic neustarten (ggf. `reboot` Befehl eingeben)
 
 Danach sollte RaspberryMatic normal hochfahren, jedoch in der Ausgabezeile seiner Versionsnummer dann den String `LAN-GW Mode (<IP-Adresse>)` unter Angabe seiner IP-Adresse ausgeben. Diese IP-Adresse kann dann in der eigentlichen CCU bzw. im Haupt-RaspberryMatic bei der Einrichtung des LAN-Gateway angegeben werden.
 
