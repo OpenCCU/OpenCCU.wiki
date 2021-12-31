@@ -51,12 +51,11 @@ If you are using a **Home Assistant Supervised** installation, thus not a full H
       sudo bash -c 'cat <<EOT >>/boot/config.txt
       dtoverlay=pi3-disable-bt
       EOT'
-      sudo systemctl disable hciuart.service
+      systemctl is-active --quiet hciuart.service && sudo systemctl disable hciuart.service
       ```
    3. Disable serial console
       ```sh
-      sudo sed -i /boot/cmdline.txt -e "s/console=serial0,[0-9]\+ //"
-      sudo sed -i /boot/cmdline.txt -e "s/console=ttyAMA0,[0-9]\+ //"
+      sudo sed -i /boot/cmdline.txt -e "s/console=\(serial0\|ttyAMA0\),[0-9]\+ //"
       ```
 3. Install `eq3_char_loop` kernel module to automatic module load section:
    ```sh
