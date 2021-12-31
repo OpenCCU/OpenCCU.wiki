@@ -36,7 +36,7 @@ This driver installation can be either performed using a dedicated `deploy.sh` i
    2. Disable bluetooth:
       ```sh
       sudo bash -c 'cat <<EOT >>/boot/config.txt
-      dtoverlay=pi3-disable-bt
+      dtoverlay=disable-bt
       EOT'
       sudo systemctl disable hciuart.service
       ```
