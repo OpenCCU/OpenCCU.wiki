@@ -38,7 +38,7 @@ This driver installation can be either performed using a dedicated `deploy.sh` i
       sudo bash -c 'cat <<EOT >>/boot/config.txt
       dtoverlay=disable-bt
       EOT'
-      sudo systemctl disable hciuart.service
+      systemctl is-active --quiet hciuart.service && sudo systemctl disable hciuart.service
       ```
    3. Disable serial console
       ```sh
