@@ -42,8 +42,7 @@ This driver installation can be either performed using a dedicated `deploy.sh` i
       ```
    3. Disable serial console
       ```sh
-      sudo sed -i /boot/cmdline.txt -e "s/console=serial0,[0-9]\+ //"
-      sudo sed -i /boot/cmdline.txt -e "s/console=ttyAMA0,[0-9]\+ //"
+      sudo sed -i /boot/cmdline.txt -e "s/console=\(serial0\|ttyAMA0\),[0-9]\+ //"
       ```
 6. Install `eq3_char_loop` kernel module to automatic module load section:
    ```sh
