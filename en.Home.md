@@ -33,6 +33,7 @@ _RaspberryMatic_ is an alternative, open source based operating system for runni
      * [XCP-ng/XenServer](Installation-XCPng)
      * [HyperV](en.Installation-HyperV)
      * [Docker/OCI](en.Installation-Docker-OCI)
+     * [Linux Container (LXC)](en.Installation-Docker-OCI)
      * [Kubernetes/K8s](en.Installation-Kubernetes)
      * [Home Assistant Add-on](en.Installation-HomeAssistant)
    * [Configuration Upgrade](en.Installation#config-upgrade)
