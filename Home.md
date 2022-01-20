@@ -30,6 +30,7 @@ Bei _RaspberryMatic_ handelt es sich um ein alternatives, OpenSource-basiertes B
      * [XCP-ng/XenServer](Installation-XCPng)
      * [HyperV](Installation-HyperV)
      * [Docker/OCI](Installation-Docker-OCI)
+     * [Linux Container (LXC)](Installation-LXC)
      * [Kubernetes/K8s](Installation-Kubernetes)
      * [Home Assistant Add-on](Installation-HomeAssistant)
    * [Konfigurationsübernahme](Installation#konfigurationsübernahme)
