@@ -28,7 +28,7 @@ Depending on the actual use-case of the Home Assistant RaspberryMatic Add-on you
       # Uncomment this to enable GPIO support for RPI-RF-MOD/HM-MOD-RPI-PCB
       overlays=rpi-rf-mod
       ```
-    * Reboot host machine and proceed with the add-on installation.
+    * Make sure that you completely reboot your Home Assistant host machine before you proceed with the add-on installation.
 
 ### Using HomeAssistant Supervised
 If you are using a **Home Assistant Supervised** installation, thus not a full HomeAssistant OS for running HomeAssistant but directly the HA supervisor on an existing Linux system you have to perform the following minimal steps to support the use of a `RPI-RF-MOD`, `HM-MOD-RPI-PCB` or `HmIP-RFUSB` rf module and the `HB-RF-USB`, `HB-RF-USB-2` or `HB-RF-ETH` adapters:
