@@ -124,7 +124,7 @@ homematic:
       password: 1234
 ```
 
-Please note, that the `5422eb72-raspberrymatic` hostname in this example should be replaced by the hostname of the RapberryMatic add-on installed in your Home Assistant. To identify the correct hostname, you can look at the installed "RaspberryMatic CCU" add-on page. After you started the add-on it should show the hostname, current CPU usage and RAM usage.
+Please note, that the `de838cd8-raspberrymatic` hostname in this example should be replaced by the hostname of the RapberryMatic add-on installed in your Home Assistant. To identify the correct hostname, you can look at the installed "RaspberryMatic CCU" add-on page. After you started the add-on it should show the hostname, current CPU usage and RAM usage.
 Or you can e.g. login to your RaspberryMatic system via SSH and then use `hostname` to query for the actual hostname. In addition, please make sure that you have setup the firewall rules in RaspberryMatic itself to either "relaxed mode" or that you added the IP address of the Home Assistant system itself to the allowed ip addresses section.
 
 Please note, that the '#' sign is a reserved character for comments in YAML. Therefore, either do not use it in your WebUI password or put the password into double quotes like `"pass#word"`.
