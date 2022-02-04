@@ -14,6 +14,7 @@ Um RaspberryMatic als vollwertige virtuelle Maschine innerhalb von Proxmox zu be
    ```
    ![](images/ova/proxmox/proxmox-schritt2a.png)
 3. **Version auswählen:** Nach Ausführen des Installationskommandos wird man nach kurzer Ladezeit aufgefordert eine Version für die Installation auszuwählen: ![](images/ova/proxmox/proxmox-schritt2b.png)
+4. **Storage auswählen:** Hat man die zu installierende Version ausgewählt, wird man im nächsten Schritt dazu aufgeforder den entsprechenden Storage auszuwählen der für VM im späteren Verlauf verwendet werden soll: ![](images/ova/proxmox/proxmox-schritt2c.png)
 
 ## Alternative Installation
 
