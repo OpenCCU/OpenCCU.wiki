@@ -93,25 +93,25 @@ For this to happen, the following configurations must be implemented:
 homematic:
   interfaces:
     rf:
-      host: 5422eb72-raspberrymatic
+      host: de838cd8-raspberrymatic
       port: 2001
       resolvenames: json
       username: Admin
       password: 1234
     wired:
-      host: 5422eb72-raspberrymatic
+      host: de838cd8-raspberrymatic
       port: 2000
       resolvenames: json
       username: Admin
       password: 1234
     hmip:
-      host: 5422eb72-raspberrymatic
+      host: de838cd8-raspberrymatic
       port: 2010
       resolvenames: json
       username: Admin
       password: 1234
     groups:
-      host: 5422eb72-raspberrymatic
+      host: de838cd8-raspberrymatic
       port: 9292
       resolvenames: json
       username: Admin
@@ -119,7 +119,7 @@ homematic:
       path: /groups
   hosts:
     raspberrymatic:
-      host: 5422eb72-raspberrymatic
+      host: de838cd8-raspberrymatic
       username: Admin
       password: 1234
 ```
