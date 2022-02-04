@@ -1,6 +1,6 @@
 <img src="images/ova/proxmox/proxmox-schritt0.png" width="250px" align="right">
 
-Setzt man als Virtualisierungsumgebung [Proxmox Virtual Environment (VE)](https://www.proxmox.com/de/proxmox-ve) ein, kann man mit den folgenden Schritten eine Grundinstallation einer virtuellen RaspberryMatic vornehmen. Hierbei ist zu beachte, dass man einerseits die Installation teil-automatisch durchführen lassen kann oder aber auch komplett manuell, vom Download der passenden `*.ova` Datei bis hin zur Vergrößerung der initialen virtuellen Festplattengröße.
+Setzt man als Virtualisierungsumgebung [Proxmox Virtual Environment (VE)](https://www.proxmox.com/de/proxmox-ve) ein, kann man mit den folgenden Schritten eine Grundinstallation einer virtuellen RaspberryMatic vornehmen. Hierbei ist zu beachten, dass man einerseits die Installation teil-automatisch durchführen lassen kann oder aber auch komplett manuell, vom Download der passenden `*.ova` Datei bis hin zur Vergrößerung der initialen virtuellen Festplattengröße.
 
 ## Installation
 
