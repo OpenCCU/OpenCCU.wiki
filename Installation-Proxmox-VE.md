@@ -7,6 +7,12 @@ Setzt man als Virtualisierungsumgebung die Software [Proxmox Virtual Environment
 Um RaspberryMatic als vollwertige virtuelle Maschine innerhalb von Proxmox zu betreiben, kann man innerhalb einer bereits lauffähigen Proxmox Umgebung wie folgt vorgehen:
 
 1. **Proxmox Shell starten:** Nach einloggen in der Proxmox Weboberfläche kann man via Rechtsklick auf sein Proxmox-System (hier: `pve`) dort die "Shell" aufrufen um in die Kommandozeile von Proxmox zu gelangen: ![](images/ova/proxmox/proxmox-schritt2.png)
+2. **Installationskommando ausführen:** Um die Installation zu starten sollte man im nächsten Schritt das folgende Kommando
+   innerhalb der Proxmox-Shell eingeben und dann mit Enter entsprechend bestätigen:
+   ```bash
+   wget -qO - https://raspberrymatic.de/install-proxmox.sh | bash -
+   ```
+   ![](images/ova/proxmox/proxmox-schritt2a.png)
 
 ## Alternative Installation
 
