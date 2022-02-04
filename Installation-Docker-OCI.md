@@ -40,25 +40,27 @@ This driver installation can be either performed using a dedicated `deploy.sh` i
       EOT'
       systemctl is-active --quiet hciuart.service && sudo systemctl disable hciuart.service
       ```
-      Since there is no config.txt, you need to change it under "/boot/firmware/usercfg.txt"
+      **NOTE**: If there is no `/boot/config.txt`, you may put these changes under `/boot/firmware/usercfg.txt`
       
    3. Disable serial console
       ```sh
       sudo sed -i /boot/cmdline.txt -e "s/console=\(serial0\|ttyAMA0\),[0-9]\+ //"
       ```
-   If you already have problems configuring it on the raspberry pi 4:
-   ```sh
-   sudo bash -c 'cat <<EOT >>/boot/firmware/usercfg.txt
-   dtoverlay=miniuart-bt
-   core_freq=250
-   EOT'
-   ```
-   ```sh
-   systemctl stop serial-getty@ttyAMA0.service && systemctl disable serial-getty@ttyAMA0.service && systemctl mask serial-getty@ttyAMA0.service 
-   ```
-   ```sh
-   reboot
-   ```
+
+      And alternative method (if you run into problems) for disabling the serial console or `ttyAMA0` would be
+      to run the following script:
+      ```sh
+      sudo bash -c 'cat <<EOT >>/boot/config.txt
+      dtoverlay=miniuart-bt
+      core_freq=250
+      EOT'
+      ```
+      *NOTE*: If there is no `/boot/config.txt`, you may put these changes under `/boot/firmware/usercfg.txt`
+
+      Disable and mask any serial getty service under your OS so that ttyAMA0 will be free:
+      ```sh
+      sudo systemctl stop serial-getty@ttyAMA0.service && sudo systemctl disable serial-getty@ttyAMA0.service && sudo systemctl mask serial-getty@ttyAMA0.service 
+      ```
 6. Install `eq3_char_loop` kernel module to automatic module load section:
    ```sh
    sudo sh -c 'echo eq3_char_loop >/etc/modules-load.d/eq3_char_loop.conf'
