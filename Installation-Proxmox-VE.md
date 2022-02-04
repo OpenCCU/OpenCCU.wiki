@@ -1,7 +1,16 @@
 <img src="images/ova/proxmox/proxmox-schritt0.png" width="250px" align="right">
 
-Setzt man als Virtualisierungsumgebung die Software "Proxmox Virtual Environment (VE)" ein kann man mit folgender Anleitung eine Grundinstallation von RaspberryMatic vornehmen:
+Setzt man als Virtualisierungsumgebung die Software [Proxmox Virtual Environment (VE)](https://www.proxmox.com/de/proxmox-ve) ein, kann man mit den folgenden Schritten eine Grundinstallation einer virtuellen RaspberryMatic vornehmen. Hierbei ist zu beachte, dass man einerseits die Installation teil-automatisch durchführen lassen kann oder aber auch komplett manuell, vom Download der passenden `*.ova` Datei bis hin zur Vergrößerung der initialen virtuellen Festplattengröße.
 
+## Installation
+
+Um RaspberryMatic als vollwertige virtuelle Maschine innerhalb von Proxmox zu betreiben, kann man innerhalb einer bereits lauffähigen Proxmox Umgebung wie folgt vorgehen:
+
+1. **Proxmox Shell starten:** Nach einloggen in der Proxmox Weboberfläche kann man via Rechtsklick auf sein Proxmox-System dort die "Shell" aufrufen um in die Kommandozeile von Proxmox zu gelangen: ![](images/ova/proxmox/proxmox-schritt2.png)
+
+## Alternative Installation
+
+Möchte man die Installation der RaspberryMatic VM unter Proxmox manuell vornehmen lassen oder funktioniert die automatische Installation auf Grund von Firewall-Restriktionen innerhalb des lokalen Netzwerkes nicht, kann man diese wie folgt vornehmen:
 
 1. **Download:** Für Proxmox VE sollte man die `*.ova` Datei zur Installation nutzen. Diese kann man von [Releases](https://github.com/jens-maus/RaspberryMatic/releases/latest) direkt als `*.ova` Datei herunterladen. Bitte hierbei beachten, das die `*.zip` Datei nur für spätere WebUI-basierte Updates der virtuellen Maschine benötigt wird. D.h. für die Grundinstallation braucht man für Proxmox lediglich einmalig die `*.ova` Datei.
 2. **.ova Datei in Proxmox Konsole kopieren:** Die `*.ova` Datei muss nun mittels SCP bzw. FTP in die Proxmox Konsole kopiert werden damit von dort aus im folgenden dann die `*.ova` Datei entsprechend importiert werden kann: ![](images/ova/proxmox/proxmox-schritt1.png)
