@@ -20,7 +20,7 @@ Um RaspberryMatic als vollwertige virtuelle Maschine innerhalb von Proxmox zu be
 
 Nun sollte die Grundinstallation der VM unter Proxmox VE abgeschlossen sein und diese in der Weboberfläche von Proxmox entsprechend auftauchen. Da alle Grundeinstellungen bereits vorgenommen wurden, kann die VM nun unmittelbar gestartet werden und der Startvorgang sollte daraufhin dann auch unter "Console" einsehbar sein. Für Detailinformationen des Startvorganges kann man in der Console dann die Tastenkombination ALT+F2 drücken um Detailausgaben des Vorganges dort einzusehen.
 
-## Alternative Installation
+## Alternative/Manuelle Installation
 
 Möchte man die Installation der RaspberryMatic VM unter Proxmox manuell vornehmen lassen oder funktioniert die automatische Installation auf Grund von Firewall-Restriktionen innerhalb des lokalen Netzwerkes nicht, kann man diese wie folgt vornehmen:
 
