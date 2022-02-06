@@ -8,7 +8,7 @@ By directly installing RaspberryMatic as a Home Assistant Add-on, rather than in
 Depending on the actual use-case of the Home Assistant RaspberryMatic Add-on you might have to perform certain pre-installation steps so that the Add-on can work correctly on your selected platform.
 
 ### Using HomeAssistant OS:
-1. **Installation of HomeAssistant OS**: To make sure that the Add-on works correctly within Home Assistant OS, it is necessary that you make sure that you are using HomeAssistant OS version 6.0 or higher. To do so, please make sure to download+install HAos version 6.0+ from https://github.com/home-assistant/operating-system/releases
+1. **Installation of HomeAssistant OS**: To make sure that the Add-on works correctly within Home Assistant OS, it is necessary that you make sure that you are using HomeAssistant OS version 7.3 or higher. To do so, please make sure to download+install HAos version 7.3+ from https://github.com/home-assistant/operating-system/releases
 2. **Enable GPIO bus support in HAos**: If you use a RaspberryPi, Tinkerboard or ODROID as a host hardware and you want to use a `RPI-RF-MOD` or `HM-MOD-RPI-PCB` directly connected to the GPIO bus (**not** required if you use a `HB-RF-USB`, `HB-RF-USB-2`, `HB-RF-ETH` or `HmIP-RFUSB`), make sure to...
     * either mount the flashed sd card / eMMC locally to be able to access the `config.txt`/`haos-config.txt` file located on the `/mnt/boot` boot partition.
     * or use a [SSH Login](https://developers.home-assistant.io/docs/operating-system/debugging/#ssh-access-to-the-host) later on to log in via SSH remotely (see also [SSH port 22222 configurator](https://github.com/adamoutler/HassOSConfigurator#hassos-ssh-port-22222-configurator))
