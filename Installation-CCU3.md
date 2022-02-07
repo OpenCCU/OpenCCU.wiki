@@ -1,6 +1,6 @@
 <img src="images/ccu3/ccu3-schritt0.png" width="250px" align="right">
 
-Um RaspberryMatic auf der von eQ3/ELV vertriebenen "CCU3" Kompletthardware in Betrieb zu nehmen muss wie folgt vorgegangen werden. 
+Um RaspberryMatic auf der von eQ3/ELV vertriebenen [CCU3 Kompletthardware](https://de.elv.com/smart-home-zentrale-ccu3-inklusive-aio-creator-neo-lizenz-ccu-plugin-151965) in Betrieb zu nehmen muss wie folgt vorgegangen werden. 
 
 ***Bitte beachten:***
 
