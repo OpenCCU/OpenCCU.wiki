@@ -1,4 +1,8 @@
+<img src="images/rpi/rpi-schritt0.png" width="250px" align="right">
+
 Möchte man eigene RaspberryPi-basierte Hardware für den Betrieb von RaspberryMatic einsetzen, so kann man die Grundinstallation hiervon wie folgt vornehmen:
+
+## Installation
 
 1. **Raspberry Pi Imager installation**: Bevor man RaspberryMatic auf eine microSD Karte für einen RaspberryPi installieren kann, sollte man erst den sogenannten *Raspberry Pi Imager* in der jeweils aktuellsten Version auf seinem jeweiligen Arbeitsbetriebssystem installieren: https://github.com/raspberrypi/rpi-imager/releases/latest
    ![](images/rpi/rpi-schritt1.png)
