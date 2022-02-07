@@ -4,7 +4,7 @@ Um RaspberryMatic auf der von eQ3/ELV vertriebenen [CCU3 Kompletthardware](https
 
 ***Bitte beachten:***
 
-Vor der Installation auf einer CCU3 muss man sicherstellen, das zur Zeit der Umstellung der Firmware auf RaspberryMatic die Grundversion (3.x.y) der momentan genutzten originalen CCU3 Firmware kleiner oder gleich ist mit der RaspberryMatic Version (3.x.y.YYYYMMDD) die man vorhat zu installieren. Ansonsten kann es dazu kommen, das das erstellte CCU3 Backup sich im Laufe der Installation nicht unter RaspberryMatic zurückspielen lässt.
+Vor der Installation auf einer CCU3 muss man sicherstellen, das zur Zeit der Umstellung der Firmware auf RaspberryMatic die Grundversion (3.x.y) der momentan genutzten originalen CCU3 Firmware kleiner oder gleich ist mit der RaspberryMatic Version (3.x.y.YYYYMMDD) auf die man umstellen möchte. Ansonsten kann es dazu kommen, das das erstellte CCU3 Backup sich nicht unter RaspberryMatic einspielen lässt. Stellen Sie also bitte sicher, dass sie die CCU3 Vor Umstellung zuerst auf die jeweils aktuellste CCU3 Firmware aktualisiert haben.
 
 ***Installationsschritte:***
 
