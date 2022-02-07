@@ -11,6 +11,7 @@ Vor der Installation auf einer CCU3 muss man sicherstellen, das zur Zeit der Ums
 1. **In CCU3 einloggen**: In die WebUI der CCU3 einloggen: ![](images/ccu3/ccu3-schritt1.png)
 2. **System-Backup erstellen**: Sicherstellen das man ein aktuelles Systembackup seiner CCU3 frisch durchführt. Dazu sollte man in der WebUI unter `Einstellungen -> Systemsteuerung -> Sicherheit` mittels Klick auf "Backup erstellen" ein Backup erstellen und warten bis die `*.sbk` Datei heruntergeladen wurde: ![](images/ccu3/ccu3-schritt2.png)
 3. **Aktuelle RaspberryMatic Version herunterladen**: Unter [Releases](https://github.com/jens-maus/RaspberryMatic/releases/latest) die jeweils zur momentanen CCU3 Version passenden RaspberryMatic Version als `RaspberryMatic-3.x.y.YYYYMMDD-ccu3.tgz` Archiv für den Umstieg herunterladen:
+   
    ![](images/ccu3/ccu3-schritt3.gif)
 4. **Hochladen des RaspberryMatic-Upgrades**: Unter `Einstellungen -> Systemsteuerung -> Zentralen-Wartung` die heruntergeladene RaspberryMatic `*.tgz` Datei wie ein normales Firmware-Update unter `Choose File / Datei auswählen` auswählen und dann das Update via `Upload / Hochladen` hochladen: ![](images/ccu3/ccu3-schritt4.png)
 5. **Lizenzbedingungen akzeptieren**: Nach dem Upload der `*.tgz` Datei sollte man die darauffolgenden (EULA) Lizenzbedingungen akzeptieren und damit das Upgrade quittieren: ![](images/ccu3/ccu3-schritt5.png)
