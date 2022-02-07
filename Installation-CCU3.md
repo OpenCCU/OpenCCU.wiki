@@ -1,3 +1,5 @@
+<img src="images/ccu3/ccu3-schritt0.png" width="250px" align="right">
+
 Um RaspberryMatic auf der von eQ3/ELV vertriebenen "CCU3" Kompletthardware in Betrieb zu nehmen muss wie folgt vorgegangen werden. 
 
 ***Bitte beachten:***
