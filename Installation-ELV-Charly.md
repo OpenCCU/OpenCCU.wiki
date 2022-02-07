@@ -1,3 +1,5 @@
+<img src="images/elv/elv-schritt0.png" width="250px" align="right">
+
 Setzt man das von ELV vertriebene "ELV-Charly" CCU Selbstbauset – bestehend aus einem RaspberryPi3 + Funkmodul + Gehäuse – ein, muss man für die initiale Installation von RaspberryMatic wie folgt vorgehen:
 
 1. **Raspberry Pi Imager installation**: Bevor man RaspberryMatic auf eine microSD Karte für einen RaspberryPi installieren kann, sollte man erst den sogenannten *Raspberry Pi Imager* in der jeweils aktuellsten Version auf seinem jeweiligen Arbeitsbetriebssystem installieren: https://github.com/raspberrypi/rpi-imager/releases/latest
