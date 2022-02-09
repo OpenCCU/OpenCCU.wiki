@@ -1,6 +1,6 @@
 <img src="images/ova/synology/synology-schritt0.png" width="250px" align="right">
 
-Besitzt man bereits ein von der Firma "Synology" vertriebenes sogenanntes "Diskstation" NAS/RAID System und erlaubt dieses die Installation des Zusatzpaketes "Synology Virtual Machine Manager (VMM)" dann kann man mit folgender Schritt-für-Schritt Anleitung eine Grundinstallation eines virtuellen RaspberryMatic Systemes vornehmen:
+Besitzt man bereits ein von der Firma "Synology" vertriebenes sogenanntes "Diskstation" NAS/RAID System und erlaubt dieses die Installation des Zusatzpaketes [Synology Virtual Machine Manager (VMM)](https://www.synology.com/de-de/dsm/feature/virtual_machine_manager) dann kann man mit folgender Schritt-für-Schritt Anleitung eine Grundinstallation eines virtuellen RaspberryMatic Systems vornehmen:
 
 
 1. **Download:** Für "Synology VMM" sollte man die `*.ova` Datei zur Installation nutzen. Diese kann man von [Releases](https://github.com/jens-maus/RaspberryMatic/releases/latest) direkt als `*.ova` Datei herunterladen. Bitte hierbei beachten, das die `*.zip` Datei nur für spätere WebUI-basierte Updates der virtuellen Maschine benötigt wird. D.h. für die Grundinstallation braucht man für _Synology VMM_ lediglich einmalig die `*.ova` Datei.
