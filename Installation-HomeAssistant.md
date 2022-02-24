@@ -136,7 +136,7 @@ To reach the raspberrymatic addon after it has been started correctly, a HA auto
 
 1. Create a **string** variable `V_Last_Reboot` on the CCU
 
-2. Creat a new programm on the raspberrymatic addon without any conditions, which executes the following HM-Script with a delay of 30 seconds. The Script needs to be implemented within the section `Activity: Then`
+2. Create a new programm on the raspberrymatic addon without any conditions, which executes the following HM-Script with a delay of 30 seconds. The Script needs to be implemented within the section `Activity: Then`
 ```javascript
 var obj = dom.GetObject("V_Last_Reboot");
 string now = system.Date("%d.%m.%Y %H:%M:%S");
@@ -144,12 +144,12 @@ obj.State(now);
 ```
 The raspberrymatic addon will execute all active programs which meet their conditions (none in this case) on every reboot.
 
-3. Set up a template sensor in Home Assistants `configuration.yml`, which contains the value of the system variable:
+3. Set up a template sensor in Home Assistants `configuration.yaml`, which contains the value of the system variable:
 ```yml
 template:
   - sensor:
     - name: Raspberrymatic last reboot
-      state: "{{ state_attr('homematic.raspberrymatic', 'V_Last_Reboot') or '01.01.1970 00:00:00' }}"
+      state: "{{ state_attr('homematic.ccu3', 'V_Last_Reboot') or '01.01.1970 00:00:00' }}"
       icon: "mdi:clock"
 ```
 Attention: You have to change your `entity_id` and the same value in `value_template` if you changed the `entity_id` of your raspberrymatic addon.
