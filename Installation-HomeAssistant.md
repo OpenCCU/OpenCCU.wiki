@@ -149,7 +149,7 @@ The raspberrymatic addon will execute all active programs which meet their condi
 template:
   - sensor:
     - name: Raspberrymatic last reboot
-      state: "{{ state_attr('homematic.ccu3', 'V_Last_Reboot') or '01.01.1970 00:00:00' }}"
+      state: "{{ state_attr('homematic.raspberrymatic', 'V_Last_Reboot') or '01.01.1970 00:00:00' }}"
       icon: "mdi:clock"
 ```
 Attention: You have to change your `entity_id` and the same value in `value_template` if you changed the `entity_id` of your raspberrymatic addon.
