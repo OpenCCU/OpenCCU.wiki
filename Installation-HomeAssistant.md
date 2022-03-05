@@ -68,6 +68,8 @@ If you are using a **Home Assistant Supervised** installation, thus not a full H
    ```  
 
 ## Add-on Installation Steps
+Remark: A new Homematic integration for Home Assistant is currently work in progress and available for pilot users. In case you intend to test the pre releases of the new integration please proceed with this link: https://github.com/danielperna84/custom_homematic and follow the configuration section there.  In case you decided to go for the current official Home Assistant Integration, continuo with the setup as it is described in this document.
+
 The basic Home Assistant Add-on installation of RaspberryMatic requires that a standard [Home Assistant OS](https://www.home-assistant.io/hassio/installation/) or HA Supverised installation has already been preinstalled on the platform that the Add-on should be installed. If this requirement is already fulfilled the following steps can be performed for the basic Add-on installation:
 
 1. **Uninstall "Homematic CCU" Addon:** Make sure you have **uninstalled** the legacy "Homematic CCU" HomeAssistant Add-on, which is provided by the standard Add-on store of HomeAssistant. The old legacy "Homematic CCU" Addon is **NOT** meant to be installed/used in parallel to the "RaspberryMatic CCU" Addo-n you are going to install here. Also note, that the functionality the "RaspberryMatic CCU" Add-on provides is superior to the old "Homematic CCU" Addon and that there is almost no reason to use it anymore.
