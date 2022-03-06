@@ -89,7 +89,7 @@ Remark: A new Homematic integration for Home Assistant is currently work in prog
 For this to happen, the following configurations must be implemented:
 
 ### Add the raspberrymatic addon to `configuration.yaml`
-(Missing: were file this file located?)
+(Missing: were is file this file located?)
 
 ```yml
 homematic:
