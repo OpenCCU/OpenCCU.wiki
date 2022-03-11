@@ -7,6 +7,9 @@ By directly installing RaspberryMatic as a Home Assistant Add-on, rather than in
 ## Pre-Installation Steps
 Depending on the actual use-case of the Home Assistant RaspberryMatic Add-on you might have to perform certain pre-installation steps so that the Add-on can work correctly on your selected platform.
 
+### Known limitations
+- Due to a limitation in the abilities to use multicast UDP network routing in HomeAssistant (https://github.com/home-assistant/plugin-multicast/issues/17), it is currently **not** possible to teach-in / use a `HmIPW-DRAP` or `HmIP-HAP` gateway to control homematicIP-Wired devices (cf. https://github.com/jens-maus/RaspberryMatic/issues/1373)
+
 ### Using HomeAssistant OS:
 1. **Installation of HomeAssistant OS**: To make sure that the Add-on works correctly within Home Assistant OS, it is necessary that you make sure that you are using HomeAssistant OS version 7.3 or higher. To do so, please make sure to download+install HAos version 7.3+ from https://github.com/home-assistant/operating-system/releases
 2. **Enable GPIO bus support in HAos**: If you use a RaspberryPi, Tinkerboard or ODROID as a host hardware and you want to use a `RPI-RF-MOD` or `HM-MOD-RPI-PCB` directly connected to the GPIO bus (**not** required if you use a `HB-RF-USB`, `HB-RF-USB-2`, `HB-RF-ETH` or `HmIP-RFUSB`), make sure to...
@@ -67,8 +70,14 @@ If you are using a **Home Assistant Supervised** installation, thus not a full H
    sudo modprobe eq3_char_loop
    ```  
 
+**Warning:** In case of a "Supervised" HomeAssistant installation, it can happen that due to newer cgroup v2 being used in the host operating system an error `Can't set cgroup permission on the host for addon_XXXX_raspberrymatic` are shown in the HA supervisor logs because HomeAssistant supervisor only supports cgroup v1 at the moment. To workaround this issue, thought, the following line can be put into the `/etc/default/grub` configuration file on the host operating system:
+```
+GRUB_CMDLINE_LINUX_DEFAULT="quiet systemd.unified_cgroup_hierarchy=false"
+```
+This will then allow the supervisor to correctly setup the cgroup permissions even if cgroup v2 is used.
+
 ## Add-on Installation Steps
-The basic Home Assistant Add-on installation of RaspberryMatic requires that a standard [Home Assistant OS](https://www.home-assistant.io/hassio/installation/) or HA Supverised installation has already been preinstalled on the platform that the Add-on should be installed. If this requirement is already fulfilled the following steps can be performed for the basic Add-on installation:
+The basic Home Assistant Add-on installation of RaspberryMatic requires that a standard [Home Assistant OS](https://www.home-assistant.io/hassio/installation/) or HomeAssistant Supervised installation has already been preinstalled on the platform that the Add-on should be installed. If this requirement is already fulfilled the following steps can be performed for the basic Add-on installation:
 
 1. **Uninstall "Homematic CCU" Addon:** Make sure you have **uninstalled** the legacy "Homematic CCU" HomeAssistant Add-on, which is provided by the standard Add-on store of HomeAssistant. The old legacy "Homematic CCU" Addon is **NOT** meant to be installed/used in parallel to the "RaspberryMatic CCU" Addo-n you are going to install here. Also note, that the functionality the "RaspberryMatic CCU" Add-on provides is superior to the old "Homematic CCU" Addon and that there is almost no reason to use it anymore.
 2. **Open Add-on Repository setup:** For the Add-on to appear in the Home Assistant web interface, log into your preinstalled Home Assistant (e.g. `http://homeassistant.local:8123/`) with your favorite web browser. Then navigate to `Configuration -> Addons, Backups & Supervisor -> Add-on Store` and press the three vertical `⋮` (dots) at the top right corner. Then select `Repositories`: ![](images/ha/ha-addon-step1.png)
@@ -89,7 +98,6 @@ Remark: A new Homematic integration for Home Assistant is currently work in prog
 For this to happen, the following configurations must be implemented:
 
 ### Add the raspberrymatic addon to `configuration.yaml`
-(Missing: were is file this file located?)
 
 ```yml
 homematic:
@@ -175,5 +183,3 @@ If you want to see the value of the raspberrymatic variable (step 1) in HA you c
 type: sensor
 entity: sensor.raspberrymatic_last_reboot
 ```
-### Known limitations
-Due to a limitation in the abilities to use multicast UDP network routing in HomeAssistant, it is currently **not** possible to teach-in / use a `HmIPW-DRAP` gateway to control homematicIP-Wired devices (cf. https://github.com/jens-maus/RaspberryMatic/issues/1373)
