@@ -98,6 +98,7 @@ When the RaspberryMatic Add-on has been correctly installed and your embedded Ra
 For this to happen, the following configurations must be implemented:
 
 ### Modify `configuration.yaml` in Home Assistant
+To enable Home Assistant to connect and query all HomeMatic/homematicIP devices from the RaspberryMatic add-on the following changes have to be performed to the `configuration.yaml` file in HomeAssistant (see https://www.home-assistant.io/getting-started/configuration/ for more information how to modify this configuration file).
 
 ```yml
 homematic:
