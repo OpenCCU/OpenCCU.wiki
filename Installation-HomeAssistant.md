@@ -93,7 +93,7 @@ After having performed the above steps you can now add or configure your HomeMat
 ## Home Assistant Integration Setup
 When the RaspberryMatic Add-on has been correctly installed and your embedded RaspberryMatic WebUI shows existing HomeMatic/homematicIP devices, you still have to setup the general [HomeMatic integration](https://www.home-assistant.io/integrations/homematic/). Only this step will then integrate the HomeMatic/homematicIP devices (which the RaspberryMatic Add-on shows) in the general Home Assistant user interface, thus making them usable within Home Assistant.
 
-Remark: A new Homematic integration for Home Assistant is currently work in progress and available for pilot users. In case you intend to test the pre releases of the new integration please proceed with this link: https://github.com/danielperna84/custom_homematic and follow the configuration section there.  In case you decided to go for the current official Home Assistant Integration, continuo with the setup as it is described in this document.
+**Please note:** A new Homematic integration for Home Assistant is currently under development and available in an early alpha state. In case you are interested in testing pre-releases of this new Homematic integration, please consult https://github.com/danielperna84/custom_homematic and follow the configuration section there. In case you are interested in a stable setup instead, please the official Home Assistant integration as described in the following passages.
 
 For this to happen, the following configurations must be implemented:
 
