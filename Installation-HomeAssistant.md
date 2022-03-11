@@ -165,15 +165,16 @@ template:
 ```
 Attention: You have to change your `entity_id` and the same value in `value_template` if you changed the `entity_id` of your raspberrymatic addon.
 
-4. Set up an automation in Home Assistants `automations.yaml`which calls homematic.reconnect whenever the sensor variable changes:
+4. Set up an automation using `automations.yaml` (see https://www.home-assistant.io/docs/automation/yaml/) which calls `homematic.reconnect` whenever the sensor variable changes:
 ```yml
-- id: 'raspberrymatic_reboot_detection'
-  alias: "Raspberrymatic CCU Reboot"
-  trigger:
-    platform: state
-    entity_id: sensor.raspberrymatic_last_reboot
-  action:
-    service: homematic.reconnect
+automation:
+  - id: 'raspberrymatic_reboot_detection'
+    alias: "Raspberrymatic CCU Reboot"
+    trigger:
+      platform: state
+      entity_id: sensor.raspberrymatic_last_reboot
+    action:
+      service: homematic.reconnect
 ```
 
 Now you can see your raspberrymatic devices in HA after a reboot for the configuration to take effect. 
