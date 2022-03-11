@@ -97,7 +97,8 @@ When the RaspberryMatic Add-on has been correctly installed and your embedded Ra
 
 For this to happen, the following configurations must be implemented:
 
-### Add the raspberrymatic addon to `configuration.yaml`
+### Add the raspberrymatic addon to `configuration.yaml` of Homeassistant
+Hint: Use VisualSourceCode addon which gives easy access to configuration.yaml
 
 ```yml
 homematic:
