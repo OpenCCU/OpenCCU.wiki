@@ -42,7 +42,7 @@ Bei _RaspberryMatic_ handelt es sich um ein alternatives, OpenSource-basiertes B
 3. [Administration](Administration)
    * [Firmware Update/Upgrade](Administration#firmware-updateupgrade)
    * [Backup/Restore](Administration#backup--restore)
-   * [Home Assistant Integration](Integration-HomeAssistant)
+   * [Home Assistant Integration](HomeAssistant-Integration)
    * [Sicherheitshinweise](Administration#sicherheitshinweise)
    * [CCU-Addons / Zusatzsoftware](Administration#ccu-addons--zusatzsoftware)
 4. Nutzung
