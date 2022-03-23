@@ -28,3 +28,8 @@ After having correctly installed HACS as the base platform for third-party integ
 
 1. **Add `Custom Repository` to HACS**: To be able to install the `Homematic(IP) Local` integration within HACS you have to add a custom repository path to HACS. To do so,  go to `HACS -> Integrations` and then press the three vertical dots on the top-right corner. Then a drop-down menu should appear in which you should be able to select `Custom repositories`: ![](images/ha/ha-integration-step15.png)
    ***Note:*** Please note, that in case the `Custom repositories` item is not selectable your HACS installation is still fetching additional information in the background. So please wait some minutes until this item can actually be selected and is NOT greyed out.
+2. **Add `custom_homematic` as a repository**: In the `Custom repositories` pop-up window, make sure to add the URL to the `custom_homematic` repository and select `Integration` as a category:
+   ```
+   https://github.com/danielperna84/custom_homematic
+   ```
+   ![](images/ha/ha-integration-step16.png)
