@@ -33,3 +33,4 @@ After having correctly installed HACS as the base platform for third-party integ
    https://github.com/danielperna84/custom_homematic
    ```
    ![](images/ha/ha-integration-step16.png)
+3. **Add 'Homematic(IP) Local` integration**: After adding the `custom_homematic` repository to HACS, you should be able to press the `+ Explor & Download Respositories` button in `HACS -> Integrations` and then enter `homematic` as a search pattern to find and select the `Homematic(IP) Local` integration: ![](images/ha/ha-integration-step17.png)
