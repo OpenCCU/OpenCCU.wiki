@@ -6,3 +6,5 @@ The following documentation explains how to setup the HomeMatic/homematicIP Inte
 
 ## Home Assistant Community Store (HACS) Setup
 To be able to bind/connect your Home Assistant installation to a CCU/RaspberryMatic system the so-called Home Assistant Community Store (HACS) has to be previously installed so that HomeMatic/homematicIP devices can be integrated into your HA installation. The following step will quickly guide you through the process of setting up HACS within your existing Home Assistant installation:
+
+1. **Enable 'Advanced Mode' in HA:** As a first step, make sure you have the `Advanced Mode` enabled in your Home Assistant setup. This is required for the next coming step where you will have to install a SSH Add-on to install HACS afterwards. To do so, click your username in the  bottom-left corner of the Home Assistant web interface, then scroll down until you find `Advanced Mode`: ![](images/ha/ha-integration-step1.png)
