@@ -16,3 +16,5 @@ To be able to bind/connect your Home Assistant installation to a CCU/RaspberryMa
    wget -O - https://get.hacs.xyz | bash -
    ```
    ![](images/ha/ha-integration-step7.png)
+6. **Restart Home Assistant**: To finalize the HACS installation, make sure to reboot your Home Assistant installation, preferably by rebooting your whole Home Assistant host or just the core engine: ![](images/ha/ha-integration-step8.png)
+7. **Add new 'HACS' integration**: After the successful restart of Home Assistant make sure to change to `Configuration -> Devices & Services` and press `+ Add integration`. In the integration list, make sure to search for `HACS` and then select it accordingly: ![](images/ha/ha-integration-step9.png)
