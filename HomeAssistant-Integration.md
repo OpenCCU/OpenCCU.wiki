@@ -11,7 +11,7 @@ To be able to bind/connect your Home Assistant installation to a CCU/RaspberryMa
 2. **Install 'SSH & Web Terminal' Add-on**: To be able to install HACS you need a possibility to execute a command within the context of Home Assistant. For this you should have a SSH Terminal session Add-on installed. Preferably, you can install the `SSH & Web Terminal` Add-on from the Community Add-on section.  To do so, go to `Configuration -> Add-ons -> Add-on Store` and search for 'SSH'. Then select the `SSH & Web Terminal` Add-on and install it accordingly: ![](images/ha/ha-integration-step2.png)
 3. **Setup SSH Password**: Once the SSH Add-on is installed make sure to switch to the `Configuration` tab of the Add-on and then setup either an authorized SSH key or dedicated password for being able to connect via SSH: ![](images/ha/ha-integration-step4.png)
 4. **Open SSH Add-on Web UI**: Afterwards make sure to start the new SSH Add-on and then open the Web UI of the Add-on so that you will be forwarded to a terminal session within Home Assistant: ![](images/ha/ha-integration-step6.png)
-5. **Install HACS**: Once the terminal session to your HA is established, you have to enter the following command-line and execute it to execute the HACS installation:
+5. **Execute HACS Installation**: Once the terminal session to your HA is established, you have to enter the following command-line and execute it to execute the HACS installation:
    ```sh
    wget -O - https://get.hacs.xyz | bash -
    ```
