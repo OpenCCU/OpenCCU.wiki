@@ -2,7 +2,9 @@
 
 RaspberryMatic can be installed as a [Home Assistant](https://www.home-assistant.io/) Add-on. By doing so, it will run as a virtual appliance (based on Docker) within the Home Assistant's own operating system called [Home Assistant OS](https://www.home-assistant.io/hassio/installation/) or within a "HomeAssistant Supervised" installation. Similar to the installation of RaspberryMatic on real hardware, the HomeAssistant OS can be installed on a wide variety of systems, starting from e.g. a RaspberryPi to intelNUC systems or also as a pure virtual OVA-based appliance under, e.g. Proxmox VE, vmWare ESXi, etc.
 
-By directly installing RaspberryMatic as a Home Assistant Add-on, rather than installing it exclusively on an own hardware or separate virtual appliance, the full functionality of RaspberryMatic is directly embedded into the standard Home Assistant user interface and thus can run in parallel with other Home Assistant provided IoT integrations like Philips HUE, SONOS, etc. This provides some superior features including the standard snapshotting functionality of Home Assistant OS.  
+By directly installing RaspberryMatic as a Home Assistant Add-on, rather than installing it exclusively on an own hardware or separate virtual appliance, the full functionality of RaspberryMatic is directly embedded into the standard Home Assistant user interface and thus can run in parallel with other Home Assistant provided IoT integrations like Philips HUE, SONOS, etc. This provides some superior features including the standard snapshotting functionality of Home Assistant OS.
+
+If you, however, have an already working Home Assistant installation on a dedicated device or environment and you are just interested in getting your HomeMatic/homematicIP devices to be integrated into the Home Assistant UI, please follow the [Home Assistant Integration](https://github.com/jens-maus/RaspberryMatic/wiki/HomeAssistant-Integration) section of this documentation instead.
 
 ## Pre-Installation Steps
 Depending on the actual use-case of the Home Assistant RaspberryMatic Add-on you might have to perform certain pre-installation steps so that the Add-on can work correctly on your selected platform.
@@ -91,96 +93,4 @@ The basic Home Assistant Add-on installation of RaspberryMatic requires that a s
 After having performed the above steps you can now add or configure your HomeMatic/homematicIP devices in a similar way like you would do with a real RaspberryMatic system. Thus, you should be able to import and existing configuration, start to teach-in HomeMatic/homematicIP devices (depending on the RF/Wired hardware you are using), etc.
 
 ## Home Assistant Integration Setup
-When the RaspberryMatic Add-on has been correctly installed and your embedded RaspberryMatic WebUI shows existing HomeMatic/homematicIP devices, you still have to setup the general [HomeMatic integration](https://www.home-assistant.io/integrations/homematic/). Only this step will then integrate the HomeMatic/homematicIP devices (which the RaspberryMatic Add-on shows) in the general Home Assistant user interface, thus making them usable within Home Assistant.
-
-**Please note:** A new Homematic integration for Home Assistant is currently under development and available in an early alpha state. In case you are interested in testing pre-releases of this new Homematic integration, please consult https://github.com/danielperna84/custom_homematic and follow the configuration section there. In case you are interested in a stable setup instead, please the official Home Assistant integration as described in the following passages.
-
-For this to happen, the following configurations must be implemented:
-
-### Modify `configuration.yaml` in Home Assistant
-To enable Home Assistant to connect and query all HomeMatic/homematicIP devices from the RaspberryMatic add-on the following changes have to be performed to the `configuration.yaml` file in HomeAssistant (see https://www.home-assistant.io/getting-started/configuration/ for more information how to modify this configuration file).
-
-```yml
-homematic:
-  interfaces:
-    rf:
-      host: de838cd8-raspberrymatic
-      port: 2001
-      resolvenames: json
-      username: Admin
-      password: 1234
-    wired:
-      host: de838cd8-raspberrymatic
-      port: 2000
-      resolvenames: json
-      username: Admin
-      password: 1234
-    hmip:
-      host: de838cd8-raspberrymatic
-      port: 2010
-      resolvenames: json
-      username: Admin
-      password: 1234
-    groups:
-      host: de838cd8-raspberrymatic
-      port: 9292
-      resolvenames: json
-      username: Admin
-      password: 1234
-      path: /groups
-  hosts:
-    raspberrymatic:
-      host: de838cd8-raspberrymatic
-      username: Admin
-      password: 1234
-```
-
-Please note, that the `de838cd8-raspberrymatic` hostname in this example should be replaced by the hostname of the RapberryMatic add-on installed in your Home Assistant. To identify the correct hostname, you can look at the installed "RaspberryMatic CCU" add-on page. After you started the add-on it should show the hostname, current CPU usage and RAM usage.
-Or you can e.g. login to your RaspberryMatic system via SSH and then use `hostname` to query for the actual hostname. In addition, please make sure that you have setup the firewall rules in RaspberryMatic itself to either "relaxed mode" or that you added the IP address of the Home Assistant system itself to the allowed ip addresses section.
-
-Please note, that the '#' sign is a reserved character for comments in YAML. Therefore, either do not use it in your WebUI password or put the password into double quotes like `"pass#word"`.
-
-### Add a home assistant automation to connect to the raspberrymatic addon
-To reach the raspberrymatic addon after it has been started correctly, a HA automation has to be implemented.
-
-(source: https://www.home-assistant.io/integrations/homematic/#detecting-lost-connections)
-
-1. Create a **string** variable `V_Last_Reboot` on the CCU
-
-2. Create a new programm on the raspberrymatic addon without any conditions, which executes the following HM-Script with a delay of 30 seconds. The Script needs to be implemented within the section `Activity: Then`
-```javascript
-var obj = dom.GetObject("V_Last_Reboot");
-string now = system.Date("%d.%m.%Y %H:%M:%S");
-obj.State(now);
-```
-The raspberrymatic addon will execute all active programs which meet their conditions (none in this case) on every reboot.
-
-3. Set up a template sensor in Home Assistants `configuration.yaml`, which contains the value of the system variable:
-```yml
-template:
-  - sensor:
-    - name: Raspberrymatic last reboot
-      state: "{{ state_attr('homematic.raspberrymatic', 'V_Last_Reboot') or '01.01.1970 00:00:00' }}"
-      icon: "mdi:clock"
-```
-Attention: You have to change your `entity_id` and the same value in `value_template` if you changed the `entity_id` of your raspberrymatic addon.
-
-4. Set up an automation using `automations.yaml` (see https://www.home-assistant.io/docs/automation/yaml/) which calls `homematic.reconnect` whenever the sensor variable changes:
-```yml
-automation:
-  - id: 'raspberrymatic_reboot_detection'
-    alias: "Raspberrymatic CCU Reboot"
-    trigger:
-      platform: state
-      entity_id: sensor.raspberrymatic_last_reboot
-    action:
-      service: homematic.reconnect
-```
-
-Now you can see your raspberrymatic devices in HA after a reboot for the configuration to take effect. 
-
-If you want to see the value of the raspberrymatic variable (step 1) in HA you can e.g. add a new sensor to your dashboard:
-```yml
-type: sensor
-entity: sensor.raspberrymatic_last_reboot
-```
+After the RaspberryMatic Add-on has been correctly installed and your embedded RaspberryMatic WebUI shows existing HomeMatic/homematicIP devices, you still have to setup an 'integration' within Home Assistant for the HomeMatic/homematicIP devices to appear as any other smart home device from other vendors. To do so, please walk through the dedicated integration setup installation process documented in the [Home Assistant Integration](https://github.com/jens-maus/RaspberryMatic/wiki/HomeAssistant-Integration) section.
