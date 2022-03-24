@@ -23,7 +23,7 @@ To be able to bind/connect your Home Assistant installation to a CCU/RaspberryMa
 10. **Finalize HACS Setup**: To finalize the HACS setup you will have to make sure to perform a final restart of Home Assistant by using `Configuration -> Settings -> Check Configuration` first and then press `Restart` afterwards to make sure that Home Assistant will be restarted a last time: ![](images/ha/ha-integration-step14.png)
     ***Warning:*** After a fresh HACS installation/setup you will have to keep your Home Assistant running for about 10-15 minutes so that HACS can fetch all necessary third-party repository information from github. Depending on your connection speed and github use, this can take a long time until HACS has correctly fetched all necessary information in the background.
 
-## 'Homematic(IP) Local' HACS Integration Setup
+## 'Homematic(IP) Local' Integration Setup
 After having correctly installed HACS as the base platform for third-party integration setups, you can now proceed with the installation of the `Homematic(IP) Local` integration (also called `custom_homematic` integration) by performing the following steps. This new integration will then allow you to connect your Home Assistant to any "HomeMatic/homematicIP CCU" device including RaspberryMatic installed as a native Home Assistant Add-on or as a standalone system:
 
 1. **Add custom repository to HACS**: To be able to install the `Homematic(IP) Local` integration within HACS you have to add a custom repository path to HACS. To do so,  go to `HACS -> Integrations` and then press the three vertical dots on the top-right corner. Then a drop-down menu should appear in which you should be able to select `Custom repositories`: ![](images/ha/ha-integration-step15.png)
