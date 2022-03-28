@@ -79,6 +79,8 @@ GRUB_CMDLINE_LINUX_DEFAULT="quiet systemd.unified_cgroup_hierarchy=false"
 ```
 This will then allow the supervisor to correctly setup the cgroup permissions even if cgroup v2 is used.
 
+Linux installations on a Raspberry Pi do not use Grub. Add `systemd.unified_cgroup_hierarchy=false` to the end of `/boot/cmdline.txt`.
+
 ## Add-on Installation Steps
 The basic Home Assistant Add-on installation of RaspberryMatic requires that a standard [Home Assistant OS](https://www.home-assistant.io/hassio/installation/) or HomeAssistant Supervised installation has already been preinstalled on the platform that the Add-on should be installed. If this requirement is already fulfilled the following steps can be performed for the basic Add-on installation:
 
