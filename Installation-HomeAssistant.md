@@ -73,11 +73,11 @@ If you are using a **Home Assistant Supervised** installation, thus not a full H
    sudo modprobe eq3_char_loop
    ```  
 
-**Warning:** In case of a "Supervised" HomeAssistant installation, it can happen that due to newer cgroup v2 being used in the host operating system an error `Can't set cgroup permission on the host for addon_XXXX_raspberrymatic` are shown in the HA supervisor logs because HomeAssistant supervisor only supports cgroup v1 at the moment. To workaround this issue, thought, the following line can be put into the `/etc/default/grub` configuration file on the host operating system:
+**Warning:** In case of a "Supervised" HomeAssistant installation, it can happen that due to newer cgroup v2 being used in the host operating system an error `Can't set cgroup permission on the host for addon_XXXX_raspberrymatic` are shown in the HA supervisor logs because HomeAssistant supervisor only supports cgroup v1 at the moment. To workaround this issue, thought, the following line - in case your host system is using the grub bootload - can be put into the `/etc/default/grub` configuration file on the host operating system:
 ```
 GRUB_CMDLINE_LINUX_DEFAULT="quiet systemd.unified_cgroup_hierarchy=false"
 ```
-This will then allow the supervisor to correctly setup the cgroup permissions even if cgroup v2 is used. Please note, that in case your host system for the Home Assistant Supervised installation is using a RaspberryPi you can also add the `systemd.unified_cgroup_hierarchy=false`  kernel command line option to `/boot/cmdline.txt` to get the kernel to have the right cgroup permissions.
+and execute the `update-grub` command. Afterwards the HA supervisor should be able to correctly setup the cgroup permissions even if cgroup v2 is used in the host system. Please note, that in case your host system for the Home Assistant Supervised installation is using a RaspberryPi you can add the corresponding `systemd.unified_cgroup_hierarchy=false` kernel option to `/boot/cmdline.txt` instead to get the kernel to have the right cgroup permissions. For other systems, like a Tinkerboard or ODROID, you will have to put that kernel option to the respective bootloader config.
 
 ## Add-on Installation Steps
 The basic Home Assistant Add-on installation of RaspberryMatic requires that a standard [Home Assistant OS](https://www.home-assistant.io/hassio/installation/) or HomeAssistant Supervised installation has already been preinstalled on the platform that the Add-on should be installed. If this requirement is already fulfilled the following steps can be performed for the basic Add-on installation:
