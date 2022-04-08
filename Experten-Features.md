@@ -152,10 +152,6 @@ Danach sollte dann er Zugriff auf die Monit Weboberfläche über folgende URL m�
 
 Mit dem [HB-RF-ETH von Alexander Reinert](https://github.com/alexreinert/PCB#hb-rf-eth) (siehe auch [Einleitung -> Voraussetzungen](Einleitung#vorraussetzungen)) ist es ab Firmware 3.55.10.20210213 möglich ein Funkmodul (RPI-RF-MOD oder HM-MOD-RPI-PCB) über das Netzwerk abgesetzt zu betreiben, z.B. mit virtualisierter RaspberryMatic oder um es vom Störnebel eines RaspberryPi/Tinkerboard, etc. entfernt zu betreiben.
 
-**Warnung:** Der Support für das HB-RF-ETH ist _experimentell_, es kann nicht ausgeschlossen werden dass es im Betrieb zu Fehlfunktionen kommt.
-Daher ist der Einsatz nur für geübte Benutzer empfohlen, die sich im Zweifel auch zu helfen wissen.
-Es empfiehlt sich auch, immer _aufmerksam die Changelogs von RaspberryMatic zu lesen_, um Inkompatibilitäten zwischen RaspberryMatic- und HB-RF-ETH-Firmware vorbeugen zu können.
-
 **Hinweise:**
 
 * Das HB-RF-ETH sollte ausschließlich per verkabeltem Netzwerk betrieben werden. Ein Betrieb über WLAN/WiFi oder gar VPN kann auf Grund der zu hohen Latenzen nicht oder nicht zuverlässig funktionieren.
