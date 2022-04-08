@@ -122,17 +122,16 @@ Folgende CCU Addon Pakete sind für die verschiedenen Hardwareversionen von Rasp
 ## Status LED / Status LED
 
 *Im normal hochgefahrenem System:*
-
 grüne LED: ist im heartbeat Modus. D.h. Diese blinkt mit zunehmender CPU Auslastung schneller und mit weniger langsamer oder bei Absturz gar nicht. Gibt also den Alive/Auslastung des Systems wieder.
 
 rote LED: blinkt bei jeder Aktivität mit der SD-Karte. D.h. gibt die Zugriffe auf die SD Karte wieder.
-Bei ordnungsgemäß hochgefahrenem Recovery-System:
 
+*Bei ordnungsgemäß hochgefahrenem Recovery-System:*
 grüne LED: blinkt bei jeder Aktivität mit der SD-Karte. D.h. gibt die Zugriffe auf die SD Karte wieder.
 
 rote LED: ist im Heartbeat-Modus und signalisiert somit das das system sich im administrativem Modus befindet mit Korrelation des Blinkzyklus zur CPU Auslastung.
-Beim Hochfahren/Runterfahren:
 
+*Beim Hochfahren/Runterfahren:*
 grüne LED: blinkt bei jeder Aktivität mit der SD-Karte. D.h. gibt die Zugriffe auf die SD Karte wieder.
 
 rote LED: ist im Timer-Modus und blinkt in regelmäßigen Abständen (nicht mit CPU korreliert). D.h. Es wird damit signalisiert das das System sich im administrativem Modus befindet.
