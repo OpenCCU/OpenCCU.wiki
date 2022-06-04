@@ -252,3 +252,6 @@ You can pass variables to change the defaults in the script:
 
 ## Docker on WSL
 TBD - It should be able to follow the above instructions
+
+## Networkmode: Host
+It's currently not supported to run this container in Host-Network mode. If you are using CCU-Plugins that require full network access, eg. HAP-homematic or other plugins that are using mDNS (Avahi, Bonjour HAP, Ciau, ...) you should not run raspberrymatic as docker container (see [Issue 1676](https://github.com/jens-maus/RaspberryMatic/issues/1676)).
