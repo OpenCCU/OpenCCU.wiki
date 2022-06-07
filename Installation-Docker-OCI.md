@@ -250,8 +250,7 @@ You can pass variables to change the defaults in the script:
   - time allowed to stop the container before Docker kills it
   - Default: 30 (seconds)
 
-## Docker on WSL
-TBD - It should be able to follow the above instructions
+## Limitations
 
-## Networkmode: Host
-It's currently not supported to run this container in Host-Network mode. If you are using CCU-Plugins that require full network access, eg. HAP-homematic or other plugins that are using mDNS (Avahi, Bonjour HAP, Ciau, ...) you should not run raspberrymatic as docker container (see [Issue 1676](https://github.com/jens-maus/RaspberryMatic/issues/1676)).
+### Networkmode: Host
+It's currently not supported to run the container in so-called Host-Network mode. If you are using CCU-Plugins or functionality which requires full priviledged network access, eg. HAP-homematic or other plugins that are using mDNS (Avahi, Bonjour HAP, Ciau, ...) services you should consider alternative methods to run RaspberryMatic (cf. [Issue 1676](https://github.com/jens-maus/RaspberryMatic/issues/1676)).
