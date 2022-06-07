@@ -70,12 +70,12 @@ This driver installation can be either performed using a dedicated `deploy.sh` i
    sudo service pivccu-dkms start
    sudo modprobe eq3_char_loop
    ```   
-   1. If modprobe eq3_char_loop fails it could be necessary to update the kernel-headers (especially on Raspberry Pi OS x64):
+      **PLEASE NOTE:** If `modprobe eq3_char_loop` fails it could be necessary to update the kernel-headers (especially on Raspberry Pi OS 64-bit):
       ```sh
       sudo apt update
       sudo apt install raspberrypi-kernel raspberrypi-kernel-headers raspberrypi-bootloader
       ```
-      Aferwards you may need to execute the pivccu-dkms installation again and also install `eq3_char_loop` kernel module to automatic module load section:
+      Afterwards you may have to execute the `pivccu-dkms` installation again and also install the `eq3_char_loop` kernel module to the automatic module load section:
       ```sh
       sudo apt install pivccu-modules-dkms
       sudo sh -c 'echo eq3_char_loop >/etc/modules-load.d/eq3_char_loop.conf'
