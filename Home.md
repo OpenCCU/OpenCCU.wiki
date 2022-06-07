@@ -45,6 +45,7 @@ Bei _RaspberryMatic_ handelt es sich um ein alternatives, OpenSource-basiertes B
    * [Home Assistant Integration](HomeAssistant-Integration)
    * [Sicherheitshinweise](Administration#sicherheitshinweise)
    * [CCU-Addons / Zusatzsoftware](Administration#ccu-addons--zusatzsoftware)
+   * [Status LEDs](Administration#status-led-funktion)
 4. Nutzung
    * [WebUI Benutzung](WebUI-Benutzung)
      * [Log-Level erhöhen für Fehleranalyse](WebUI-Benutzung#log-daten-und-log-level)
