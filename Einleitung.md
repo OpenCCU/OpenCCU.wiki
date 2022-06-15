@@ -69,6 +69,8 @@ oder auf folgender selbst zusammengestellter SBC/Kommunikations Hardware- bzw. u
    | ----------- | ------ | :-------: | :---------: | :-------------: | :---------------: |
    | [HmIP-HAP](https://de.elv.com/homematic-ip-access-point-hmip-hap-fuer-smart-home-hausautomation-140887)<br/><sub>mind. 3.53.30+</sub> | LAN HmIP Access Point | :heavy_multiplication_x: | :heavy_check_mark:<br/><sub>`+ RPI-RF-MOD`<br/>`/ HmIP-RFUSB`</sub> | :heavy_multiplication_x: | :heavy_multiplication_x: |
    | [HM-LGW-O-TW-W-EU](https://de.elv.com/homematic-funk-lan-gateway-hm-lgw-o-tw-w-eu-fuer-smart-home-hausautomation-104029) | LAN RF-Gateway | :heavy_check_mark: | :heavy_multiplication_x: | :heavy_multiplication_x: | :heavy_multiplication_x: |
+   | [HmIP-WLAN-HAP](https://de.elv.com/homematic-ip-wlan-access-point-hmip-wlan-hap-fuer-smart-homehausautomation-153663)<br/><sub>nicht nutzbar mit CCU</sub> | WLAN HmIP Access Point | :heavy_multiplication_x: | :heavy_multiplication_x: | :heavy_multiplication_x: | :heavy_multiplication_x: |
+
 
 ## Features
 
