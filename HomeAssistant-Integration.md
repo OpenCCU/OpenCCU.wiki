@@ -45,3 +45,9 @@ After having correctly installed HACS as the base platform for third-party integ
 10. **Display device parameters**: To view any parameters of Homematic devices being identified you can now press on the number of devices display and then select any of the device to display diagnostic information. For example, here you can see the `DutyCycle Level` and `Carrier Sense Level` being display for a `HmIP-RFUSB` used within the queried RaspberryMatic: ![](images/ha/ha-integration-step25.png)
 
 Following these installation steps and setups you should then be able to see and use all your HomeMatic/homematicIP devices within Home Assistant and add them to any automation or Lovelace display card just as you do for any other devices added through other integrations.
+
+## Additional Resources
+If you need more assistance on the topic of HomeAssistant Add-on installation, please have a look at the following external resources:
+
+#### YouTube-Video on "RaspberryMatic AddOn auf Home Assistant installieren und einrichten 2022" (🇩🇪)
+[![RaspberryMatic AddOn auf Home Assistant](https://img.youtube.com/vi/6HNJyGrAEmQ/mqdefault.jpg)](https://www.youtube.com/watch?v=6HNJyGrAEmQ)
