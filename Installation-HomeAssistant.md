@@ -14,7 +14,7 @@ Depending on the actual use-case of the Home Assistant RaspberryMatic Add-on you
 
 ### Using HomeAssistant OS:
 1. **Installation of HomeAssistant OS**: To make sure that the Add-on works correctly within Home Assistant OS, it is necessary that you make sure that you are using HomeAssistant OS version 7.3 or higher. To do so, please make sure to download+install HAos version 7.3+ from https://github.com/home-assistant/operating-system/releases
-2. **Enable GPIO bus support in HAos**: If you use a RaspberryPi, Tinkerboard or ODROID as a host hardware and you want to use a `RPI-RF-MOD` or `HM-MOD-RPI-PCB` directly connected to the GPIO bus (**not** required if you use a `HB-RF-USB`, `HB-RF-USB-2`, `HB-RF-ETH` or `HmIP-RFUSB`), make sure to...
+2. **Enable GPIO bus support in HAos**: If you use a RaspberryPi, Tinkerboard or ODROID as a host hardware and you want to use a `RPI-RF-MOD` or `HM-MOD-RPI-PCB` directly connected to the GPIO bus (**not** required if you use a `HB-RF-USB`, `HB-RF-USB-2`, `HB-RF-ETH` or `HmIP-RFUSB`/`HmIP-RFUSB-TK`), make sure to...
     * either mount the flashed sd card / eMMC locally to be able to access the `config.txt`/`haos-config.txt` file located on the `/mnt/boot` boot partition.
     * or use a [SSH Login](https://developers.home-assistant.io/docs/operating-system/debugging/#ssh-access-to-the-host) later on to log in via SSH remotely (see also [SSH port 22222 configurator](https://github.com/adamoutler/HassOSConfigurator#hassos-ssh-port-22222-configurator))
     * or connect a HDMI Monitor+keyboard and `login` in the console
@@ -36,7 +36,7 @@ Depending on the actual use-case of the Home Assistant RaspberryMatic Add-on you
     * Make sure that you completely reboot your Home Assistant host machine before you proceed with the add-on installation.
 
 ### Using HomeAssistant Supervised
-If you are using a **Home Assistant Supervised** installation, thus not a full HomeAssistant OS for running HomeAssistant but directly the HA supervisor on an existing Linux system you have to perform the following minimal steps to support the use of a `RPI-RF-MOD`, `HM-MOD-RPI-PCB` or `HmIP-RFUSB` rf module and the `HB-RF-USB`, `HB-RF-USB-2` or `HB-RF-ETH` adapters:
+If you are using a **Home Assistant Supervised** installation, thus not a full HomeAssistant OS for running HomeAssistant but directly the HA supervisor on an existing Linux system you have to perform the following minimal steps to support the use of a `RPI-RF-MOD`, `HM-MOD-RPI-PCB` or `HmIP-RFUSB`/`HmIP-RFUSB-TK` rf module and the `HB-RF-USB`, `HB-RF-USB-2` or `HB-RF-ETH` adapters:
 
 1. Install [pivccu-modules-dkms](https://github.com/alexreinert/piVCCU) kernel modules:
    ```sh
@@ -47,7 +47,7 @@ If you are using a **Home Assistant Supervised** installation, thus not a full H
    sudo apt install build-essential bison flex libssl-dev
    sudo apt install raspberrypi-kernel-headers pivccu-modules-dkms
    ```
-2. If you are using a RaspberryPi and want to use a `RPI-RF-MOD` or `HM-MOD-RPI-PCB` directly connected to GPIO (**not** necessary if you use a `HB-RF-USB`, `HB-RF-USB-2`, `HB-RF-ETH` or `HmIP-RFUSB`):
+2. If you are using a RaspberryPi and want to use a `RPI-RF-MOD` or `HM-MOD-RPI-PCB` directly connected to GPIO (**not** necessary if you use a `HB-RF-USB`, `HB-RF-USB-2`, `HB-RF-ETH` or `HmIP-RFUSB`/`HmIP-RFUSB-TK`):
    1. Install the necessary device tree patches:
       ```sh
       sudo apt install pivccu-modules-raspberrypi
