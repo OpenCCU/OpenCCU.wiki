@@ -2,7 +2,7 @@
 
 Ab Firmware 3.53.30.x kann der HAP als Gateway für die Reichweitenverlängerung von **HmIP**-Geräten verwendet werden (und zwar _ausschließlich_ für HmIP-Geräte, für klassisches HM benötigt man weiterhin ein oder mehrere traditionelle BidCos-RF LAN-Gateways).
 
-**Achtung!** Ein RPI-RF-MOD oder HmIP-RFUSB Funkmodul ist für die Nutzunh eines HmIP-HAP an einer CCU/RaspberryMatic zwingend Notwendig. Ein HM-MOD-RPI-PCB oder sonstige Funkmodule sind nicht kompatibel.
+**Achtung!** Ein RPI-RF-MOD oder HmIP-RFUSB Funkmodul ist für die Nutzung eines HmIP-HAP an einer CCU/RaspberryMatic zwingend Notwendig. Ein HM-MOD-RPI-PCB oder sonstige Funkmodule sind nicht kompatibel.
 
 Folgendes Vorgehen dafür:
 
