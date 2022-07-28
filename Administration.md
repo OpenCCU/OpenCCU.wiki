@@ -5,7 +5,7 @@
 _Der wichtigste Punkt zuerst:_ Vor jedem Firmware Update/Upgrade [ein Backup erstellen](#backup--restore) und dieses sicher verwahren.
 
 Ein reguläres Firmware-Update/Upgrade findet analog zur CCU2 bzw. CCU3 wie folgt statt:
-1. Auf der alten RaspberryMatic Version mittels WebUI einloggen und unter _Einstellungen -> Systemsteuerung -> Sicherheit -> Backup erstellen_ eein Backup der aktuellen Einstellungen/Konfiguration, etc. durchführen und die heruntergeladene `*.sbk` Datei sicher verwahren.
+1. Auf der alten RaspberryMatic Version mittels WebUI einloggen und unter _Einstellungen -> Systemsteuerung -> Sicherheit -> Backup erstellen_ ein Backup der aktuellen Einstellungen/Konfiguration, etc. durchführen und die heruntergeladene `*.sbk` Datei sicher verwahren.
 2. Über _Einstellungen -> Systemsteuerung -> Zentralen-Wartung -> Herunterladen_ kommt man auf die [Download-Seite](https://github.com/jens-maus/RaspberryMatic/releases/latest) für die Updates. Dort die passende Update-Datei herunterladen.
    
    **Achtung:** Darauf achten die richtige Version für die verwendete Plattform herunterzuladen.
