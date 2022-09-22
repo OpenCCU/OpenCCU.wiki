@@ -61,11 +61,15 @@ This driver installation can be either performed using a dedicated `deploy.sh` i
       ```sh
       sudo systemctl stop serial-getty@ttyAMA0.service && sudo systemctl disable serial-getty@ttyAMA0.service && sudo systemctl mask serial-getty@ttyAMA0.service 
       ```
-6. Install `eq3_char_loop` kernel module to automatic module load section:
+6. If you are using a `HmIP-RFUSB`, create a file `/etc/udev/rules.d/10-hmiprfusb.rules` with the following contents:
+   ```
+   ACTION=="add", ATTRS{idVendor}=="1b1f", ATTRS{idProduct}=="c020", RUN+="/sbin/modprobe cp210x" RUN+="/bin/sh -c 'echo 1b1f c020 > /sys/bus/usb-serial/drivers/cp210x/new_id'", SYMLINK+="raw-uart"
+   ```
+7. Install `eq3_char_loop` kernel module to automatic module load section:
    ```sh
    sudo sh -c 'echo eq3_char_loop >/etc/modules-load.d/eq3_char_loop.conf'
    ```
-7. Start+Load all necessary kernel modules on host:
+8. Start+Load all necessary kernel modules on host:
    ```sh
    sudo service pivccu-dkms start
    sudo modprobe eq3_char_loop
