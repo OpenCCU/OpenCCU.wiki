@@ -65,6 +65,10 @@ This driver installation can be either performed using a dedicated `deploy.sh` i
    ```
    ACTION=="add", ATTRS{idVendor}=="1b1f", ATTRS{idProduct}=="c020", RUN+="/sbin/modprobe cp210x" RUN+="/bin/sh -c 'echo 1b1f c020 > /sys/bus/usb-serial/drivers/cp210x/new_id'", SYMLINK+="raw-uart"
    ```
+  
+   **Attention:** On newer firmware using raw-uart this does not seem to be necessary but instead causes problems when using HmRF devices. Delete this file in case you have problems.
+
+
 7. Install `eq3_char_loop` kernel module to automatic module load section:
    ```sh
    sudo sh -c 'echo eq3_char_loop >/etc/modules-load.d/eq3_char_loop.conf'
