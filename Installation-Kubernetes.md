@@ -58,13 +58,24 @@ It is possible to deploy the RaspberryMatic in Kubernetes nodes running on x86_6
    ```
 
 2. Install RaspberryMatic:
-   ```sh
-   sudo microk8s helm install raspberrymatic raspberrymatic/raspberrymatic
-   ```  
-   Note: if you are not using the storage add-on you need to select the hostPath:
-   ```sh
-   sudo microk8s helm install --set persistence.hostPath=<persistent data directory> raspberrymatic raspberrymatic/raspberrymatic
-   ```  
+   - New (Versions > `3.65.11.20221005`):
+     You need to select the volume to persist the [Raspberrymatic data](https://bjw-s.github.io/helm-charts/docs/common-library/common-library-storage/).
+     The default is creating a new persistent volume claim. If you do not enable the persistence the data is lost across reboots (only good for testing)
+     ```sh
+     sudo microk8s helm install raspberrymatic raspberrymatic/raspberrymatic --set persistence.data.enabled=true
+     ```
+     Another usual option is to use the hostPath:
+     ```sh
+     sudo microk8s helm install --set persistence.hostPath=<persistent data directory> raspberrymatic raspberrymatic/raspberrymatic
+     ```  
+   - Old (Versions <= `3.65.11.20221005`):
+     ```sh
+     sudo microk8s helm install raspberrymatic raspberrymatic/raspberrymatic
+     ```  
+     Note: if you are not using the storage add-on you need to select the hostPath:
+     ```sh
+     sudo microk8s helm install --set persistence.hostPath=<persistent data directory> raspberrymatic raspberrymatic/raspberrymatic
+     ```  
 
 3. If the deployment is successful you will get instructions to connect to the WebUI.
 
