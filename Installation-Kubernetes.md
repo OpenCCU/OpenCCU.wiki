@@ -58,7 +58,13 @@ It is possible to deploy the RaspberryMatic in Kubernetes nodes running on x86_6
    ```
 
 2. Install RaspberryMatic:
+   
+   We are upgrading the helm chart to use the [common library chart from bjw-s]((https://bjw-s.github.io/helm-charts/docs/common-library). This
+   adds more options to tune while removes the boiler plate in our Helm chart. This unfortunately means a small disruptive change as the persistence
+   settings are slightly different.
+
    - New (Versions > `3.65.11.20221005`):
+
      You need to select the volume to persist the [Raspberrymatic data](https://bjw-s.github.io/helm-charts/docs/common-library/common-library-storage/).
      The default is creating a new persistent volume claim. If you do not enable the persistence the data is lost across reboots (only good for testing)
      ```sh
@@ -66,7 +72,7 @@ It is possible to deploy the RaspberryMatic in Kubernetes nodes running on x86_6
      ```
      Another usual option is to use the hostPath:
      ```sh
-     sudo microk8s helm install --set persistence.hostPath=<persistent data directory> raspberrymatic raspberrymatic/raspberrymatic
+     sudo microk8s helm install raspberrymatic raspberrymatic/raspberrymatic  --set persistence.data.enabled=true --set persistence.data.type=hostPath --set persistence.data.hostPath=<persistent data directory> 
      ```  
    - Old (Versions <= `3.65.11.20221005`):
      ```sh
