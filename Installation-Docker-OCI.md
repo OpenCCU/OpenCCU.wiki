@@ -61,13 +61,7 @@ This driver installation can be either performed using a dedicated `deploy.sh` i
       ```sh
       sudo systemctl stop serial-getty@ttyAMA0.service && sudo systemctl disable serial-getty@ttyAMA0.service && sudo systemctl mask serial-getty@ttyAMA0.service 
       ```
-6. If you are using a `HmIP-RFUSB`, create a file `/etc/udev/rules.d/10-hmiprfusb.rules` with the following contents:
-   ```
-   ACTION=="add", ATTRS{idVendor}=="1b1f", ATTRS{idProduct}=="c020", RUN+="/sbin/modprobe cp210x" RUN+="/bin/sh -c 'echo 1b1f c020 > /sys/bus/usb-serial/drivers/cp210x/new_id'", SYMLINK+="raw-uart"
-   ```
-  
-   **Attention:** On newer firmware using raw-uart this does not seem to be necessary but instead causes problems when using HmRF devices. Delete this file in case you have problems.
-
+6. If you are using a `HmIP-RFUSB`, make sure you DO NOT have a file `/etc/udev/rules.d/10-hmiprfusb.rules` installed, otherwise delete it.
 
 7. Install `eq3_char_loop` kernel module to automatic module load section:
    ```sh
