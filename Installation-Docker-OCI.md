@@ -3,6 +3,10 @@ It is possible to run RaspberryMatic also as a docker/OCI container on existing 
 Furthermore, while almost the same hardware requirements in terms of homematic rf-modules apply like with a standard RaspberryMatic system, the kernel drivers for, e.g. the `RPI-RF-MOD`, `HM-MOD-RPI-PCB` or `HmIP-RFUSB` as well as for the `HB-RF-USB`/`HB-RF-USB-2` and the `HB-RF-ETH` have to be installed on the hosting machine rather than within the container. The container then just uses these preloaded kernel drivers.
 This driver installation can be either performed using a dedicated `deploy.sh` installation script or manually. In either cases, kernel modules are installed that are kindly developed and distributed by the author of [piVCCU](https://github.com/alexreinert/piVCCU) (@alexreinert). 
 
+### Known limitations
+- Due to a limitation in the abilities to use multicast UDP network routing in Docker, it is currently **not** possible to teach-in / use a `HmIPW-DRAP` gateway to control homematicIP-Wired devices (cf. https://github.com/jens-maus/RaspberryMatic/issues/1373) or use a `HmIP-HAP` as a range extender for homematicIP.
+- It's currently not supported to run the container in so-called Host-Network mode. If you are using CCU-Plugins or functionality which requires full priviledged network access, eg. HAP-homematic or other plugins that are using mDNS (Avahi, Bonjour HAP, Ciau, ...) services you should consider alternative methods to run RaspberryMatic (cf. [Issue 1676](https://github.com/jens-maus/RaspberryMatic/issues/1676)).
+
 ## Debian/Ubuntu-based Host system
 
 ### Prerequisites (on host system):
@@ -251,10 +255,3 @@ You can pass variables to change the defaults in the script:
 - `CCU_DOCKER_STOP_TIMEOUT`
   - time allowed to stop the container before Docker kills it
   - Default: 30 (seconds)
-
-## Limitations
-
-### Networkmode: Host
-It's currently not supported to run the container in so-called Host-Network mode. If you are using CCU-Plugins or functionality which requires full priviledged network access, eg. HAP-homematic or other plugins that are using mDNS (Avahi, Bonjour HAP, Ciau, ...) services you should consider alternative methods to run RaspberryMatic (cf. [Issue 1676](https://github.com/jens-maus/RaspberryMatic/issues/1676)).
-
-Due to missing multicast suppport in Docker, it is currently not possible to use this installation method for Homematic IP wired installation. (DRAP discovery will fail). (See: https://github.com/jens-maus/RaspberryMatic/issues/1373)
