@@ -227,10 +227,4 @@ mount /dev/sda4 /mnt
 ```
 
 ### Ausschalten der grünen RaspberryPi-LED am Ende des Bootvorganges:
-*Hinweis: nicht mehr funktional ab 3.59.6.20211009, die Onboard-LED's können nun direkt über die "Erweiterten Systemeinstellungen" aktiviert/deaktiviert werden
-
-Um die grüne LED eines RaspberryPi, die normal im Heartbeat-Modus blinkt, dauerhaft nach hochfahren abzuschalten kann man das folgende `/usr/local/etc/rc.local` Skript nutzen:
-```sh
-#!/bin/sh
-echo none >/sys/class/leds/led0/trigger
-```
+Ab der Version 3.59.6.20211009 können die Onboard-LED's direkt über "Einstellungen -> Systemsteuerung -> Erweiterte Einstellungen" aktiviert/deaktiviert werden.
