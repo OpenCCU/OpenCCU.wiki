@@ -226,5 +226,5 @@ Mounten/Anbinden einer vorformatierten, lokalen Festplatte/SSD (z.B. `/dev/sda4`
 mount /dev/sda4 /mnt
 ```
 
-### Ausschalten der grünen RaspberryPi-LED am Ende des Bootvorganges:
-Ab der Version 3.59.6.20211009 können die Onboard-LED's direkt über "Einstellungen -> Systemsteuerung -> Erweiterte Einstellungen" aktiviert/deaktiviert werden.
+### Ausschalten der Onboard-LEDs (RaspberryPi, Tinkerboard):
+Seit der Version 3.59.6.20211009 können die Onboard-LED's eines RaspberryPi/Tinkerboard die z.B. via Heartbeat-Modus den Status der Hardware wiedergeben direkt über "Einstellungen -> Systemsteuerung -> Erweiterte Einstellungen" deaktiviert bzw. reaktiviert werden.
