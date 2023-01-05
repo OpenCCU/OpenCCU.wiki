@@ -18,6 +18,13 @@ Beim Einsatz von "VirtualBox" als Virtualisierungsumgebung kann man anhand folge
 
    ![](images/ova/virtualbox/vbox-schritt6.png)
 
-   Anschließend die Einstellungen mit "OK" übernehmen. Damit sind die Grundeinstellungen abgeschlossen und die VM kann gestartet werden.
+   Anschließend die Einstellungen mit "OK" übernehmen. 
+
+   Um Probleme mit weglaufender Uhrzeit zu vermeiden muss Paravirtualization = KVM eingestellt werden
+   
+   ![vbox-Schritt-6b](https://user-images.githubusercontent.com/68965895/210867816-876533da-a171-475d-8f91-fb033923ad0d.JPG)
+
+
+   Damit sind die Grundeinstellungen abgeschlossen und die VM kann gestartet werden.
 
 7. **Das erste mal starten:** Nach diesen Aktionen sollte es nun möglich sein die virtuelle RaspberryMatic das erste mal zu starten um dann in der virtuellen Konsole/Bildschirm den normalen Bootvorgang zu sehen. Dies sollte dann hoffentlich dazu führen das sich die neue virtuelle CCU/RaspberryMatic dann mit Ihrer neuen IP-Adresse meldet und man ganz normal dann in einem Webbrowser zur WebUI der virtuellen RaspberryMatic gelangen sollte.
