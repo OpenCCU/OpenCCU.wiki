@@ -18,12 +18,11 @@ Beim Einsatz von "VirtualBox" als Virtualisierungsumgebung kann man anhand folge
 
    ![](images/ova/virtualbox/vbox-schritt6.png)
 
-   Anschließend die Einstellungen mit "OK" übernehmen. 
+   Anschließend die Einstellungen mit "OK" übernehmen.
 
    Um Probleme mit weglaufender Uhrzeit zu vermeiden muss Paravirtualization = KVM eingestellt werden
    
-   ![vbox-Schritt-6b](https://user-images.githubusercontent.com/68965895/210867816-876533da-a171-475d-8f91-fb033923ad0d.JPG)
-
+   ![](images/ova/virtualbox/vbox-schritt7.png)
 
    Damit sind die Grundeinstellungen abgeschlossen und die VM kann gestartet werden.
 
