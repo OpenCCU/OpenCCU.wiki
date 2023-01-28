@@ -36,7 +36,7 @@ TBD
 
 ## LAN-Gateway Betrieb
 
-RaspberryMatic kann man prinzipiell auch als reiner _BidCos LAN-Gateway_ betreiben und somit an eine CCU oder anderes RaspberryMatic angebunden werden um so die Reichweite seines BidCos-RF Netzes analog zu einem HM-LGW-O-TW-W-EU zu erweitern. Hierbei gilt allerdings zu beachten, das auf Grund von technischen Einschränkungen des LAN-Gateway-Protokolles damit keine Reichweitenverlängerung mit homematicIP Geräten möglich ist. Lediglich für traditionelle BidCos-RF (homematic) Geräte lässt sich somit deren Reichweite verlängern. Des Weitern gilt zu beachten, das diese Funktionalität NICHT mit einem RPI-RF-MOD Funkmodul funktioniert da hier die notwendige, spezielle Funkmodul-Firmware nicht existiert.
+RaspberryMatic kann man prinzipiell auch als reines _BidCos LAN-Gateway_ betrieben und somit an eine CCU oder anderes RaspberryMatic angebunden werden um so die Reichweite seines BidCos-RF Netzes analog zu einem HM-LGW-O-TW-W-EU zu erweitern. Hierbei gilt allerdings zu beachten, das auf Grund von technischen Einschränkungen des LAN-Gateway-Protokolles damit keine Reichweitenverlängerung mit homematicIP Geräten möglich ist. Lediglich für traditionelle BidCos-RF (homematic) Geräte lässt sich somit deren Reichweite verlängern. Des Weiteren gilt zu beachten, das diese Funktionalität erst ab Firmware 3.67.10.20230114 mit einem RPI-RF-MOD Funkmodul oder einem HM-RF-USB funktioniert, in vorherigen Versionen muss zwingend ein HM-RPI-RF-MOD verwendet werden.
 
 ### Hinweise
 * Der LAN-Gateway-Betrieb gilt nur für BidCos-RF (traditionelles 'homematic'), **homematicIP** (HmIP) wird nicht unterstützt.
