@@ -36,11 +36,10 @@ TBD
 
 ## LAN-Gateway Betrieb
 
-RaspberryMatic kann man prinzipiell auch als reines _BidCos LAN-Gateway_ betrieben und somit an eine CCU oder anderes RaspberryMatic angebunden werden um so die Reichweite seines BidCos-RF Netzes analog zu einem HM-LGW-O-TW-W-EU zu erweitern. Hierbei gilt allerdings zu beachten, das auf Grund von technischen Einschränkungen des LAN-Gateway-Protokolles damit keine Reichweitenverlängerung mit homematicIP Geräten möglich ist. Lediglich für traditionelle BidCos-RF (homematic) Geräte lässt sich somit deren Reichweite verlängern. Des Weiteren gilt zu beachten, das diese Funktionalität erst ab Firmware 3.67.10.20230114 mit einem RPI-RF-MOD Funkmodul oder einem HmIP-RFUSB funktioniert, in vorherigen Versionen muss zwingend ein HM-RPI-RF-MOD verwendet werden.
+RaspberryMatic kann man prinzipiell auch als reines _BidCos LAN-Gateway_ betrieben und somit an eine CCU oder anderes RaspberryMatic angebunden werden um so die Reichweite seines BidCos-RF Netzes analog zu einem HM-LGW-O-TW-W-EU zu erweitern. Hierbei gilt allerdings zu beachten, das auf Grund von technischen Einschränkungen des LAN-Gateway-Protokolles damit keine Reichweitenverlängerung mit homematicIP Geräten möglich ist. Lediglich für traditionelle BidCos-RF (homematic) Geräte lässt sich somit deren Reichweite verlängern. Des Weiteren gilt zu beachten, das diese Funktionalität erst ab Firmware 3.67.10.20230114 mit einem RPI-RF-MOD Funkmodul oder einem HmIP-RFUSB funktioniert.
 
 ### Hinweise
 * Der LAN-Gateway-Betrieb gilt nur für BidCos-RF (traditionelles 'homematic'), **homematicIP** (HmIP) wird nicht unterstützt.
-* Die Betriebsart als _BidCos LAN-Gateway_ **funktioniert nicht** mit dem `RPI-RF-MOD` Funkmodul. D.h. es werden lediglich BidCos-RF fähige Funkmodule wie das `HM-MOD-RPI-PCB`, `HM-CFG-LAN` oder `HM-CFG-USB-2` als Funkmodule für den LAN-Gateway Betrieb unterstützt.
 * Ein LAN Gateway sollte grundsätzlich per Netzwerk-Kabel ans Heimnetz angebunden sein, beim Betrieb via WLAN kann es zu Verbindungsstörungen mit der Zentrale kommen
 * Wie bei einem originalen LAN-Gateway (HM-LGW-O-TW-W-EU) wird keinerlei WebUI oder ähnliches beim Hochfahren im LAN-GW Modus in Betrieb genommen. 
 
