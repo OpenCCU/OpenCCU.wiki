@@ -36,10 +36,10 @@ TBD
 
 ## LAN-Gateway Betrieb
 
-RaspberryMatic kann man prinzipiell auch als reines _BidCos LAN-Gateway_ betrieben und somit an eine CCU oder anderes RaspberryMatic angebunden werden um so die Reichweite seines BidCos-RF Netzes analog zu einem HM-LGW-O-TW-W-EU zu erweitern. Hierbei gilt allerdings zu beachten, das auf Grund von technischen Einschränkungen des LAN-Gateway-Protokolles damit keine Reichweitenverlängerung mit homematicIP Geräten möglich ist. Lediglich für traditionelle BidCos-RF (homematic) Geräte lässt sich somit deren Reichweite verlängern. Des Weiteren gilt zu beachten, das diese Funktionalität erst ab Firmware 3.67.10.20230114 mit einem RPI-RF-MOD Funkmodul oder einem HmIP-RFUSB funktioniert.
+RaspberryMatic kann man prinzipiell auch als reines _BidCos LAN-Gateway_ betreiben und somit an eine CCU oder anderes RaspberryMatic angebunden werden um die Reichweite seiner BidCos-RF Geräte analog zu einem HM-LGW-O-TW-W-EU zu erweitern. Hierbei gilt allerdings zu beachten, das auf Grund von technischen Einschränkungen des LAN-Gateway-Protokolles damit __keine__ Reichweitenverlängerung von homematicIP Geräten möglich ist. Lediglich für BidCos-RF (homematic) Geräte lässt sich deren Reichweite mittels eines "LAN-Gateway" verlängern. Des Weiteren ist zu beachten, das die Funktionalität RaspberryMatic als reinen LAN-Gateway zu nutzen erst ab Firmware 3.67.10.20230114 nicht nur mit einem `HM-MOD-RPI-PCB`, sondern auch mit einem `RPI-RF-MOD` oder `HmIP-RFUSB` funktioniert. Möchte man hingegen die Reichweite von homematicIP Geräten verlängern, dann geht dies ausschließlich via der reichweitenverlängerten Eigenschaften z.B. eines `HmIP-PSM`.
 
 ### Hinweise
-* Der LAN-Gateway-Betrieb gilt nur für BidCos-RF (traditionelles 'homematic'), **homematicIP** (HmIP) wird nicht unterstützt.
+* Der LAN-Gateway-Betrieb gilt nur für BidCos-RF (traditionelles 'homematic'), **homematicIP** (HmIP) wird __nicht__ unterstützt.
 * Ein LAN Gateway sollte grundsätzlich per Netzwerk-Kabel ans Heimnetz angebunden sein, beim Betrieb via WLAN kann es zu Verbindungsstörungen mit der Zentrale kommen
 * Wie bei einem originalen LAN-Gateway (HM-LGW-O-TW-W-EU) wird keinerlei WebUI oder ähnliches beim Hochfahren im LAN-GW Modus in Betrieb genommen. 
 
