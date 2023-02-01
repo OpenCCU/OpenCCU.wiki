@@ -93,14 +93,14 @@ This driver installation can be either performed using a dedicated `deploy.sh` i
 **Warning:**
 Please note that the current version of the `deploy.sh` script directly applies changes to the host system where the docker container is started, thus care should be taken when executing it via `sudo`/root rights.
 
-1. Use `deploy.sh` to install dependencies + container:
+1. Execute the following command to install all necessary dependencies and download and start the container:
    ```sh
    wget -qO - https://raw.githubusercontent.com/jens-maus/RaspberryMatic/master/buildroot-external/board/oci/deploy.sh | bash -
    ```
    - the script will make sure all dependencies are installed and might request `sudo` rights to do so.
    - the script will start the container in daemon mode with default settings
 
-If you want to use this script to permanently start the RaspberryMatic docker container you should download it and adapt it to your needs. Make sure, however, to update the script over time because we might introduce changes to it as we move forward.
+If you want to use this script to permanently start the RaspberryMatic docker container you should download the `deploy.sh` script and perhaps adapt it to your needs. Make sure, however, to update the script over time because we might introduce changes to it as we move forward.
 
 #### Using `docker pull`:
 
