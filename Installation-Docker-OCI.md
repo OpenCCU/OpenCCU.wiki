@@ -65,8 +65,10 @@ This driver installation can be either performed using a dedicated `deploy.sh` i
       ```sh
       sudo systemctl stop serial-getty@ttyAMA0.service && sudo systemctl disable serial-getty@ttyAMA0.service && sudo systemctl mask serial-getty@ttyAMA0.service 
       ```
-6. If you are using a `HmIP-RFUSB`, make sure you DO NOT have a file `/etc/udev/rules.d/10-hmiprfusb.rules` installed, otherwise delete it.
-
+6. If you are using a `HmIP-RFUSB`, make sure you DO NOT have a file `/etc/udev/rules.d/10-hmiprfusb.rules` installed, otherwise delete it:
+   ```sh
+   sudo rm -f /etc/udev/rules.d/10-hmiprfusb.rules
+   ```
 7. Install `eq3_char_loop` kernel module to automatic module load section:
    ```sh
    sudo sh -c 'echo eq3_char_loop >/etc/modules-load.d/eq3_char_loop.conf'
