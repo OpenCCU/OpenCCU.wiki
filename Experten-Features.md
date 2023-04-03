@@ -215,8 +215,14 @@ Mounten/Anbinden des NAS Pfades `/fritz.nas/test/RM_B` an `/mnt` vom NAS/CIFS Se
 mount -t cifs -o noserverino,vers=3.11,username=USER,password=PASS //192.168.1.1/fritz.nas/test/RM_B /mnt
 ```
 
+Und möchte man eine NFS Freigabe (z.B. von einem Synology NAS) in ähnlicher Art und Weise anbinden, so würde das `/usr/local/etc/rc.prelocal` Skript wie folgt aussehen:
+```sh
+#!/bin/sh
+mount -t nfs -o nolock,hard,intr,relatime,fsc 192.168.1.1:/volume1/Backup/Freigabe /mnt
+```
+
 **Hinweis:**
-Aktionen in der `rc.prelocal` werden beim Hochfahren unmittelbar vor dem Starten der CCU Add-Ons, vor dem Starten der zentralen HomeMatic-Dienste und mit bereits verfügbarem Netzwerk ausgeführt.
+Aktionen in der `rc.prelocal` werden beim Hochfahren unmittelbar vor dem Starten der CCU Add-Ons, vor dem Starten der zentralen HomeMatic-Dienste und mit bereits verfügbarem Netzwerk ausgeführt. Des Weiteren muss sichergestellt werden, dass das `rc.prelocal` Skript ausführbare Rechte besitzt (kann mittels `chmod u+rx /usr/local/etc/rc.prelocal` erfolgen).
 
 ### Anbinden einer lokalen Partition (z.B. zusätzliche USB-SSD):
 Mounten/Anbinden einer vorformatierten, lokalen Festplatte/SSD (z.B. `/dev/sda4`) an `/mnt` via `/usr/local/etc/rc.postinit` Skript:
