@@ -218,7 +218,7 @@ mount -t cifs -o noserverino,vers=3.11,username=USER,password=PASS //192.168.1.1
 Und möchte man eine NFS Freigabe (z.B. von einem Synology NAS) in ähnlicher Art und Weise anbinden, so würde das `/usr/local/etc/rc.prelocal` Skript wie folgt aussehen:
 ```sh
 #!/bin/sh
-mount -t nfs -o nolock,hard,intr,relatime,fsc 192.168.1.1:/volume1/Backup/Freigabe /mnt
+mount -t nfs -o nolock,hard,intr,relatime 192.168.1.1:/volume1/Backup/Freigabe /mnt
 ```
 
 **Hinweis:**
