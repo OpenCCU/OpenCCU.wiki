@@ -134,7 +134,7 @@ If you want to use this script to permanently start the RaspberryMatic docker co
               --volume ccu_data:/usr/local:rw --volume /lib/modules:/lib/modules:ro \
               --volume /run/udev/control:/run/udev/control \
               --publish 8080:80 --privileged --restart always --stop-timeout 30 \
-              --hostname homematic-raspi raspberrymatic:amd64-latest
+              --hostname homematic-raspi ghcr.io/jens-maus/raspberrymatic:amd64-latest
    ```
 #### Using `docker compose`
 
