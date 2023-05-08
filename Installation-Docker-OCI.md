@@ -4,7 +4,7 @@ Furthermore, while almost the same hardware requirements in terms of homematic r
 This driver installation can be either performed using a dedicated `deploy.sh` installation script or manually. In either cases, kernel modules are installed that are kindly developed and distributed by the author of [piVCCU](https://github.com/alexreinert/piVCCU) (@alexreinert). 
 
 ### Known limitations
-- Due to a limitation in the abilities to use multicast UDP network routing in Docker, it is currently **not** possible to teach-in / use a `HmIPW-DRAP` gateway to control homematicIP-Wired devices (cf. https://github.com/jens-maus/RaspberryMatic/issues/1373) or use a `HmIP-HAP` as a range extender for homematicIP.
+- Due to a limitation in the abilities of Docker to use multicast UDP network routing, it is currently **NOT** possible to teach-in / use a `HmIPW-DRAP` gateway to control homematicIP-Wired devices (cf. https://github.com/jens-maus/RaspberryMatic/issues/1373) or a `HmIP-HAP` as a range extender for homematicIP.
 - It's currently not supported to run the container in so-called Host-Network mode. If you are using CCU-Plugins or functionality which requires full priviledged network access, eg. HAP-homematic or other plugins that are using mDNS (Avahi, Bonjour HAP, Ciau, ...) services you should consider alternative methods to run RaspberryMatic (cf. [Issue 1676](https://github.com/jens-maus/RaspberryMatic/issues/1676)).
 
 ## Debian/Ubuntu-based Host system
