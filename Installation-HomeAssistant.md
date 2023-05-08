@@ -6,11 +6,11 @@ By directly installing RaspberryMatic as a Home Assistant Add-on, rather than in
 
 **Please note:** If you have an already working Home Assistant installation on a dedicated device or environment and you are just interested in getting your HomeMatic/homematicIP devices to be integrated into the Home Assistant UI, please follow the [Home Assistant Integration](https://github.com/jens-maus/RaspberryMatic/wiki/HomeAssistant-Integration) section of this documentation instead.
 
+## Known limitations
+- Due to a limitation in the abilities to use multicast UDP network routing in HomeAssistant (https://github.com/home-assistant/plugin-multicast/issues/17), it is currently **not** possible to teach-in / use a `HmIPW-DRAP` gateway to control homematicIP-Wired devices (cf. https://github.com/jens-maus/RaspberryMatic/issues/1373) or use a `HmIP-HAP` as a range extender for homematicIP.
+
 ## Pre-Installation Steps
 Depending on the actual use-case of the Home Assistant RaspberryMatic Add-on you might have to perform certain pre-installation steps so that the Add-on can work correctly on your selected platform.
-
-### Known limitations
-- Due to a limitation in the abilities to use multicast UDP network routing in HomeAssistant (https://github.com/home-assistant/plugin-multicast/issues/17), it is currently **not** possible to teach-in / use a `HmIPW-DRAP` gateway to control homematicIP-Wired devices (cf. https://github.com/jens-maus/RaspberryMatic/issues/1373) or use a `HmIP-HAP` as a range extender for homematicIP.
 
 ### Using HomeAssistant OS:
 1. **Installation of HomeAssistant OS**: To make sure that the Add-on works correctly within Home Assistant OS, it is necessary that you make sure that you are using HomeAssistant OS version 7.3 or higher. To do so, please make sure to download+install HAos version 7.3+ from https://github.com/home-assistant/operating-system/releases
