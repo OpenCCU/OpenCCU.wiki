@@ -7,7 +7,7 @@ By directly installing RaspberryMatic as a Home Assistant Add-on, rather than in
 **Please note:** If you have an already working Home Assistant installation on a dedicated device or environment and you are just interested in getting your HomeMatic/homematicIP devices to be integrated into the Home Assistant UI, please follow the [Home Assistant Integration](https://github.com/jens-maus/RaspberryMatic/wiki/HomeAssistant-Integration) section of this documentation instead.
 
 ## Known limitations
-- Due to a limitation in the abilities to use multicast UDP network routing in HomeAssistant (https://github.com/home-assistant/plugin-multicast/issues/17), it is currently **NOT** possible to teach-in / use a `HmIPW-DRAP` gateway to control homematicIP-Wired devices (cf. https://github.com/jens-maus/RaspberryMatic/issues/1373) or a `HmIP-HAP` as a range extender for homematicIP.
+- Due to a limitation in the abilities to use multicast UDP network routing in HomeAssistant or Docker (https://github.com/home-assistant/plugin-multicast/issues/17), it is currently **NOT** possible to teach-in / use a `HmIPW-DRAP` gateway to control homematicIP-Wired devices (cf. https://github.com/jens-maus/RaspberryMatic/issues/1373) or a `HmIP-HAP` as a range extender for homematicIP when running RaspberryMatic as a HomeAssistant Addon.
 
 ## Pre-Installation Steps
 Depending on the actual use-case of the Home Assistant RaspberryMatic Add-on you might have to perform certain pre-installation steps so that the Add-on can work correctly on your selected platform.
