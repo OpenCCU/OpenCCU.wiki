@@ -97,6 +97,31 @@ This driver installation can be either performed using a dedicated `deploy.sh` i
       sudo apt install pivccu-modules-dkms
       sudo sh -c 'echo eq3_char_loop >/etc/modules-load.d/eq3_char_loop.conf'
       ```
+10. Create a dedicated `macvlan` docker network named `ccu` for the RaspberryMatic container:
+    ```sh
+    docker network create -d macvlan \
+                          -o parent=<INTERFACE> \
+                          --subnet <SUBNET> \
+                          --gateway <GATEWAY> \
+                          --ip-range <IP-RANGE> \
+                          --aux-address 'host=<AUX-ADDRESS>' \
+                          ccu
+    ````
+    Make sure to adapt the values for `parent`, `subnet`, `gateway`, `ip-range` and `aux-address` to your needs. The following rules apply:
+    - set `-o parent=` to the interface name (e.g. `eth0`) of the main ethernet device of your docker host which is in the same subnet as the container.
+    - set `--subnet` to the subnet of the LAN segment (e.g. `192.168.178.0/24`) the container should be reachable in.
+    - set `--gateway` to the gateway ip address (e.g. `192.168.178.1`) of your internet router.
+    - set `--ip-range` to a single ip address (e.g. `192.168.178.2/32`) within `subnet` which the container will receive as a working ip address.
+    - set `--aux-address` to a single additional ip address (e.g. `192.168.178.3`) within `subnet` which your docker host system will receive to be able to communicate with the container ip itself.
+    **WARNING:** Make sure that the values in `ip-range` and `aux-address` do not overlap with an DHCP range of your router or an IP address conflict might be the result. Thus, select ips outside of your DHCP range which will be assigned static to the container and your docker host system.
+11. Setup a "shim" network link so that the docker host itself can access the static ip address of the docker container:
+    ```sh
+    sudo ip link add ccu-shim link <INTERFACE> type macvlan mode bridge
+    sudo ip addr add <AUX-ADDRESS> dev ccu-shim
+    sudo ip link set ccu-shim up
+    sudo ip route add <IP-RANGE> dev ccu-shim protocol static
+    ```
+
 ### RaspberryMatic Docker Installation
 
 #### Using `deploy.sh` script:
@@ -119,13 +144,14 @@ If you want to use this script to permanently start the RaspberryMatic docker co
    ```sh
    docker pull ghcr.io/jens-maus/raspberrymatic:latest
    ```
-2. Run the raspberrymatic docker using cmd-line:
+2. Start the raspberrymatic docker container using:
    ```sh
    docker run --tty --interactive --name ccu \
               --volume ccu_data:/usr/local:rw --volume /lib/modules:/lib/modules:ro \
               --volume /run/udev/control:/run/udev/control \
-              --publish 8080:80 --privileged --restart always --stop-timeout 30 \
-              --hostname homematic-raspi ghcr.io/jens-maus/raspberrymatic:latest
+              --privileged --restart always --stop-timeout 30 \
+              --network ccu --hostname homematic-raspi \
+              ghcr.io/jens-maus/raspberrymatic:latest
    ```
 #### Using `docker load`:
 
@@ -142,8 +168,9 @@ If you want to use this script to permanently start the RaspberryMatic docker co
    docker run --tty --interactive --name ccu \
               --volume ccu_data:/usr/local:rw --volume /lib/modules:/lib/modules:ro \
               --volume /run/udev/control:/run/udev/control \
-              --publish 8080:80 --privileged --restart always --stop-timeout 30 \
-              --hostname homematic-raspi ghcr.io/jens-maus/raspberrymatic:amd64-3.XX.XX.YYYYMMDD
+              --privileged --restart always --stop-timeout 30 \
+              --network ccu --hostname homematic-raspi \
+              ghcr.io/jens-maus/raspberrymatic:amd64-3.XX.XX.YYYYMMDD
    ```
 #### Using `docker compose`
 
