@@ -113,7 +113,7 @@ This driver installation can be either performed using a dedicated `deploy.sh` i
     - set `--gateway` to the gateway ip address (e.g. `192.168.178.1`) of your internet router.
     - set `--ip-range` to a single ip address (e.g. `192.168.178.2/32`) within `subnet` which the container will receive as a working ip address.
     - set `--aux-address` to a single additional ip address (e.g. `192.168.178.3`) within `subnet` which your docker host system will receive to be able to communicate with the container ip itself.
-    - **WARNING:** Make sure that the values in `ip-range` and `aux-address` do not overlap with an DHCP range of your router or an IP address conflict might be the result. Thus, select ips outside of your DHCP range which will be assigned static to the container and your docker host system.
+    - **WARNING:** Make sure that the values in `ip-range` and `aux-address` **DO NOT** overlap with an DHCP range of your router or an IP address conflict might be the result. Thus, select ips outside of your DHCP range which will be assigned static to the container and your docker host system.
 11. Setup a "shim" network link so that the docker host itself can access the static ip address of the docker container:
     ```sh
     sudo ip link add ccu-shim link <INTERFACE> type macvlan mode bridge
