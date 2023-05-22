@@ -192,7 +192,7 @@ If you want to use this script to permanently start the RaspberryMatic docker co
          - /run/udev/control:/run/udev/control
        networks:
          ccu:
-           ipv4_address: 192.168.178.33
+           ipv4_address: <IP-ADDRESS>
 
    volumes:
      ccu_data:
@@ -202,10 +202,10 @@ If you want to use this script to permanently start the RaspberryMatic docker co
        name: ccu
        driver: macvlan
        driver_opts:
-         parent: ens18
+         parent: <INTERFACE>
        ipam:
          config:
-           - subnet: 192.168.178.0/24
+           - subnet: <SUBNET>
    ```
 2. Start your docker compose environment:
    ```sh
