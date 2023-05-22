@@ -253,7 +253,7 @@ If you want to use this script to permanently start the RaspberryMatic docker co
 ### WebUI access to container
 After startup, point your web browser to the IP of your hosting system and with port `:80` and the usual CCU WebUI should be accessible:
 ```
-http://<IP>/
+http://<IP-ADDRESS>/
 ```
 
 ### Shell access to container
