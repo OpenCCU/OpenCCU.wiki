@@ -111,7 +111,7 @@ Before being able to use the container a `macvlan` docker network have to be set
    Make sure to adapt the values for `<INTERFACE>`, `<SUBNET>` to your needs. The following rules apply:
    - set `<INTERFACE>` to the interface name (e.g. `eth0`) of the main ethernet device of your docker host which is in the same subnet as the container.
    - set `<SUBNET>` to the subnet of the LAN segment (e.g. `192.168.178.0/24`) the container should be reachable in.
-2. Setup a "shim" network link so that the docker host itself can access the the docker container, which usually isn't the case because of network encapsulation. 
+2. Setup a "shim" network link so that the docker host itself can access the the docker container, which usually isn't the case because of network encapsulation:
    ```sh
    sudo ip link add ccu-shim link <INTERFACE> type macvlan mode bridge
    sudo ip addr add <AUX-ADDRESS> dev ccu-shim
@@ -121,7 +121,7 @@ Before being able to use the container a `macvlan` docker network have to be set
    Make sure to use the same value for `<INTERFACE>` like one step above and adapt the values for `<AUX-ADDRESS>` and `<IP-ADDRESS>` according to:
    - set `<AUX-ADDRESS>` to an IP address from the same subnet (e.g. `192.168.178.3`) which will be assigned to the docker host.
    - set `<IP-ADDRESS>` to the IP address you would like the docker container to use (e.g. `192.168.178.4`).
-   - **NOTE:** The above `ip` commands to create a shim network have to be executed after each reboot of the docker host system because they are not persistent. You have to either execute them each time, use the `deploy.sh` methode below or add them to a bootup script which will be executed after bootup have been finished.
+   **NOTE:** The above `ip` commands to create a shim network have to be executed after each reboot of the docker host system because they are not persistent. You have to either execute them each time, use the `deploy.sh` methode below or add them to a bootup script which will be executed after bootup have been finished.
 
 ### Docker Startup
 
