@@ -189,18 +189,26 @@ If you want to use this script to permanently start the RaspberryMatic docker co
          - ccu_data:/usr/local:rw
          - /lib/modules:/lib/modules:ro
          - /run/udev/control:/run/udev/control
-       ports:
-         - "8080:80"
-         - "2001:2001"
-         - "2010:2010"
-         - "9292:9292"
-         - "8181:8181"
+       networks:
+         ccu:
+           ipv4_address: 192.168.178.33
+
    volumes:
      ccu_data:
+
+   networks:
+     ccu:
+       name: ccu
+       driver: macvlan
+       driver_opts:
+         parent: ens18
+       ipam:
+         config:
+           - subnet: 192.168.178.0/24
    ```
 2. Start your docker compose environment:
    ```sh
-   docker-compose up -d
+   docker compose up
    ```
 
 ### Potential container startup errors
