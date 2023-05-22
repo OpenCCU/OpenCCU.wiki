@@ -251,9 +251,9 @@ If you want to use this script to permanently start the RaspberryMatic docker co
         ```
 
 ### WebUI access to container
-After startup, point your web browser to the IP of your hosting system and with port `:8080` and you should see the usual CCU WebUI:
+After startup, point your web browser to the IP of your hosting system and with port `:80` and the usual CCU WebUI should be accessible:
 ```
-http://<IP>:8080/
+http://<IP>/
 ```
 
 ### Shell access to container
@@ -271,18 +271,6 @@ The RaspberryMatic docker has to be updated from the host machine (the recommend
 ### Additional `deploy.sh` settings
 
 You can pass variables to change the defaults in the script:
-- `CCU_REGA_HTTPS_PORT`
-  - HTTPS port -> mapped to port 443 in container
-  - Default: 8443
-- `CCU_REGA_HTTP_PORT`
-  - HTTP port -> mapped to port 80 in container
-  - Default: 8080
-- `CCU_SSH_PORT`
-  - SSH port -> mapped to port 22 in container
-  - Default: 2222
-- `CCU_PORTS_TO_OPEN`
-  - Additional ports to open
-  - Default: "2001 2010 8181"
 - `CCU_DATA_VOLUME`
   - Name of the docker volume where CCU data will persist. It can be a local location as well such as a mounted NAS folder, cluster fs (glusterfs), etc.
   - Default: "ccu_data"
