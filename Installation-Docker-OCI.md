@@ -196,10 +196,8 @@ If you want to use this script to permanently start the RaspberryMatic docker co
        networks:
          ccu:
            ipv4_address: <IP-ADDRESS>
-
    volumes:
      ccu_data:
-
    networks:
      ccu:
        name: ccu
