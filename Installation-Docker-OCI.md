@@ -98,7 +98,7 @@ This driver installation can be either performed using a dedicated `deploy.sh` i
       sudo sh -c 'echo eq3_char_loop >/etc/modules-load.d/eq3_char_loop.conf'
       ```
 
-### Docker Setup
+### Docker Network Setup
 
 Before being able to use the container a `macvlan` docker network have to be setup so that the docker container can correctly communicate with the local network. For this the following pre-steps have to be performed:
 
