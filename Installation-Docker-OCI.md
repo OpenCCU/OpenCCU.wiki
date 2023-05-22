@@ -102,24 +102,17 @@ This driver installation can be either performed using a dedicated `deploy.sh` i
     docker network create -d macvlan \
                           --opt parent=<INTERFACE> \
                           --subnet <SUBNET> \
-                          --gateway <GATEWAY> \
-                          --ip-range <IP-RANGE> \
-                          --aux-address 'host=<AUX-ADDRESS>' \
                           ccu
     ````
-    Make sure to adapt the values for `parent`, `subnet`, `gateway`, `ip-range` and `aux-address` to your needs. The following rules apply:
-    - set `--opt parent=` to the interface name (e.g. `eth0`) of the main ethernet device of your docker host which is in the same subnet as the container.
-    - set `--subnet` to the subnet of the LAN segment (e.g. `192.168.178.0/24`) the container should be reachable in.
-    - set `--gateway` to the gateway ip address (e.g. `192.168.178.1`) of your internet router.
-    - set `--ip-range` to a single ip address (e.g. `192.168.178.2/32`) within `subnet` which the container will receive as a working ip address.
-    - set `--aux-address` to a single additional ip address (e.g. `192.168.178.3`) within `subnet` which your docker host system will receive to be able to communicate with the container ip itself.
-    - **WARNING:** Make sure that the values in `ip-range` and `aux-address` **DO NOT** overlap with an DHCP range of your router or an IP address conflict might be the result. Thus, select ips outside of your DHCP range which will be assigned static to the container and your docker host system.
-11. Setup a "shim" network link so that the docker host itself can access the static ip address of the docker container:
+    Make sure to adapt the values for `<INTERFACE>`, `<SUBNET>` to your needs. The following rules apply:
+    - set `<INTERFACE>` to the interface name (e.g. `eth0`) of the main ethernet device of your docker host which is in the same subnet as the container.
+    - set `<SUBNET>` to the subnet of the LAN segment (e.g. `192.168.178.0/24`) the container should be reachable in.
+11. Setup a "shim" network link so that the docker host itself can access the the docker container, which usually isn't the case because of network encapsulation. For this we have to use an `AUX-ADDRESS` – a secondary ip address for the docker host in the same subnet – (e.g. `192.168.178.3`) to communicate with the container itself.
     ```sh
     sudo ip link add ccu-shim link <INTERFACE> type macvlan mode bridge
     sudo ip addr add <AUX-ADDRESS> dev ccu-shim
     sudo ip link set ccu-shim up
-    sudo ip route add <IP-RANGE> dev ccu-shim protocol static
+    sudo ip route add <IP-ADDRESS> dev ccu-shim protocol static
     ```
 
 ### RaspberryMatic Docker Installation
