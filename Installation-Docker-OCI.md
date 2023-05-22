@@ -125,6 +125,8 @@ Before being able to use the container a `macvlan` docker network have to be set
 
 ### Docker Startup
 
+For starting the docker container one can use different methods (`deploy.sh`, `docker pull`, `docker load` and `docker compose`) as explained below. Please note, that in the following description one has to replace the `<IP-ADDRESS>`, `<INTERFACE>` and `<SUBNET>` placeholders with appropriate values as already chosen above.
+
 #### Using `deploy.sh` script:
 
 **Warning:**
