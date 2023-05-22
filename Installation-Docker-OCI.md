@@ -69,13 +69,14 @@ This driver installation can be either performed using a dedicated `deploy.sh` i
    ```sh
    sudo rm -f /etc/udev/rules.d/10-hmiprfusb.rules
    ```
-7. Make sure a `/etc/udev/rules.d/99-Homematic.rules`
- file exists with the following entries:
-   ```rules
+7. Make sure to execute the following so that a `/etc/udev/rules.d/99-Homematic.rules` udev rule file is created with the right entries:
+   ```sh
+   sudo bash -c 'cat <<EOF >/etc/udev/rules.d/99-Homematic.rules
    ATTRS{idVendor}=="1b1f" ATTRS{idProduct}=="c020", ENV{ID_MM_DEVICE_IGNORE}="1"
    ATTRS{idVendor}=="1b1f" ATTRS{idProduct}=="c00f", ENV{ID_MM_DEVICE_IGNORE}="1"
    ATTRS{idVendor}=="0403" ATTRS{idProduct}=="6f70", ENV{ID_MM_DEVICE_IGNORE}="1"
    ATTRS{idVendor}=="10c4" ATTRS{idProduct}=="8c07", ENV{ID_MM_DEVICE_IGNORE}="1"
+   EOF'
    ```
 8. Install `eq3_char_loop` kernel module to automatic module load section:
    ```sh
