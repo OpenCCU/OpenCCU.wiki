@@ -32,7 +32,7 @@ This driver installation can be either performed using a dedicated `deploy.sh` i
    sudo apt update
    sudo apt install pivccu-modules-dkms
    ```
-5. If you are using a RaspberryPi and want to use a `RPI-RF-MOD` or `HM-MOD-RPI-PCB` connected to GPIO (**not** necessary if you want to use a `HB-RF-USB`, `HB-RF-USB-2`, `HB-RF-ETH` or `HmIP-RFUSB`):
+5. If you are using a RaspberryPi and want to use a `RPI-RF-MOD` or `HM-MOD-RPI-PCB` connected to GPIO (**NOT** necessary if you want to use a `HB-RF-USB`, `HB-RF-USB-2`, `HB-RF-ETH` or `HmIP-RFUSB`):
    1. Install the necessary device tree patches:
       ```sh
       sudo apt install pivccu-modules-raspberrypi
@@ -65,15 +65,23 @@ This driver installation can be either performed using a dedicated `deploy.sh` i
       ```sh
       sudo systemctl stop serial-getty@ttyAMA0.service && sudo systemctl disable serial-getty@ttyAMA0.service && sudo systemctl mask serial-getty@ttyAMA0.service 
       ```
-6. If you are using a `HmIP-RFUSB`, make sure you DO NOT have a file `/etc/udev/rules.d/10-hmiprfusb.rules` installed, otherwise delete it:
+6. If you are using a `HmIP-RFUSB`, make sure you **DO NOT** have a file `/etc/udev/rules.d/10-hmiprfusb.rules` installed, otherwise delete it:
    ```sh
    sudo rm -f /etc/udev/rules.d/10-hmiprfusb.rules
    ```
-7. Install `eq3_char_loop` kernel module to automatic module load section:
+7. Make sure a `/etc/udev/rules.d/99-Homematic.rules`
+ file exists with the following entries:
+   ```rules
+   ATTRS{idVendor}=="1b1f" ATTRS{idProduct}=="c020", ENV{ID_MM_DEVICE_IGNORE}="1"
+   ATTRS{idVendor}=="1b1f" ATTRS{idProduct}=="c00f", ENV{ID_MM_DEVICE_IGNORE}="1"
+   ATTRS{idVendor}=="0403" ATTRS{idProduct}=="6f70", ENV{ID_MM_DEVICE_IGNORE}="1"
+   ATTRS{idVendor}=="10c4" ATTRS{idProduct}=="8c07", ENV{ID_MM_DEVICE_IGNORE}="1"
+   ```
+8. Install `eq3_char_loop` kernel module to automatic module load section:
    ```sh
    sudo sh -c 'echo eq3_char_loop >/etc/modules-load.d/eq3_char_loop.conf'
    ```
-8. Start+Load all necessary kernel modules on host:
+9. Start+Load all necessary kernel modules on host:
    ```sh
    sudo service pivccu-dkms start
    sudo modprobe eq3_char_loop
