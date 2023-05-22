@@ -187,31 +187,31 @@ If you want to use this script to permanently start the RaspberryMatic docker co
 
 2. If during container startup you receive `cpu.rt_runtime_us == 0` errors in the `docker logs ccu` output of your RaspberryMatic startup, your host system is using a linux kernel with `CONFIG_RT_GROUP_SCHED` real-time scheduling capabilities and did not assign enough real-time shares to the docker daemon, thus the RaspberryMatic container.
 
-  - Modify/Create the `/etc/docker/daemon.json` file to contain/look like:
-    ```json
-    {
-      "cpu-rt-runtime": 950000
-    }
-    ```
-    Afterwards, make sure you restart the docker daemon accordingly (e.g. `sudo systemctl restart docker`).
-  - Depending on the method you are using to start the RaspberryMatic docker container make sure to either
-    1. If using `deploy.sh`:
+   - Modify/Create the `/etc/docker/daemon.json` file to contain/look like:
+     ```json
+     {
+       "cpu-rt-runtime": 950000
+     }
+     ```
+     Afterwards, make sure you restart the docker daemon accordingly (e.g. `sudo systemctl restart docker`).
+   - Depending on the method you are using to start the RaspberryMatic docker container make sure to either
+     1. If using `deploy.sh`:
 
-      No action required as the latest `deploy.sh` script should automatically set the necessary additional command-line options.
-    2. If using `docker pull` or `docker load`:
+        No action required as the latest `deploy.sh` script should automatically set the necessary additional command-line options.
+     2. If using `docker pull` or `docker load`:
 
-       add the following command-line options to the corresponding `docker run ...` command:
-       ```sh
-       --cpu-rt-runtime 950000 --ulimit rtprio=99
-       ```
-    3. If using `docker compose`:
+        add the following command-line options to the corresponding `docker run ...` command:
+        ```sh
+        --cpu-rt-runtime 950000 --ulimit rtprio=99
+        ```
+     3. If using `docker compose`:
 
-       add the following options to your `docker-compose.yml` file:
-       ```yml
-       cpu_rt_runtime: 950000
-       ulimits:
-         rtprio: 99
-       ```
+        add the following options to your `docker-compose.yml` file:
+        ```yml
+        cpu_rt_runtime: 950000
+        ulimits:
+          rtprio: 99
+        ```
 
 ### WebUI access to container
 After startup, point your web browser to the IP of your hosting system and with port `:8080` and you should see the usual CCU WebUI:
