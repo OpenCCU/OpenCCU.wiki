@@ -121,6 +121,7 @@ Before being able to use the container a `macvlan` docker network have to be set
    Make sure to use the same value for `<INTERFACE>` like one step above and adapt the values for `<AUX-ADDRESS>` and `<IP-ADDRESS>` according to:
    - set `<AUX-ADDRESS>` to an IP address from the same subnet (e.g. `192.168.178.3`) which will be assigned to the docker host.
    - set `<IP-ADDRESS>` to the IP address you would like the docker container to use (e.g. `192.168.178.4`).
+   - **NOTE:** The above `ip` commands to create a shim network have to be executed after each reboot of the docker host system because they are not persistent. You have to either execute them each time, use the `deploy.sh` methode below or add them to a bootup script which will be executed after bootup have been finished.
 
 ### Docker Startup
 
