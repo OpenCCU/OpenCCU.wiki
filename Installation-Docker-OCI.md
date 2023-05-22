@@ -98,7 +98,7 @@ This driver installation can be either performed using a dedicated `deploy.sh` i
       sudo sh -c 'echo eq3_char_loop >/etc/modules-load.d/eq3_char_loop.conf'
       ```
 
-### Docker Setup/Startup
+### Docker Setup
 
 Before being able to use the container a `macvlan` docker network have to be setup so that the docker container can correctly communicate with the local network. For this the following pre-steps have to be performed:
 
@@ -122,6 +122,8 @@ Before being able to use the container a `macvlan` docker network have to be set
    Make sure to use the same value for `<INTERFACE>` like one step above and adapt the values for `<AUX-ADDRESS>` and `<IP-ADDRESS>` according to:
    - set `<AUX-ADDRESS>` to an IP address from the same subnet (e.g. `192.168.178.3`) which will be assigned to the docker host.
    - set `<IP-ADDRESS>` to the IP address you would like the docker container to use (e.g. `192.168.178.4`).
+
+### Docker Startup
 
 #### Using `deploy.sh` script:
 
