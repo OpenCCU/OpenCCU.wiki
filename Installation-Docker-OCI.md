@@ -100,7 +100,7 @@ This driver installation can be either performed using a dedicated `deploy.sh` i
 10. Create a dedicated `macvlan` docker network named `ccu` for the RaspberryMatic container:
     ```sh
     docker network create -d macvlan \
-                          -o parent=<INTERFACE> \
+                          --opt parent=<INTERFACE> \
                           --subnet <SUBNET> \
                           --gateway <GATEWAY> \
                           --ip-range <IP-RANGE> \
@@ -108,7 +108,7 @@ This driver installation can be either performed using a dedicated `deploy.sh` i
                           ccu
     ````
     Make sure to adapt the values for `parent`, `subnet`, `gateway`, `ip-range` and `aux-address` to your needs. The following rules apply:
-    - set `-o parent=` to the interface name (e.g. `eth0`) of the main ethernet device of your docker host which is in the same subnet as the container.
+    - set `--opt parent=` to the interface name (e.g. `eth0`) of the main ethernet device of your docker host which is in the same subnet as the container.
     - set `--subnet` to the subnet of the LAN segment (e.g. `192.168.178.0/24`) the container should be reachable in.
     - set `--gateway` to the gateway ip address (e.g. `192.168.178.1`) of your internet router.
     - set `--ip-range` to a single ip address (e.g. `192.168.178.2/32`) within `subnet` which the container will receive as a working ip address.
