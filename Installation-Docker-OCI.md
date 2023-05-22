@@ -106,7 +106,7 @@ Please note that the current version of the `deploy.sh` script directly applies 
 
 1. Execute the following command to install all necessary dependencies and download and start the container:
    ```sh
-   wget -qO - https://raw.githubusercontent.com/jens-maus/RaspberryMatic/master/buildroot-external/board/oci/deploy.sh | bash -
+   wget -qO - https://raw.githubusercontent.com/jens-maus/RaspberryMatic/master/buildroot-external/board/oci/deploy.sh | sudo bash -
    ```
    - the script will make sure all dependencies are installed and might request `sudo` rights to do so.
    - the script will start the container in daemon mode with default settings
