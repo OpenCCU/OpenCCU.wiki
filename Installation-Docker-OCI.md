@@ -156,7 +156,7 @@ If you want to use this script to permanently start the RaspberryMatic docker co
                  --volume /run/udev/control:/run/udev/control \
                  --privileged --restart always --stop-timeout 30 \
                  --network ccu --ip <IP-ADDRESS> --hostname homematic-raspi \
-              ghcr.io/jens-maus/raspberrymatic:latest
+                 ghcr.io/jens-maus/raspberrymatic:latest
    ```
 3. Start the docker container:
    ```sh
