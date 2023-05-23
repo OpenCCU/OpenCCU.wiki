@@ -148,15 +148,21 @@ If you want to use this script to permanently start the RaspberryMatic docker co
    ```sh
    docker pull ghcr.io/jens-maus/raspberrymatic:latest
    ```
-2. Start the raspberrymatic docker container using:
+2. Create the raspberrymatic docker container:
    ```sh
-   docker run --tty --interactive --name ccu \
-              --volume ccu_data:/usr/local:rw --volume /lib/modules:/lib/modules:ro \
-              --volume /run/udev/control:/run/udev/control \
-              --privileged --restart always --stop-timeout 30 \
-              --network ccu --ip <IP-ADDRESS> --hostname homematic-raspi \
+   docker create --name ccu \
+                 --volume ccu_data:/usr/local:rw \
+                 --volume /lib/modules:/lib/modules:ro \
+                 --volume /run/udev/control:/run/udev/control \
+                 --privileged --restart always --stop-timeout 30 \
+                 --network ccu --ip <IP-ADDRESS> --hostname homematic-raspi \
               ghcr.io/jens-maus/raspberrymatic:latest
    ```
+3. Start the docker container:
+   ```sh
+   docker start -i ccu
+   ```
+   **NOTE:** Omit `-i` if you want to start the container non-interactive and put it in background.
 #### Using `docker load`:
 
 1. Download the latest docker/oci image version of RaspberryMatic:
@@ -169,13 +175,19 @@ If you want to use this script to permanently start the RaspberryMatic docker co
    ```
 3. Run the raspberrymatic docker using cmd-line:
    ```sh
-   docker run --tty --interactive --name ccu \
-              --volume ccu_data:/usr/local:rw --volume /lib/modules:/lib/modules:ro \
-              --volume /run/udev/control:/run/udev/control \
-              --privileged --restart always --stop-timeout 30 \
-              --network ccu --ip <IP-ADDRESS> --hostname homematic-raspi \
-              ghcr.io/jens-maus/raspberrymatic:amd64-3.XX.XX.YYYYMMDD
+   docker create --name ccu \
+                 --volume ccu_data:/usr/local:rw \
+                 --volume /lib/modules:/lib/modules:ro \
+                 --volume /run/udev/control:/run/udev/control \
+                 --privileged --restart always --stop-timeout 30 \
+                 --network ccu --ip <IP-ADDRESS> --hostname homematic-raspi \
+                 ghcr.io/jens-maus/raspberrymatic:amd64-3.XX.XX.YYYYMMDD
    ```
+4. Start the docker container:
+   ```sh
+   docker start -i ccu
+   ```
+   **NOTE:** Omit `-i` if you want to start the container non-interactive and put it in background.
 #### Using `docker compose`
 
 1. Add the following to your `docker-compose.yml`:
