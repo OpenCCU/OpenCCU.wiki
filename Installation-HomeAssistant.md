@@ -98,6 +98,16 @@ After having performed the above steps you can now add or configure your HomeMat
 ## Home Assistant Integration Setup
 After the RaspberryMatic Add-on has been correctly installed and your embedded RaspberryMatic WebUI shows existing HomeMatic/homematicIP devices, you still have to setup an 'integration' within Home Assistant for the HomeMatic/homematicIP devices to appear as any other smart home device from other vendors. To do so, please walk through the dedicated integration setup installation process documented in the [Home Assistant Integration](https://github.com/jens-maus/RaspberryMatic/wiki/HomeAssistant-Integration) section.
 
+## HmIP-HAP/HmIPW-DRAP Support Workaround
+Due to current limitations in the docker networking support in HomeAssistant the RaspberryMatic HA Add-on cannot reach a `HmIP-HAP` or `HmIPW-DRAP` gateway. However, if support to connect a `HmIP-HAP` or `HmIPW-DRAP` is mandatory in your environment there is a manual workaround to directly connect the Add-on to your local network like a normal RaspberryMatic system using the following procedure:
+
+1. Select an ip address from your local network which the add-on container can use and which is not part of your DHCP supplied range (`<IP-ADDRESS>`).
+2. Install the "Advanced SSH & Web Terminal" Add-on to be able to use a Web Terminal to access the HomeAssistant command-line. Make sure to **disable** the protection mode so that `docker` commands can be executed in the Web Terminal.
+3. Execute the following command in the Web Terminal:
+   ```sh
+   wget -qO - https://raw.githubusercontent.com/jens-maus/RaspberryMatic/master/scripts/patch-ha-addon-macvlan.sh | bash -
+   ```
+   On execution, this script will try to identify the main network interface and subnet of your HA instance and ask for verification. Then it will create a `macvlan` docker network and afterwards ask for the hostname of your running RaspberryMatic HA-Addon (e.g. `5422eb72-raspberrymatic`) and also for the dedicated ip address the addon will be assigned to.
 ## Additional Resources
 If you need more assistance on the topic of HomeAssistant Add-on installation, please have a look at the following external resources:
 
