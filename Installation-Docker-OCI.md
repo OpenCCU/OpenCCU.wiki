@@ -292,9 +292,6 @@ After startup, you can either access the container via enabling SSH access to it
 docker exec -it ccu /bin/sh
 ```
 
-### Migration from angelnu/ccu
-If you come from [angelnu docker CCU](https://github.com/angelnu/docker-ccu) you can update following the same install instructions as above. Your data will be preserved. If you previously changed the default data volume or container name please see the additional settings below to adjust.
-
 ### Update to newer versions
 The RaspberryMatic docker has to be updated from the host machine (the recommended "docker way"). Use either the same instructions like in using `install-docker.sh` and the other subsections (e.g. using `docker pull`) so that you retrieve the very latest version of the RaspberryMatic docker with the next execution.
 
