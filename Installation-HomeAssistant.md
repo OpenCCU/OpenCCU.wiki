@@ -98,7 +98,7 @@ After having performed the above steps you can now add or configure your HomeMat
 ## Home Assistant Integration Setup
 After the RaspberryMatic Add-on has been correctly installed and your embedded RaspberryMatic WebUI shows existing HomeMatic/homematicIP devices, you still have to setup an 'integration' within Home Assistant for the HomeMatic/homematicIP devices to appear as any other smart home device from other vendors. To do so, please walk through the dedicated integration setup installation process documented in the [Home Assistant Integration](https://github.com/jens-maus/RaspberryMatic/wiki/HomeAssistant-Integration) section.
 
-## HmIP-HAP/HmIPW-DRAP Support Workaround
+## HmIP-HAP/HmIPW-DRAP Support Patch
 Due to current limitations in the docker networking support in HomeAssistant the RaspberryMatic HA Add-on cannot reach a `HmIP-HAP` or `HmIPW-DRAP` gateway. However, if support to connect a `HmIP-HAP` or `HmIPW-DRAP` is mandatory in your environment there is a manual workaround to directly connect the Add-on to your local network like a normal RaspberryMatic system using the following procedure:
 
 1. Select an ip address from your local network which the add-on container can use and which is not part of your DHCP supplied range (`<IP-ADDRESS>`).
