@@ -296,10 +296,10 @@ You can pass variables to change the defaults in the script:
   - Name of the container instance. Will also be used as `--hostname` parameter for docker run.
   - Default: "ccu"
 - `CCU_CONTAINER_IP`
-  - IP address for the container instance. Have to be a non-DHCP assignable IP address from the same LAN subnet as the docker host.
+  - IP address for the container instance (e.g. `192.168.178.4`). Have to be a non-DHCP assignable IP address from the same LAN subnet as the docker host.
   - Default: "" (will be interactively requested)
 - `CCU_CONTAINER_IP_AUX`
-  - Auxiliary ip address assigned to the docker host system. Have to be a non-DHCP assignable IP address from the same LAN subnet as the main IP address of the docker host.
+  - Auxiliary ip address additionally assigned to the docker host system (e.g. `192.168.178.3`). Have to be a non-DHCP assignable IP address from the same LAN subnet as the main IP address of the docker host.
   - Default: "" (will be interactively requested)
 - `CCU_NETWORK_NAME`
   - Name for the docker `macvlan` network being created/maintained.
