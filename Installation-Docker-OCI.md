@@ -155,7 +155,7 @@ If you want to use this script to permanently start the RaspberryMatic docker co
                  --volume /lib/modules:/lib/modules:ro \
                  --volume /run/udev/control:/run/udev/control \
                  --privileged --restart always --stop-timeout 30 \
-                 --network ccu --ip <IP-ADDRESS> --hostname homematic-raspi \
+                 --network ccu --ip <IP-ADDRESS> --hostname ccu \
                  ghcr.io/jens-maus/raspberrymatic:latest
    ```
 3. Start the docker container:
@@ -180,7 +180,7 @@ If you want to use this script to permanently start the RaspberryMatic docker co
                  --volume /lib/modules:/lib/modules:ro \
                  --volume /run/udev/control:/run/udev/control \
                  --privileged --restart always --stop-timeout 30 \
-                 --network ccu --ip <IP-ADDRESS> --hostname homematic-raspi \
+                 --network ccu --ip <IP-ADDRESS> --hostname ccu \
                  ghcr.io/jens-maus/raspberrymatic:amd64-3.XX.XX.YYYYMMDD
    ```
 4. Start the docker container:
@@ -197,7 +197,7 @@ If you want to use this script to permanently start the RaspberryMatic docker co
      raspberrymatic:
        image: ghcr.io/jens-maus/raspberrymatic:latest
        container_name: ccu
-       hostname: homematic-raspi
+       hostname: ccu
        privileged: true
        restart: unless-stopped
        stop_grace_period: 30s
@@ -293,7 +293,7 @@ You can pass variables to change the defaults in the script:
   - Container image tag to use
   - Default: "latest"
 - `CCU_CONTAINER_NAME`
-  - Name of the container instance (by default uses same as [angelnu/ccu](https://github.com/angelnu/docker-ccu) for easier migration). Will also be used as `--hostname` parameter for docker run.
+  - Name of the container instance. Will also be used as `--hostname` parameter for docker run.
   - Default: "ccu"
 - `CCU_DOCKER_RUN_OPTIONS`
   - Additional options for docker run
