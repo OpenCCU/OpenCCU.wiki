@@ -1,7 +1,7 @@
 It is possible to run RaspberryMatic also as a docker/OCI container on existing amd64, aarch64/arm64 or arm-based systems. While the docker version comes with almost all functionality that a "normal" RaspberryMatic system provides, some functionality like, e.g. the network setup or WebUI-based update mechanism has been explicitly disabled since these operations are usually performed on the system hosting the docker container itself rather than within the container.
 
 Furthermore, while almost the same hardware requirements in terms of homematic rf-modules apply like with a standard RaspberryMatic system, the kernel drivers for, e.g. the `RPI-RF-MOD`, `HM-MOD-RPI-PCB` or `HmIP-RFUSB` as well as for the `HB-RF-USB`/`HB-RF-USB-2` and the `HB-RF-ETH` have to be installed on the hosting machine rather than within the container. The container then just uses these preloaded kernel drivers.
-This driver installation can be either performed using a dedicated `deploy.sh` installation script or manually. In either cases, kernel modules are installed that are kindly developed and distributed by the author of [piVCCU](https://github.com/alexreinert/piVCCU) (@alexreinert). 
+This driver installation can be either performed using a dedicated `install-docker.sh` installation script or manually. In either cases, kernel modules are installed that are kindly developed and distributed by the author of [piVCCU](https://github.com/alexreinert/piVCCU) (@alexreinert). 
 
 ### Known limitations
 - To be able to communicate with a `HmIP-HAP` or `HmIPW-DRAP` device, the docker container implementation outlined here utilizes a `macvlan` docker network which makes it necessary to have two static ip addresses (`<IP-ADDRESS>` and `<AUX-ADDRESS`) available from your local network which are outside of any DHCP range (e.g. supplied by your router) and are exclusively assigned to the docker container as well as to your docker host so that both systems (docker host and container) can communicate with eachother.
@@ -122,7 +122,7 @@ Before being able to use the container a `macvlan` docker network have to be set
    - set `<AUX-ADDRESS>` to an IP address from the same subnet (e.g. `192.168.178.3`) which will be assigned to the docker host.
    - set `<IP-ADDRESS>` to the IP address you would like the docker container to use (e.g. `192.168.178.4`).
 
-3. The above `ip` commands to create a shim network have to be executed after each reboot of the docker host system because they are not persistent. You have to either execute them each time, use the `deploy.sh` method below or add them to a boot-up script which will be executed on each boot.
+3. The above `ip` commands to create a shim network have to be executed after each reboot of the docker host system because they are not persistent. You have to either execute them each time, use the `install-docker.sh` method below or add them to a boot-up script which will be executed on each boot.
 
    E.g. on Ubuntu/Debian the following content can be put into the file `/etc/network/if-up.d/99-ccu-shim-network`
    ```sh
@@ -138,23 +138,27 @@ Before being able to use the container a `macvlan` docker network have to be set
    ```
    Make sure to set executable rights (`chmod a+rx /etc/network/if-up.d/99-ccu-shim-network`) to that file and to replace all `<XXXX>` tags with the appropriate values from above.
 
-### Docker Startup
+### Docker Container Setup
 
-For starting the docker container one can use different methods (`deploy.sh`, `docker pull`, `docker load` and `docker compose`) as explained below. Please note, that in the following description one has to replace the `<IP-ADDRESS>`, `<INTERFACE>` and `<SUBNET>` placeholders with appropriate values as already chosen above.
+For creating the docker container one can use different methods (`install-docker.sh`, `docker pull`, `docker load` and `docker compose`) as explained below. Please note, that in the following description one has to replace the `<IP-ADDRESS>`, `<INTERFACE>` and `<SUBNET>` placeholders with appropriate values as already discussed above.
 
-#### Using `deploy.sh` script:
+#### Using `install-docker.sh` script:
 
-**Warning:**
-Please note that the current version of the `deploy.sh` script directly applies changes to the host system where the docker container is started, thus care should be taken when executing it via `sudo`/root rights.
+**NOTE:**
+Please note, that the current version of the `install-docker.sh` script can directly apply changes to the host system where the docker container is started, thus care should be taken when executing it via `sudo`/root rights.
 
 1. Execute the following command to install all necessary dependencies and download and start the container:
    ```sh
-   wget -qO - https://raw.githubusercontent.com/jens-maus/RaspberryMatic/master/buildroot-external/board/oci/deploy.sh | sudo bash -
+   wget -qO - https://raspberrymatic.de/install-docker.sh | bash -
    ```
-   - the script will make sure all dependencies are installed and might request `sudo` rights to do so.
-   - the script will start the container in daemon mode with default settings
+   - the script will make sure all dependencies are installed and might request `sudo` rights to do so. Re-run it with `sudo` accordingly.
+2. After the script has created the docker container you should be able to start the container using:
+   ```sh
+   docker start -i ccu
+   ```
+   **NOTE:** Omit `-i` if you want to start the container non-interactive and put it in background.
 
-If you want to use this script to permanently start the RaspberryMatic docker container you should download the `deploy.sh` script and perhaps adapt it to your needs. Make sure, however, to update the script over time because we might introduce changes to it as we move forward.
+If you want to use this script to permanently start the RaspberryMatic docker container you should download the `install-docker.sh` script and perhaps adapt it to your needs. Make sure, however, to update the script over time because we might introduce changes to it as we move forward.
 
 #### Using `docker pull`:
 
@@ -258,9 +262,9 @@ If you want to use this script to permanently start the RaspberryMatic docker co
      ```
      Afterwards, make sure you restart the docker daemon accordingly (e.g. `sudo systemctl restart docker`).
    - Depending on the method you are using to start the RaspberryMatic docker container make sure to either
-     1. If using `deploy.sh`:
+     1. If using `install-docker.sh`:
 
-        No action required as the latest `deploy.sh` script should automatically set the necessary additional command-line options.
+        No action required as the latest `install-docker.sh` script should automatically set the necessary additional command-line options.
      2. If using `docker pull` or `docker load`:
 
         add the following command-line options to the corresponding `docker run ...` command:
@@ -292,11 +296,11 @@ docker exec -it ccu /bin/sh
 If you come from [angelnu docker CCU](https://github.com/angelnu/docker-ccu) you can update following the same install instructions as above. Your data will be preserved. If you previously changed the default data volume or container name please see the additional settings below to adjust.
 
 ### Update to newer versions
-The RaspberryMatic docker has to be updated from the host machine (the recommended "docker way"). Use either the same instructions like in using `deploy.sh` and the other subsections (e.g. using `docker pull`) so that you retrieve the very latest version of the RaspberryMatic docker with the next execution.
+The RaspberryMatic docker has to be updated from the host machine (the recommended "docker way"). Use either the same instructions like in using `install-docker.sh` and the other subsections (e.g. using `docker pull`) so that you retrieve the very latest version of the RaspberryMatic docker with the next execution.
 
-### Additional `deploy.sh` settings
+### Additional `install-docker.sh` settings
 
-You can pass variables to change the defaults in the script:
+You can pass variables to the `install-docker.sh` script to change the defaults upon runtime:
 - `CCU_DATA_VOLUME`
   - Name of the docker volume where CCU data will persist. It can be a local location as well such as a mounted NAS folder, cluster fs (glusterfs), etc.
   - Default: "ccu_data"
