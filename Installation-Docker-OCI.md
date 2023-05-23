@@ -151,7 +151,7 @@ Please note, that the current version of the `install-docker.sh` script can dire
    ```sh
    wget -qO - https://raspberrymatic.de/install-docker.sh | bash -
    ```
-   - the script will make sure all dependencies are installed and might request `sudo` rights to do so. Re-run it with `sudo` accordingly:
+   The script will make sure all dependencies are installed and might request `sudo` rights to do so. If this is the case, re-run it with `sudo` accordingly:
    ```sh
    wget -qO - https://raspberrymatic.de/install-docker.sh | sudo bash -
    ```
