@@ -298,6 +298,16 @@ docker exec -it ccu /bin/sh
 ### Update to newer versions
 The RaspberryMatic docker has to be updated from the host machine (the recommended "docker way"). Use either the same instructions like in using `install-docker.sh` and the other subsections (e.g. using `docker pull`) so that you retrieve the very latest version of the RaspberryMatic docker with the next execution.
 
+### Docker Container Uninstall
+
+If you decide to get rid of the whole RaspberryMatic container installation or if you would like to cleanup before trying to install the container in a fresh environment you can do so by running the `install-docker.sh` script with an `uninstall` parameter:
+
+```sh
+wget -qO - https://raspberrymatic.de/install-docker.sh | sudo bash -s uninstall
+```
+
+This command will make sure to uninstall, remove and purge all relevant configuration files, docker container and docker network dependencies so that after a fresh reboot of your docker host system only the user data volume should still be present.
+
 ### Additional `install-docker.sh` settings
 
 You can pass variables to the `install-docker.sh` script to change the defaults upon runtime:
