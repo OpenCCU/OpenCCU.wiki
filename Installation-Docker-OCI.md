@@ -151,7 +151,10 @@ Please note, that the current version of the `install-docker.sh` script can dire
    ```sh
    wget -qO - https://raspberrymatic.de/install-docker.sh | bash -
    ```
-   - the script will make sure all dependencies are installed and might request `sudo` rights to do so. Re-run it with `sudo` accordingly.
+   - the script will make sure all dependencies are installed and might request `sudo` rights to do so. Re-run it with `sudo` accordingly:
+   ```sh
+   wget -qO - https://raspberrymatic.de/install-docker.sh | sudo bash -
+   ```
 2. After the script has created the docker container you should be able to start the container using:
    ```sh
    docker start -i ccu
