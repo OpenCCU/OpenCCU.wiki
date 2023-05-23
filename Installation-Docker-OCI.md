@@ -4,7 +4,7 @@ Furthermore, while almost the same hardware requirements in terms of homematic r
 This driver installation can be either performed using a dedicated `install-docker.sh` installation script or manually. In either cases, kernel modules are installed that are kindly developed and distributed by the author of [piVCCU](https://github.com/alexreinert/piVCCU) (@alexreinert). 
 
 ### Known limitations
-- To be able to communicate with a `HmIP-HAP` or `HmIPW-DRAP` device, the docker container implementation outlined here utilizes a `macvlan` docker network which makes it necessary to have two static ip addresses (`<IP-ADDRESS>` and `<AUX-ADDRESS`) available from your local network which are outside of any DHCP range (e.g. supplied by your router) and are exclusively assigned to the docker container as well as to your docker host so that both systems (docker host and container) can communicate with eachother.
+- To be able to communicate with a `HmIP-HAP` or `HmIPW-DRAP` device, the docker container implementation outlined here utilizes a `macvlan` docker network which makes it necessary to have two static ip addresses (`<IP-ADDRESS>` and `<AUX-ADDRESS`) available from your local network which are outside of any DHCP range (e.g. **NOT** supplied by your router) and are exclusively assigned to the docker container as well as to your docker host so that both systems (docker host and container) can communicate with eachother.
 
 ## Debian/Ubuntu-based Host system
 
