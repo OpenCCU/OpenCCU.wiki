@@ -99,7 +99,9 @@ This driver installation can be either performed using a dedicated `install-dock
 
 ### Docker Network Setup
 
-Before being able to use the container a `macvlan` docker network have to be setup so that the docker container can correctly communicate with the local network. For this the following pre-steps have to be performed. Note, however, that these steps are **NOT** required if you are going to use the `install-docker.sh` method in the next section of the documentation to finally install/setup the docker container.
+Before being able to use the container a `macvlan` docker network have to be setup so that the docker container can correctly communicate with the local network. For this the following pre-steps have to be performed
+
+**NOTE:** These steps are **NOT** required if you are going to use the `install-docker.sh` method in the next section of the documentation to create the docker container.
 
 1. Create a dedicated `macvlan` docker network named `ccu` for the RaspberryMatic container:
    ```sh
