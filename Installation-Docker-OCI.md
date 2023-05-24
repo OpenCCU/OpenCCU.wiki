@@ -6,16 +6,14 @@ This driver installation can be either performed using a dedicated `install-dock
 ### Known limitations
 - To be able to communicate with a `HmIP-HAP` or `HmIPW-DRAP` device, the docker container implementation outlined here utilizes a `macvlan` docker network which makes it necessary to have two static ip addresses (`<IP-ADDRESS>` and `<AUX-ADDRESS`) available from your local network which are outside of any DHCP range (e.g. **NOT** supplied by your router) and are exclusively assigned to the docker container as well as to your docker host so that both systems (docker host and container) can communicate with eachother.
 
-## Debian/Ubuntu-based Host system
+## Prerequisites 
 
-### Prerequisites (on host system):
-
-1. Ensure you installed docker:
+1. Ensure you have docker installed on your host system (where the container will run on):
    ```sh
    curl -fsSL https://get.docker.com -o get-docker.sh
    sudo sh get-docker.sh
    ```
-2. Make sure to add the user under which the docker should run to the `docker` group:
+2. Make sure to add the current user to the `docker` group so that it can execute docker commands:
    ```sh
    sudo usermod -aG docker $USER
    ```
@@ -23,7 +21,52 @@ This driver installation can be either performed using a dedicated `install-dock
    ```sh
    docker run hello-world
    ```
-4. Install [pivccu-modules-dkms](https://github.com/alexreinert/piVCCU) kernel modules (required for `RPI-RF-MOD`, `HM-MOD-RPI-PCB` or `HmIP-RFUSB` use):
+
+After having applied these steps your host system should be equipped to run all common docker containers.
+
+## Installation Procedure
+
+For installing all necessary requirements to create and run the RaspberryMatic docker container one can either use a script-based method (`install-docker.sh`) or follow a manual installation guide which uses either `docker pull`, `docker load` or even a `docker compose` based approach to run/manage the RaspberryMatic container.
+
+Please note, that in the following documentation sections one has to specify/replace certain placeholders like `<IP-ADDRESS>`, `<INTERFACE>`, etc. with their respective substitutions in configuration files, scripts or executions of helper scripts. To chose the right substitution values for these placeholders they are explained here:
+
+* `<IP-ADDRESS>`: a manually chosen static ip address (e.g. `192.168.178.4`) which will be assigned to the docker container. Make sure to chose an ip address from your normal LAN subnet which is **NOT** part of your normal DHCP assignable range your router normally supplies to network clients.
+* `<AUX-ADDRESS>`: a manually chosen static ip address (e.g. `192.168.178.3`) which will be used as a second so-called auxiliary ip address for your docker host system (where the container will run on) so that it can communicate with the docker container on the same subnet. Make sure to chose an ip address from your normal LAN subnet which is **NOT** part of your normal DHCP assignable range your router normally supplies to network clients.
+* `<INTERFACE>`: the name of the network interface (e.g. `eth0`) on your docker host system which is used to communicate with your LAN (should be automatically identified).
+* `<SUBNET>`: the subnet specifier (e.g. `192.168.178.0/24`) of your normal LAN (should be automatically identified).
+
+### Automatic Installation
+
+For users with a lower amount of Linux or docker knowledge or for users wanting to always use the same installation procedure, a dedicated all-in-one installation script (`install-docker.sh`) can be used to install all additional prerequisites for the RaspberryMatic container to be created and run correctly on the docker equipped host system. For this easier approach, please follow the following procedure:
+
+1. Execute the following command to install all necessary dependencies and create the container:
+   ```sh
+   wget -qO - https://raspberrymatic.de/install-docker.sh | bash -
+   ```
+   The script will make sure all dependencies are installed and might request `sudo` rights to do so. If this is the case and the script notifies to do so please re-run it with `sudo` rights accordingly:
+   ```sh
+   wget -qO - https://raspberrymatic.de/install-docker.sh | sudo bash -
+   ```
+
+   In addition, this script might request some additional information from you, like specifying a reserved ip address (`<IP-ADDRESS>`) which will be assigned to the container as well as a so-called auxiliary ip address (`<AUX-ADDRESS>`) which will be assigned to the host system itself so that it can communicate with the started docker container. Furthermore, it will try to identify the network interface (`<INTERFACE>`) as well as the (`<SUBNET>`) automatically, but allows to chance it during the installation procedure.
+
+2. After the script has created the docker container you should be able to start the container using:
+   ```sh
+   docker start -i ccu
+   ```
+   **NOTE:** Omit `-i` if you want to start the container non-interactive and put it in background.
+
+If you want to use this script to permanently start the RaspberryMatic docker container you should download the `install-docker.sh` script and perhaps adapt it to your needs. Make sure, however, to update the script over time because we might introduce changes to it as we move forward.
+
+### Manual Installation
+
+If you prefer to install all prerequisites, dependencies manually on your docker host system as well as prefer to create the docker container manually or if you are using docker solutions like `docker compose`, please make sure to following the following procedure in a step-by-step manner.
+
+#### Container Host Dependencies
+
+To install all necessary third-party dependencies on the docker host system for the RaspberryMatic container to work correctly the following step have to be performed one after another:
+
+1. Install [pivccu-modules-dkms](https://github.com/alexreinert/piVCCU) kernel modules (required for `RPI-RF-MOD`, `HM-MOD-RPI-PCB` or `HmIP-RFUSB` use) by executing:
    ```sh
    sudo apt install wget ca-certificates build-essential bison flex libssl-dev gpg
    wget -qO - https://apt.pivccu.de/piVCCU/public.key | sudo gpg --dearmor -o /usr/share/keyrings/pivccu-archive-keyring.gpg
@@ -31,7 +74,7 @@ This driver installation can be either performed using a dedicated `install-dock
    sudo apt update
    sudo apt install pivccu-modules-dkms
    ```
-5. If you are using a RaspberryPi and want to use a `RPI-RF-MOD` or `HM-MOD-RPI-PCB` connected to GPIO (**NOT** necessary if you want to use a `HB-RF-USB`, `HB-RF-USB-2`, `HB-RF-ETH` or `HmIP-RFUSB`):
+2. If you are using a RaspberryPi and want to use a `RPI-RF-MOD` or `HM-MOD-RPI-PCB` connected to GPIO (**NOT** necessary if you want to use a `HB-RF-USB`, `HB-RF-USB-2`, `HB-RF-ETH` or `HmIP-RFUSB`):
    1. Install the necessary device tree patches:
       ```sh
       sudo apt install pivccu-modules-raspberrypi
@@ -43,7 +86,7 @@ This driver installation can be either performed using a dedicated `install-dock
       EOT'
       systemctl is-active --quiet hciuart.service && sudo systemctl disable hciuart.service
       ```
-      **NOTE**: If there is no `/boot/config.txt`, you may put these changes under `/boot/firmware/usercfg.txt`
+      **NOTE:** If there is no `/boot/config.txt`, you may put these changes under `/boot/firmware/usercfg.txt`
       
    3. Disable serial console
       ```sh
@@ -58,17 +101,17 @@ This driver installation can be either performed using a dedicated `install-dock
       core_freq=250
       EOT'
       ```
-      *NOTE*: If there is no `/boot/config.txt`, you may put these changes under `/boot/firmware/usercfg.txt`
+      **NOTE:** If there is no `/boot/config.txt`, you may put these changes under `/boot/firmware/usercfg.txt`
 
       Disable and mask any serial getty service under your OS so that ttyAMA0 will be free:
       ```sh
       sudo systemctl stop serial-getty@ttyAMA0.service && sudo systemctl disable serial-getty@ttyAMA0.service && sudo systemctl mask serial-getty@ttyAMA0.service 
       ```
-6. If you are using a `HmIP-RFUSB`, make sure you **DO NOT** have a file `/etc/udev/rules.d/10-hmiprfusb.rules` installed, otherwise delete it:
+3. If you are using a `HmIP-RFUSB`, make sure you **DO NOT** have a file `/etc/udev/rules.d/10-hmiprfusb.rules` installed, otherwise delete it:
    ```sh
    sudo rm -f /etc/udev/rules.d/10-hmiprfusb.rules
    ```
-7. Make sure to execute the following so that a `/etc/udev/rules.d/99-Homematic.rules` udev rule file is created with the right entries:
+4. Make sure to execute the following so that a `/etc/udev/rules.d/99-Homematic.rules` udev rule file is created with the right entries:
    ```sh
    sudo bash -c 'cat <<EOF >/etc/udev/rules.d/99-Homematic.rules
    ATTRS{idVendor}=="1b1f" ATTRS{idProduct}=="c020", ENV{ID_MM_DEVICE_IGNORE}="1"
@@ -77,16 +120,16 @@ This driver installation can be either performed using a dedicated `install-dock
    ATTRS{idVendor}=="10c4" ATTRS{idProduct}=="8c07", ENV{ID_MM_DEVICE_IGNORE}="1"
    EOF'
    ```
-8. Install `eq3_char_loop` kernel module to automatic module load section:
+5. Install `eq3_char_loop` kernel module to automatic module load section:
    ```sh
    sudo sh -c 'echo eq3_char_loop >/etc/modules-load.d/eq3_char_loop.conf'
    ```
-9. Start+Load all necessary kernel modules on host:
+6. Start+Load all necessary kernel modules on host:
    ```sh
    sudo service pivccu-dkms start
    sudo modprobe eq3_char_loop
    ```   
-      **PLEASE NOTE:** If `modprobe eq3_char_loop` fails it could be necessary to update the kernel-headers (especially on Raspberry Pi OS 64-bit):
+      **NOTE:** If `modprobe eq3_char_loop` fails it could be necessary to update the kernel-headers (especially on Raspberry Pi OS 64-bit):
       ```sh
       sudo apt update
       sudo apt install raspberrypi-kernel raspberrypi-kernel-headers raspberrypi-bootloader
@@ -96,35 +139,24 @@ This driver installation can be either performed using a dedicated `install-dock
       sudo apt install pivccu-modules-dkms
       sudo sh -c 'echo eq3_char_loop >/etc/modules-load.d/eq3_char_loop.conf'
       ```
-
-### Docker Network Setup
-
-Before being able to use the container a `macvlan` docker network have to be setup so that the docker container can correctly communicate with the local network. For this the following pre-steps have to be performed
-
-**NOTE:** These steps are **NOT** required if you are going to use the `install-docker.sh` method in the next section of the documentation to create the docker container.
-
-1. Create a dedicated `macvlan` docker network named `ccu` for the RaspberryMatic container:
+7. Create a dedicated `macvlan` docker network named `ccu` for the RaspberryMatic container to use:
    ```sh
    docker network create -d macvlan \
                          --opt parent=<INTERFACE> \
                          --subnet <SUBNET> \
                          ccu
    ````
-   Make sure to adapt the values for `<INTERFACE>`, `<SUBNET>` to your needs. The following rules apply:
-   - set `<INTERFACE>` to the interface name (e.g. `eth0`) of the main ethernet device of your docker host which is in the same subnet as the container.
-   - set `<SUBNET>` to the subnet of the LAN segment (e.g. `192.168.178.0/24`) the container should be reachable in.
-2. Setup a "shim" network link so that the docker host itself can access the the docker container, which usually isn't the case because of network encapsulation:
+   **NOTE:** Make sure to adapt the values for all `<XXX>` placeholder accordingly (see above).
+8. Setup a "shim" network link so that the docker host itself can access the docker container, which usually isn't the case because of network encapsulation:
    ```sh
    sudo ip link add ccu-shim link <INTERFACE> type macvlan mode bridge
    sudo ip addr add <AUX-ADDRESS> dev ccu-shim
    sudo ip link set ccu-shim up
    sudo ip route add <IP-ADDRESS> dev ccu-shim protocol static
    ```
-   Make sure to use the same value for `<INTERFACE>` like one step above and adapt the values for `<AUX-ADDRESS>` and `<IP-ADDRESS>` according to:
-   - set `<AUX-ADDRESS>` to an IP address from the same subnet (e.g. `192.168.178.3`) which will be assigned to the docker host.
-   - set `<IP-ADDRESS>` to the IP address you would like the docker container to use (e.g. `192.168.178.4`).
+   **NOTE:** Make sure to adapt the values for all `<XXX>` placeholder accordingly (see above).
 
-3. The above `ip` commands to create a shim network have to be executed after each reboot of the docker host system because they are not persistent. You have to either execute them each time, use the `install-docker.sh` method below or add them to a boot-up script which will be executed on each boot.
+   The above `ip` commands to create a shim network have to be usually executed manually after each reboot of the docker host system because they are not persistent. You have to either execute them each time or add them to a boot-up like script which will be executed on each boot.
 
    E.g. on Ubuntu/Debian the following content can be put into the file `/etc/network/if-up.d/99-ccu-shim-network`
    ```sh
@@ -138,32 +170,11 @@ Before being able to use the container a `macvlan` docker network have to be set
      fi
    fi
    ```
-   Make sure to set executable rights (`chmod a+rx /etc/network/if-up.d/99-ccu-shim-network`) to that file and to replace all `<XXXX>` tags with the appropriate values from above.
+   **NOTE:** Make sure to set executable rights (`chmod a+rx /etc/network/if-up.d/99-ccu-shim-network`) to that file and to replace all `<XXX>` tags with the appropriate values from above.
 
-### Docker Container Setup
+#### Container Setup / Startup
 
-For creating the docker container one can use different methods (`install-docker.sh`, `docker pull`, `docker load` and `docker compose`) as explained below. Please note, that in the following description one has to replace the `<IP-ADDRESS>`, `<INTERFACE>` and `<SUBNET>` placeholders with appropriate values as already discussed above.
-
-#### Using `install-docker.sh` script:
-
-**NOTE:**
-Please note, that the current version of the `install-docker.sh` script can directly apply changes to the host system where the docker container is started, thus care should be taken when executing it via `sudo`/root rights.
-
-1. Execute the following command to install all necessary dependencies and download and start the container:
-   ```sh
-   wget -qO - https://raspberrymatic.de/install-docker.sh | bash -
-   ```
-   The script will make sure all dependencies are installed and might request `sudo` rights to do so. If this is the case, re-run it with `sudo` accordingly:
-   ```sh
-   wget -qO - https://raspberrymatic.de/install-docker.sh | sudo bash -
-   ```
-2. After the script has created the docker container you should be able to start the container using:
-   ```sh
-   docker start -i ccu
-   ```
-   **NOTE:** Omit `-i` if you want to start the container non-interactive and put it in background.
-
-If you want to use this script to permanently start the RaspberryMatic docker container you should download the `install-docker.sh` script and perhaps adapt it to your needs. Make sure, however, to update the script over time because we might introduce changes to it as we move forward.
+For finally creating the docker container one can use different manual methods (`docker pull`, `docker load` and `docker compose`) or use the above mentioned self-container `install-docker.sh` solution. For the manual container setup/create one can use the following different solutions (make sure to replace all `<XXX>` placeholder accordingly):
 
 #### Using `docker pull`:
 
@@ -300,7 +311,7 @@ docker exec -it ccu /bin/sh
 ### Update to newer versions
 The RaspberryMatic docker has to be updated from the host machine (the recommended "docker way"). Use either the same instructions like in using `install-docker.sh` and the other subsections (e.g. using `docker pull`) so that you retrieve the very latest version of the RaspberryMatic docker with the next execution.
 
-### Docker Container Uninstall
+## Uninstallation
 
 If you decide to get rid of the whole RaspberryMatic container installation or if you would like to cleanup before trying to install the container in a fresh environment you can do so by running the `install-docker.sh` script with an `uninstall` parameter:
 
@@ -310,7 +321,7 @@ wget -qO - https://raspberrymatic.de/install-docker.sh | sudo bash -s uninstall
 
 This command will make sure to uninstall, remove and purge all relevant configuration files, docker container and docker network dependencies so that after a fresh reboot of your docker host system only the user data volume should still be present.
 
-### Additional `install-docker.sh` settings
+## Appendix: Additional `install-docker.sh` settings
 
 You can pass variables to the `install-docker.sh` script to change the defaults upon runtime:
 - `CCU_DATA_VOLUME`
