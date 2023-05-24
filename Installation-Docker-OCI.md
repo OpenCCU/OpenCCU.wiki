@@ -48,7 +48,7 @@ For users with a lower amount of Linux or docker knowledge or for users who want
    wget -qO - https://raspberrymatic.de/install-docker.sh | sudo bash -
    ```
 
-   In addition, this script might request some additional information from you, like specifying a reserved ip address (`<IP-ADDRESS>`) which will be assigned to the container as well as a so-called auxiliary ip address (`<AUX-ADDRESS>`) which will be assigned to the host system itself so that it can communicate with the started docker container. Furthermore, it will try to identify the network interface (`<INTERFACE>`) as well as the (`<SUBNET>`) automatically, but allows to chance it during the installation procedure.
+   In addition, this script might request some additional information from you, like specifying a reserved ip address (`<IP-ADDRESS>`) which will be assigned to the container as well as a so-called auxiliary ip address (`<AUX-ADDRESS>`) which will be assigned to the host system itself so that it can communicate with the started docker container. Furthermore, it will try to identify the network interface (`<INTERFACE>`) as well as the (`<SUBNET>`) automatically, but allows a user to change it during the installation procedure.
 
 2. After the script has created the docker container you should be able to start the container using:
    ```sh
