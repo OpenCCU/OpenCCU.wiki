@@ -37,7 +37,7 @@ Please note, that in the following documentation sections one has to specify/rep
 
 ### Automatic Installation
 
-For users with a lower amount of Linux or docker knowledge or for users wanting to use an easy installation procedure, a dedicated all-in-one installation script (`install-docker.sh`) can be used to install all additional prerequisites for the RaspberryMatic container to be created and run correctly on the docker equipped host system. For this easier approach, please follow the following procedure:
+For users with a lower amount of Linux or docker knowledge or for users who want to use an easy installation procedure, a dedicated all-in-one installation script (`install-docker.sh`) can be used to install all additional prerequisites for the RaspberryMatic container so that it can be correctly created and will run correctly on the docker equipped host system:
 
 1. Execute the following command to install all necessary dependencies and create the container:
    ```sh
