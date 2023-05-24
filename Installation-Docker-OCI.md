@@ -26,7 +26,7 @@ This driver installation can be either performed using a dedicated `install-dock
 4. Install [pivccu-modules-dkms](https://github.com/alexreinert/piVCCU) kernel modules (required for `RPI-RF-MOD`, `HM-MOD-RPI-PCB` or `HmIP-RFUSB` use):
    ```sh
    sudo apt install wget ca-certificates build-essential bison flex libssl-dev gpg
-   wget -qO - https://apt.pivccu.de/piVCCU/public.key | gpg --dearmor -o /usr/share/keyrings/pivccu-archive-keyring.gpg
+   wget -qO - https://apt.pivccu.de/piVCCU/public.key | sudo gpg --dearmor -o /usr/share/keyrings/pivccu-archive-keyring.gpg
    sudo sh -c 'echo "deb [signed-by=/usr/share/keyrings/pivccu-archive-keyring.gpg] https://apt.pivccu.de/piVCCU stable main" >/etc/apt/sources.list.d/pivccu.list'
    sudo apt update
    sudo apt install pivccu-modules-dkms
