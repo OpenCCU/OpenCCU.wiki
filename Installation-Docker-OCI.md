@@ -56,7 +56,7 @@ For users with a lower amount of Linux or docker knowledge or for users who want
    ```
    **NOTE:** Omit `-i` if you want to start the container non-interactive and put it in background.
 
-If you want to use this script to permanently start the RaspberryMatic docker container you should download the `install-docker.sh` script and perhaps adapt it to your needs. Make sure, however, to update the script over time because we might introduce changes to it as we move forward.
+This script can also be used from time to time to ensure the docker installation is still correct or according to the lastest changes of RaspberryMatic. Furthermore, in case you run into some issues (e.g. because you updated the host system itself) this script could help to get the docker environment running again. Make sure, however, to update the script over time (in case you downloaded it) because we might introduce changes to it as we move forward.
 
 ### Manual Installation
 
