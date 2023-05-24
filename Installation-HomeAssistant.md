@@ -99,15 +99,23 @@ After having performed the above steps you can now add or configure your HomeMat
 After the RaspberryMatic Add-on has been correctly installed and your embedded RaspberryMatic WebUI shows existing HomeMatic/homematicIP devices, you still have to setup an 'integration' within Home Assistant for the HomeMatic/homematicIP devices to appear as any other smart home device from other vendors. To do so, please walk through the dedicated integration setup installation process documented in the [Home Assistant Integration](https://github.com/jens-maus/RaspberryMatic/wiki/HomeAssistant-Integration) section.
 
 ## HmIP-HAP/HmIPW-DRAP Support Patch
-Due to current limitations in the docker networking support in HomeAssistant the RaspberryMatic HA Add-on cannot reach a `HmIP-HAP` or `HmIPW-DRAP` gateway. However, if support to connect a `HmIP-HAP` or `HmIPW-DRAP` is mandatory in your environment there is a manual workaround to directly connect the Add-on to your local network like a normal RaspberryMatic system using the following procedure:
+Due to current limitations in the docker networking support in HomeAssistant the RaspberryMatic HA Add-on cannot communicate with a `HmIP-HAP` used as a range extender or `HmIPW-DRAP` homematicIP-Wired gateway (cf. https://github.com/jens-maus/RaspberryMatic/issues/1373). However, if support for a `HmIP-HAP` or `HmIPW-DRAP` is mandatory in your environment there is currently a manual workaround to let the Add-on connect to your local network like a normal RaspberryMatic system using the following procedure:
 
-1. Select an ip address from your local network which the add-on container can use and which is not part of your DHCP supplied range (`<IP-ADDRESS>`).
-2. Install the "Advanced SSH & Web Terminal" Add-on to be able to use a Web Terminal to access the HomeAssistant command-line. Make sure to **disable** the protection mode so that `docker` commands can be executed in the Web Terminal.
-3. Execute the following command in the Web Terminal:
+1. Select a static ip address from your local network which the add-on container can use and which is **NOT** part of your DHCP supplied range (`<IP-ADDRESS>`).
+2. For conveniently applying the patch, make sure to have the "Advanced SSH & Web Terminal" Add-on (https://github.com/hassio-addons/addon-ssh) installed in HomeAssistant so that you are able to use a Web Terminal to access the HomeAssistant command-line. Make sure to **disable** the protection mode of this add-on so that `docker` commands can be executed in the Web Terminal.
+3. Make sure the RaspberryMatic Add-on is running when applying the patch. Write down the internal hostname under which the RaspberryMatic add-on is reachable (e.g. `5422eb72-raspberrymatic`).
+4. Connect to the HomeAssistant command-line via the Web Terminal and execute the following command to apply the patch:
    ```sh
    wget -qO - https://raw.githubusercontent.com/jens-maus/RaspberryMatic/master/scripts/patch-ha-addon-macvlan.sh | bash -
    ```
-   On execution, this script will try to identify the main network interface and subnet of your HA instance and ask for verification. Then it will create a `macvlan` docker network and afterwards ask for the hostname of your running RaspberryMatic HA-Addon (e.g. `5422eb72-raspberrymatic`) and also for the dedicated ip address the addon will be assigned to.
+   On execution, this script will try to identify the main network interface and also the subnet of your HA instance and ask for verification. Then it will create a `macvlan` docker network and ask for the hostname of your running RaspberryMatic HA add-on (e.g. `5422eb72-raspberrymatic`) and also for the dedicated ip address the addon will exclusively use (`<IP-ADDRESS>`).
+
+   **LIMITATION**: Note, that applying this patch is unfortunately not persistent upon HomeAssistant reboots or restarts of the RaspberryMatic add-on. Thus, upon reboot of HomeAssistant or any restart of the RaspberryMatic add-on you will have to re-apply this patch so that the add-on can be re-assigned to communicate through the dedicated `macvlan` docker network bridge allowing to communicate with your `HmIP-HAP`/`HmIPW-DRAP`. Thought, in a future HomeAssistant version direct support will be added so that the add-on will be able to setup and use a `macvlan` bridge network itself without requiring to manually patch the docker environment like outlined here.
+
+5. After being able to access the add-on via the new static ip address make sure to tune/setup the internal RaspberryMatic firewall to your needs, since with the `macvlan` bridge it is directly connected to your home network independently of the virtual network bridge HomeAssistant usually uses for its add-ons. Thus, to limit access to certain ports, make sure to setup the RaspberryMatic firewall from within its WebUI accordingly.
+
+After having applied the patch, the WebUI of the RaspberryMatic add-on should be directly reachable via the statically assigned ip address (`http://<IP-ADDRESS>/`). In addition, if the `HmIP-HAP` or `HmIPW-DRAP` is connected to the same subnet like the assigned add-on ip address communication to both devices should work normally. Note again, that as soon as you restart HomeAssistant or the add-on you will have to re-apply the patch.
+
 ## Additional Resources
 If you need more assistance on the topic of HomeAssistant Add-on installation, please have a look at the following external resources:
 
