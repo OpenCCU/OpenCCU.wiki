@@ -34,6 +34,7 @@ Please note, that in the following documentation sections one has to specify/rep
 * `<AUX-ADDRESS>`: a manually chosen static ip address (e.g. `192.168.178.3`) which will be used as a second so-called auxiliary ip address for your docker host system (where the container will run on) so that it can communicate with the docker container on the same subnet. Make sure to chose an ip address from your normal LAN subnet which is **NOT** part of your normal DHCP assignable range your router normally supplies to network clients.
 * `<INTERFACE>`: the name of the network interface (e.g. `eth0`) on your docker host system which is used to communicate with your LAN (should be automatically identified).
 * `<SUBNET>`: the subnet specifier (e.g. `192.168.178.0/24`) of your normal LAN (should be automatically identified).
+* `<GATEWAY>`: the ip address of the default gateway (e.g. `192.168.178.1`) of your normal LAN (should be automatically identified).
 
 ### Automatic Installation
 
@@ -48,7 +49,7 @@ For users with a lower amount of Linux or docker knowledge or for users who want
    wget -qO - https://raspberrymatic.de/install-docker.sh | sudo bash -
    ```
 
-   In addition, this script might request some additional information from you, like specifying a reserved ip address (`<IP-ADDRESS>`) which will be assigned to the container as well as a so-called auxiliary ip address (`<AUX-ADDRESS>`) which will be assigned to the host system itself so that it can communicate with the started docker container. Furthermore, it will try to identify the network interface (`<INTERFACE>`) as well as the (`<SUBNET>`) automatically, but allows a user to change it during the installation procedure.
+   In addition, this script might request some additional information from you, like specifying a reserved ip address (`<IP-ADDRESS>`) which will be assigned to the container as well as a so-called auxiliary ip address (`<AUX-ADDRESS>`) which will be assigned to the host system itself so that it can communicate with the started docker container. Furthermore, it will try to identify the network interface (`<INTERFACE>`), the subnet (`<SUBNET>`) and the default gateway ip (`<GATEWAY>`) automatically, but allows a user to change it during the installation procedure.
 
 2. After the script has created the docker container you should be able to start the container using:
    ```sh
@@ -144,6 +145,7 @@ To install all necessary third-party dependencies on the docker host system for 
    docker network create -d macvlan \
                          --opt parent=<INTERFACE> \
                          --subnet <SUBNET> \
+                         --gateway <GATEWAY> \
                          ccu
    ````
    **NOTE:** Make sure to adapt the values for all `<XXX>` placeholder accordingly (see above).
@@ -253,6 +255,7 @@ For finally creating the docker container one can use different manual methods (
        ipam:
          config:
            - subnet: <SUBNET>
+             gateway: <GATEWAY>
    ```
 2. Start your docker compose environment:
    ```sh
@@ -354,6 +357,9 @@ You can pass variables to the `install-docker.sh` script to change the defaults 
   - Default: "" (will be automatically determined or interactively requested)
 - `CCU_NETWORK_SUBNET`
   - Subnet (e.g. `192.168.178.0/24`) of the main docker host and container ip address being used.
+  - Default: "" (will be automatically determined or interactively requested)
+- `CCU_NETWORK_GATEWAY`
+  - Gateway ip address (e.g. `192.168.178.1`) of the main docker host being used.
   - Default: "" (will be automatically determined or interactively requested)
 - `CCU_DOCKER_RUN_OPTIONS`
   - Additional options for docker run
