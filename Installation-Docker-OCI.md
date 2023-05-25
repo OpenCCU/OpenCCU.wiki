@@ -26,7 +26,7 @@ After having applied these steps your host system should be equipped to run all 
 
 ## Installation Procedure
 
-For installing all necessary requirements to create and run the RaspberryMatic docker container one can either use a script-based method (`install-docker.sh`) or follow a manual installation guide which uses either `docker pull`, `docker load` or even a `docker compose` based approach to run/manage the RaspberryMatic container.
+For installing all necessary requirements to create and run the RaspberryMatic docker container one can either use an automatic script-based method (`install-docker.sh`) or follow manual installation steps which use either `docker pull`, `docker load` or even a `docker compose` based approach to run/manage the RaspberryMatic container.
 
 Please note, that in the following documentation sections one has to specify/replace certain placeholders like `<IP-ADDRESS>`, `<INTERFACE>`, etc. with their respective substitutions in configuration files, scripts or executions of helper scripts. To chose the right substitution values for these placeholders they are explained here:
 
