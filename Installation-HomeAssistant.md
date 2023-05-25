@@ -108,7 +108,7 @@ Due to current limitations in the docker networking support in HomeAssistant the
    ```sh
    wget -qO - https://raw.githubusercontent.com/jens-maus/RaspberryMatic/master/scripts/patch-ha-addon-macvlan.sh | bash -
    ```
-   On execution, this script will try to identify the main network interface and also the subnet of your HA instance and ask for verification. Then it will create a `macvlan` docker network and ask for the hostname of your running RaspberryMatic HA add-on (e.g. `5422eb72-raspberrymatic`) and also for the dedicated ip address the addon will exclusively use (`<IP-ADDRESS>`).
+   On execution, this script will try to identify the main network interface, the subnet and the default gateway ip of your HA instance and ask for verification. Then it will create a `macvlan` docker network and ask for the hostname of your running RaspberryMatic HA add-on (e.g. `5422eb72-raspberrymatic`) and also for the dedicated ip address the addon will exclusively use (`<IP-ADDRESS>`).
 
    **LIMITATION**: Note, that applying this patch is unfortunately not persistent upon HomeAssistant reboots or restarts of the RaspberryMatic add-on. Thus, upon reboot of HomeAssistant or any restart of the RaspberryMatic add-on you will have to re-apply this patch so that the add-on can be re-assigned to communicate through the dedicated `macvlan` docker network bridge allowing to communicate with your `HmIP-HAP`/`HmIPW-DRAP`. Thought, in a future HomeAssistant version direct support will be added so that the add-on will be able to setup and use a `macvlan` bridge network itself without requiring to manually patch the docker environment like outlined here.
 
