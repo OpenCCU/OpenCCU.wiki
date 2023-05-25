@@ -140,7 +140,7 @@ To install all necessary third-party dependencies on the docker host system for 
       sudo apt install pivccu-modules-dkms
       sudo sh -c 'echo eq3_char_loop >/etc/modules-load.d/eq3_char_loop.conf'
       ```
-7. Create a dedicated `macvlan` docker network named `ccu` for the RaspberryMatic container to use:
+7. Create a dedicated `macvlan` docker network named `ccu` for the RaspberryMatic container to use (can be skipped if you are going to use the `docker compose` method to setup and run the container):
    ```sh
    docker network create -d macvlan \
                          --opt parent=<INTERFACE> \
