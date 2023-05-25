@@ -259,7 +259,7 @@ For finally creating the docker container one can use different manual methods (
    docker compose up
    ```
 
-### Potential container startup errors
+## Potential container startup errors
 1. If you get `ERROR: could not insert 'eq3_char_loop': Exec format error` messages during startup the required kernel modules could not be correctly compiled on your docker host machine. To solve that issue you can try the following procedure:
    ```sh
    sudo apt remove --purge linux-headers-*
@@ -296,6 +296,8 @@ For finally creating the docker container one can use different manual methods (
           rtprio: 99
         ```
 
+## Container Usage
+
 ### WebUI access to container
 After startup, point your web browser to the IP of your hosting system and with port `:80` and the usual CCU WebUI should be accessible:
 ```
@@ -321,7 +323,9 @@ wget -qO - https://raspberrymatic.de/install-docker.sh | sudo bash -s uninstall
 
 This command will make sure to uninstall, remove and purge all relevant configuration files, docker container and docker network dependencies so that after a fresh reboot of your docker host system only the user data volume should still be present.
 
-## Appendix: Additional `install-docker.sh` settings
+## Appendix
+
+### Additional `install-docker.sh` settings
 
 You can pass variables to the `install-docker.sh` script to change the defaults upon runtime:
 - `CCU_DATA_VOLUME`
