@@ -16,6 +16,7 @@ This driver installation can be either performed using a dedicated `install-dock
 2. Make sure to add the current user to the `docker` group so that it can execute docker commands:
    ```sh
    sudo usermod -aG docker $USER
+   exec su -l $USER
    ```
 3. Make sure the docker environment works correctly by executing the `hello-world` example docker:
    ```sh
