@@ -271,10 +271,24 @@ For finally creating the docker container one can use different manual methods (
    sudo apt install linux-headers-generic
    sudo apt install --reinstall pivccu-modules-dkms
    ```
+2. In case radio communication takes sometimes up to several seconds or randomly fails ensure the container instance has enough cpu shares to process radio messages in time. This can be done by adding `--cap=sys_nice` and tweaking `--cpu-reserved` and/or `--cpu-shares` in your `docker run` command line or by adding the following in your `docker-compose.yml`:
 
-2. > __Mostly obsolete with recent docker, see point 3 instead__
-   
-   If during container startup you receive `cpu.rt_runtime_us == 0` errors in the `docker logs ccu` output of your RaspberryMatic startup, your host system is using a linux kernel with `CONFIG_RT_GROUP_SCHED` real-time scheduling capabilities and did not assign enough real-time shares to the docker daemon, thus the RaspberryMatic container.
+   ```yaml
+      raspberrymatic:
+        ...
+        cap_add:
+          - SYS_NICE         
+        cpu_shares: 4096 # 4x more cpu cycles than standard containers during busy peaks
+        deploy:
+          update_config:
+            order: stop-first
+          resources:
+            reservations:
+              cpus: '0.6'
+              memory: 256M
+   ```
+
+3. (partly obsolete): If during container startup you receive `cpu.rt_runtime_us == 0` errors in the `docker logs ccu` output of your RaspberryMatic startup, your host system is using a linux kernel with `CONFIG_RT_GROUP_SCHED` real-time scheduling capabilities and did not assign enough real-time shares to the docker daemon, thus the RaspberryMatic container.
 
    - Modify/Create the `/etc/docker/daemon.json` file to contain/look like:
      ```json
@@ -301,22 +315,6 @@ For finally creating the docker container one can use different manual methods (
         ulimits:
           rtprio: 99
         ```
-3. In case radio communication with CCU takes sometimes up to several seconds or randomly fails. Ensure the container instance receives enough cpu to process radio messages. This can be done by adding `--cap=sys_nice` and tweaking `--cpu-reserved` and `--cpu-shares` in your `docker run` command line. Or by adding this in `docker-compose.yml`:
-
-   ```yml
-      raspberrymatic:
-        ...
-        cap_add:
-          - SYS_NICE         
-        cpu_shares: 4096 # 4x more cpu cycles than standard containers during busy peaks
-        deploy:
-          update_config:
-            order: stop-first
-          resources:
-            reservations:
-              cpus: '0.6'
-              memory: 256M
-   ```
 
 ## Container Usage
 
