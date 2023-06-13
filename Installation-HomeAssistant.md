@@ -36,7 +36,7 @@ Depending on the actual use-case of the Home Assistant RaspberryMatic Add-on you
     * Make sure that you completely reboot your Home Assistant host machine before you proceed with the add-on installation.
 
 ### Using HomeAssistant Supervised
-**Notice:** Please note, that due to technical dependencies/complications regarding a Supervised driven installation of HomeAssistant and direct hardware access from within docker containers, only experienced users should consider installation of the RaspberryMatic HA add-on within a HA supervised installation.
+**Warning:** Please note, that due to technical dependencies/complications regarding a Supervised driven installation of HomeAssistant and direct hardware access from within docker containers, only experienced users should consider installation of the RaspberryMatic HA add-on within a HA supervised installation.
 
 If you are using a **Home Assistant Supervised** installation, thus not a full HomeAssistant OS for running HomeAssistant but directly the HA supervisor on an existing Linux system you have to perform the following minimal steps to support the use of a `RPI-RF-MOD`, `HM-MOD-RPI-PCB` or `HmIP-RFUSB`/`HmIP-RFUSB-TK` rf module and the `HB-RF-USB`, `HB-RF-USB-2` or `HB-RF-ETH` adapters:
 
