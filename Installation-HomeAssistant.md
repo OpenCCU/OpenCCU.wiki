@@ -103,7 +103,7 @@ Due to current limitations in the docker networking support in HomeAssistant the
 
 1. Select a static ip address from your local network which the add-on container can use and which is **NOT** part of your DHCP supplied range (`<IP-ADDRESS>`).
 2. For conveniently applying the patch, make sure to have the "Advanced SSH & Web Terminal" Add-on (https://github.com/hassio-addons/addon-ssh) installed in HomeAssistant so that you are able to use a Web Terminal to access the HomeAssistant command-line. Make sure to **disable** the protection mode of this add-on so that `docker` commands can be executed in the Web Terminal.
-3. Make sure the RaspberryMatic Add-on is running when applying the patch. Write down the internal hostname under which the RaspberryMatic add-on is reachable (e.g. `5422eb72-raspberrymatic`).
+3. Make sure the RaspberryMatic Add-on is up and running when applying the patch. Write down the internal hostname under which the RaspberryMatic add-on (**NOT** your HomeAssistant host!) is reachable (e.g. `5422eb72-raspberrymatic`) because you will require it in the next step.
 4. Connect to the HomeAssistant command-line via the Web Terminal and execute the following command to apply the patch:
    ```sh
    wget -qO - https://raw.githubusercontent.com/jens-maus/RaspberryMatic/master/scripts/patch-ha-addon-macvlan.sh | bash -
