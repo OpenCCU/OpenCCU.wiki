@@ -101,9 +101,9 @@ After the RaspberryMatic Add-on has been correctly installed and your embedded R
 ## HmIP-HAP/HmIPW-DRAP Support Patch
 Due to current limitations in the docker networking support in HomeAssistant the RaspberryMatic HA Add-on can usually not communicate with a `HmIP-HAP` used as a range extender or a `HmIPW-DRAP` homematicIP-Wired gateway (cf. https://github.com/jens-maus/RaspberryMatic/issues/1373). However, if support for a `HmIP-HAP` or `HmIPW-DRAP` is mandatory in your environment there is currently a manual workaround to let the Add-on connect to your local network like a normal RaspberryMatic system using the following procedure:
 
-1. Select a static ip address from your local network which the add-on container can use and which is **NOT** part of your DHCP supplied range (`<IP-ADDRESS>`).
+1. Identify a static ip address from your local network which the add-on container can use and which is **NOT** part of your DHCP supplied range (`<IP-ADDRESS>`).
 2. For conveniently applying the patch, make sure to have the "Advanced SSH & Web Terminal" Add-on (https://github.com/hassio-addons/addon-ssh) installed in HomeAssistant so that you are able to use a Web Terminal to access the HomeAssistant command-line. Make sure to **disable** the protection mode of this add-on so that `docker` commands can be executed in the Web Terminal.
-3. Make sure the RaspberryMatic Add-on is up and running when applying the patch. Write down the internal hostname under which the RaspberryMatic add-on (**NOT** your HomeAssistant host!) is reachable (e.g. `5422eb72-raspberrymatic`) because you will require it in the next step.
+3. Make sure the RaspberryMatic Add-on is up and running when applying the patch and Watchdog of RaspberryMatic Add-on is **disabled**. Write down the internal hostname under which the RaspberryMatic add-on (**NOT** your HomeAssistant host!) is reachable (e.g. `5422eb72-raspberrymatic`) because you will require it in the next step.
 4. Connect to the HomeAssistant command-line via the Web Terminal and execute the following command to apply the patch:
    ```sh
    wget -qO - https://raw.githubusercontent.com/jens-maus/RaspberryMatic/master/scripts/patch-ha-addon-macvlan.sh | bash -
