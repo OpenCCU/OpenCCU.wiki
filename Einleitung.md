@@ -39,12 +39,16 @@ oder auf folgender selbst zusammengestellter SBC/Kommunikations Hardware- bzw. u
 
    |  | | HomeMatic<br/>Funk | homematicIP<br/>Funk | HomeMatic<br/>Wired | homematicIP<br/>Wired
    | ----------- | ------ | :-------: | :---------: | :-------------: | :---------------: |
-   | [RPI-RF-MOD](https://www.elv.de/homematic-funk-modulplatine-fuer-raspberry-pi-3-rpi-rf-mod-komplettbausatz.html)<br/><sub>*(recommended*)</sub> | GPIO Radio Module HAT | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:<br/><sub>`+ HMW-LGW`</sub> | :heavy_check_mark:<br/><sub>`+ HmIPW-DRAP`</sub> |
-   | [HmIP-RFUSB](https://www.elv.de/elv-homematic-ip-rf-usb-stick-hmip-rfusb-fuer-alternative-steuerungsplattformen-arr-bausatz.html)<br/><sub>*(recommended*)</sub> | USB Radio Module Stick | :heavy_check_mark:<br/><sub>(seit 3.61.7)</sub> | :heavy_check_mark: | :heavy_check_mark:<br/><sub>`+ HMW-LGW`<br/>(seit 3.61.7)</sub> | :heavy_check_mark:<br/><sub>`+ HmIPW-DRAP`<br/>(seit 3.61.7)</sub> |
+   | __recommended:__ | | | | |
+   | [RPI-RF-MOD](https://www.elv.de/homematic-funk-modulplatine-fuer-raspberry-pi-3-rpi-rf-mod-komplettbausatz.html) | GPIO Radio Module HAT | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:<br/><sub>`+ HMW-LGW`</sub> | :heavy_check_mark:<br/><sub>`+ HmIPW-DRAP`</sub> |
+   | [HmIP-RFUSB](https://www.elv.de/elv-homematic-ip-rf-usb-stick-hmip-rfusb-fuer-alternative-steuerungsplattformen-arr-bausatz.html) | USB Radio Module Stick | :heavy_check_mark:<br/><sub>(seit 3.61.7)</sub> | :heavy_check_mark: | :heavy_check_mark:<br/><sub>`+ HMW-LGW`<br/>(seit 3.61.7)</sub> | :heavy_check_mark:<br/><sub>`+ HmIPW-DRAP`<br/>(seit 3.61.7)</sub> |
+   | __limited functionality:__ | | | | |
    | [HM-MOD-RPI-PCB](http://www.elv.de/homematic-funkmodul-fuer-raspberry-pi-bausatz.html) | GPIO Radio Module HAT | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:<br/><sub>`+ HMW-LGW`</sub> | :heavy_multiplication_x: |
    | [HmIP-RFUSB-TK](https://www.smarthome.de/geraete/smarthome-funkstick-fuer-homematic-ip-weiss)<br/><sub>_Telekom OEM Version_</sub> | USB Radio Module Stick | :heavy_multiplication_x: | :heavy_check_mark: | :heavy_multiplication_x: | :heavy_multiplication_x: |
-   | [HM-CFG-LAN](https://wiki.fhem.de/wiki/HM-CFG-LAN_LAN_Konfigurations-Adapter)<br/><sub>(obsolete)</sub> | LAN Radio Module | :heavy_check_mark: | :heavy_multiplication_x: | :heavy_multiplication_x: | :heavy_multiplication_x: |
-   | [HM-CFG-USB-2](https://wiki.fhem.de/wiki/HM-CFG-USB_USB_Konfigurations-Adapter)<br/><sub>(obsolete)</sub> | USB Radio Module Stick | :heavy_check_mark: | :heavy_multiplication_x: | :heavy_multiplication_x: | :heavy_multiplication_x: |
+   | [HM-CFG-USB-2](https://wiki.fhem.de/wiki/HM-CFG-USB_USB_Konfigurations-Adapter)<br/><sub>(end-of-life)</sub> | USB Radio Module Stick | :heavy_check_mark: | :heavy_multiplication_x: | :heavy_multiplication_x: | :heavy_multiplication_x: |
+   | __untested:__ | | | | |
+   | [HM-CFG-LAN](https://wiki.fhem.de/wiki/HM-CFG-LAN_LAN_Konfigurations-Adapter)<br/><sub>(end-of-life)</sub> | LAN Radio Module | :heavy_check_mark: | :heavy_multiplication_x: | :heavy_multiplication_x: | :heavy_multiplication_x: |
+   | __unsupported:__ | | | | |
    | [PB-HULIP](https://www.piotek.de/PB-HULIP)/[TRXC2-USB](https://shop.busware.de/product_info.php/products_id/128)<br/><sub>(unsupported! [see here](https://homematic-forum.de/forum/viewtopic.php?f=65&t=68238))</sub> | USB Radio Module Stick | :heavy_multiplication_x: | :heavy_multiplication_x: | :heavy_multiplication_x: | :heavy_multiplication_x: |
    | [PB-HUL](https://www.piotek.de/PB-HUL)/[HB-OCCU-USB](https://shop.busware.de/product_info.php/products_id/129)<br/><sub>(unsupported! [see here](https://homematic-forum.de/forum/viewtopic.php?f=65&t=68238))</sub> | USB Radio Module Stick | :heavy_multiplication_x: | :heavy_multiplication_x: | :heavy_multiplication_x: | :heavy_multiplication_x: |
 
@@ -52,23 +56,28 @@ oder auf folgender selbst zusammengestellter SBC/Kommunikations Hardware- bzw. u
 
    |  | | HomeMatic<br/>Funk | homematicIP<br/>Funk | HomeMatic<br/>Wired | homematicIP<br/>Wired
    | ----------- | ------ | :-------: | :---------: | :-------------: | :---------------: |
-   | [HB-RF-USB](https://smartkram.de/produkt/platine-hb-rf-usb-tk/)<br/><sub>([Discussion](https://homematic-forum.de/forum/viewtopic.php?f=69&t=47691#p477528))</sub> | USB Radio Module Adapter | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:<br/><sub>`+ HMW-LGW`</sub> | :heavy_check_mark:<br/><sub>`+ RPI-RF-MOD`<br/>`+ HmIPW-DRAP`</sub> |
+   | __recommended:__ | | | | |
    | [HB-RF-USB-2](https://smartkram.de/produkt/platine-hb-rf-usb-2/)<br/><sub>([Discussion](https://homematic-forum.de/forum/viewtopic.php?f=76&t=58988#p583815))</sub> | USB Radio Module Adapter | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:<br/><sub>`+ HMW-LGW`</sub> | :heavy_check_mark:<br/><sub>`+ RPI-RF-MOD`<br/>`+ HmIPW-DRAP`</sub> |
    | [HB-RF-ETH](https://smartkram.de/produkt/platine-hb-rf-eth/)<br/><sub>mind. 3.55.10+ ([Discussion](https://homematic-forum.de/forum/viewtopic.php?f=76&t=60150))</sub> | LAN Radio Module Adapter | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:<br/><sub>`+ HMW-LGW`</sub> | :heavy_check_mark:<br/><sub>`+ RPI-RF-MOD`<br/>`+ HmIPW-DRAP`</sub> |
+   | __end-of-life:__ | | | | |
+   | [HB-RF-USB](https://smartkram.de/produkt/platine-hb-rf-usb-tk/)<br/><sub>([Discussion](https://homematic-forum.de/forum/viewtopic.php?f=69&t=47691#p477528))</sub> | USB Radio Module Adapter | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:<br/><sub>`+ HMW-LGW`</sub> | :heavy_check_mark:<br/><sub>`+ RPI-RF-MOD`<br/>`+ HmIPW-DRAP`</sub> |
 
    **Wired/RS485 LAN/Access-Gateway:**
 
    |  | | HomeMatic<br/>Funk | homematicIP<br/>Funk | HomeMatic<br/>Wired | homematicIP<br/>Wired
    | ----------- | ------ | :-------: | :---------: | :-------------: | :---------------: |
    | [HmIPW-DRAP](https://de.elv.com/homematic-ip-wired-access-point-drap-vde-zertifiziert-152465) | LAN Wired Access Point | :heavy_multiplication_x: | :heavy_multiplication_x: | :heavy_multiplication_x: | :heavy_check_mark:<br/><sub>`+ RPI-RF-MOD`<br/>`/ HmIP-RFUSB`</sub> |
-   | [HMW-LGW-O-DR-GS-EU](https://de.elv.com/homematic-wired-rs485-lan-gateway-hutschienenmontage-hmw-lgw-o-dr-gs-eu-fuer-smart-home-hausautomation-103755) | LAN Wired-Gateway | :heavy_multiplication_x: | :heavy_multiplication_x: | :heavy_check_mark: | :heavy_multiplication_x: |
+   | [HMW-LGW-O-DR-GS-EU](https://de.elv.com/homematic-wired-rs485-lan-gateway-hutschienenmontage-hmw-lgw-o-dr-gs-eu-fuer-smart-home-hausautomation-103755)<br/><sub>(end-of-life)</sub> | LAN Wired-Gateway | :heavy_multiplication_x: | :heavy_multiplication_x: | :heavy_check_mark: | :heavy_multiplication_x: |
 
-   **RF-/Funk LAN/Access-Gateway (Repeater):**
+   **RF-/Funk LAN/Access-Gateway/Repeater:**
 
    |  | | HomeMatic<br/>Funk | homematicIP<br/>Funk | HomeMatic<br/>Wired | homematicIP<br/>Wired
    | ----------- | ------ | :-------: | :---------: | :-------------: | :---------------: |
    | [HmIP-HAP](https://de.elv.com/homematic-ip-access-point-hmip-hap-fuer-smart-home-hausautomation-140887)<br/><sub>mind. 3.53.30+</sub> | LAN HmIP Access Point | :heavy_multiplication_x: | :heavy_check_mark:<br/><sub>`+ RPI-RF-MOD`<br/>`/ HmIP-RFUSB`</sub> | :heavy_multiplication_x: | :heavy_multiplication_x: |
    | [HM-LGW-O-TW-W-EU](https://de.elv.com/homematic-funk-lan-gateway-hm-lgw-o-tw-w-eu-fuer-smart-home-hausautomation-104029) | LAN RF-Gateway | :heavy_check_mark: | :heavy_multiplication_x: | :heavy_multiplication_x: | :heavy_multiplication_x: |
+   | __end-of-life:__ | | | | |
+   | [HM-Sys-sRP-Pl](https://de.elv.com/homematic-104898-selektiver-funk-zwischenstecker-repeater-hm-sys-srp-pl-fuer-smart-home-hausautomation-104898)<br/><sub>(end-of-life)</sub> | HomeMatic-RF Repeater | :heavy_check_mark: | :heavy_multiplication_x: | :heavy_multiplication_x: | :heavy_multiplication_x: |
+   | __unsupported:__ | | | | |
    | [HmIP-WLAN-HAP](https://de.elv.com/homematic-ip-wlan-access-point-hmip-wlan-hap-fuer-smart-homehausautomation-153663)<br/><sub>nicht nutzbar mit CCU</sub> | WLAN HmIP Access Point | :heavy_multiplication_x: | :heavy_multiplication_x: | :heavy_multiplication_x: | :heavy_multiplication_x: |
 
 
