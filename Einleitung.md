@@ -78,7 +78,7 @@ oder auf folgender selbst zusammengestellter SBC/Kommunikations Hardware- bzw. u
    | __Nicht mehr käuflich verfügbar:__ | | | | |
    | [HM-Sys-sRP-Pl](https://de.elv.com/homematic-104898-selektiver-funk-zwischenstecker-repeater-hm-sys-srp-pl-fuer-smart-home-hausautomation-104898) | HomeMatic-RF Repeater | :heavy_check_mark: | :heavy_multiplication_x: | :heavy_multiplication_x: | :heavy_multiplication_x: |
    | __Nicht nutzbar:__ | | | | |
-   | [HmIP-WLAN-HAP](https://de.elv.com/homematic-ip-wlan-access-point-hmip-wlan-hap-fuer-smart-homehausautomation-153663)<br/><sub>nicht nutzbar mit CCU</sub> | WLAN HmIP Access Point | :heavy_multiplication_x: | :heavy_multiplication_x: | :heavy_multiplication_x: | :heavy_multiplication_x: |
+   | [HmIP-WLAN-HAP](https://de.elv.com/homematic-ip-wlan-access-point-hmip-wlan-hap-fuer-smart-homehausautomation-153663) | WLAN HmIP Access Point | :heavy_multiplication_x: | :heavy_multiplication_x: | :heavy_multiplication_x: | :heavy_multiplication_x: |
 
 
 ## Features
