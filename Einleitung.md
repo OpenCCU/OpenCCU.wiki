@@ -40,7 +40,7 @@ oder auf folgender selbst zusammengestellter SBC/Kommunikations Hardware- bzw. u
    |  | | HomeMatic<br/>Funk | homematicIP<br/>Funk | HomeMatic<br/>Wired | homematicIP<br/>Wired
    | ----------- | ------ | :-------: | :---------: | :-------------: | :---------------: |
    | __Empfohlen:__ | | | | |
-   | [RPI-RF-MOD](https://www.elv.de/homematic-funk-modulplatine-fuer-raspberry-pi-3-rpi-rf-mod-komplettbausatz.html) | GPIO Radio Module HAT | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:<br/><sub>`+ HMW-LGW`</sub> | :heavy_check_mark:<br/><sub>`+ HmIPW-DRAP`</sub> |
+   | [RPI-RF-MOD](https://www.elv.de/homematic-funk-modulplatine-fuer-raspberry-pi-3-rpi-rf-mod-komplettbausatz.html) | GPIO Radio Module HAT | :white_check_mark: | :heavy_check_mark: | :heavy_check_mark:<br/><sub>`+ HMW-LGW`</sub> | :heavy_check_mark:<br/><sub>`+ HmIPW-DRAP`</sub> |
    | [HmIP-RFUSB](https://www.elv.de/elv-homematic-ip-rf-usb-stick-hmip-rfusb-fuer-alternative-steuerungsplattformen-arr-bausatz.html) | USB Radio Module Stick | :heavy_check_mark:<br/><sub>(seit 3.61.7)</sub> | :heavy_check_mark: | :heavy_check_mark:<br/><sub>`+ HMW-LGW`<br/>(seit 3.61.7)</sub> | :heavy_check_mark:<br/><sub>`+ HmIPW-DRAP`<br/>(seit 3.61.7)</sub> |
    | __Limitierte Funktionalität:__ | | | | |
    | [HM-MOD-RPI-PCB](http://www.elv.de/homematic-funkmodul-fuer-raspberry-pi-bausatz.html) | GPIO Radio Module HAT | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:<br/><sub>`+ HMW-LGW`</sub> | :heavy_multiplication_x: |
