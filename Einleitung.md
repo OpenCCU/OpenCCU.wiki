@@ -72,7 +72,7 @@ oder auf folgender selbst zusammengestellter SBC/Kommunikations Hardware- bzw. u
    |  | | HomeMatic<br/>Funk | homematicIP<br/>Funk | HomeMatic<br/>Wired | homematicIP<br/>Wired
    | ----------- | ------ | :-------: | :---------: | :-------------: | :---------------: |
    | [HmIP-HAP](https://de.elv.com/homematic-ip-access-point-hmip-hap-fuer-smart-home-hausautomation-140887)<br/><sub>mind. 3.53.30+</sub> | LAN HmIP Access Point | :x: | :white_check_mark:<br/><sub>`+ RPI-RF-MOD`<br/>`/ HmIP-RFUSB`</sub> | :x: | :x: |
-   | [HM-LGW-O-TW-W-EU](https://de.elv.com/homematic-funk-lan-gateway-hm-lgw-o-tw-w-eu-fuer-smart-home-hausautomation-104029) | LAN RF-Gateway | :white_check_mark: | :x: | :white_check_mark:<br/><sub>`+ HMW-LGW` | :x: |
+   | [HM-LGW](https://de.elv.com/homematic-funk-lan-gateway-hm-lgw-o-tw-w-eu-fuer-smart-home-hausautomation-104029) | LAN RF-Gateway | :white_check_mark: | :x: | :white_check_mark:<br/><sub>`+ HMW-LGW` | :x: |
    | __Nicht mehr käuflich verfügbar:__ | | | | |
    | [HM-CFG-LAN](https://wiki.fhem.de/wiki/HM-CFG-LAN_LAN_Konfigurations-Adapter)<br/><sub>(nur mit FW 0.965)</sub> | LAN RF-Gateway | :white_check_mark: | :x: | :white_check_mark:<br/><sub>`+ HMW-LGW`</sub> | :x: |
    | [HM-Sys-sRP-Pl](https://de.elv.com/homematic-104898-selektiver-funk-zwischenstecker-repeater-hm-sys-srp-pl-fuer-smart-home-hausautomation-104898) | HomeMatic-RF Repeater | :white_check_mark: | :x: | :white_check_mark:<br/><sub>`+ HMW-LGW`</sub> | :x: |
