@@ -245,9 +245,9 @@ Möchte man beim Herunterfahren der Zentrale eigene Aktionen via Linux Shell-Kom
 
 Die folgende Tabelle stellt hierbei das unterstützte rc-Skript mit der Beschreibung des Zeitpunktes der Ausführzeit dieses Skriptes dar:
 
-| #   | Skriptpfad                  | Modus          | Ausführzeitpunkt                    | 
-| :-- | :-------------------------- | :------------- | :---------------------------------- |
-| (1) | `/usr/local/etc/rc.shutdown`| Normal, Lan-GW | DIREKT zu Beginn des Herunterfahrens, NACH dem Setzen der LED's|
+| #   | Skriptpfad                  | Modus           | Ausführzeitpunkt                    | 
+| :-- | :-------------------------- | :-------------- | :---------------------------------- |
+| (1) | `/usr/local/etc/rc.shutdown`| Normal, Lan-GW, Safemode  | DIREKT zu Beginn des Herunterfahrens, NACH dem Setzen der LED's|
 
 **Bitte beachten**: 
 * `rc.shutdown` ist voraussichtlich ab RaspberryMatic 3.71.12.2023xxxx verfügbar
