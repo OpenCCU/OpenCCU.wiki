@@ -65,6 +65,7 @@ Bei _RaspberryMatic_ handelt es sich um ein alternatives, OpenSource-basiertes B
      * [HB-RF-ETH Anbindung](Experten-Features#hb-rf-eth-anbindung)
      * [Individueller Diagramm/Backup-Speicherpfad](Experten-Features#individueller-diagrammbackup-speicherpfad)
      * [Eigene Aktionen während des Bootvorgangs](Experten-Features#eigene-aktionen-während-des-bootvorgangs)
+     * [Eigene Aktionen während des Herunterfahrens](Experten-Features#eigene-aktionen-während-des-herunterfahrens)
 5. [Support, Mitarbeit](Support)
    * [Bekannte Probleme](Support#bekannte-probleme)
    * [Hilfe suchen](Support#hilfe-suchen)
