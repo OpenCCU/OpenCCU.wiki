@@ -192,14 +192,17 @@ Möchte man beim Hochfahren der Zentrale zu bestimmten Zeitpunkten des Bootvorga
 
 Die folgende Tabelle stellt hierbei die unterstützten rc-Skripte mit der Beschreibung des jeweiligen Zeitpunktes der Ausführzeit dieser Skripte dar:
 
-| #   | Skriptpfad                   | Ausführzeitpunkt                                      |
-| :-- | :--------------------------- | :---------------------------------------------------- |
-| (1) | `/usr/local/etc/rc.init`     | VOR der grundlegenden Initialisierung des Systems     |
-| (2) | `/usr/local/etc/rc.postinit` | NACH der Initialisierung des Systems                  |
-| (3) | `/usr/local/etc/rc.prelocal` | VOR dem Start aller zentralen HomeMatic Dienste       |
-| (4) | `/usr/local/etc/rc.local`    | NACH dem Start aller Addons, am Ende des Bootvorganges |
+| #   | Skriptpfad                   | Modus          | Ausführzeitpunkt                    | 
+| :-- | :--------------------------- | :------------- | :---------------------------------- |
+| (1) | `/usr/local/etc/rc.init`     | Normal, Lan-GW | VOR der grundlegenden Initialisierung des Systems|
+| (2) | `/usr/local/etc/rc.postinit` | Normal, Lan-GW | NACH der Initialisierung des Systems|
+| (3) | `/usr/local/etc/rc.prelocal` | Normal         | VOR dem Start aller zentralen HomeMatic Dienste |
+| (4) | `/usr/local/etc/rc.local`    | Normal         | NACH dem Start aller Addons |
+| (5) | `/usr/local/etc/rc.postlocal`| Normal, Lan-GW | NACH dem Setzen der LED's, am Ende des Bootvorganges |
 
-**Bitte beachten**: Die Möglichkeit das rc-Skript `rc.prelocal` zu nutzen ist erst seit nightly snapshot Version 3.59.6.20210815-84481c möglich (cf. [Issue#1377](https://github.com/jens-maus/RaspberryMatic/issues/1377))
+**Bitte beachten**: 
+* `rc.prelocal` ist ab RaspberryMatic 3.59.6.20210911 verfügbar
+* `rc.postlocal` ist ab RaspberryMatic Snapshot 3.71.12.20230927-398374 verfügbar (offizielles Release wird nachgetragen)  
 
 Eine Besonderheit bei der Nutzung dieser rc-Skripte ist, dass deren Ausführung unterdrückt wird, sobald man die Zentrale via WebUI oder Recovery System in den "abgesicherten Modus" booten lässt. Das soll verhindern, dass ein Nutzer aus versehen in diesen selbst definierbaren Shell-Skripten Dinge ausführen lässt die es verhindern, dass die Zentrale korrekt hochfährt.
 
@@ -233,3 +236,18 @@ mount /dev/sda4 /mnt
 
 ### Ausschalten der Onboard-LEDs (RaspberryPi, Tinkerboard):
 Seit der Version 3.59.6.20211009 können die Onboard-LED's eines RaspberryPi/Tinkerboard die z.B. via Heartbeat-Modus den Status der Hardware wiedergeben direkt über "Einstellungen -> Systemsteuerung -> Erweiterte Einstellungen" deaktiviert bzw. reaktiviert werden.
+
+# Eigene Aktionen während des Herunterfahrens
+
+**Vorschau**:
+
+Möchte man beim Herunterfahren der Zentrale eigene Aktionen via Linux Shell-Kommandos ausführen (um ggf. ein NAS Verzeichnis zu trennen) gibt es die Möglichkeit über das Anlegen eines sogn. "rc-Skriptes" eigene Shell-Kommandos auszuführen. Existiert dieses rc-Skript nicht, so wird dessen Ausführung übergangen.
+
+Die folgende Tabelle stellt hierbei das unterstützte rc-Skript mit der Beschreibung des Zeitpunktes der Ausführzeit dieses Skriptes dar:
+
+| #   | Skriptpfad                  | Modus          | Ausführzeitpunkt                    | 
+| :-- | :-------------------------- | :------------- | :---------------------------------- |
+| (1) | `/usr/local/etc/rc.shutdown`| Normal, Lan-GW | DIREKT zu Beginn des Herunterfahrens, NACH dem Setzen der LED's|
+
+**Bitte beachten**: 
+* `rc.shutdown` ist voraussichtlich ab RaspberryMatic 3.71.12.2023xxxx verfügbar
