@@ -19,7 +19,7 @@ Wenn man als Virtualisierungsumgebung direkt QEmu unter einem Linux System nutze
    ```
 5. Das erste mal starten: Nun kann bereits mit dem folgenden Kommando RaspberryMatkc innerhalb von QEmu KVM gestartet werden:
    ```sh
-   qemu-system-i386 -vnc :1 -m 2048 --enable-kvm \
+   qemu-system-x86_64 -vnc :1 -m 2048 --enable-kvm \
                     -drive file=RaspberryMatic.qcow2,if=virtio \
                     -netdev user,id=network0 -net nic,model=virtio,macaddr=00:00:00:00:00:01 -net tap,ifname=tap0 \
                     -chardev socket,path=/tmp/qga.sock,server,nowait,id=qga0 \
