@@ -96,7 +96,7 @@ Möchte man entweder von seiner älteren CCU2/CCU3 Zentrale oder aber von einem 
 
 1. Zuerst sollte man anhand der [Grundinstallationsanleitung](Installation#grundinstallation-virtuell) in seiner jeweiligen Virtualisierungsumgebung sicherstellen, das das neue virtuellen RaspberryMatic ordnungsgemäß hochfährt und die WebUI entsprechend erreichbar ist.
 2. Danach sollte man in seiner alten Installation/Zentrale ein entsprechendes Systembackup unter `Einstellungen->Systemsteuerung->Sicherheit->Backup` erstellen und herunterladen lassen (*.sbk).
-4. Nun unter `Einstellungen->Systemsteuerung->Zusatzsoftware` die Liste der Zusatzpakete/CCU-Addons durchgehen und grundsätzlich **ALLE** deinstallieren, jedoch die folgenden Addons hiervon ausnehmen da ansonsten deren Konfiguration mit gelöscht wird (diese können später unter Punkt 10 dann wieder "drüber" installiert werden):
+4. Nun unter `Einstellungen->Systemsteuerung->Zusatzsoftware` die Liste der Zusatzpakete/CCU-Addons durchgehen und grundsätzlich **ALLE** deinstallieren, jedoch die folgenden Addons hiervon ausnehmen da ansonsten deren Konfiguration mit gelöscht wird (diese können später unter Punkt 8 dann wieder "drüber" installiert werden):
    * [CUxD](https://github.com/jens-maus/cuxd)
    * [JP-HB-Devices-addon](https://github.com/jp112sdl/JP-HB-Devices-addon)
    * [HB-TM-Devices-AddOn](https://github.com/TomMajor/SmartHome/tree/master/HB-TM-Devices-AddOn)
