@@ -4,7 +4,10 @@ Ab Firmware 3.53.30.x kann der HAP als Gateway für die Reichweitenverlängerung
 
 **Achtung!** Ein RPI-RF-MOD oder HmIP-RFUSB Funkmodul ist für die Nutzung eines HmIP-HAP an einer CCU/RaspberryMatic zwingend Notwendig. Ein HM-MOD-RPI-PCB oder sonstige Funkmodule sind nicht kompatibel.
 
-Folgendes Vorgehen dafür:
+Ab Firmware 3.69.7.x ist das unten beschriebene Verfahren **nicht mehr erforderlich**.  der HmIP-HAP kann wie jedes andere HmIP-Gerät angelernt werden. Nach dem Anlernen können dann weitere HmIP-Geräte hinzugefügt werden. 
+
+
+Bis zur Firmware 3.69.7.x ist folgendes Vorgehen erforderlich:
 
 1. Den HmIP-HAP **zwei mal** resetten:
    1. HmIP-HAP stromlos machen.
