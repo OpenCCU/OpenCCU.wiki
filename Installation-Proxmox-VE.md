@@ -62,13 +62,13 @@ Da Proxmox VE als zugrundeliegendes Betriebssystem ein Debian-basiertes Linux Sy
    10. Is the above information OK? 1 (Yes)
    ```
    Danach sollte dann Armbian in einen Kommandozeilen Prompt wechseln. Von hier aus kann man dann entsprechend weiterarbeiten oder aber auch via SSH Zugang zu der IP-Adresse des Systems (Ausgabe von `ip a` zeigt die IP-Adresse) die weiteren Einstellungen vornehmen.
-4. **APT update durchführen:** Als erstes sollte man nach einer frischen Armbian Installation via des folgenden Befehles ein erstes APT update durchführen lassen sowie das `armbian-config` tool installieren und dann das System auch automatisch neustarten lassen:
+4. **APT update durchführen:** Als erstes sollte man nach einer frischen Armbian Installation via des folgenden Befehles ein erstes APT update durchführen lassen und dann das System auch automatisch neustarten lassen:
    ```bash
-   sudo apt update && sudo apt full-upgrade && sudo apt install armbian-config && sudo reboot
+   sudo apt update && sudo apt full-upgrade && sudo reboot
    ```
-5. **Hostname ändern:** Nun sollte man den Namen des Hosts entsprechend auf den finalen Hostnamen ändern. So z.B. via Aufruf des `armbian-config` Kommandos das einem dann eine graphische Oberfläche zum Ändern verschiedener Einstellungen des Armbian hosts bietet:
+5. **Hostname ändern:** Nun sollte man den Namen des Hosts entsprechend auf den finalen Hostnamen ändern:
    ```bash
-   sudo armbian-config
+   sudo hostnamectl hostname pvearm
    ```
    Dann wechselt man zu `Personal` um dort unter `Hostname` den Namen des Hosts z.B. auf `pvearm` zu ändern: ![](images/ova/proxmox-arm/proxmox-arm-step5.png)
 6. **`/etc/network/interfaces` anpassen:** Um eine statische IP-Adresse für die kommende Promox Paketinstallation vorzunehmen sollte man in die `/etc/network/interfaces` um folgende Einträge hin erweitern:
