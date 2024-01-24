@@ -109,6 +109,6 @@ Da Proxmox VE als zugrundeliegendes Betriebssystem ein Debian-basiertes Linux Sy
    sudo apt install ifupdown2 && sudo reboot
    ```
 10. **Proxmox VE Pakete installieren:** Nachdem das System neugestartet hat und wieder via Netzwerk erreichbar ist kann mit folgendem Befehl nun die eigentlichen Proxmox VE Pakete installieren lassen:
-   ```bash
-   sudo apt install proxmox-ve postfix open-iscsi
-   ```
+    ```bash
+    sudo apt install proxmox-ve postfix open-iscsi
+    ```
