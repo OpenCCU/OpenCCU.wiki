@@ -64,7 +64,7 @@ Da Proxmox VE als zugrundeliegendes Betriebssystem ein Debian-basiertes Linux Sy
    Danach sollte dann Armbian in einen Kommandozeilen Prompt wechseln. Von hier aus kann man dann entsprechend weiterarbeiten oder aber auch via SSH Zugang zu der IP-Adresse des Systems (Ausgabe von `ip a` zeigt die IP-Adresse) die weiteren Einstellungen vornehmen.
 4. **APT update durchführen:** Als erstes sollte man nach einer frischen Armbian Installation via des folgenden Befehles ein erstes APT update durchführen lassen und dann das System auch automatisch neustarten lassen:
    ```bash
-   sudo apt update && sudo apt full-upgrade && sudo reboot
+   sudo apt update && sudo apt full-upgrade && sudo apt install unzip && sudo reboot
    ```
 5. **Hostname ändern:** Nun sollte man den Namen des Hosts entsprechend auf den finalen Hostnamen ändern:
    ```bash
