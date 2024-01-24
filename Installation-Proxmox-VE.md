@@ -104,4 +104,7 @@ Da Proxmox VE als zugrundeliegendes Betriebssystem ein Debian-basiertes Linux Sy
    sudo sh -c "curl https://mirrors.apqa.cn/proxmox/debian/pveport.gpg -o /etc/apt/trusted.gpg.d/pveport.gpg"
    sudo apt update && sudo apt full-upgrade
    ```
-   
+9. **`ifupdown2` Paket installieren:** Damit die vorgenommenen Netzwerkeinstellungen (z.B. statische IP-Adresse) aktiv werden können sollte mit folgendem Befehl als erstes das `ifupdown2` Paket installiert werden und danach das System zur Aktivierung neustarten:
+   ```bash
+   sudo apt install ifupdown2 && sudo reboot
+   ```
