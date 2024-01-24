@@ -121,4 +121,4 @@ Da Proxmox VE als zugrundeliegendes Betriebssystem ein Debian-basiertes Linux Sy
     ```bash
     sudo reboot
     ```
-12. **Auf Proxmox WebUI zugreifen:** Nach dem finalen Neustart kann man dann via `https://<IP-ADRESSE>:8006/` auf die Proxmox Weboberfläche zugreifen:
+12. **Auf Proxmox WebUI zugreifen:** Nach dem finalen Neustart kann man dann via `https://<IP-ADRESSE>:8006/` auf die Proxmox Weboberfläche zugreifen: ![](images/ova/proxmox-arm/proxmox-arm-step10.png)
