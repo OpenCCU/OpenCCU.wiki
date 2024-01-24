@@ -2,7 +2,7 @@
 
 Setzt man als Virtualisierungsumgebung [Proxmox Virtual Environment (VE)](https://www.proxmox.com/de/proxmox-ve) ein, kann man mit den folgenden Schritten eine Grundinstallation einer virtuellen RaspberryMatic vornehmen. Hierbei ist zu beachten, dass man einerseits die Installation teilautomatisiert durchführen lassen kann oder aber auch komplett manuell, vom Download der passenden Image Datei bis hin zur Vergrößerung der virtuellen Festplattengröße.
 
-Bei beiden wird entweder eine [Proxmox VE Standardinstallation](https://www.proxmox.com/de/proxmox-virtual-environment/erste-schritte) unter einer x86-basierter Hardware (z.B. IntelNUC) als Host unterstützt, jedoch auch eine manuelle ARM-basierte Proxmox VE Installation z.B. unter einem performanten SBC wie einem RaspberryPi5 via existierender ARM-Ports von Proxmox VE (siehe https://github.com/jiangcuo/Proxmox-Port). Zu letzterem existiert unter dem Abschnitt [Proxmox VE (ARM) Grundinstallation](aaa) auch eine Kurzanleitung wie man z.B. unter einem RaspberryPi5 eine solche ARM-basierte Proxmox VE Installation vornehmen kann.
+Bei beiden wird entweder eine [Proxmox VE Standardinstallation](https://www.proxmox.com/de/proxmox-virtual-environment/erste-schritte) unter einer x86-basierter Hardware (z.B. IntelNUC) als Host unterstützt, jedoch auch eine manuelle ARM-basierte Proxmox VE Installation z.B. unter einem performanten SBC wie einem RaspberryPi5 via existierender ARM-Ports von Proxmox VE (siehe https://github.com/jiangcuo/Proxmox-Port). Zu letzterem existiert unter dem Abschnitt [Proxmox VE (ARM) Grundinstallation](#proxmox-ve-arm-grundinstallation) auch eine Kurzanleitung wie man z.B. unter einem RaspberryPi5 eine solche ARM-basierte Proxmox VE Installation vornehmen kann.
 
 ## Installation
 
