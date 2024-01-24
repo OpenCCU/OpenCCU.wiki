@@ -62,7 +62,7 @@ Da Proxmox VE als zugrundeliegendes Betriebssystem ein Debian-basiertes Linux Sy
    10. Is the above information OK? 1 (Yes)
    ```
    Danach sollte dann Armbian in einen Kommandozeilen Prompt wechseln. Von hier aus kann man dann entsprechend weiterarbeiten oder aber auch via SSH Zugang zu der IP-Adresse des Systems (Ausgabe von `ip a` zeigt die IP-Adresse) die weiteren Einstellungen vornehmen.
-4. **APT update durchführen:** Als erstes sollte man nach einer frischen Armbian installation via des folgenden Befehles ein erstes APT update durchführen lassen sowie das `armbian-config` tool installieren und dann das System auch automatisch neustarten lassen:
+4. **APT update durchführen:** Als erstes sollte man nach einer frischen Armbian Installation via des folgenden Befehles ein erstes APT update durchführen lassen sowie das `armbian-config` tool installieren und dann das System auch automatisch neustarten lassen:
    ```bash
    sudo apt update && sudo apt full-upgrade && sudo apt install armbian-config && sudo reboot
    ```
@@ -71,7 +71,6 @@ Da Proxmox VE als zugrundeliegendes Betriebssystem ein Debian-basiertes Linux Sy
    sudo armbian-config
    ```
    Dann wechselt man zu `Personal` um dort unter `Hostname` den Namen des Hosts z.B. auf `pvearm` zu ändern: ![](images/ova/proxmox-arm/proxmox-arm-step5.png)
-6. **Statische IP-Adresse einstellen:** Danach wechselt man im `armbian-config` tool zum Bereich `Network` um dort unter `IP` für das Standard-Ethernet Device `end0` die statischen IP-Adressdaten seine Netzwerkes entsprechend einzugeben: ![](images/ova/proxmox-arm/proxmox-arm-step6.png)
 6. **`/etc/hosts` anpassen:** Nach der Änderung des hostname sollte man in der `/etc/hosts` mit einem geeigneten Editor die Zeile mit dem `127.0.1.1` Eintrag löschen und entsprechend die Datei auf folgendes Muster hin ändern:
    ```
    127.0.0.1   localhost
@@ -82,4 +81,4 @@ Da Proxmox VE als zugrundeliegendes Betriebssystem ein Debian-basiertes Linux Sy
    ff02::1     ip6-allnodes
    ff02::2     ip6-allrouters
    ```
-   D.h. also einen Eintrag mit der festen IP-Adresse (hier als Beispiel `192.168.1.2`) des Hosts anstelle des `127.0.1.1` Eintrages samt neuem hostname und FQDN eintragen.
+   D.h. also einen Eintrag mit der geplanten festen IP-Adresse (hier als Beispiel `192.168.1.2`) des Hosts anstelle des `127.0.1.1` Eintrages samt neuem hostname und FQDN dort einzutragen.
