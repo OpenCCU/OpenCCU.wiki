@@ -71,14 +71,15 @@ Da Proxmox VE als zugrundeliegendes Betriebssystem ein Debian-basiertes Linux Sy
    sudo armbian-config
    ```
    Dann wechselt man zu `Personal` um dort unter `Hostname` den Namen des Hosts z.B. auf `pvearm` zu ändern: ![](images/ova/proxmox-arm/proxmox-arm-step5.png)
+6. **Statische IP-Adresse einstellen:** Danach wechselt man im `armbian-config` tool zum Bereich `Network` um dort unter `IP` für das Standard-Ethernet Device `end0` die statischen IP-Adressdaten seine Netzwerkes entsprechend einzugeben: ![](images/ova/proxmox-arm/proxmox-arm-step6.png)
 6. **`/etc/hosts` anpassen:** Nach der Änderung des hostname sollte man in der `/etc/hosts` mit einem geeigneten Editor die Zeile mit dem `127.0.1.1` Eintrag löschen und entsprechend die Datei auf folgendes Muster hin ändern:
    ```
    127.0.0.1   localhost
-   192.168.1.1 pvearm pvearm.fritz.box
+   192.168.1.2 pvearm pvearm.fritz.box
    ::1         localhost ip6-localhost ip6-loopback
    fe00::0     ip6-localnet
    ff00::0     ip6-mcastprefix
    ff02::1     ip6-allnodes
    ff02::2     ip6-allrouters
    ```
-   D.h. also einen Eintrag mit der festen IP-Adresse (hier als Beispiel `192.168.1.1`) des Hosts anstelle des `127.0.1.1` Eintrages samt neuem hostname und FQDN eintragen.
+   D.h. also einen Eintrag mit der festen IP-Adresse (hier als Beispiel `192.168.1.2`) des Hosts anstelle des `127.0.1.1` Eintrages samt neuem hostname und FQDN eintragen.
