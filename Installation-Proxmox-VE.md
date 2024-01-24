@@ -122,4 +122,4 @@ Da Proxmox VE als zugrundeliegendes Betriebssystem ein Debian-basiertes Linux Sy
     sudo reboot
     ```
 12. **Auf Proxmox WebUI zugreifen:** Nach dem finalen Neustart kann man dann via `https://<IP-ADRESSE>:8006/` auf die Proxmox Weboberfläche zugreifen: ![](images/ova/proxmox-arm/proxmox-arm-step10.png)
-    Ist dieser letzte Schritt abgeschlossen, kann man sich dann danach an die Installation der RaspberryMatic VM machen.
+    Ist dieser letzte Schritt abgeschlossen, kann man sich dann danach der [Installation der RaspberryMatic VM](https://github.com/jens-maus/RaspberryMatic/wiki/Installation-Proxmox-VE#installation) annehmen.
