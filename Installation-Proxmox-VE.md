@@ -112,3 +112,8 @@ Da Proxmox VE als zugrundeliegendes Betriebssystem ein Debian-basiertes Linux Sy
     ```bash
     sudo apt install proxmox-ve postfix open-iscsi
     ```
+11. **Finaler Neustart:** Wurden im vorherigen Schritt alle Pakete korrekt installiert kann man mit folgendem Befehl einen finalen Neustart durchführen lassen:
+    ```bash
+    sudo reboot
+    ```
+12. **Auf Proxmox WebUI zugreifen:** Nach dem finalen Neustart kann man dann via `https://<IP-ADRESSE>:8006/` auf die Proxmox Weboberfläche zugreifen:
