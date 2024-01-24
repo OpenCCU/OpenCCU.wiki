@@ -71,7 +71,23 @@ Da Proxmox VE als zugrundeliegendes Betriebssystem ein Debian-basiertes Linux Sy
    sudo armbian-config
    ```
    Dann wechselt man zu `Personal` um dort unter `Hostname` den Namen des Hosts z.B. auf `pvearm` zu ändern: ![](images/ova/proxmox-arm/proxmox-arm-step5.png)
-6. **`/etc/hosts` anpassen:** Nach der Änderung des hostname sollte man in der `/etc/hosts` mit einem geeigneten Editor die Zeile mit dem `127.0.1.1` Eintrag löschen und entsprechend die Datei auf folgendes Muster hin ändern:
+6. **`/etc/network/interfaces` anpassen:** Um eine statische IP-Adresse für die kommende Promox Paketinstallation vorzunehmen sollte man in die `/etc/network/interfaces` um folgende Einträge hin erweitern:
+   ```
+   auto end0
+   iface end0 inet manual
+
+   auto vmbr0
+   iface vmbr0 inet static
+	address 192.168.1.2/24
+	gateway 192.168.1.1
+	bridge-ports end0
+	bridge-stp off
+	bridge-fd 0
+	bridge-vlan-aware yes
+	bridge-vids 2-4094
+   ```
+   Unter `address` sollte man hierbei die ausgewählte statische IPv4 Adresse angeben sowie unter `gateway` die IPv4 Adresse des Routers/Gateways.
+7. **`/etc/hosts` anpassen:** Nach der Änderung des hostname und der Netzwerkeinstellungen sollte man nnun in der `/etc/hosts` mit einem geeigneten Editor die Zeile mit dem `127.0.1.1` Eintrag löschen und entsprechend die Datei auf folgendes Muster hin ändern:
    ```
    127.0.0.1   localhost
    192.168.1.2 pvearm pvearm.fritz.box
