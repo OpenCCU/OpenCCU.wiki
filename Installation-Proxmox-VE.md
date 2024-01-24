@@ -113,6 +113,11 @@ Da Proxmox VE als zugrundeliegendes Betriebssystem ein Debian-basiertes Linux Sy
     ```bash
     sudo apt install proxmox-ve postfix open-iscsi
     ```
+    Im Laufe der Installation wird nach einigen Konfigurationsparametern des `postfix` Paketes gefragt. Hierbei sollte man diese dann wie folgt beantworten:
+    ```
+    1. General mail configuration type: Satellite system
+    2. SMTP relay host: [IP-Adresse des lokalen SMTP servers]
+    ```
 11. **Finaler Neustart:** Wurden im vorherigen Schritt alle Pakete korrekt installiert kann man mit folgendem Befehl einen finalen Neustart durchführen lassen:
     ```bash
     sudo reboot
