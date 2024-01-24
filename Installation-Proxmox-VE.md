@@ -1,10 +1,12 @@
 <img src="images/ova/proxmox/proxmox-schritt0.png" width="250px" align="right">
 
-Setzt man als Virtualisierungsumgebung [Proxmox Virtual Environment (VE)](https://www.proxmox.com/de/proxmox-ve) ein, kann man mit den folgenden Schritten eine Grundinstallation einer virtuellen RaspberryMatic vornehmen. Hierbei ist zu beachten, dass man einerseits die Installation teil-automatisch durchführen lassen kann oder aber auch komplett manuell, vom Download der passenden `*.ova` Datei bis hin zur Vergrößerung der initialen virtuellen Festplattengröße.
+Setzt man als Virtualisierungsumgebung [Proxmox Virtual Environment (VE)](https://www.proxmox.com/de/proxmox-ve) ein, kann man mit den folgenden Schritten eine Grundinstallation einer virtuellen RaspberryMatic vornehmen. Hierbei ist zu beachten, dass man einerseits die Installation teilautomatisiert durchführen lassen kann oder aber auch komplett manuell, vom Download der passenden Image Datei bis hin zur Vergrößerung der virtuellen Festplattengröße.
+
+Bei beiden wird entweder eine [Proxmox VE Standardinstallation](https://www.proxmox.com/de/proxmox-virtual-environment/erste-schritte) unter einer x86-basierter Hardware (z.B. IntelNUC) als Host unterstützt, jedoch auch eine manuelle ARM-basierte Proxmox VE Installation z.B. unter einem performanten SBC wie einem RaspberryPi5 via existierender ARM-Ports von Proxmox VE (siehe https://github.com/jiangcuo/Proxmox-Port). Zu letzterem existiert unter dem Abschnitt [Proxmox VE (ARM) Grundinstallation](aaa) auch eine Kurzanleitung wie man z.B. unter einem RaspberryPi5 eine solche ARM-basierte Proxmox VE Installation vornehmen kann.
 
 ## Installation
 
-Um RaspberryMatic als vollwertige virtuelle Maschine innerhalb von Proxmox zu betreiben, kann man innerhalb einer bereits lauffähigen Proxmox Umgebung wie folgt vorgehen. Hierbei ist jedoch zu beachten, das für diese Installationsschritte der Proxmox Host über eine funktionierende Internetverbindung verfügen muss, da die notwendige `*.ova` Datei automatisch heruntergeladen wird:
+Um RaspberryMatic als vollwertige virtuelle Maschine innerhalb von Proxmox zu betreiben, kann man innerhalb einer bereits lauffähigen Proxmox Umgebung wie folgt vorgehen. Hierbei ist jedoch zu beachten, das für diese Installationsschritte der Proxmox Host über eine funktionierende Internetverbindung verfügen muss, da der notwendige Installationsskript sowie die Image-Datei automatisch heruntergeladen wird:
 
 1. **Proxmox Shell starten:** Nach einloggen in der Proxmox Weboberfläche kann man via Rechtsklick auf sein Proxmox-System (hier: `pve`) dort die "Shell" aufrufen um in die Kommandozeile von Proxmox zu gelangen: ![](images/ova/proxmox/proxmox-schritt2.png)
 2. **Installationskommando ausführen:** Um die Installation zu starten sollte man im nächsten Schritt das folgende Kommando
@@ -20,7 +22,7 @@ Um RaspberryMatic als vollwertige virtuelle Maschine innerhalb von Proxmox zu be
 
 Nun sollte die Grundinstallation der VM unter Proxmox VE abgeschlossen sein und diese in der Weboberfläche von Proxmox entsprechend auftauchen. Da alle Grundeinstellungen bereits vorgenommen wurden, kann die VM nun unmittelbar gestartet werden und der Startvorgang sollte daraufhin dann auch unter "Console" einsehbar sein. Für Detailinformationen des Startvorganges kann man in der Console dann die Tastenkombination ALT+F2 drücken um Detailausgaben des Vorganges dort einzusehen.
 
-## Alternative/Manuelle Installation
+## Alternative/Manuelle Installation (x86_64)
 
 Möchte man die Installation der RaspberryMatic VM unter Proxmox manuell vornehmen lassen oder funktioniert die automatische Installation auf Grund von Firewall-Restriktionen innerhalb des lokalen Netzwerkes nicht, kann man diese wie folgt vornehmen:
 
@@ -37,3 +39,7 @@ Möchte man die Installation der RaspberryMatic VM unter Proxmox manuell vornehm
 9. **Einstellungen kontrollieren:** Danach sollten dann die VM-Einstellungen wie folgt aussehen. Wichtig sind hierbei die Kontrolle der Einstellungen unter "Hardware". So sollten z.B. der ausgewählte SCSI Controller auf `VirtIO SCSI single` stehen und Zusatzoptionen der virtuellen Disk wie `iothread=1` oder `discard=on` (bei einer genutzten SSD) eingeschalten sein: ![](images/ova/proxmox/proxmox-schritt8.png) Des Weiteren ist auch wichtig unter "Optionen" z.B. den eingestellten "OS Type" zu kontrollieren und hier sicherzustellen das dort `Linux 6.x - 2.6 Kernel` ausgewählt ist und auch die Option "Use tablet for pointer" auf `No` steht: ![](images/ova/proxmox/proxmox-schritt8a.png)
 10. **Guest Agent aktivieren:** Damit der in RaspberryMatic installierte Guest Agent korrekt erkannt wird sollte unter "Optionen" noch der "Qemu Agent" wie folgt aktiviert werden: ![](images/ova/proxmox/proxmox-schritt9.png)
 11. **Das erste mal starten:** Nach diesen Aktionen sollte es nun möglich sein die virtuelle RaspberryMatic das erste mal zu starten um dann in der virtuellen Konsole/Bildschirm den normalen Bootvorgang zu sehen. Dies sollte dann hoffentlich dazu führen das sich die neue virtuelle CCU/RaspberryMatic dann mit Ihrer neuen IP-Adresse meldet und man ganz normal dann in einem Webbrowser zur WebUI der virtuellen RaspberryMatic gelangen sollte.
+
+## Proxmox-VE (ARM) Grundinstallation
+
+TBD
