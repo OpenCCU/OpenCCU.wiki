@@ -66,10 +66,11 @@ Da Proxmox VE als zugrundeliegendes Betriebssystem ein Debian-basiertes Linux Sy
    ```bash
    sudo apt update && sudo apt full-upgrade && sudo apt install armbian-config && sudo reboot
    ```
-5. **Hostname ändern:** Nun sollte man den Namen des Hosts entsprechend auf den finalen Hostnamen ändern. So z.B. via folgendem Kommando in `pvearm`
+5. **Hostname ändern:** Nun sollte man den Namen des Hosts entsprechend auf den finalen Hostnamen ändern. So z.B. via Aufruf des `armbian-config` Kommandos das einem dann eine graphische Oberfläche zum Ändern verschiedener Einstellungen des Armbian hosts bietet:
    ```bash
-   sudo hostnamectl hostname "pvearm"
+   sudo armbian-config
    ```
+   Dann wechselt man zu `Personal` um dort unter `Hostname` den Namen des Hosts z.B. auf `pvearm` zu ändern: ![](images/ova/proxmox-arm/proxmox-arm-step5.png)
 6. **`/etc/hosts` anpassen:** Nach der Änderung des hostname sollte man in der `/etc/hosts` mit einem geeigneten Editor die Zeile mit dem `127.0.1.1` Eintrag löschen und entsprechend die Datei auf folgendes Muster hin ändern:
    ```
    127.0.0.1   localhost
