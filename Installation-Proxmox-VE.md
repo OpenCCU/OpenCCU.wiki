@@ -70,7 +70,6 @@ Da Proxmox VE als zugrundeliegendes Betriebssystem ein Debian-basiertes Linux Sy
    ```bash
    sudo hostnamectl hostname pvearm
    ```
-   Dann wechselt man zu `Personal` um dort unter `Hostname` den Namen des Hosts z.B. auf `pvearm` zu ändern: ![](images/ova/proxmox-arm/proxmox-arm-step5.png)
 6. **`/etc/network/interfaces` anpassen:** Um eine statische IP-Adresse für die kommende Promox Paketinstallation vorzunehmen sollte man in die `/etc/network/interfaces` um folgende Einträge hin erweitern:
    ```
    auto end0
