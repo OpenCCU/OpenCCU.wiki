@@ -100,7 +100,7 @@ Da Proxmox VE als zugrundeliegendes Betriebssystem ein Debian-basiertes Linux Sy
    D.h. einen Eintrag mit der geplanten festen IP-Adresse (hier als Beispiel `192.168.1.2`) des Hosts anstelle des `127.0.1.1` Eintrages samt neuem hostname und FQDN dort einzutragen.
 8. **Proxmox-ARM APT repository hinzufügen:** Via folgenden Kommandos kann man nun dafür sorgen das die entsprechenden APT Repositories für die Proxmox VE ARM Installation zur Verfügung stehen:
    ```bash
-   sudo sh -c "echo 'deb [arch=arm64] https://mirrors.apqa.cn/proxmox/debian/pve bookworm port' >/etc/apt/sources.list.d/pveport.list"
+   sudo sh -c "echo 'deb https://mirrors.apqa.cn/proxmox/debian/pve bookworm port' >/etc/apt/sources.list.d/pveport.list"
    sudo sh -c "curl https://mirrors.apqa.cn/proxmox/debian/pveport.gpg -o /etc/apt/trusted.gpg.d/pveport.gpg"
    sudo apt update && sudo apt full-upgrade
    ```
