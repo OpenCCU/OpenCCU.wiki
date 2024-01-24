@@ -1,6 +1,6 @@
 <img src="images/ha/ha-integration-step0.png" width="400px" align="right">
 
-After having installed RaspberryMatic either as a native [Home Assistant Add-on](Installation-HomeAssistant) or as a sole [standalone CCU operating system](Installation) Home Assistant (HA) can be additionally used as a third-party smarthome automation central by connecting it directly to a HomeMatic CCU including RaspberryMatic. This will then allow to control all your HomeMatic/homematicIP devices directly from Home Assistant and also use all the different automation possibilities Home Assistant provides.
+After having installed RaspberryMatic either as a native [Home Assistant Add-on](Installation-HomeAssistant) or as a [standalone CCU operating system](Installation) Home Assistant (HA) can be additionally used as a third-party smarthome automation central by connecting it directly to a HomeMatic CCU including RaspberryMatic. This will then allow to control all your HomeMatic/homematicIP devices directly from Home Assistant and also use all the different automation possibilities Home Assistant provides.
 
 The following documentation explains how to setup the HomeMatic/homematicIP Integration within Home Assistant as soon as you have RaspberryMatic correctly running either as a HA Add-on or as a standalone CCU system.
 
