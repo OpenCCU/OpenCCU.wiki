@@ -24,7 +24,7 @@ Nun sollte die Grundinstallation der VM unter Proxmox VE abgeschlossen sein und 
 
 ## Alternative/Manuelle Installation (x86_64)
 
-Möchte man die Installation der RaspberryMatic VM unter Proxmox manuell vornehmen lassen oder funktioniert die automatische Installation auf Grund von Firewall-Restriktionen innerhalb des lokalen Netzwerkes nicht, kann man diese wie folgt vornehmen:
+Möchte man die Installation der RaspberryMatic VM unter einer x86-basierten Proxmox VE Umgebung manuell vornehmen oder funktioniert die automatische Installation auf Grund von Firewall-Restriktionen innerhalb des lokalen Netzwerkes nicht, kann man diese auch wie folgt durchführen:
 
 1. **Download:** Für Proxmox VE sollte man die `*.ova` Datei zur Installation nutzen. Diese kann man von [Releases](https://github.com/jens-maus/RaspberryMatic/releases/latest) direkt als `*.ova` Datei herunterladen. Bitte hierbei beachten, das die `*.zip` Datei nur für spätere WebUI-basierte Updates der virtuellen Maschine benötigt wird. D.h. für die Grundinstallation braucht man für Proxmox lediglich einmalig die `*.ova` Datei.
 2. **.ova Datei in Proxmox Konsole kopieren:** Die `*.ova` Datei muss nun mittels SCP bzw. FTP in die Proxmox Konsole kopiert werden damit von dort aus im folgenden dann die `*.ova` Datei entsprechend importiert werden kann: ![](images/ova/proxmox/proxmox-schritt1.png)
