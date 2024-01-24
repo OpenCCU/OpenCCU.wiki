@@ -80,4 +80,4 @@ Da Proxmox VE als zugrundeliegendes Betriebssystem ein Debian-basiertes Linux Sy
    ff02::1     ip6-allnodes
    ff02::2     ip6-allrouters
    ```
-   D.h. also einen Eintrag mit der festen IP-Adresse des Hosts anstelle des `127.0.1.1` Eintrages samt neuem hostname und FQDN eintragen.
+   D.h. also einen Eintrag mit der festen IP-Adresse (hier als Beispiel `192.168.1.1`) des Hosts anstelle des `127.0.1.1` Eintrages samt neuem hostname und FQDN eintragen.
