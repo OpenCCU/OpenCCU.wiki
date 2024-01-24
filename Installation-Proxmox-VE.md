@@ -108,6 +108,7 @@ Da Proxmox VE als zugrundeliegendes Betriebssystem ein Debian-basiertes Linux Sy
    ```bash
    sudo apt install ifupdown2 && sudo reboot
    ```
+   Hinweis: Falls bei der Installation des `ifupdown2` Paketes ein Fehler auftreten sollte muss man erst einen reboot durchführen und dann die Installation des Paketes erneut durchführen.
 10. **Proxmox VE Pakete installieren:** Nachdem das System neugestartet hat und wieder via Netzwerk erreichbar ist kann mit folgendem Befehl nun die eigentlichen Proxmox VE Pakete installieren lassen:
     ```bash
     sudo apt install proxmox-ve postfix open-iscsi
