@@ -42,4 +42,5 @@ Möchte man die Installation der RaspberryMatic VM unter einer x86-basierten Pro
 
 ## Proxmox-VE (ARM) Grundinstallation
 
-TBD
+Möchte man ein performantes ARM-basiertes System wie ein RaspberryPi4 oder RaspberryPi5 als Virtualisierungsumgebung einsetzen, kann man auf diesen seit einiger Zeit durch entsprechende Arbeiten der OpenSource Community auch Proxmox VE installieren um so mehrere virtuelle ARM-basierte Systeme darauf zu betreiben. Hierfür existiert auch inzwischen die Möglichkeit ein virtuelles RaspberryMatic System hierüber zu betreiben. Da die Installation einer solchen ARM-basierten Proxmox VE Installation jedoch vom Standardfall abweicht soll im Folgenden als Hilfestellung eine kleine Schritt-für-Schritt Anleitung gegeben werden wie man solch eine Proxmox VE Grundinstallation auf seinem RaspberryPi4 oder RaspberryPi5 durchführen kann.
+
