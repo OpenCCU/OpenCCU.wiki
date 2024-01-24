@@ -78,13 +78,13 @@ Da Proxmox VE als zugrundeliegendes Betriebssystem ein Debian-basiertes Linux Sy
 
    auto vmbr0
    iface vmbr0 inet static
-	address 192.168.1.2/24
-	gateway 192.168.1.1
-	bridge-ports end0
-	bridge-stp off
-	bridge-fd 0
-	bridge-vlan-aware yes
-	bridge-vids 2-4094
+	   address 192.168.1.2/24
+	   gateway 192.168.1.1
+	   bridge-ports end0
+	   bridge-stp off
+	   bridge-fd 0
+	   bridge-vlan-aware yes
+	   bridge-vids 2-4094
    ```
    Unter `address` sollte man hierbei die ausgewählte statische IPv4 Adresse angeben sowie unter `gateway` die IPv4 Adresse des Routers/Gateways.
 7. **`/etc/hosts` anpassen:** Nach der Änderung des hostname und der Netzwerkeinstellungen sollte man nnun in der `/etc/hosts` mit einem geeigneten Editor die Zeile mit dem `127.0.1.1` Eintrag löschen und entsprechend die Datei auf folgendes Muster hin ändern:
