@@ -47,4 +47,19 @@ Möchte man ein performantes ARM-basiertes System wie ein RaspberryPi4 oder Rasp
 Da Proxmox VE als zugrundeliegendes Betriebssystem ein Debian-basiertes Linux System voraussetzt, muss man als erstes eine solche Debian Grundinstallation auf der ausgewählten ARM-Hardware vornehmen. Hierzu kann man für einen RaspberryPi4 oder RaspberryPi5 entweder RaspberryPiOS oder aber auch auf das potentere Armbian setzen. Im Folgenden soll daher auf die Proxmox VE Installation eines RaspberryPi5 via Armbian eingegangen werden:
 
 1. **Armbian Image runterladen:** Um Armbian in der jeweilig passenden Version für seine ARM-Hardware herunterzuladen kann man das passende Grund-Image von der [Armbian aarch64 Downloadseite](https://www.armbian.com/download/?device_support=Standard%20support&arch=aarch64) herunterladen. Hierbei sollte man jeweils das `Armbian Bookworm` Image in der `Minimal CLI` Variante herunterladen. So z.B. für einen RaspberryPi5 scrollt man auf der Downloadseite (https://www.armbian.com/rpi5b/) ganz nach unten und lädt hierbei das "Minimal CLI" Bookworm Image herunter: ![](images/ova/proxmox-arm/proxmox-arm-step1.png)
-2. **Image auf SD karte flashen:** Nach dem herunterladen der passenden Armbian Image Datei (z.B. `Armbian_..._minimal.img.xz`) kann man diese via geeigneter Anwendungen (z.B. [Etcher](https://etcher.balena.io/)) auf das passende Medium (z.B. SD Karte) flashen: ![](images/ova/proxmox-arm/proxmox-arm-step2.png)
+2. **Armbian Image flashen:** Nach dem herunterladen der passenden Armbian Image Datei (z.B. `Armbian_..._minimal.img.xz`) kann man diese via geeigneter Anwendungen (z.B. [Etcher](https://etcher.balena.io/)) auf das passende Medium (z.B. SD Karte) flashen: ![](images/ova/proxmox-arm/proxmox-arm-step2.png)
+3. **Armbian das erste mal booten:** Nun kann man das entsprechende Medium in seinen SBC einlegen und Armbian damit das erste mal booten lassen. Wichtig ist hierbei einen Monitor und Tastatur anzuschließen da im ersten Bootvorgang verschiedene Informationen abgefragt werden die man interaktiv dann eingeben muss. Dies umfasst die folgenden Informationen die man wie folgt beantworten kann:
+   ```
+   1. Create root password: [Hier das entsprechende Root-Password angeben]
+   2. Please provide a username: admin
+   3. Create user (admin) password: [Hier erneut das entsprechende Admin Password angeben]
+   4. Please provide your real name: Admin
+   5. Set user language based on your location? N
+   6. At your location, more locales are possible: 54 (en_US.UTF-8)
+   7. Please select a continent: 7 (Europe)
+   8. Please select a country: 16 (Germany)
+   9. Please select one of the following timezones: 2 (most of Germany)
+   10. Is the above information OK? 1 (Yes)
+   ```
+   ```
+   
