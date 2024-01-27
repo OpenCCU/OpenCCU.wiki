@@ -189,6 +189,7 @@ For finally creating the docker container one can use different manual methods (
 2. Create the raspberrymatic docker container:
    ```sh
    docker create --name ccu \
+                 --read-only \
                  --volume ccu_data:/usr/local:rw \
                  --volume /lib/modules:/lib/modules:ro \
                  --volume /run/udev/control:/run/udev/control \
@@ -214,6 +215,7 @@ For finally creating the docker container one can use different manual methods (
 3. Run the raspberrymatic docker using cmd-line:
    ```sh
    docker create --name ccu \
+                 --read-only \
                  --volume ccu_data:/usr/local:rw \
                  --volume /lib/modules:/lib/modules:ro \
                  --volume /run/udev/control:/run/udev/control \
@@ -236,6 +238,7 @@ For finally creating the docker container one can use different manual methods (
        image: ghcr.io/jens-maus/raspberrymatic:latest
        container_name: ccu
        hostname: ccu
+       read_only: true
        privileged: true
        restart: unless-stopped
        stop_grace_period: 30s
