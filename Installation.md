@@ -50,6 +50,9 @@ Zusätzlich zu den Installationen auf echter Hardware gibt es auch die Möglichk
 * [UNRAID](Installation-UNRAID)
 * [XCP-ng/XenServer](Installation-XCPng)
 * [HyperV](Installation-HyperV)
+* [Docker/OCI](Installation-Docker-OCI)
+* [Kubernetes/K8s](Installation-Kubernetes)
+* [Home Assistant Add-on](Installation-HomeAssistant)
 
 ## Konfigurationsübernahme
 
