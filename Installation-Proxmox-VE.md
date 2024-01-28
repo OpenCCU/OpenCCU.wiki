@@ -66,7 +66,7 @@ Da Proxmox VE als zugrundeliegendes Betriebssystem ein Debian-basiertes Linux Sy
    ```bash
    sudo hostnamectl hostname pvearm
    ```
-5. **`/etc/network/interfaces` anpassen:** Um eine statische IP-Adresse für die kommende Proxmox Installation vorzunehmen sollte man in die `/etc/network/interfaces` um folgende Einträge hin erweitern:
+5. **`/etc/network/interfaces` anpassen:** Um eine statische IP-Adresse für die kommende Proxmox Installation vorzunehmen sollte man die `/etc/network/interfaces` um folgende Einträge hin *erweitern*, d.h. diese Einträge hinzufügen:
    ```
    auto end0
    iface end0 inet manual
