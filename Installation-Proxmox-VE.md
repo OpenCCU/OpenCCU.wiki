@@ -62,15 +62,11 @@ Da Proxmox VE als zugrundeliegendes Betriebssystem ein Debian-basiertes Linux Sy
    10. Is the above information OK? 1 (Yes)
    ```
    Danach sollte dann Armbian in einen Kommandozeilen Prompt wechseln. Von hier aus kann man dann entsprechend weiterarbeiten oder aber auch via SSH Zugang zu der IP-Adresse des Systems (Ausgabe von `ip a` zeigt die IP-Adresse) die weiteren Einstellungen vornehmen.
-4. **APT update durchführen:** Als erstes sollte man nach einer frischen Armbian Installation via des folgenden Befehles ein erstes APT update durchführen lassen und dann das System auch automatisch neustarten lassen:
-   ```bash
-   sudo apt update && sudo apt full-upgrade && sudo apt install unzip && sudo reboot
-   ```
-5. **Hostname ändern:** Nun sollte man den Namen des Hosts entsprechend auf den finalen Hostnamen ändern:
+4. **Hostname ändern:** Nun sollte man den Namen des Hosts entsprechend auf den finalen Hostnamen ändern:
    ```bash
    sudo hostnamectl hostname pvearm
    ```
-6. **`/etc/network/interfaces` anpassen:** Um eine statische IP-Adresse für die kommende Promox Paketinstallation vorzunehmen sollte man in die `/etc/network/interfaces` um folgende Einträge hin erweitern:
+5. **`/etc/network/interfaces` anpassen:** Um eine statische IP-Adresse für die kommende Proxmox Installation vorzunehmen sollte man in die `/etc/network/interfaces` um folgende Einträge hin erweitern:
    ```
    auto end0
    iface end0 inet manual
@@ -86,7 +82,7 @@ Da Proxmox VE als zugrundeliegendes Betriebssystem ein Debian-basiertes Linux Sy
 	   bridge-vids 2-4094
    ```
    Unter `address` sollte man hierbei die ausgewählte statische IPv4 Adresse angeben sowie unter `gateway` die IPv4 Adresse des Routers/Gateways.
-7. **`/etc/hosts` anpassen:** Nach der Änderung des hostname und der Netzwerkeinstellungen sollte man nnun in der `/etc/hosts` mit einem geeigneten Editor die Zeile mit dem `127.0.1.1` Eintrag löschen und entsprechend die Datei auf folgendes Muster hin ändern:
+6. **`/etc/hosts` anpassen:** Nach der Änderung des hostname und der Netzwerkeinstellungen sollte man nnun in der `/etc/hosts` mit einem geeigneten Editor die Zeile mit dem `127.0.1.1` Eintrag löschen und entsprechend die Datei auf folgendes Muster hin ändern:
    ```
    127.0.0.1   localhost
    192.168.1.2 pvearm pvearm.fritz.box
@@ -97,17 +93,22 @@ Da Proxmox VE als zugrundeliegendes Betriebssystem ein Debian-basiertes Linux Sy
    ff02::2     ip6-allrouters
    ```
    D.h. einen Eintrag mit der geplanten festen IP-Adresse (hier als Beispiel `192.168.1.2`) des Hosts anstelle des `127.0.1.1` Eintrages samt neuem hostname und FQDN dort einzutragen.
-8. **Proxmox-ARM APT repository hinzufügen:** Via folgenden Kommandos kann man nun dafür sorgen das die entsprechenden APT Repositories für die Proxmox VE ARM Installation zur Verfügung stehen:
+6. **APT update durchführen:** Nun sollte man via des folgenden Befehles ein generelles System update durchführen lassen und dann das System auch automatisch neustarten:
+   ```bash
+   sudo apt update && sudo apt full-upgrade && sudo apt install unzip && sudo reboot
+   ```
+8. **Proxmox-ARM APT repository hinzufügen:** Ist das System wieder korrekt hochgefahren und auch via der vergebenen statischen IP-Adresse wieder erreichbar sollte man via folgenden Kommandos dafür sorgen, dass die entsprechenden APT Repositories für die Proxmox VE ARM Installation zur Verfügung stehen:
    ```bash
    sudo sh -c "echo 'deb https://mirrors.apqa.cn/proxmox/debian/pve bookworm port' >/etc/apt/sources.list.d/pveport.list"
    sudo sh -c "curl https://mirrors.apqa.cn/proxmox/debian/pveport.gpg -o /etc/apt/trusted.gpg.d/pveport.gpg"
    sudo apt update && sudo apt full-upgrade
    ```
-9. **`ifupdown2` Paket installieren:** Damit die vorgenommenen Netzwerkeinstellungen (z.B. statische IP-Adresse) aktiv werden können sollte mit folgendem Befehl als erstes das `ifupdown2` Paket installiert werden und danach das System zur Aktivierung neustarten:
+9. **`ifupdown2` Paket installieren:** Damit die vorgenommenen Netzwerkeinstellungen (z.B. statische IP-Adresse) aktiv werden können sollte mit folgendem Befehl als erstes das `ifupdown2` Paket installiert werden:
    ```bash
-   sudo apt install ifupdown2 && sudo reboot
+   sudo apt install ifupdown2
    ```
-   Hinweis: Falls bei der Installation des `ifupdown2` Paketes ein Fehler auftreten sollte muss man erst einen reboot durchführen und dann die Installation des Paketes erneut durchführen.
+   [!IMPORTANT]
+   Sollte bei der Installation des `ifupdown2` Paketes ein Fehler auftreten muss man erst einen reboot (`/sbin/reboot`) durchführen und dann die Installation des Paketes erneut durchführen.
 10. **Proxmox VE Pakete installieren:** Nachdem das System neugestartet hat und wieder via Netzwerk erreichbar ist kann mit folgendem Befehl nun die eigentlichen Proxmox VE Pakete installieren lassen:
     ```bash
     sudo apt install proxmox-ve postfix open-iscsi
