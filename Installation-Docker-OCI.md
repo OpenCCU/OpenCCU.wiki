@@ -6,6 +6,8 @@ This driver installation can be either performed using a dedicated `install-dock
 > [!IMPORTANT]
 > ### Known limitations
 > To be able to communicate with a `HmIP-HAP` or `HmIPW-DRAP` device, the docker container implementation outlined here utilizes a `macvlan` docker network which makes it necessary to have two static ip addresses (`<IP-ADDRESS>` and `<AUX-ADDRESS`) available from your local network which are outside of any DHCP range (e.g. **NOT** supplied by your router) and are exclusively assigned to the docker container as well as to your docker host so that both systems (docker host and container) can communicate with eachother.
+> ### 16k page size memory issue (RPi5)
+> Raspberry Pi 5 Users: The RaspberryPi/RaspberryPi-OS developers decided to switch from 4k to 16k memory pages for the Raspberry Pi 5. This is currently incompatible with RaspberryMatic and the container will exit with `139 (memory violation issue)`. To fix this in Raspberry Pi OS you can add `kernel=kernel8.img` to `/boot/firmware/config.txt` and then reboot. To check you current page size use `getconf PAGESIZE` (`4096` is 4k)
 
 ## Prerequisites 
 
