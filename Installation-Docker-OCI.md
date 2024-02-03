@@ -13,8 +13,7 @@ This driver installation can be either performed using a dedicated `install-dock
 
 1. Ensure you have docker installed on your host system (where the container will run on):
    ```sh
-   curl -fsSL https://get.docker.com -o get-docker.sh
-   sudo sh get-docker.sh
+   wget -qO - https://get.docker.com | sudo bash -
    ```
 2. Make sure to add the current user to the `docker` group so that it can execute docker commands:
    ```sh
