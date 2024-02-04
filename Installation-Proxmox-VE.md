@@ -68,7 +68,9 @@ Da Proxmox VE als zugrundeliegendes Betriebssystem ein Debian-basiertes Linux Sy
    ```
 5. **`/etc/network/interfaces` anpassen:** Um eine statische IP-Adresse für die kommende Proxmox Installation vorzunehmen sollte man die `/etc/network/interfaces` um folgende Einträge hin *erweitern*, d.h. diese Einträge hinzufügen:
    ```
-   auto end0
+   auto lo
+   iface lo inet loopback
+
    iface end0 inet manual
 
    auto vmbr0
@@ -78,8 +80,6 @@ Da Proxmox VE als zugrundeliegendes Betriebssystem ein Debian-basiertes Linux Sy
 	   bridge-ports end0
 	   bridge-stp off
 	   bridge-fd 0
-	   bridge-vlan-aware yes
-	   bridge-vids 2-4094
    ```
    Unter `address` sollte man hierbei die ausgewählte statische IPv4 Adresse angeben sowie unter `gateway` die IPv4 Adresse des Routers/Gateways.
 6. **`/etc/hosts` anpassen:** Nach der Änderung des hostname und der Netzwerkeinstellungen sollte man nnun in der `/etc/hosts` mit einem geeigneten Editor die Zeile mit dem `127.0.1.1` Eintrag löschen und entsprechend die Datei auf folgendes Muster hin ändern:
