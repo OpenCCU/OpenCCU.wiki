@@ -24,7 +24,9 @@ Hat man als Virtualisierungstyp `Full Virtual Machine` bzw. "VM" / "OVA" gewähl
 1. **Version auswählen:** Nach Ausführen des Installationskommandos wird man nach kurzer Ladezeit aufgefordert eine Version für die Installation auszuwählen: ![](images/ova/proxmox/proxmox-schritt2b.png)
    
    **:warning: Hinweis:** Bei der Auswahl der zu installierenden RaspberryMatic Version wird zwischen `release` und `snapshot` Versionen unterschieden. Bei letzterem muss beachten werden, dass es sich hierbei um experimentelle Entwicklungssnapshots handelt die entsprechend "instabil" sein könnten. Für eine produktive RaspberryMatic Umgebung sollte man daher bevorzugt auf die `release` Versionen setzen.
-2. **Storage auswählen:** Hat man die zu installierende Version ausgewählt, wird man im nächsten Schritt dazu aufgeforder den entsprechenden Storage auszuwählen der für VM im späteren Verlauf verwendet werden soll (mit Taste 'Space' auswählen): ![](images/ova/proxmox/proxmox-schritt2c.png)
+2. **Storage auswählen:** Hat man die zu installierende Version ausgewählt, wird man im nächsten Schritt dazu aufgeforder den entsprechenden Storage auszuwählen der für die VM im späteren Verlauf verwendet werden soll (mit Taste 'Space' auswählen): ![](images/ova/proxmox/proxmox-schritt2c.png)
+
+   **:warning: Hinweis:** Diese Aufforderung kommt nur wenn man mehr als ein VM Storage für Proxmox VE konfiguriert hat.
 3. **Userdiskgröße wählen:** Nun wird man im folgenden zur Eingabe des gewünschten virtuellen Speicherplatzes für die Userdisk des RaspberryMatic systems gebeten in welcher später alle nutzerbezogenen Konfigurationsdateien und Zusatzpakete installiert werden: ![](images/ova/proxmox/proxmox-schritt2cc.png)
 
    Als Minimum ist hier 4 GB definiert, wobei eine Größe von 6 GB auch für größere Installationen ausreichend sein sollten. Zu beachten gilt hierbei auch noch das es sich wie gesagt um *virtuellen* Speicherplatz handelt. D.h. selbst bei Eingabe eines größeren Wertes wird zur jeweiligen Zeit auf dem Hostsystem lediglich der aktuell verbrauchte Platz allokiert.
@@ -42,7 +44,16 @@ Hat man im oberen allgemeinen Teil unter Schritt 3 als Virtualisierungstyp `Ligh
 2. **Version auswählen:** Hat man den Warnhinweis bestätigt muss im Anschluss nach kurzer Ladezeit eine RaspberryMatic Version für die Installation des CT/LXC containers ausgewählt werden: ![](images/ova/proxmox/proxmox-schritt2b.png)
    
    **:warning: Hinweis:** Bei der Auswahl der zu installierenden RaspberryMatic Version wird zwischen `release` und `snapshot` Versionen unterschieden. Bei letzterem muss beachten werden, dass es sich hierbei um experimentelle Entwicklungssnapshots handelt die entsprechend "instabil" sein könnten. Für eine produktive RaspberryMatic Umgebung sollte man daher bevorzugt auf die `release` Versionen setzen.
-3. 
+3. **Storage auswählen:** Hat man die zu installierende Version ausgewählt, wird man im nächsten Schritt dazu aufgeforder den entsprechenden Storage auszuwählen der für den CT im späteren Verlauf verwendet werden soll (mit Taste 'Space' auswählen): ![](images/ova/proxmox/proxmox-schritt2c.png)
+
+   **:warning: Hinweis:** Diese Aufforderung kommt nur wenn man mehr als ein CT Storage für Proxmox VE konfiguriert hat.
+4. **Userdiskgröße wählen:** Nun wird man im folgenden zur Eingabe des gewünschten virtuellen Speicherplatzes für die Userdisk des RaspberryMatic systems gebeten in welcher später alle nutzerbezogenen Konfigurationsdateien und Zusatzpakete installiert werden: ![](images/ova/proxmox/proxmox-schritt2cc.png)
+
+   Als Minimum ist hier 4 GB definiert, wobei eine Größe von 6 GB auch für größere Installationen ausreichend sein sollten. Zu beachten gilt hierbei auch noch das es sich wie gesagt um *virtuellen* Speicherplatz handelt. D.h. selbst bei Eingabe eines größeren Wertes wird zur jeweiligen Zeit auf dem Hostsystem lediglich der aktuell verbrauchte Platz allokiert.
+5. **VM ID auswählen:** Als letzten Schritt vor der eigentlichen Durchführung der Installation der VM wird noch nach der zu vergebenden VM ID innerhalb des Proxmox VE Systems gefragt. Hierbei wird standardmäßig die nächste freie VMID voreingetragen: ![](images/ova/proxmox/proxmox-schritt2dd.png)
+6. **Installationsausgaben:** Wurde der letzte Schritt bestätigt beginnt der Installationsskript automatisch mit dem Download der ausgewählten Version und installiert diese automatisch im ausgewählten Storage und richtet den CT entsprechend ein: ![](images/ova/proxmox/proxmox-schritt2ee.png)
+
+Nun sollte die Grundinstallation des RaspberryMatic CT unter Proxmox VE abgeschlossen sein und dieser in der Weboberfläche von Proxmox VE entsprechend auftauchen. Da alle Grundeinstellungen bereits vorgenommen wurden, kann der CT nun unmittelbar gestartet werden und der Startvorgang sollte daraufhin dann auch unter "Console" einsehbar sein und man sich da dann auch entsprechend einloggen können.
 
 ## Alternative/Manuelle Installation (x86_64)
 
