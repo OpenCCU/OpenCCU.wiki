@@ -15,7 +15,7 @@ Um RaspberryMatic als virtuelle Maschine (entweder als VM/OVA oder CT/LXC Contai
    wget -qO - https://raspberrymatic.de/install-proxmox.sh | bash -
    ```
    ![](images/ova/proxmox/proxmox-schritt2a.png)
-2. **Virtualisierungstyp wählen:** Nach Ausführen des Installationskommandos wird man nach kurzer Ladezeit als erstes aufgefordert die Art der Virtualisierung auszuwählen: ![](images/ova/proxmox/proxmox-schritt2aa.png)
+3. **Virtualisierungstyp wählen:** Nach Ausführen des Installationskommandos wird man nach kurzer Ladezeit als erstes aufgefordert die Art der Virtualisierung auszuwählen ('Space' zur Auswahl nutzen): ![](images/ova/proxmox/proxmox-schritt2aa.png)
 
    Hierbei gilt zu beachten das generell die Virtualisierung als `Full Virtual Machine` / OVA zu bevorzugen ist, da diese es in den folgenden Schritten es nicht notwendig macht gewisse Pakete innerhalb des Proxmox VE Systems selbst zu installieren damit die für eine CCU/RaspberryMatic notwendigen Funkmodule (z.B. `HmIP-RFUSB` oder `RPI-RF-MOD`) genutzt werden können. Möchte man hingegen RaspberryMatic leichtgewichtigen LXC Container (`Lightweight LXC Container`) betreiben um hierüber ggf. einfacher/direkter auf lokale Schnittstellen (z.B. GPIO, UART, etc.) des Hostsystems zuzugreifen, so kann man die Anleitung unter [Installation als CT / LXC](#installation-als-ct--lxc) fortführen.
 
@@ -23,15 +23,16 @@ Um RaspberryMatic als virtuelle Maschine (entweder als VM/OVA oder CT/LXC Contai
 Hat man als Virtualisierungstyp `Full Virtual Machine` bzw. "VM" / "OVA" gewählt, so sollte man die folgenden weiteren Schritte des Installationsskriptes nacheinander durchgehen: 
 1. **Version auswählen:** Nach Ausführen des Installationskommandos wird man nach kurzer Ladezeit aufgefordert eine Version für die Installation auszuwählen: ![](images/ova/proxmox/proxmox-schritt2b.png)
 2. **Storage auswählen:** Hat man die zu installierende Version ausgewählt, wird man im nächsten Schritt dazu aufgeforder den entsprechenden Storage auszuwählen der für VM im späteren Verlauf verwendet werden soll (mit Taste 'Space' auswählen): ![](images/ova/proxmox/proxmox-schritt2c.png)
-3. **Userdisk größe wählen:** Nun wird man im folgenden zur Eingabe des gewünschten virtuellen Speicherplatzes für die Userdisk des RaspberryMatic systems gebeten in welcher später alle nutzerbezogenen Konfigurationsdateien und Zusatzpakete installiert werden:
+3. **Userdiskgröße wählen:** Nun wird man im folgenden zur Eingabe des gewünschten virtuellen Speicherplatzes für die Userdisk des RaspberryMatic systems gebeten in welcher später alle nutzerbezogenen Konfigurationsdateien und Zusatzpakete installiert werden: ![](images/ova/proxmox/proxmox-schritt2cc.png)
 
    Als Minimum ist hier 4 GB definiert, wobei eine Größe von 6 GB auch für größere Installationen ausreichend sein sollten. Zu beachten gilt hierbei auch noch das es sich wie gesagt um *virtuellen* Speicherplatz handelt. D.h. selbst bei Eingabe eines größeren Wertes wird zur jeweiligen Zeit auf dem Hostsystem lediglich der aktuell verbrauchte Platz allokiert.
 4. **RF-Funkmodul auswählen:** Als letzten Schritt vor der Installation muss man noch ein etwaig bereits mit dem Proxmox via USB verbundenes HomeMatic/homematicIP Funkmodul auswählen (mit Taste 'Space' auswählen), welches der VM im späteren Verlauf dann automatisch zugewiesen wird. Hat man (noch) kein Funkmodul an den Proxmox Host angeschlossen kann man dies auch später manuell noch erledigen und dieser Schritt sollte dann übersprungen werden: ![](images/ova/proxmox/proxmox-schritt2d.png)
 5. **Installationsausgaben:** Wurde der letzte Schritt bestätigt beginnt der Installationsskript automatisch mit dem Download der ausgewählten Version und installiert diese automatisch im ausgewählten Storage und verbindet auch gleich das USB Modul mit der VM: ![](images/ova/proxmox/proxmox-schritt2e.png)
 
-Nun sollte die Grundinstallation der VM unter Proxmox VE abgeschlossen sein und diese in der Weboberfläche von Proxmox entsprechend auftauchen. Da alle Grundeinstellungen bereits vorgenommen wurden, kann die VM nun unmittelbar gestartet werden und der Startvorgang sollte daraufhin dann auch unter "Console" einsehbar sein. Für Detailinformationen des Startvorganges kann man in der Console dann die Tastenkombination ALT+F2 drücken um Ausgaben des Vorganges dort ggf. einzusehen.
+Nun sollte die Grundinstallation der RaspberryMatic VM unter Proxmox VE abgeschlossen sein und diese in der Weboberfläche von Proxmox VE entsprechend auftauchen. Da alle Grundeinstellungen bereits vorgenommen wurden, kann die VM nun unmittelbar gestartet werden und der Startvorgang sollte daraufhin dann auch unter "Console" einsehbar sein. Für Detailinformationen des Startvorganges kann man in der Console dann die Tastenkombination ALT+F2 drücken um Ausgaben des Vorganges dort ggf. einzusehen.
 
 ### Installation als CT / LXC
+Hat man im oberen allgemeinen Teil unter Schritt 3 als Virtualisierungstyp `Lightweight LXC Container` bzw. "CT" / "LXC" gewählt, so sollte man die folgenden Schritte des Installationsskriptes nacheinander durchgehen: 
 
 ## Alternative/Manuelle Installation (x86_64)
 
