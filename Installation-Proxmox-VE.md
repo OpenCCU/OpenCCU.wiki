@@ -6,7 +6,7 @@ Bei beidem wird entweder eine [Proxmox VE Standardinstallation](https://www.prox
 
 ## Installation
 
-Um RaspberryMatic als virtuelle Maschine innerhalb eines x86-basierten oder ARM-basierten Proxmox VE Systems zu betreiben, kann man innerhalb einer bereits lauffähigen Proxmox VE Umgebung wie folgt vorgehen. Hierbei ist jedoch zu beachten, das für diese Installationsschritte der Proxmox Host über eine funktionierende Internetverbindung verfügen muss, da der notwendige Installationsskript sowie die Image-Datei automatisch heruntergeladen wird:
+Um RaspberryMatic als virtuelle Maschine (entweder als VM oder LXC Container) innerhalb eines x86-basierten oder ARM-basierten Proxmox VE Systems zu betreiben, kann man innerhalb einer bereits lauffähigen Proxmox VE Umgebung wie folgt vorgehen. Hierbei gilt zu beachten, das für die folgenden Installationsschritte der Proxmox VE Host über eine funktionierende Internetverbindung verfügen muss, da der notwendige Installationsskript sowie die Image-Datei automatisch heruntergeladen wird:
 
 1. **Proxmox Shell starten:** Nach einloggen in der Proxmox Weboberfläche kann man via Rechtsklick auf sein Proxmox-System (hier: `pve`) dort die "Shell" aufrufen um in die Kommandozeile von Proxmox zu gelangen: ![](images/ova/proxmox/proxmox-schritt2.png)
 2. **Installationskommando ausführen:** Um die Installation zu starten sollte man im nächsten Schritt das folgende Kommando
