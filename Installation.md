@@ -40,19 +40,20 @@ In den folgenden Abschnitte wird beschrieben wie man RaspberryMatic unter Einsat
 
 Zusätzlich zu den Installationen auf echter Hardware gibt es auch die Möglichkeit RaspberryMatic in modernen Virtualisierungsumgebungen wie vmWare ESXi, Proxmox, VirtualBox, Synology VMM, etc. als virtuelle x86 Maschine zu installieren und zusammen mit einem passenden [USB-basierten HomeMatic Funkmodul](Einleitung#vorraussetzungen) zu verwenden. Hierbei wird RaspberryMatic als sogenanntes `*.ova` Archiv herausgebracht das man in die gängigen Virtualisierungslösung mit wenigen Klick direkt importieren lassen kann. Dies soll im Folgenden für jede unterstützte Virtualisierungsplattform separat beschrieben werden:
 
-* [vmWare ESXi](Installation-vmWare-ESXi)
 * [Proxmox Virtual Environment](Installation-Proxmox-VE)
-* [Oracle VirtualBox](Installation-VirtualBox)
+* [Home Assistant Add-on](Installation-HomeAssistant)
+* [Docker/OCI](Installation-Docker-OCI)
+* [Linux Container (LXC)](Installation-LXC)
+* [QEmu/KVM](Installation-QEmu)
+* [Kubernetes/K8s](Installation-Kubernetes)
 * [Synology Virtual Machine Manager](Installation-Synology-VMM)
 * [QNAP VirtualizationStation](Installation-QNAP-VirtualizationStation)
-* [vmWare Workstation Player](Installation-vmWare-Workstation-Player)
-* [QEmu/KVM](Installation-QEmu)
 * [UNRAID](Installation-UNRAID)
 * [XCP-ng/XenServer](Installation-XCPng)
+* [Oracle VirtualBox](Installation-VirtualBox)
 * [HyperV](Installation-HyperV)
-* [Docker/OCI](Installation-Docker-OCI)
-* [Kubernetes/K8s](Installation-Kubernetes)
-* [Home Assistant Add-on](Installation-HomeAssistant)
+* [vmWare ESXi](Installation-vmWare-ESXi)
+* [vmWare Workstation Player](Installation-vmWare-Workstation-Player)
 
 ## Konfigurationsübernahme
 
