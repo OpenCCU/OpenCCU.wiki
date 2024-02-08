@@ -21,16 +21,19 @@ oder auf folgender selbst zusammengestellter SBC/Kommunikations Hardware- bzw. u
 
     * _Virtualisierungsumgebung_:
       * [Proxmox Virtual Environment](Installation-Proxmox-VE)
-      * [Oracle VirtualBox](Installation-VirtualBox)
+      * [Home Assistant Add-on](Installation-HomeAssistant)
+      * [Docker Container (OCI)](Installation-Docker-OCI)
+      * [Linux Container (LXC)](Installation-LXC)
+      * [QEmu/KVM](Installation-QEmu)
+      * [Kubernetes/K8s](Installation-Kubernetes)
       * [Synology Virtual Machine Manager](Installation-Synology-VMM)
       * [QNAP VirtualizationStation](Installation-QNAP-VirtualizationStation)
-      * [QEmu/KVM](Installation-QEmu)
+      * [UNRAID](Installation-UNRAID)
+      * [XCP-ng/XenServer](Installation-XCPng)
+      * [Oracle VirtualBox](Installation-VirtualBox)
       * [vmWare ESXi](Installation-vmWare-ESXi)
       * [vmWare Workstation Player](Installation-vmWare-Workstation-Player)
       * [HyperV](Installation-HyperV)
-      * [Docker/OCI](Installation-Docker-OCI)
-      * [Kubernetes/K8s](Installation-Kubernetes)
-      * [Home Assistant Add-on](Installation-HomeAssistant)
 
 2. Eine microSD/USB-Stick/SSD/eMMC oder virtuelle Festplattengröße von minimal 8 GB.
 3. Um die Kommunikation mit HomeMatic/BidCos-RF/homematicIP bzw. HomeMatic-Wired/homematicIP-Wired Geräten der Firma eQ3/ELV zu ermöglichen, muss eine oder eine Kombination der folgenden Funk/Wired-Access-Hardware zum Einsatz kommen:
