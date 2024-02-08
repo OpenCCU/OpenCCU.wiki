@@ -37,6 +37,13 @@ Nun sollte die Grundinstallation der RaspberryMatic VM unter Proxmox VE abgeschl
 ### Installation als CT / LXC
 Hat man im oberen allgemeinen Teil unter Schritt 3 als Virtualisierungstyp `Lightweight LXC Container` bzw. "CT" / "LXC" gewählt, so sollte man die folgenden Schritte des Installationsskriptes nacheinander durchgehen: 
 
+1. **Warnhinweis bestätigen:** Da bei einer CT/LXC-basierten Installation es notwendig ist auf dem jeweiligen Proxmox VE System selbst gewisse Zusatzpakete und Modifikationen vorzunehmen muss als erstes ein entsprechender Warnhinweis bestätigt werden: ![](images/ova/proxmox/proxmox-schritt2aaa.png)
+   **:warning: Hinweis:** Bitte hierbei beachten, dass man die Installation dieser für CT/LXC notwendigen Zusatzpakete und Modifikationen jederzeit wieder zurücknehmen kann indem man wie in Abschnitt [Deinstallation LXC](#deinstallation-lxc) das `install-proxmox.sh` skript mit einer zusätzlichen `uninstall` Option aufrufen kann.
+2. **Version auswählen:** Hat man den Warnhinweis bestätigt muss im Anschluss nach kurzer Ladezeit eine RaspberryMatic Version für die Installation des CT/LXC containers ausgewählt werden: ![](images/ova/proxmox/proxmox-schritt2b.png)
+   
+   **:warning: Hinweis:** Bei der Auswahl der zu installierenden RaspberryMatic Version wird zwischen `release` und `snapshot` Versionen unterschieden. Bei letzterem muss beachten werden, dass es sich hierbei um experimentelle Entwicklungssnapshots handelt die entsprechend "instabil" sein könnten. Für eine produktive RaspberryMatic Umgebung sollte man daher bevorzugt auf die `release` Versionen setzen.
+3. 
+
 ## Alternative/Manuelle Installation (x86_64)
 
 Möchte man die Installation der RaspberryMatic VM unter einer x86-basierten Proxmox VE Umgebung manuell vornehmen oder funktioniert die automatische Installation auf Grund von Firewall-Restriktionen innerhalb des lokalen Netzwerkes nicht, kann man diese auch wie folgt durchführen:
