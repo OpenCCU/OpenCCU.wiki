@@ -42,7 +42,7 @@ Zusätzlich zu den Installationen auf echter Hardware gibt es auch die Möglichk
 
 * [Proxmox Virtual Environment](Installation-Proxmox-VE)
 * [Home Assistant Add-on](Installation-HomeAssistant)
-* [Docker/OCI](Installation-Docker-OCI)
+* [Docker Container (OCI)](Installation-Docker-OCI)
 * [Linux Container (LXC)](Installation-LXC)
 * [QEmu/KVM](Installation-QEmu)
 * [Kubernetes/K8s](Installation-Kubernetes)
@@ -51,9 +51,9 @@ Zusätzlich zu den Installationen auf echter Hardware gibt es auch die Möglichk
 * [UNRAID](Installation-UNRAID)
 * [XCP-ng/XenServer](Installation-XCPng)
 * [Oracle VirtualBox](Installation-VirtualBox)
-* [HyperV](Installation-HyperV)
 * [vmWare ESXi](Installation-vmWare-ESXi)
 * [vmWare Workstation Player](Installation-vmWare-Workstation-Player)
+* [HyperV](Installation-HyperV)
 
 ## Konfigurationsübernahme
 
