@@ -6,7 +6,7 @@ Bei beidem wird entweder eine [Proxmox VE Standardinstallation](https://www.prox
 
 ## Installation
 
-Um RaspberryMatic als virtuelle Maschine (entweder als VM/OVA oder LXC/CT Container) innerhalb eines x86-basierten oder ARM-basierten Proxmox VE Systems zu betreiben, kann man innerhalb einer bereits lauffähigen Proxmox VE Umgebung wie folgt vorgehen. Hierbei gilt zu beachten, das für die folgenden Installationsschritte der Proxmox VE Host über eine funktionierende Internetverbindung verfügen muss, da der notwendige Installationsskript sowie die Image-Datei automatisch heruntergeladen wird:
+Um RaspberryMatic als virtuelle Maschine (entweder als VM/OVA oder CT/LXC Container) innerhalb eines x86-basierten oder ARM-basierten Proxmox VE Systems zu betreiben, kann man innerhalb einer bereits lauffähigen Proxmox VE Umgebung wie folgt vorgehen. Hierbei gilt zu beachten, das für die folgenden Installationsschritte der Proxmox VE Host über eine funktionierende Internetverbindung verfügen muss, da der notwendige Installationsskript sowie die Image-Datei automatisch heruntergeladen wird:
 
 1. **Proxmox Shell starten:** Nach einloggen in der Proxmox Weboberfläche kann man via Rechtsklick auf sein Proxmox-System (hier: `pve`) dort die "Shell" aufrufen um in die Kommandozeile von Proxmox zu gelangen: ![](images/ova/proxmox/proxmox-schritt2.png)
 2. **Installationskommando ausführen:** Um die Installation zu starten sollte man im nächsten Schritt das folgende Kommando
@@ -17,7 +17,7 @@ Um RaspberryMatic als virtuelle Maschine (entweder als VM/OVA oder LXC/CT Contai
    ![](images/ova/proxmox/proxmox-schritt2a.png)
 2. **Virtualisierungstyp wählen:** Nach Ausführen des Installationskommandos wird man nach kurzer Ladezeit als erstes aufgefordert die Art der Virtualisierung auszuwählen: ![](images/ova/proxmox/proxmox-schritt2aa.png)
 
-   Hierbei gilt zu beachten das generell die Virtualisierung als `Full Virtual Machine` / OVA zu bevorzugen ist, da diese es in den folgenden Schritten es nicht notwendig macht gewisse Pakete innerhalb des Proxmox VE Systems selbst zu installieren damit die für eine CCU/RaspberryMatic notwendigen Funkmodule (z.B. `HmIP-RFUSB` oder `RPI-RF-MOD`) genutzt werden können. Möchte man hingegen RaspberryMatic leichtgewichtigen LXC Container (`Lightweight LXC Container`) betreiben um hierüber ggf. einfacher/direkter auf lokale Schnittstellen (z.B. GPIO, UART, etc.) des Hostsystems zuzugreifen, so kann man die Anleitung unter [Installation als LXC / CT](#Installation) fortführen.
+   Hierbei gilt zu beachten das generell die Virtualisierung als `Full Virtual Machine` / OVA zu bevorzugen ist, da diese es in den folgenden Schritten es nicht notwendig macht gewisse Pakete innerhalb des Proxmox VE Systems selbst zu installieren damit die für eine CCU/RaspberryMatic notwendigen Funkmodule (z.B. `HmIP-RFUSB` oder `RPI-RF-MOD`) genutzt werden können. Möchte man hingegen RaspberryMatic leichtgewichtigen LXC Container (`Lightweight LXC Container`) betreiben um hierüber ggf. einfacher/direkter auf lokale Schnittstellen (z.B. GPIO, UART, etc.) des Hostsystems zuzugreifen, so kann man die Anleitung unter [Installation als CT / LXC](#installation-als-ct--lxc) fortführen.
 
 ### Installation als VM / OVA
 Hat man als Virtualisierungstyp `Full Virtual Machine` bzw. "VM" / "OVA" gewählt, so sollte man die folgenden weiteren Schritte des Installationsskriptes nacheinander durchgehen: 
