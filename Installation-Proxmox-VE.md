@@ -57,6 +57,19 @@ Hat man im oberen allgemeinen Teil unter Schritt 3 als Virtualisierungstyp `Ligh
 
 Nun sollte die Grundinstallation des RaspberryMatic CT unter Proxmox VE abgeschlossen sein und dieser in der Weboberfläche von Proxmox VE entsprechend auftauchen. Da alle Grundeinstellungen bereits vorgenommen wurden, kann der CT nun unmittelbar gestartet werden und der Startvorgang sollte daraufhin dann auch unter "Console" einsehbar sein und man sich da dann auch entsprechend einloggen können. Auch sollten bei eventl. Anschluss von HomeMatic Funkmodulen oder Adaptern wie `HmIP-RFUSB` oder `HB-RF-USB-2`, etc. diese sofort erkannt werden sobald diese an das Proxmox VE Hostsystem angesteckt wurden. Bei Einsatz eines `RPI-RF-MOD` oder `HM-MOD-RPI-PCB` direkt auf einem GPIO muss hierbei mitunter zuerst ein kompletter Neustart des Proxmox VE Systems samt aller VMs/CTs durchgeführt werden.
 
+### Deinstallation LXC
+
+Da bei der Installation eines LXC-basierten RaspberryMatic containers auf dem jeweiligen Proxmox VE System gewisse Zusatzpakete und Modifikationen vorgenommen werden, damit der LXC Container in der Lage ist auf die an das Proxmox System angeschlossene Homematic Funkhardware (`RPI-RF-MOD`, etc.) zuzugreifen, kann man mit dem folgenden Befehl in einer Proxmox Console – falls man von einer LXC-basierten Installation später wieder Abstand nehmen will – die Installation dieser Zusatzpakete und Modifikationen rückgängig machen:
+
+1. **Deinstallation aufrufen:** Mit dem folgenden Befehl kann man in einer Proxmox Console dafür sorgen das die Anpassungen entsprechend zurückgenommen werden:
+   ```bash
+   wget -qO - https://raspberrymatic.de/install-proxmox.sh | bash -s uninstall
+   ```
+2. **Deinstallation bestätigen:** Nach dem oben gezeigten Aufruf des Installationsskriptes mit `uninstall` Option wird dieser als erstes um die Bestätigung des Uninstallprozesses bitten: ![](images/ova/proxmox/proxmox-schritt10.png)
+3. **Deinstallation durchführen:** Hat man den Wunsch der Deinstallation bestätigt, so werden in einem nächsten Schritt alles Zusatzpakete und Modifikationen die für die Betrieb eines RaspberryMatic CT/LXC containers notwendig sind auf dem Proxmox VE System zurückgenommen: ![](images/ova/proxmox/proxmox-schritt11.png)
+
+Sind alle Deinstallationsschritte durchgelaufen, so sollte man einen Neustart des Proxmox VE Host systems einplanen damit dieses im Anschluss auch entsprechend ohne die momentan ggf. noch im Arbeitsspeicher befindlichen Zusatzpakete weiterarbeiten kann. Zusätzlich kann es auch noch von Vorteil sein vor dem Neustart dafür zu sorgen, dass etwaige andere Abhängigkeiten die nicht mehr verwendet werden via `apt autoremove` entfernt werden.
+
 ## Alternative/Manuelle Installation (x86_64)
 
 Möchte man die Installation der RaspberryMatic VM unter einer x86-basierten Proxmox VE Umgebung manuell vornehmen oder funktioniert die automatische Installation auf Grund von Firewall-Restriktionen innerhalb des lokalen Netzwerkes nicht, kann man diese auch wie folgt durchführen:
