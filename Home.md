@@ -21,7 +21,7 @@ Bei _RaspberryMatic_ handelt es sich um ein alternatives, OpenSource-basiertes B
    * [Grundinstallation (Virtuell)](Installation#grundinstallation-virtuell)
      * [Proxmox Virtual Environment](Installation-Proxmox-VE)
      * [Home Assistant Add-on](Installation-HomeAssistant)
-     * [Docker/OCI](Installation-Docker-OCI)
+     * [Docker Container (OCI)](Installation-Docker-OCI)
      * [Linux Container (LXC)](Installation-LXC)
      * [QEmu/KVM](Installation-QEmu)
      * [Kubernetes/K8s](Installation-Kubernetes)
