@@ -120,3 +120,11 @@ Setzt man als Host-OS ein Linux ein das auf `netplan` als Netzwerkmanagement Too
    ```
 
 ## Installation Container
+
+Sind die unter [Voraussetzungen](#voraussetzungen) genannte Dinge erfüllt und arbeitet das Host-System mit einer Netzwerkbridge (`br0`) auf, kann mittels den folgenden Schritten die Installation eines RaspberryMatic LXC Containers durchgeführt werden:
+
+1. **Installationsskript starten:** Um die Installation zu starten muss man in einer Konsole (z.b. in dem man sich via SSH mit dem Hostsystem verunden hat) folgenden Befehl zum automatischen Runterladen und Starten des `install-lxc.sh` Installationsskriptes durchführen:
+   ```bash
+   sudo sh -c "wget -qO - https://raspberrymatic.de/install-lxc.sh | bash -"
+   ```
+2. **Dependency Check bestätigen:** In einem ersten Schritt wird der Installationsskript noch einmal überprüfen ob alle notwendigen Voraussetzungen und Zusatzpakete bereits auf dem jeweiligen Host-System installiert sind die für den RaspberryMatic LXC Betrieb notwendig. Hierzu wird der folgende Hinweis angezeigt den man dann im folgenden via `Yes` bestätigen kann um die Prüfungen durchführen zu lassen: ![](images/lxc/lxc-step1.png)
