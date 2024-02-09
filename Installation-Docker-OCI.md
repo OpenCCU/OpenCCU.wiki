@@ -13,7 +13,7 @@ This driver installation can be either performed using a dedicated `install-dock
 
 1. Ensure you have docker installed on your host system (where the container will run on):
    ```sh
-   wget -qO - https://get.docker.com | sudo bash -
+   sudo sh -c "wget -qO - https://get.docker.com | bash -"
    ```
 2. Make sure to add the current user to the `docker` group so that it can execute docker commands:
    ```sh
