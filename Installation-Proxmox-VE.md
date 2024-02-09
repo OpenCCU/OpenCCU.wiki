@@ -63,7 +63,7 @@ Da bei der Installation eines LXC-basierten RaspberryMatic containers auf dem je
 
 1. **Deinstallation aufrufen:** Mit dem folgenden Befehl kann man in einer Proxmox Console dafür sorgen das die Anpassungen entsprechend zurückgenommen werden:
    ```bash
-   wget -qO - https://raspberrymatic.de/install-proxmox.sh | bash -s uninstall
+   sudo sh -c "wget -qO - https://raspberrymatic.de/install-proxmox.sh | bash -s uninstall"
    ```
 2. **Deinstallation bestätigen:** Nach dem oben gezeigten Aufruf des Installationsskriptes mit `uninstall` Option wird dieser als erstes um die Bestätigung des Uninstallprozesses bitten: ![](images/ova/proxmox/proxmox-schritt10.png)
 3. **Deinstallation durchführen:** Hat man den Wunsch der Deinstallation bestätigt, so werden in einem nächsten Schritt alles Zusatzpakete und Modifikationen die für die Betrieb eines RaspberryMatic CT/LXC containers notwendig sind auf dem Proxmox VE System zurückgenommen: ![](images/ova/proxmox/proxmox-schritt11.png)
