@@ -57,6 +57,10 @@ Hat man im oberen allgemeinen Teil unter Schritt 3 als Virtualisierungstyp `Ligh
 
 Nun sollte die Grundinstallation des RaspberryMatic CT unter Proxmox VE abgeschlossen sein und dieser in der Weboberfläche von Proxmox VE entsprechend auftauchen. Da alle Grundeinstellungen bereits vorgenommen wurden, kann der CT nun unmittelbar gestartet werden und der Startvorgang sollte daraufhin dann auch unter "Console" einsehbar sein und man sich da dann auch entsprechend einloggen können. Auch sollten bei eventl. Anschluss von HomeMatic Funkmodulen oder Adaptern wie `HmIP-RFUSB` oder `HB-RF-USB-2`, etc. diese sofort erkannt werden sobald diese an das Proxmox VE Hostsystem angesteckt wurden. Bei Einsatz eines `RPI-RF-MOD` oder `HM-MOD-RPI-PCB` direkt auf einem GPIO muss hierbei mitunter zuerst ein kompletter Neustart des Proxmox VE Systems samt aller VMs/CTs durchgeführt werden.
 
+### Update CT / LXC
+
+TBD...
+
 ### Deinstallation CT / LXC
 
 Da bei der Installation eines LXC-basierten RaspberryMatic containers auf dem jeweiligen Proxmox VE System gewisse Zusatzpakete und Modifikationen vorgenommen werden, damit der LXC Container in der Lage ist auf die an das Proxmox System angeschlossene Homematic Funkhardware (`RPI-RF-MOD`, etc.) zuzugreifen, kann man mit dem folgenden Befehl in einer Proxmox Console – falls man von einer LXC-basierten Installation später wieder Abstand nehmen will – die Installation dieser Zusatzpakete und Modifikationen rückgängig machen:
