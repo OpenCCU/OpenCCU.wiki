@@ -147,3 +147,17 @@ Sind die unter [Voraussetzungen](#voraussetzungen) genannte Dinge erfüllt und a
     ```
 
 Danach sollte das Hostsystem dann entsprechend hochfahren und im optimalen Falle dann auch gleich den neu angelegten RaspberryMatic LXC Container starten. Möchte man daraufhin dann die Ausgaben der Startconsole sehen kann man dies mit `lxc-console -n <name>` tun oder aber mit `lxc-attach -n <name>` direkt eine Shell geben lassen. Weitere Hinweise zur Bedienung/Überwachung/Umkonfiguration eines LXC Containers kann man aus den letzten Ausgaben des Installationsskriptes entnehmen oder aber aus den offiziellen [Linux Containers manpages](https://linuxcontainers.org/lxc/manpages/).
+
+## Deinstallation LXC
+
+Da bei der Installation eines LXC-basierten RaspberryMatic containers auf dem jeweiligen Host-System gewisse Zusatzpakete und Modifikationen vorgenommen werden, damit der LXC Container in der Lage ist auf die an das System angeschlossene Homematic Funkhardware (`RPI-RF-MOD`, etc.) zuzugreifen, kann man mit dem folgenden Befehl in einer Console – falls man von einer LXC-basierten Installation später wieder Abstand nehmen will – die Installation dieser Zusatzpakete und Modifikationen rückgängig machen:
+
+1. **Deinstallation aufrufen:** Mit dem folgenden Befehl kann man in einer Console dafür sorgen das die Anpassungen entsprechend zurückgenommen werden:
+   ```bash
+   sudo sh -c "wget -qO - https://raspberrymatic.de/install-lxc.sh | bash -s uninstall"
+   ```
+2. **Deinstallation bestätigen:** Nach dem oben gezeigten Aufruf des Installationsskriptes mit `uninstall` Option wird dieser als erstes um die Bestätigung des Uninstallprozesses bitten: ![](images/lxc/lxc-schritt9.png)
+3. **Deinstallation durchführen:** Hat man den Wunsch der Deinstallation bestätigt, so werden in einem nächsten Schritt alles Zusatzpakete und Modifikationen die für die Betrieb eines RaspberryMatic LXC containers notwendig sind auf dem Host-System zurückgenommen: ![](images/lxc/lxc-schritt10.png)
+   **:warning: Hinweis:** Sollte während des Uninstall es zu Fehlermeldungen kommen kann man den Skript getrost mehrere male hintereinander Aufrufen, da dieser vor einem gewissen uninstall Schritt immer überprüft ob die Komponente noch existiert oder nicht.
+
+Sind alle Deinstallationsschritte durchgelaufen, so sollte man einen Neustart des Host-Systems einplanen damit dieses im Anschluss auch entsprechend ohne die momentan ggf. noch im Arbeitsspeicher befindlichen Zusatzpakete weiterarbeiten kann. Zusätzlich kann es auch noch von Vorteil sein vor dem Neustart dafür zu sorgen, dass etwaige andere Abhängigkeiten die nicht mehr verwendet werden via `sudo apt autoremove` entfernt werden.
