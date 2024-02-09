@@ -28,10 +28,10 @@ Setzt man z.B. auf Armbian oder RaspberryPiOS, so kann man mit dem folgenden Pro
    sudo nmcli connection add type bridge-slave ifname <device> master br0
    sudo nmcli connection modify br0 ipv4.addresses "<address>/<prefix>" ipv4.gateway "<gateway>" ipv4.dns "<dns1>,<dns2>" ipv4.method "manual"
    ```
-   Anstelle der hier mit `<` und `>` gezeigten Beispielwerte muss man hierfür stattdessen die folgenden Informationen einfügen:
+   Anstelle der hier mit `<` und `>` eingeschlosenen Beispielwerten muss man stattdessen die folgenden Informationen einfügen:
    - `<device>`: der Name des Hauptinterfaces (z.B. `eth0`) den man in Schritt 1 identifiziert hat.
    - `<address>/<prefix>`: die statische IPv4 Adresse samt Netzwerkprefix die man in Zukunft für das Host-system nutzen möchte (z.B. `192.168.178.10/24`).
-   - `<gateway>': die IPv4 Adresse des "default gatway" bzw. Routers (z.B. `192.168.178.1`).
+   - `<gateway>`: die IPv4 Adresse des "default gatway" bzw. Routers (z.B. `192.168.178.1`).
    - `<dns1>,<dns2>`: die IPv4 Adressen (oder nur eine ohne komma) des DNS-Servers bzw. Routers (z.B. `192.168.178.1`).
 
    **:warning: Achtung:** Bitte beachten, das sobald diese Befehle eingegeben werden das Host-System ggf. kurzzeitig seine aktuelle Netzwerkverbindung verliert und damit nicht erreichbar ist. Ggf. muss hier auch via direktem Tastatur/Monitorzugriff eingegriffen werden falls falsche Angaben bei diesen Befehlen vorgenommen werden.
