@@ -7,7 +7,13 @@ Bei der Nutzung von LXC im Kontext einer RaspberryMatic/CCU gilt zu beachten, da
 
 ## Voraussetzungen
 
-Um ein RaspberryMatic LXC Container auf seinem bereits bestehenden Linux System betreiben zu können, müssen auf diesem (dem sogenannten "Host") vor der eigentlichen Installation gewisse Voraussetzungen erfüllt sein bzw. gewisse Vorkehrungen getroffen sein damit der in Betrieb zu nehmende RaspberryMatic LXC dann auch korrekt funktioniert. Dies betrifft vor allem die Netzwerkkonfiguration des Hostsystems. Damit dort der RaspberryMatic Container korrekt funktionieren muss darauf ein sogenanntes "Bridge" Interface (`br0`) mit statischer IP-Adresse eingerichtet werden worüber dann dann Host system mit dem LAN Interface verbunden wird. Je nach eingesetztem Betriebssystem und Netzwerkframework muss dies ggf. jeweils etwas anders umgesetzt werden:
+Um ein RaspberryMatic LXC Container auf seinem bereits bestehenden Linux System betreiben zu können, müssen auf diesem (dem sogenannten "Host") vor der eigentlichen Installation gewisse Voraussetzungen erfüllt sein bzw. gewisse Vorkehrungen getroffen sein damit der in Betrieb zu nehmende RaspberryMatic LXC dann auch korrekt funktioniert. Dies betrifft vor allem die Netzwerkkonfiguration des Hostsystems. Damit dort der RaspberryMatic Container korrekt funktionieren muss darauf ein sogenanntes "Bridge" Interface (`br0`) mit statischer IP-Adresse eingerichtet werden worüber dann dann Host system mit dem LAN Interface verbunden wird. Je nach eingesetztem Betriebssystem und Netzwerkframework muss dies ggf. jeweils etwas anders umgesetzt werden.
+
+In den kommenden Abschnitten werden hierbei in `<` und `>` eingeschlossene Platzhalter verwendet um die Netzwerkkonfiguration entsprechend umzusetzen. Die verwendeten Platzhalter sind hierbei wie folgt definiert:
+- `<device>`: der Name des Hauptinterfaces (z.B. `eth0`) unter dem das Host-System aktuell erreichbar ist.
+- `<address>/<prefix>`: die statische IPv4 Adresse samt Netzwerkprefix die man in Zukunft für das Host-System nutzen möchte (z.B. `192.168.178.10/24`).
+- `<gateway>`: die IPv4 Adresse des "default gatway" bzw. Routers (z.B. `192.168.178.1`).
+- `<dns1>,<dns2>`: die IPv4 Adressen (oder nur eine ohne komma) des DNS-Servers bzw. Routers (z.B. `192.168.178.1`).
 
 ### NetworkManager Umgebungen (Armbian, RaspberryPiOS)
 
@@ -28,11 +34,7 @@ Setzt man als Host-OS ein Linux ein das auf NetworkManager als Netzwerkmanagemen
    sudo nmcli connection add type bridge-slave ifname <device> master br0
    sudo nmcli connection modify br0 ipv4.addresses "<address>/<prefix>" ipv4.gateway "<gateway>" ipv4.dns "<dns1>,<dns2>" ipv4.method "manual"
    ```
-   Anstelle der hier mit `<` und `>` eingeschlosenen Beispielwerten muss man stattdessen die folgenden Informationen einfügen:
-   - `<device>`: der Name des Hauptinterfaces (z.B. `eth0`) den man in Schritt 1 identifiziert hat.
-   - `<address>/<prefix>`: die statische IPv4 Adresse samt Netzwerkprefix die man in Zukunft für das Host-system nutzen möchte (z.B. `192.168.178.10/24`).
-   - `<gateway>`: die IPv4 Adresse des "default gatway" bzw. Routers (z.B. `192.168.178.1`).
-   - `<dns1>,<dns2>`: die IPv4 Adressen (oder nur eine ohne komma) des DNS-Servers bzw. Routers (z.B. `192.168.178.1`).
+   Anstelle der hier mit `<` und `>` eingeschlosenen Beispielwerten muss man stattdessen die oben genannten Platzhalter verwenden.
 
    **:warning: Achtung:** Bitte beachten, das sobald diese Befehle eingegeben werden das Host-System ggf. kurzzeitig seine aktuelle Netzwerkverbindung verliert und damit nicht erreichbar ist. Ggf. muss hier auch via direktem Tastatur/Monitorzugriff eingegriffen werden falls falsche Angaben bei diesen Befehlen vorgenommen werden.
 4. **Neustart durchführen:** Hat man die notwendige Netzwerkbridge (`br0`) eingerichtet sollte diese via `ip a` Befehl bzw. `nmcli` auf der Kommandozeile sichtbar werden. Trotzdem wäre nun angeraten vor der weiteren Einrichtung des LXC Containers erst ein Neustart des Hostsystems durchzuführen um sicherzustellen das dieses auch nach einem Neustart wieder korrekt hochfährt:
@@ -61,6 +63,11 @@ Setzt man als Host-OS ein Linux ein das auf `ifupdown` als Netzwerkmanagement To
      address <address>/<prefix>
      gateway <gateway>
      dns-nameservers <dns1>,<dns2>
+   ```
+   Anstelle der hier mit `<` und `>` eingeschlosenen Beispielwerten muss man stattdessen die oben genannten Platzhalter verwenden.
+2. **Neustart durchführen:** Um die vorgenommene Konfigurationsänderung aktiv werden zu lassen, muss man nun via folgendem Befehl das Host-System einmal neustarten lassen um so auch zu kontrollieren das es wieder korrekt hochfährt und unter der gewählten IP-Adresse erreichbar ist:
+   ```bash
+   sudo reboot
    ```
 
 ### netplan Umgebungen (Ubuntu-x86_64)
