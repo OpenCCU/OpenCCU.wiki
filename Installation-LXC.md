@@ -7,8 +7,30 @@ Bei der Nutzung von LXC im Kontext einer RaspberryMatic/CCU gilt zu beachten, da
 
 ## Voraussetzungen
 
-Um ein RaspberryMatic LXC Container auf seinem bereits bestehenden Linux System betreiben zu können, müssen auf diesem (dem sogenannten "Host") vor der eigentlichen Installation gewisse Voraussetzungen erfüllt sein bzw. gewisse Vorkehrungen getroffen sein damit der in Betrieb zu nehmende RaspberryMatic LXC dann auch korrekt funktioniert:
+Um ein RaspberryMatic LXC Container auf seinem bereits bestehenden Linux System betreiben zu können, müssen auf diesem (dem sogenannten "Host") vor der eigentlichen Installation gewisse Voraussetzungen erfüllt sein bzw. gewisse Vorkehrungen getroffen sein damit der in Betrieb zu nehmende RaspberryMatic LXC dann auch korrekt funktioniert. Dies betrifft vor allem die Netzwerkkonfiguration des Hostsystems. Damit dort der RaspberryMatic Container korrekt funktionieren muss darauf ein sogenanntes "Bridge" Interface (`br0`) mit statischer IP-Adresse eingerichtet werden worüber dann dann Host system mit dem LAN Interface verbunden wird. Je nach eingesetztem Betriebssystem und Netzwerkframework muss dies ggf. jeweils etwas anders umgesetzt werden:
 
-1. 
+### Network Manager Umgebung (Armbian, RaspberryPiOS)
 
+Setzt man z.B. auf Armbian oder RaspberryPiOS, so kann man mit dem folgenden Prozedere dafür sorgen das solch ein "Bridge Interface" entsprechend angelegt und nutzbar wird:
+
+1. **Aktuellen Interfacenamen identifizieren**: Mit dem folgenden Befehl sollte man an erstes sich alle aktuellen "Interfaces" ausgeben lassen:
+   ```bash
+   sudo nmcli connection show --active
+   ```
+   Aus der Ausgabe dieses Befehles sollte man sich dann den Namen des Hauptinterfaces (z.B. `eth0`) notieren da man diesen dann später wieder benötigt. Zusätzlich dazu sollte man sich noch die aktuelle IP-Adresse bzw. eine IP-Adresse die man später statisch vergeben will samt Netmaske notieren (z.B. `192.168.178.10/24`).
+2. **`bridge-utils` installieren**: Damit man solch eine "Bridge" aus einrichten kann muss mit folgendem Befehl sichergestellt werden dann die  passenden `bridge-utils` installiert sind:
+   ```bash
+   sudo apt install bridge-utils
+   ```
+3. **Bridge konfigurieren**: Nun sollte man mit den folgenden Befehlen 
+   ```bash
+   sudo nmcli connection add ifname br0 type bridge con-name br0
+   sudo nmcli connection add type bridge-slave ifname <device> master br0
+   sudo nmcli connection modify br0 ipv4.addresses "<address>/<prefix>" ipv4.gateway "<gateway>" ipv4.dns "<dns1>,<dns2>" ipv4.method "manual"
+   ```
+   Anstelle der hier mit `<` und `>` gezeigten Beispielwerte muss man hierfür stattdessen die folgenden Informationen einfügen:
+   - `<device>`: der Name des Hauptinterfaces (z.B. `eth0`) den man in Schritt 1 identifiziert hat.
+   - `<address>/<prefix>`: die statische IPv4 Adresse samt Netzwerkprefix die man in Zukunft für das Host-system nutzen möchte (z.B. `192.168.178.10/24`).
+   - `<gateway>': die IPv4 Adresse des "default gatway" bzw. Routers (z.B. `192.168.178.1`).
+   - `<dns1>,<dns2>`: die IPv4 Adressen (oder nur eine ohne komma) des DNS-Servers bzw. Routers (z.B. `192.168.178.1`).
 ## Installation
