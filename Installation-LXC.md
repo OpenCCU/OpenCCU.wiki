@@ -11,7 +11,7 @@ Um ein RaspberryMatic LXC Container auf seinem bereits bestehenden Linux System 
 
 ### NetworkManager Umgebungen (Armbian, RaspberryPiOS)
 
-Setzt man z.B. auf Armbian oder RaspberryPiOS, so kann man mit dem folgenden Prozedere dafür sorgen das solch ein "Bridge Interface" entsprechend angelegt und nutzbar wird:
+Setzt man als Host-OS ein Linux ein das auf NetworkManager als Netzwerkmanagement Tool setzt (z.B. Armbian, RaspberryPiOS), so kann man mit den folgenden Schritten dafür sorgen das solch ein "Bridge Interface" entsprechend angelegt und nutzbar wird:
 
 1. **Aktuellen Interfacenamen identifizieren**: Mit dem folgenden Befehl sollte man an erstes sich alle aktuellen "Interfaces" ausgeben lassen:
    ```bash
@@ -42,11 +42,15 @@ Setzt man z.B. auf Armbian oder RaspberryPiOS, so kann man mit dem folgenden Pro
 
 ### ifupdown Umgebungen (Debian-x86_64)
 
+Setzt man als Host-OS ein Linux ein das auf `ifupdown` als Netzwerkmanagement Tool setzt (z.B. Debian Linux), so kann man mit den folgenden Schritten dafür sorgen das solch ein "Bridge Interface" entsprechend angelegt und nutzbar wird:
+
 1. **`bridge-utils` installieren**: Damit man eine "Netzwerk-Bridge" einrichten kann muss mit folgendem Befehl sichergestellt werden das die passenden `bridge-utils` installiert sind:
    ```bash
    sudo apt install bridge-utils
    ```
 
 ### netplan Umgebungen (Ubuntu-x86_64)
+
+Setzt man als Host-OS ein Linux ein das auf `netplan` als Netzwerkmanagement Tool setzt (z.B. Ubuntu Linux), so kann man mit den folgenden Schritten dafür sorgen das solch ein "Bridge Interface" entsprechend angelegt und nutzbar wird:
 
 ## Installation
