@@ -55,7 +55,8 @@ Setzt man als Host-OS ein Linux ein das auf `ifupdown` als Netzwerkmanagement To
 
    iface <device> inet manual
    
-   auto br0 iface br0 inet static
+   auto br0
+   iface br0 inet static
      bridge_ports <device>
      address <address>/<prefix>
      gateway <gateway>
