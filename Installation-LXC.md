@@ -137,5 +137,13 @@ Sind die unter [Voraussetzungen](#voraussetzungen) genannte Dinge erfüllt und a
 5. **Userdisk Pfad auswählen:** Nun muss man den lokalen Pfad zu der sogenannten "Userdisk" es RaspberryMatic systems eingeben in welcher im laufenden Betrieb alle nutzerbezogenen Konfigurationsdateien und Zusatzpakete gespeichert werden. Als Standard wird hier bereits der Pfad `/var/lib/raspberrymatic/userfs` vorgegeben welcher ggf. neu angelegt wird oder aber auch (wenn er von einer anderen Installation herrührt) wiederverwendet werden kann: ![](images/lxc/lxc-step4.png)
 
    **:warning: Hinweis:** Wählt man einen Pfad aus der bereits existiert sollte man sicherstellen, das dieser aktuell nicht von einem anderen LXC Container (z.B. von einer Kopie/Clone) bereits verwendet wird. Hier darf in der Tat zum jeweiligen Startzeitpunkt eines RaspberryMatic Containers immer nur max. ein Container auf dieses `userfs` Verzeichnis zugreifen.
+6. **Containername eingeben:** Um den RaspberryMatic Container innerhalb seiner LXC Installation via Name referenzieren zu können, muss nun ein eineindeutiger Name hierfür eingegeben werden: ![](images/lxc/lxc-step5.png)
+7. **Anzahl CPU-Cores eingeben:** Für den anzulegenden RaspberryMatic Container wird man nun aufgefordert die Anzahl der zuzuweisenden CPU Cores (bevorugt >= 2) einzugeben: ![](images/lxc/lxc-step6.png)
+8. **Arbeitsspeicherlimit eingeben:** In einem weiteren Dialog wird man (nur wenn man **kein** RaspberryPiOS einsetzt) nun zur Eingabe des maximal zur Verfügung stehenden Arbeitsspeichers des RaspberryMatic Containers gebeten: ![](images/lxc/lxc-step7.png)
+9. **Installation durchführen:** Im Folgenden wird nun die eigentliche Installation und Konfiguration des RaspberryMatic LXC Containers vorgenommen und in der Ausgabe dann bestätigt das der Container korrekt angelegt/eingerichtet werden konnte: ![](images/lxc/lxc-step8.png)
+10. **Neustart durchführen**: Falls in einen der oberen Schritte Zusatzpakete wie Kernelmodule oder Device Tree Overlays installiert wurden sollte man nun erst einmal einen Neustart durchführen lassen: 
+    ```bash
+    sudo reboot
+    ```
 
-Nun wird man im Folgenden zur Eingabe der gewünschten virtuellen Speicherplatzgröß für die Userdisk des RaspberryMatic systems gebeten in welcher im laufenden Betrieb alle nutzerbezogenen Konfigurationsdateien und Zusatzpakete gespeichert werden:
+Danach sollte das Hostsystem dann entsprechend hochfahren und im optimalen Falle dann auch gleich den neu angelegten RaspberryMatic LXC Container starten. Möchte man daraufhin dann die Ausgaben der Startconsole sehen kann man dies mit `lxc-console -n <name>` tun oder aber mit `lxc-attach -n <name>` direkt eine Shell geben lassen. Weitere Hinweise zur Bedienung/Überwachung/Umkonfiguration eines LXC Containers kann man aus den letzten Ausgaben des Installationsskriptes entnehmen oder aber aus den offiziellen [Linux Containers manpages](https://linuxcontainers.org/lxc/manpages/).
