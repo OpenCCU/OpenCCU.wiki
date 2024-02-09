@@ -9,7 +9,7 @@ Bei der Nutzung von LXC im Kontext einer RaspberryMatic/CCU gilt zu beachten, da
 
 Um ein RaspberryMatic LXC Container auf seinem bereits bestehenden Linux System betreiben zu können, müssen auf diesem (dem sogenannten "Host") vor der eigentlichen Installation gewisse Voraussetzungen erfüllt sein bzw. gewisse Vorkehrungen getroffen sein damit der in Betrieb zu nehmende RaspberryMatic LXC dann auch korrekt funktioniert. Dies betrifft vor allem die Netzwerkkonfiguration des Hostsystems. Damit dort der RaspberryMatic Container korrekt funktionieren muss darauf ein sogenanntes "Bridge" Interface (`br0`) mit statischer IP-Adresse eingerichtet werden worüber dann dann Host system mit dem LAN Interface verbunden wird. Je nach eingesetztem Betriebssystem und Netzwerkframework muss dies ggf. jeweils etwas anders umgesetzt werden:
 
-### Network Manager Umgebung (Armbian, RaspberryPiOS)
+### NetworkManager Umgebungen (Armbian, RaspberryPiOS)
 
 Setzt man z.B. auf Armbian oder RaspberryPiOS, so kann man mit dem folgenden Prozedere dafür sorgen das solch ein "Bridge Interface" entsprechend angelegt und nutzbar wird:
 
@@ -18,11 +18,11 @@ Setzt man z.B. auf Armbian oder RaspberryPiOS, so kann man mit dem folgenden Pro
    sudo nmcli connection show --active
    ```
    Aus der Ausgabe dieses Befehles sollte man sich dann den Namen des Hauptinterfaces (z.B. `eth0`) notieren da man diesen dann später wieder benötigt. Zusätzlich dazu sollte man sich noch die aktuelle IP-Adresse bzw. eine IP-Adresse die man später statisch vergeben will samt Netmaske notieren (z.B. `192.168.178.10/24`).
-2. **`bridge-utils` installieren**: Damit man solch eine "Bridge" aus einrichten kann muss mit folgendem Befehl sichergestellt werden dann die  passenden `bridge-utils` installiert sind:
+2. **`bridge-utils` installieren**: Damit man eine "Netzwerk-Bridge" einrichten kann muss mit folgendem Befehl sichergestellt werden das die  passenden `bridge-utils` installiert sind:
    ```bash
    sudo apt install bridge-utils
    ```
-3. **Netzwerk-Bridge konfigurieren**: Nun sollte man mit den folgenden Befehlen 
+3. **Netzwerk-Bridge einrichten**: Nun sollte man mit den folgenden Befehlen 
    ```bash
    sudo nmcli connection add ifname br0 type bridge con-name br0
    sudo nmcli connection add type bridge-slave ifname <device> master br0
@@ -33,4 +33,20 @@ Setzt man z.B. auf Armbian oder RaspberryPiOS, so kann man mit dem folgenden Pro
    - `<address>/<prefix>`: die statische IPv4 Adresse samt Netzwerkprefix die man in Zukunft für das Host-system nutzen möchte (z.B. `192.168.178.10/24`).
    - `<gateway>': die IPv4 Adresse des "default gatway" bzw. Routers (z.B. `192.168.178.1`).
    - `<dns1>,<dns2>`: die IPv4 Adressen (oder nur eine ohne komma) des DNS-Servers bzw. Routers (z.B. `192.168.178.1`).
+
+   **:warning: Achtung:** Bitte beachten, das sobald diese Befehle eingegeben werden das Host-System ggf. kurzzeitig seine aktuelle Netzwerkverbindung verliert und damit nicht erreichbar ist. Ggf. muss hier auch via direktem Tastatur/Monitorzugriff eingegriffen werden falls falsche Angaben bei diesen Befehlen vorgenommen werden.
+4. **Neustart durchführen:** Hat man die notwendige Netzwerkbridge (`br0`) eingerichtet sollte diese via `ip a` Befehl bzw. `nmcli` auf der Kommandozeile sichtbar werden. Trotzdem wäre nun angeraten vor der weiteren Einrichtung des LXC Containers erst ein Neustart des Hostsystems durchzuführen um sicherzustellen das dieses auch nach einem Neustart wieder korrekt hochfährt:
+   ```bash
+   sudo reboot
+   ```
+
+### ifupdown Umgebungen (Debian-x86_64)
+
+1. **`bridge-utils` installieren**: Damit man eine "Netzwerk-Bridge" einrichten kann muss mit folgendem Befehl sichergestellt werden das die passenden `bridge-utils` installiert sind:
+   ```bash
+   sudo apt install bridge-utils
+   ```
+
+### netplan Umgebungen (Ubuntu-x86_64)
+
 ## Installation
