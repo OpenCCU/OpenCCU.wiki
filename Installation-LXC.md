@@ -3,7 +3,7 @@
 Möchte man als Virtualisierungslösung auf [Linux Containers (LXC)](https://linuxcontainers.org) um darüber auf einem bereits bestehenden Debian-basierten Linux System (Debian, Ubuntu, RaspberryPiOS, Armbian, etc.) RaspberryMatic als nativen leichtgewichtigen Linux Container zu betreiben, kann man mit dem folgenden Schritten eine Installation eines solchen LXC-basierten RaspberryMatic Systems vornehmen. Hierbei kann im Folgenden dann eine teilautomatische Installation vorgenommen werden.
 
 > [!NOTE]
-Bei der Nutzung von LXC im Kontext einer RaspberryMatic/CCU gilt zu beachten, dass im Gegensatz zu einer virtuellen VM z.B. unter [Proxmox VE](Installation-Proxmox-VE) oder mittels [QEmu/KVM](Installation-QEmu) auf dem jeweiligen Host-System (d.h. auf dem System auf dem man LXC betreibt) für den Betrieb eines solchen RaspberryMatic LXC gewisse Zusatzpakete und Modifikationen vorgenommen werden müssen um auf die notwendige Homematic Funkmodulhardware (z.B. `RPI-RF-MOD`, `HmIP-RFUSB`, etc.) zugreifen zu können. 
+Bei der Nutzung von LXC im Kontext einer RaspberryMatic/CCU gilt zu beachten, dass im Gegensatz zu einer virtuellen Maschine z.B. unter [Proxmox VE](Installation-Proxmox-VE) oder mittels [QEmu/KVM](Installation-QEmu) auf dem jeweiligen Host-System (d.h. auf dem System auf dem man LXC betreibt) für den Betrieb eines solchen RaspberryMatic LXC gewisse Zusatzpakete und Modifikationen vorgenommen werden müssen um auf die notwendige Homematic Funkmodulhardware (z.B. `RPI-RF-MOD`, `HmIP-RFUSB`, etc.) zugreifen zu können. 
 
 ## Voraussetzungen
 
