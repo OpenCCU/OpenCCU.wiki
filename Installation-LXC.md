@@ -148,6 +148,10 @@ Sind die unter [Voraussetzungen](#voraussetzungen) genannte Dinge erfüllt und a
 
 Danach sollte das Hostsystem dann entsprechend hochfahren und im optimalen Falle dann auch gleich den neu angelegten RaspberryMatic LXC Container starten. Möchte man daraufhin dann die Ausgaben der Startconsole sehen kann man dies mit `lxc-console -n <name>` tun oder aber mit `lxc-attach -n <name>` direkt eine Shell geben lassen. Weitere Hinweise zur Bedienung/Überwachung/Umkonfiguration eines LXC Containers kann man aus den letzten Ausgaben des Installationsskriptes entnehmen oder aber aus den offiziellen [Linux Containers manpages](https://linuxcontainers.org/lxc/manpages/).
 
+## Update LXC
+
+TBD...
+
 ## Deinstallation LXC
 
 Da bei der Installation eines LXC-basierten RaspberryMatic containers auf dem jeweiligen Host-System gewisse Zusatzpakete und Modifikationen vorgenommen werden, damit der LXC Container in der Lage ist auf die an das System angeschlossene Homematic Funkhardware (`RPI-RF-MOD`, etc.) zuzugreifen, kann man mit dem folgenden Befehl in einer Console – falls man von einer LXC-basierten Installation später wieder Abstand nehmen will – die Installation dieser Zusatzpakete und Modifikationen rückgängig machen:
