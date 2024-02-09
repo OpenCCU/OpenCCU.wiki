@@ -74,4 +74,34 @@ Setzt man als Host-OS ein Linux ein das auf `ifupdown` als Netzwerkmanagement To
 
 Setzt man als Host-OS ein Linux ein das auf `netplan` als Netzwerkmanagement Tool setzt (z.B. Ubuntu Linux), so kann man mit den folgenden Schritten dafür sorgen das solch ein "Bridge Interface" entsprechend angelegt und nutzbar wird:
 
+1. **`/etc/netplan/<file>.yaml` anpassen:** Um die statischen IP-Adressdaten sowie die Netzwerk-Bridge auf einem Netplan verwalteten System umzusetzen sollte man die unter dem `/etc/netplan/` verzeichnis liegende `yaml` Datei wie folgt anpassen:
+   ```yaml
+   network:
+     version: 2
+     renderer: networkd
+
+     ethernets:
+       <device>:
+         dhcp4: false
+         dhcp6: false
+
+     bridges:
+       br0:
+         interfaces: [<device>]
+         addresses: [<address>/<prefix>]
+         routes:
+         - to: default
+           via: <gateway>
+           metric: 100
+           on-link: true
+         mtu: 1500
+         nameservers:
+           addresses: [<dns1>]
+         parameters:
+           stp: true
+           forward-delay: 4
+         dhcp4: no
+         dhcp6: no
+     ```
+     Anstelle der hier mit `<` und `>` eingeschlosenen Beispielwerten muss man stattdessen die oben genannten Platzhalter verwenden.
 ## Installation
