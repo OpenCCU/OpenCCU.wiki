@@ -8,7 +8,7 @@ Bei der Nutzung von LXC im Kontext einer RaspberryMatic/CCU gilt zu beachten, da
 ## Voraussetzungen
 
 > [!NOTE]
-Hat man unter seinem Host-System bereits LXC installiert bzw. eine Netzwerk-Bridge (`br0`) als Hauptinterface eingerichtet kann man direkt mit [Installation Container](#installation-container) fortfahren.
+Hat man unter seinem Host-System bereits LXC installiert und auch eine Netzwerk-Bridge (`br0`) als Hauptinterface eingerichtet kann man direkt mit [Installation Container](#installation-container) fortfahren.
 
 Um ein RaspberryMatic LXC Container auf seinem bereits bestehenden Linux System betreiben zu können, müssen auf diesem (dem sogenannten "Host") vor der eigentlichen Installation gewisse Voraussetzungen erfüllt sein bzw. gewisse Vorkehrungen getroffen sein damit der in Betrieb zu nehmende RaspberryMatic LXC dann auch korrekt funktioniert. Dies betrifft vor allem die Netzwerkkonfiguration des Hostsystems. Damit dort der RaspberryMatic Container korrekt funktionieren muss darauf ein sogenanntes "Bridge" Interface (`br0`) mit statischer IP-Adresse eingerichtet werden worüber dann dann Host system mit dem LAN Interface verbunden wird. Je nach eingesetztem Betriebssystem und Netzwerkframework muss dies ggf. jeweils etwas anders umgesetzt werden.
 
