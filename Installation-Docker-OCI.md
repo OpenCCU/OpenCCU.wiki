@@ -49,7 +49,7 @@ For users with a lower amount of Linux or docker knowledge or for users who want
    ```
    The script will make sure all dependencies are installed and might request `sudo` rights to do so. If this is the case and the script notifies to do so please re-run it with `sudo` rights accordingly:
    ```sh
-   wget -qO - https://raspberrymatic.de/install-docker.sh | sudo bash -
+   sudo sh -c "wget -qO - https://raspberrymatic.de/install-docker.sh | bash -"
    ```
 
    In addition, this script might request some additional information from you, like specifying a reserved ip address (`<IP-ADDRESS>`) which will be assigned to the container as well as a so-called auxiliary ip address (`<AUX-ADDRESS>`) which will be assigned to the host system itself so that it can communicate with the started docker container. Furthermore, it will try to identify the network interface (`<INTERFACE>`), the subnet (`<SUBNET>`) and the default gateway ip (`<GATEWAY>`) automatically, but allows a user to change it during the installation procedure.
