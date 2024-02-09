@@ -96,14 +96,8 @@ Setzt man als Host-OS ein Linux ein das auf `netplan` als Netzwerkmanagement Too
          routes:
          - to: default
            via: <gateway>
-           metric: 100
-           on-link: true
-         mtu: 1500
          nameservers:
            addresses: [<dns1>]
-         parameters:
-           stp: true
-           forward-delay: 4
          dhcp4: no
          dhcp6: no
      ```
