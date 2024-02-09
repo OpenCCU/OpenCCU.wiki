@@ -22,7 +22,7 @@ Setzt man z.B. auf Armbian oder RaspberryPiOS, so kann man mit dem folgenden Pro
    ```bash
    sudo apt install bridge-utils
    ```
-3. **Bridge konfigurieren**: Nun sollte man mit den folgenden Befehlen 
+3. **Netzwerk-Bridge konfigurieren**: Nun sollte man mit den folgenden Befehlen 
    ```bash
    sudo nmcli connection add ifname br0 type bridge con-name br0
    sudo nmcli connection add type bridge-slave ifname <device> master br0
