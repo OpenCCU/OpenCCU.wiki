@@ -48,6 +48,19 @@ Setzt man als Host-OS ein Linux ein das auf `ifupdown` als Netzwerkmanagement To
    ```bash
    sudo apt install bridge-utils
    ```
+2. **`/etc/network/interfaces` anpassen:** Um die statischen IP-Adressdaten muss man in der `/etc/network/interfaces` Datei sicherstellen das folgende Einträge existieren:
+   ```
+   auto lo
+   iface lo inet loopback
+
+   iface <device> inet manual
+   
+   auto br0 iface br0 inet static
+     bridge_ports <device>
+     address <address>/<prefix>
+     gateway <gateway>
+     dns-nameservers <dns1>,<dns2>
+   ```
 
 ### netplan Umgebungen (Ubuntu-x86_64)
 
