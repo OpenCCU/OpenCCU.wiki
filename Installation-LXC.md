@@ -128,3 +128,4 @@ Sind die unter [Voraussetzungen](#voraussetzungen) genannte Dinge erfüllt und a
    sudo sh -c "wget -qO - https://raspberrymatic.de/install-lxc.sh | bash -"
    ```
 2. **Dependency Check bestätigen:** In einem ersten Schritt wird der Installationsskript noch einmal überprüfen ob alle notwendigen Voraussetzungen und Zusatzpakete bereits auf dem jeweiligen Host-System installiert sind die für den RaspberryMatic LXC Betrieb notwendig. Hierzu wird der folgende Hinweis angezeigt den man dann im folgenden via `Yes` bestätigen kann um die Prüfungen durchführen zu lassen: ![](images/lxc/lxc-step1.png)
+    **:warning: Hinweis:** Bitte hierbei beachten, dass man die Installation dieser für den LXC Betrieb notwendigen Zusatzpakete und Modifikationen jederzeit wieder zurücknehmen kann indem man wie in Abschnitt [Deinstallation LXC](#deinstallation-lxc) das `install-lxc.sh` Skript mit einer zusätzlichen `uninstall` Option aufrufen kann.
