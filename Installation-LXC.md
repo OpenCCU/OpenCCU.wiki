@@ -140,7 +140,7 @@ Sind die unter [Voraussetzungen](#voraussetzungen) genannte Dinge erfüllt und a
     sudo reboot
     ```
 
-Danach sollte das Hostsystem dann entsprechend hochfahren und im optimalen Falle dann auch gleich den neu angelegten RaspberryMatic LXC Container starten. Möchte man daraufhin dann die Ausgaben der Startconsole sehen kann man dies mit `lxc-console -n <name>` tun oder aber mit `lxc-attach -n <name>` direkt eine Shell geben lassen. Weitere Hinweise zur Bedienung/Überwachung/Umkonfiguration eines LXC Containers kann man aus den letzten Ausgaben des Installationsskriptes entnehmen oder aber aus den offiziellen [Linux Containers manpages](https://linuxcontainers.org/lxc/manpages/).
+Danach sollte das Hostsystem dann entsprechend hochfahren und im optimalen Falle dann auch gleich den neu angelegten RaspberryMatic LXC Container starten. Möchte man daraufhin dann die Ausgaben der Startconsole sehen kann man dies mit `lxc-console <name>` tun oder aber mit `lxc-attach <name>` direkt eine Shell geben lassen. Weitere Hinweise zur Bedienung/Überwachung/Umkonfiguration eines LXC Containers kann man aus den letzten Ausgaben des Installationsskriptes entnehmen oder aber aus den offiziellen [Linux Containers manpages](https://linuxcontainers.org/lxc/manpages/).
 
 ## Update LXC
 
