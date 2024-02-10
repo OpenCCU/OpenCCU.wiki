@@ -170,9 +170,14 @@ Da Proxmox VE als zugrundeliegendes Betriebssystem ein Debian-basiertes Linux Sy
     1. General mail configuration type: Satellite system
     2. SMTP relay host: [IP-Adresse des lokalen SMTP servers]
     ```
-11. **Finaler Neustart:** Wurden im vorherigen Schritt alle Pakete korrekt installiert kann man mit folgendem Befehl einen finalen Neustart durchführen lassen:
+11. **`/boot/firmware/cmdline.txt` anpassen:** Damit auch LXC/CT Container korrekt in der ARM-basierten Proxmox VE Installation funktionieren sollte man noch (bei einem RaspberryPi) in der `/boot/firmware/cmdline.txt` folgende Kernel optionen hinzufügen:
+    ```
+    cgroup_enable=cpuset cgroup_enable=memory cgroup_memory=1
+    ```
+    **:warning: Hinweis:** Wenn man als ARM System kein RaspberryPi einsetzen sollte, so sollte man dort auch sicherstellen, dass die oben genannten kernel parameter dem jeweiligen Bootloader mitgegeben werden.
+12. **Finaler Neustart:** Wurden im vorherigen Schritt alle Pakete korrekt installiert kann man mit folgendem Befehl einen finalen Neustart durchführen lassen:
     ```bash
     sudo reboot
     ```
-12. **Auf Proxmox WebUI zugreifen:** Nach dem finalen Neustart kann man dann via `https://<IP-ADRESSE>:8006/` auf die Proxmox Weboberfläche zugreifen: ![](images/ova/proxmox-arm/proxmox-arm-step10.png)
+13. **Auf Proxmox WebUI zugreifen:** Nach dem finalen Neustart kann man dann via `https://<IP-ADRESSE>:8006/` auf die Proxmox Weboberfläche zugreifen: ![](images/ova/proxmox-arm/proxmox-arm-step10.png)
     Ist dieser letzte Schritt abgeschlossen, kann man sich dann danach der [Installation der RaspberryMatic VM](https://github.com/jens-maus/RaspberryMatic/wiki/Installation-Proxmox-VE#installation) annehmen.
