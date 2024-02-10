@@ -25,7 +25,7 @@ Setzt man als Host-OS ein Linux ein das auf NetworkManager als Netzwerkmanagemen
 
 1. **Aktuellen Interfacenamen identifizieren**: Mit dem folgenden Befehl sollte man an erstes sich alle aktuellen "Interfaces" ausgeben lassen:
    ```bash
-   sudo nmcli connection show --active
+   sudo nmcli con show --active
    ```
    Aus der Ausgabe dieses Befehles sollte man sich dann den Namen des Hauptinterfaces (z.B. `eth0`) notieren da man diesen dann später wieder benötigt. Zusätzlich dazu sollte man sich noch die aktuelle IP-Adresse bzw. eine IP-Adresse die man später statisch vergeben will samt Netmaske notieren (z.B. `192.168.178.10/24`).
 2. **`bridge-utils` installieren**: Damit man eine "Netzwerk-Bridge" einrichten kann muss mit folgendem Befehl sichergestellt werden das die  passenden `bridge-utils` installiert sind:
@@ -34,9 +34,9 @@ Setzt man als Host-OS ein Linux ein das auf NetworkManager als Netzwerkmanagemen
    ```
 3. **Netzwerk-Bridge einrichten**: Nun sollte man mit den folgenden Befehlen 
    ```bash
-   sudo nmcli connection add ifname br0 type bridge con-name br0
-   sudo nmcli connection add type bridge-slave ifname <device> master br0
-   sudo nmcli connection modify br0 ipv4.addresses "<address>/<prefix>" ipv4.gateway "<gateway>" ipv4.dns "<dns1>,<dns2>" ipv4.method "manual"
+   sudo nmcli con add ifname br0 type bridge con-name br0
+   sudo nmcli con add type bridge-slave ifname <device> master br0
+   sudo nmcli con modify br0 ipv4.addresses "<address>/<prefix>" ipv4.gateway "<gateway>" ipv4.dns "<dns1>,<dns2>" ipv4.method "manual" bridge.stp no
    ```
    Anstelle der hier mit `<` und `>` eingeschlosenen Beispielwerten muss man stattdessen die oben genannten Platzhalter verwenden.
 
