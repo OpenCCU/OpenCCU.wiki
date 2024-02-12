@@ -63,10 +63,10 @@ Nun sollte die Grundinstallation des RaspberryMatic CT unter Proxmox VE abgeschl
 
 ### Update CT / LXC
 
-Nutzt man bereits RaspberryMatic als CT/LXC Container innerhalb von Proxmox VE, so kann man mit den folgenden Schritten ein recht einfaches Update der gerade installierten Version auf eine neue bzw. andere Version durchführen lassen:
+Nutzt man bereits RaspberryMatic als CT/LXC Container innerhalb von Proxmox VE, so kann man mit den folgenden Schritten recht einfach ein Update der installierten Version auf eine neue bzw. andere Version durchführen lassen:
 
-1. **CT herunterfahren:** Als erstes sollte man dafür sorgen der RaspberryMatic CT ordnungsgemäß heruntergefahren wird. Dies kann entweder über die Proxmox Weboberfläche passieren, oder aber mittels des `pct stop <VMID>` Kommandos.
-2. **Backup durchführen:** Um sicherzustellen, dass man bei einem eventl. Problem wieder sofort zurück zur alten Version gehen kann, sollte man über die Proxmox Weboberfläche nun als erstes unter `Backup -> Backup now` ein frisches Backup erstellen lassen.
+1. **CT herunterfahren:** Als erstes sollte man dafür sorgen, dass der RaspberryMatic CT ordnungsgemäß heruntergefahren ist. Dies kann entweder über die Proxmox Weboberfläche passieren oder aber mittels des `pct shutdown <VMID>` Kommandos.
+2. **Backup durchführen:** Um sicherzustellen, dass man bei einem eventl. Problem wieder sofort zurück zur alten Version gehen kann, sollte man über die Proxmox Weboberfläche nun am besten als erstes unter `Backup -> Backup now` ein frisches Backup erstellen lassen.
 3. **Updateskript aufrufen:** Via einer geöffneten Proxmox Console kann man unter Eingabe des folgenden Kommandos den `install-proxmox.sh` Skript mit dem entsprechenden `update` Parameter aufrufen:
    ```bash
    wget -qO - https://raspberrymatic.de/install-proxmox.sh | bash -s update
@@ -76,14 +76,14 @@ Nutzt man bereits RaspberryMatic als CT/LXC Container innerhalb von Proxmox VE, 
    sudo sh -c "wget -qO - https://raspberrymatic.de/install-proxmox.sh | bash -s update"
    ```
    ![](images/ova/proxmox/proxmox-schritt12.png)
-4. **Container auswählen:** Nachdem nach kurzer Ladezeit der Skript mit der update option gestartet wurde kann sollten in einer Auflistung alle RaspberryMatic container aufgelistet werden und man dazu aufgerufen werden den Container für das Update auszuwählen: ![](images/ova/proxmox/proxmox-schritt13.png)
+4. **Container auswählen:** Nachdem nach kurzer Ladezeit der Skript mit der update option gestartet wurde sollten in einer Auflistung alle RaspberryMatic container aufgelistet werden und man dazu aufgerufen werden den Container für das Update auszuwählen: ![](images/ova/proxmox/proxmox-schritt13.png)
 5. **Zielversion auswählen:** Hat man den Container ausgewählt werde nach kurzer Prüfung eine Auflistung der auswählbaren Zielversionen präsentiert aus der man dann die Version auswählen sollte auf die man sein RaspberryMatic Container gerne updaten würde: ![](images/ova/proxmox/proxmox-schritt14.png)
 
    **:warning: Hinweis:** Bei der Auswahl der zu installierenden RaspberryMatic Version wird zwischen `release` und `snapshot` Versionen unterschieden. Bei letzterem muss beachten werden, dass es sich hierbei um experimentelle Entwicklungssnapshots handelt die entsprechend "instabil" sein könnten. Für eine produktive RaspberryMatic Umgebung sollte man daher bevorzugt auf die `release` Versionen setzen.
-6. **Update bestätigen:** Bevor das eigentliche Update nun durchgeführt wird, muss man in einem letzten Requester noch bestätigen, dass man dieses nun durchführen lassen möchte und man vorher entsprechend ein Backup gemacht hat: ![](images/ova/proxmox/proxmox-schritt15.png)
-7. **Update durchgeführt:** Hat man das letzte Requester bestätigt findet der eigentliche Updateprozess statt, über dessen Verlauf und Erfolg man dann in der Proxmox Console entsprechend informiert wird: ![](images/ova/proxmox/proxmox-schritt16.png)
+6. **Update bestätigen:** Bevor das eigentliche Update nun durchgeführt wird, muss man als letztes noch bestätigen, dass man dieses nun durchführen lassen möchte und man vorher entsprechend ein Backup gemacht hat: ![](images/ova/proxmox/proxmox-schritt15.png)
+7. **Update durchgeführt:** Hat man das letzte Requester bestätigt, findet der eigentliche Updateprozess statt, über dessen Verlauf und Erfolg man dann in der Proxmox Console entsprechend informiert wird: ![](images/ova/proxmox/proxmox-schritt16.png)
 
-
+Ist das Updateskript ohne Fehler durchgelaufen kann man nun entweder via Proxmox Weboberfläche den Container wieder starten oder aber dies via `pct start <VMID>` erledigen und sich dann die Console wärhend des Hochfahrens des Containers z.B. via `pct console <VMID>` direkt anschauen um eventl. Fehler beim Hochfahren auszuschließen.
 
 ### Deinstallation CT / LXC
 
