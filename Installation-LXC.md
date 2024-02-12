@@ -122,7 +122,7 @@ Sind die unter [Voraussetzungen](#voraussetzungen) genannte Dinge erfüllt und a
    sudo sh -c "wget -qO - https://raspberrymatic.de/install-lxc.sh | bash -"
    ```
 2. **Dependency Check bestätigen:** In einem ersten Schritt wird der Installationsskript noch einmal überprüfen ob alle notwendigen Voraussetzungen und Zusatzpakete bereits auf dem jeweiligen Host-System installiert sind die für den RaspberryMatic LXC Betrieb notwendig. Hierzu wird der folgende Hinweis angezeigt den man dann im folgenden via `Yes` bestätigen kann um die Prüfungen durchführen zu lassen: ![](images/lxc/lxc-step1.png)
-    **:warning: Hinweis:** Bitte hierbei beachten, dass man die Installation dieser für den LXC Betrieb notwendigen Zusatzpakete und Modifikationen jederzeit wieder zurücknehmen kann indem man wie in Abschnitt [Deinstallation LXC](#deinstallation-lxc) das `install-lxc.sh` Skript mit einer zusätzlichen `uninstall` Option aufrufen kann.
+    **:warning: Hinweis:** Bitte hierbei beachten, dass man die Installation dieser für den LXC Betrieb notwendigen Zusatzpakete und Modifikationen jederzeit wieder zurücknehmen kann indem man wie in Abschnitt [Deinstallation](#deinstallation) das `install-lxc.sh` Skript mit einer zusätzlichen `uninstall` Option aufrufen kann.
 3. **Funkmodul Overlays Installation:** Setzt man als Host-System ein ARM-basiertes System ein das über einen GPIO Bus verfügt (z.B. RaspberryPi, etc.) auf dem man ein `RPI-RF-MOD` oder `HM-MOD-RPI-PCB` direkt betreiben kann, so wird als nächstes abgefragt, ob man die notwendigen "device tree overlays" hierfür installieren lassen möchte: ![](images/lxc/lxc-step2.png)
    **:warning: Hinweis:** Wie erwähnt ist dieser Schritt **nur** notwendig wenn man vor hat eines der beiden GPIO basierten Funkmodule (`RPI-RF-MOD`, `HM-MOD-RPI-PCB`) direkt auf dem GPIO Bus seines ARM-basierten Systemes zu betreiben. Setzt man hingegen auf eine USB-basierte Anbindung (`HmIP-RFUSB`, `HB-RF-USB-2`, etc.) oder Ethernet-basierte (`HB-RF-ETH`, etc.) so ist dieser Schritt nicht notwendig und man sollte hier "No" auswählen.
 4. **Version auswählen:** Im Folgenden muss eine RaspberryMatic Version für die Installation des LXC containers ausgewählt werden: ![](images/lxc/lxc-step3.png)
@@ -142,11 +142,11 @@ Sind die unter [Voraussetzungen](#voraussetzungen) genannte Dinge erfüllt und a
 
 Danach sollte das Hostsystem dann entsprechend hochfahren und im optimalen Falle dann auch gleich den neu angelegten RaspberryMatic LXC Container starten. Möchte man daraufhin dann die Ausgaben der Startconsole sehen kann man dies mit `lxc-console <name>` tun oder aber mit `lxc-attach <name>` direkt eine Shell geben lassen. Weitere Hinweise zur Bedienung/Überwachung/Umkonfiguration eines LXC Containers kann man aus den letzten Ausgaben des Installationsskriptes entnehmen oder aber aus den offiziellen [Linux Containers manpages](https://linuxcontainers.org/lxc/manpages/).
 
-## Update LXC
+## Update
 
 TBD...
 
-## Deinstallation LXC
+## Deinstallation
 
 Da bei der Installation eines LXC-basierten RaspberryMatic containers auf dem jeweiligen Host-System gewisse Zusatzpakete und Modifikationen vorgenommen werden, damit der LXC Container in der Lage ist auf die an das System angeschlossene Homematic Funkhardware (`RPI-RF-MOD`, etc.) zuzugreifen, kann man mit dem folgenden Befehl in einer Console – falls man von einer LXC-basierten Installation später wieder Abstand nehmen will – die Installation dieser Zusatzpakete und Modifikationen rückgängig machen:
 
