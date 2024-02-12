@@ -14,6 +14,10 @@ Um RaspberryMatic als virtuelle Maschine (entweder als VM/OVA oder CT/LXC Contai
    ```bash
    wget -qO - https://raspberrymatic.de/install-proxmox.sh | bash -
    ```
+   bzw. wenn man als nicht-root user mit sudo-rechten via SSH verbunden ist, dann via
+   ```bash
+   sudo sh -c "wget -qO - https://raspberrymatic.de/install-proxmox.sh | bash -"
+   ```
    ![](images/ova/proxmox/proxmox-schritt2a.png)
 3. **Virtualisierungstyp wählen:** Nach Ausführen des Installationskommandos wird man nach kurzer Ladezeit als erstes aufgefordert die Art der Virtualisierung auszuwählen ('Space' zur Auswahl nutzen): ![](images/ova/proxmox/proxmox-schritt2aa.png)
 
@@ -66,6 +70,10 @@ TBD...
 Da bei der Installation eines LXC-basierten RaspberryMatic containers auf dem jeweiligen Proxmox VE System gewisse Zusatzpakete und Modifikationen vorgenommen werden, damit der LXC Container in der Lage ist auf die an das Proxmox System angeschlossene Homematic Funkhardware (`RPI-RF-MOD`, etc.) zuzugreifen, kann man mit dem folgenden Befehl in einer Proxmox Console – falls man von einer LXC-basierten Installation später wieder Abstand nehmen will – die Installation dieser Zusatzpakete und Modifikationen rückgängig machen:
 
 1. **Deinstallation aufrufen:** Mit dem folgenden Befehl kann man in einer Proxmox Console dafür sorgen das die Anpassungen entsprechend zurückgenommen werden:
+   ```bash
+   wget -qO - https://raspberrymatic.de/install-proxmox.sh | bash -s uninstall
+   ```
+   bzw. wenn man als nicht-root user mit sudo-rechten via SSH verbunden ist, dann via
    ```bash
    sudo sh -c "wget -qO - https://raspberrymatic.de/install-proxmox.sh | bash -s uninstall"
    ```
