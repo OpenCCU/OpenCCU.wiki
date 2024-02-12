@@ -1,6 +1,6 @@
 <img src="images/lxc/lxc-step0.png" width="400px" align="right">
 
-Möchte man als Virtualisierungslösung auf [Linux Containers (LXC)](https://linuxcontainers.org) setzen um damit auf einem bereits bestehenden Debian-basierten Linux System (Debian, Ubuntu, RaspberryPiOS, Armbian, etc.) RaspberryMatic als nativen leichtgewichtigen Linux Container zu betreiben, kann man mit dem folgenden Schritten eine Installation eines solchen LXC-basierten RaspberryMatic Systems vornehmen. Hierbei kann im Folgenden dann eine teilautomatische Installation vorgenommen werden.
+Möchte man als Virtualisierungslösung auf [Linux Containers (LXC)](https://linuxcontainers.org) setzen um damit auf einem bereits bestehenden Debian-basierten Linux System (Debian, Ubuntu, RaspberryPiOS, Armbian, etc.) RaspberryMatic als nativen leichtgewichtigen Linux Container zu betreiben, kann man mit den folgenden Schritten eine Installation eines solchen LXC-basierten RaspberryMatic Systems vornehmen. Hierbei kann im Folgenden dann eine teilautomatische Installation vorgenommen werden.
 
 ## Hinweis
 > [!IMPORTANT]
