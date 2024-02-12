@@ -144,7 +144,23 @@ Danach sollte das Hostsystem dann entsprechend hochfahren und im optimalen Falle
 
 ## Update
 
-TBD...
+Hat man bereits RaspberryMatic als LXC Container in Betrieb, so kann man mit den folgenden Schritten recht einfach ein Update der installierten Version auf eine neue bzw. andere Version durchführen lassen:
+
+1. **Container herunterfahren:** Als erstes sollte man dafür sorgen, dass der RaspberryMatic LXC ordnungsgemäß heruntergefahren ist. Dies kann auf der Kommandozeile via `lxc-stop <name>` durchführen lassen.
+2. **Backup durchführen:** Um sicherzustellen, dass man bei einem eventl. Problem wieder sofort zurück zur alten Version gehen kann, sollte man ein Backup durchführen. Mittels LXC kann man hierfür auch via des Kommandos `lxc-snapshot <name>` einfach ein entsprechenden Snapshot anlegen lassen auf dem man dann ggf. wieder zurückgehen kann.
+3. **Updateskript aufrufen:** Via einer geöffneten Konsole kann man unter Eingabe des folgenden Kommandos den `install-lxc.sh` Skript mit dem entsprechenden `update` Parameter aufrufen:
+   ```bash
+   sudo sh -c "wget -qO - https://raspberrymatic.de/install-lxc.sh | bash -s update"
+   ```
+   ![](images/lxc/lxc-step11.png)
+4. **Container auswählen:** Nachdem nach kurzer Ladezeit der Skript mit der update option gestartet wurde sollten in einer Auflistung alle RaspberryMatic container aufgelistet werden und man dazu aufgerufen werden den Container für das Update auszuwählen: ![](images/lxc/lxc-step12.png)
+5. **Zielversion auswählen:** Hat man den Container ausgewählt wird nach kurzer Prüfung eine Auflistung der auswählbaren Zielversionen präsentiert aus der man dann die Version auswählen sollte auf die man sein RaspberryMatic Container gerne updaten würde: ![](images/lxc/lxc-step13.png)
+
+   **:warning: Hinweis:** Bei der Auswahl der zu installierenden RaspberryMatic Version wird zwischen `release` und `snapshot` Versionen unterschieden. Bei letzterem muss beachten werden, dass es sich hierbei um experimentelle Entwicklungssnapshots handelt die entsprechend "instabil" sein könnten. Für eine produktive RaspberryMatic Umgebung sollte man daher bevorzugt auf die `release` Versionen setzen.
+6. **Update bestätigen:** Bevor das eigentliche Update nun durchgeführt wird, muss man als letztes noch bestätigen, dass man dieses nun durchführen lassen möchte und man vorher entsprechend ein Backup gemacht hat: ![](images/lxc/lxc-step14.png)
+7. **Update durchgeführt:** Hat man das letzte Requester bestätigt, findet der eigentliche Updateprozess statt, über dessen Verlauf und Erfolg man dann in der Konsole entsprechend informiert wird: ![](images/lxc/lxc-step15.png)
+
+Ist das Updateskript ohne Fehler durchgelaufen kann man nun entweder via `lxc-start <name>` den Container wieder starten und sich dann die Console während des Hochfahrens des Containers z.B. via `lxc-console <name>` direkt anschauen um eventl. Fehler beim Hochfahren auszuschließen.
 
 ## Deinstallation
 
