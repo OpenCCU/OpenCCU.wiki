@@ -34,9 +34,9 @@ Setzt man als Host-OS ein Linux ein das auf NetworkManager als Netzwerkmanagemen
    ```
 3. **Netzwerk-Bridge einrichten**: Nun sollte man mit den folgenden Befehlen 
    ```bash
-   sudo nmcli con add ifname br0 type bridge con-name br0
+   sudo nmcli con add type bridge ifname br0 con-name br0 stp no
    sudo nmcli con add type bridge-slave ifname <device> master br0
-   sudo nmcli con modify br0 ipv4.addresses "<address>/<prefix>" ipv4.gateway "<gateway>" ipv4.dns "<dns1>,<dns2>" ipv4.method "manual" bridge.stp no
+   sudo nmcli con modify br0 ipv4.addresses "<address>/<prefix>" ipv4.gateway "<gateway>" ipv4.dns "<dns1>,<dns2>" ipv4.method manual
    ```
    Anstelle der hier mit `<` und `>` eingeschlosenen Beispielwerten muss man stattdessen die oben genannten Platzhalter verwenden.
 
@@ -63,10 +63,12 @@ Setzt man als Host-OS ein Linux ein das auf `ifupdown` als Netzwerkmanagement To
    
    auto br0
    iface br0 inet static
-     bridge_ports <device>
-     address <address>/<prefix>
-     gateway <gateway>
-     dns-nameservers <dns1>,<dns2>
+       address <address>/<prefix>
+       gateway <gateway>
+       dns-nameservers <dns1>,<dns2>
+       bridge_ports <device>
+       bridge_stp off
+       bridge_fd 0
    ```
    Anstelle der hier mit `<` und `>` eingeschlosenen Beispielwerten muss man stattdessen die oben genannten Platzhalter verwenden.
 2. **Neustart durchführen:** Um die vorgenommene Konfigurationsänderung aktiv werden zu lassen, muss man nun via folgendem Befehl das Host-System einmal neustarten lassen um so auch zu kontrollieren das es wieder korrekt hochfährt und unter der gewählten IP-Adresse erreichbar ist:
