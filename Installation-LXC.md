@@ -88,20 +88,23 @@ Setzt man als Host-OS ein Linux ein das auf `netplan` als Netzwerkmanagement Too
 
      ethernets:
        <device>:
-         dhcp4: false
-         dhcp6: false
+         dhcp4: no
+         dhcp6: no
 
      bridges:
        br0:
+         dhcp4: no
+         dhcp6: no
          interfaces: [<device>]
          addresses: [<address>/<prefix>]
          routes:
          - to: default
            via: <gateway>
          nameservers:
-           addresses: [<dns1>]
-         dhcp4: no
-         dhcp6: no
+           addresses: [<dns1>, <dns2>]
+         parameters:
+           stp: false
+           forward-delay: 0
      ```
      Anstelle der hier mit `<` und `>` eingeschlosenen Beispielwerten muss man stattdessen die oben genannten Platzhalter verwenden.
 2. **Änderungen anwenden:** Mittels der folgenden Befehle kann man die unter netplan vorgenommenen Änderungen direkt anwenden lassen:
