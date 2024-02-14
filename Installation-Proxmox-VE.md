@@ -165,7 +165,7 @@ Da Proxmox VE als zugrundeliegendes Betriebssystem ein Debian-basiertes Linux Sy
 	   bridge-stp off
 	   bridge-fd 0
    ```
-   Unter `address` sollte man hierbei die ausgewählte statische IPv4 Adresse angeben sowie unter `gateway` die IPv4 Adresse des Routers/Gateways.
+   **:warning: Hinweis:** Hinter `address` sollte man hierbei die ausgewählte statische IPv4 Adresse angeben sowie hinter `gateway` die IPv4 Adresse des Routers/Gateways. Auch sollte man beachten, dass ggf. das Hauptinterface nicht `end0` heisst, sondern `eth0` oder ähnlich. Hierzu kann man ggf. sich die aktuellen Netzwerksettings via `ip a` Befehl auflisten lassen.
 6. **`/etc/hosts` anpassen:** Nach der Änderung des hostname und der Netzwerkeinstellungen sollte man nnun in der `/etc/hosts` mit einem geeigneten Editor die Zeile mit dem `127.0.1.1` Eintrag löschen und entsprechend die Datei auf folgendes Muster hin ändern:
    ```
    127.0.0.1   localhost
