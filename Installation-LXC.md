@@ -32,7 +32,7 @@ Setzt man als Host-OS ein Linux ein das auf NetworkManager als Netzwerkmanagemen
    ```bash
    sudo apt install bridge-utils
    ```
-3. **Netzwerk-Bridge einrichten**: Nun sollte man mit den folgenden Befehlen 
+3. **Netzwerk-Bridge einrichten**: Nun sollte man mit den folgenden Befehlen eine "Netzwerk Bridge" (`br0`) einrichten die später für alle LXC Container genutzt werden kann:
    ```bash
    sudo nmcli con add type bridge ifname br0 con-name br0 stp no forward-delay 0
    sudo nmcli con add type bridge-slave ifname <device> master br0
