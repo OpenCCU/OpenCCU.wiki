@@ -34,7 +34,7 @@ Setzt man als Host-OS ein Linux ein das auf NetworkManager als Netzwerkmanagemen
    ```
 3. **Netzwerk-Bridge einrichten**: Nun sollte man mit den folgenden Befehlen 
    ```bash
-   sudo nmcli con add type bridge ifname br0 con-name br0 stp no
+   sudo nmcli con add type bridge ifname br0 con-name br0 stp no forward-delay 0
    sudo nmcli con add type bridge-slave ifname <device> master br0
    sudo nmcli con modify br0 ipv4.addresses "<address>/<prefix>" ipv4.gateway "<gateway>" ipv4.dns "<dns1>,<dns2>" ipv4.method manual
    ```
