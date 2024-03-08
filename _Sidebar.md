@@ -1,5 +1,5 @@
 ![](images/logo.png)
-[Dokumentation 🇩🇪](Home) | [Documentation 🇺🇸](en.Home)
+[Dokumentation 🇩🇪](Home) | [Documentation 🇺🇸](Home-‐-EN)
 
 1. [Einleitung](Einleitung) | [Introduction](en.Introduction)
 2. [Installation](Installation) | [Installation](en.Installation)
