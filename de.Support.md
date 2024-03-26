@@ -18,3 +18,9 @@ Das Passwort ist definitiv richtig. Was habe ich falsch gemacht?
 
 Mit freundlichen Grüßen
 Stefan
+
+
+Nachtrag (4 Stunden später): mittlerweile hat die Integration geklappt. Der Fehler war, dass ich im Passwort ein Sonderzeichen hatte, welches zwar von der CCU akzeptiert wurde, nicht aber von HA. Konstruktive Kritik: es wäre schön, wenn dieser Punkt deutlicher - vielleicht fett und farblich markiert - dargestellt werden würde. 
+
+Was mich außerdem interessiert, ob ich die Anfrage korrekt an den Support gestellt habe, oder ob ich etwas besser machen kann. 
+Vielleicht kann ja jemand drauf antworten. 
