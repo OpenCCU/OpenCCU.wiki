@@ -270,6 +270,7 @@ For finally creating the docker container one can use different manual methods (
 1. If you get `ERROR: could not insert 'eq3_char_loop': Exec format error` messages during startup the required kernel modules could not be correctly compiled on your docker host machine. To solve that issue you can try the following procedure:
    ```sh
    sudo apt remove --purge linux-headers-*
+   sudo rm -rf /usr/src/linux-header-*
    sudo apt autoremove && sudo apt autoclean
    sudo apt install linux-headers-generic
    sudo apt install --reinstall pivccu-modules-dkms
