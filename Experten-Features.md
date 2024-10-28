@@ -160,18 +160,14 @@ Mit dem [HB-RF-ETH von Alexander Reinert](https://github.com/alexreinert/PCB#hb-
 ## Einbinden in RaspberryMatic
 
 1. Dem HB-RF-ETH eine feste IP-Adresse verpassen (entweder über den Router (DHCP-Reservierung) oder direkt in der Weboberfläche des HB-RF-ETH).
-2. SSH-Zugang zur RaspberryMatic freischalten, falls noch nicht geschehen.
-3. Auf der RaspberryMatic per SSH einloggen (z.B. per Putty oder anderem SSH-Client, unter Linux oder aktuellen Windows-Versionen geht das auch einfach per `ssh root@<ip-der-raspberrymatic>`)
-4. Anlegen einer Datei `hb_rf_eth` unter `/etc/config/` in der als einziger Inhalt die IPv4-Adresse des HB-RF-ETH steht. Dies kann z.B. mit folgendem Kommando direkt auf der RaspberryMatic Zentrale in einer SSH Sitzung erfolgen:
-   ```sh
-   echo 192.168.1.30 >/etc/config/hb_rf_eth
-   ```
-   (wenn 192.168.1.30 der IP-Adresse des HB-RF-ETH entspricht).
-5. Danach RaspberryMatic neustarten (via WebUI oder SSH mit dem Kommando `reboot`). Oder falls nun erst noch das Funkmodul umgebaut werden muss, RaspberryMatic herunterfahren (`poweroff`), Funkmodul auf das HB-RF-ETH umbauen, HB-RF-ETH in Betrieb nehmen und erst dann RaspberryMatic wieder hochfahren.
+2. Einstellungen -> Systemsteuerung -> Erweiterte Einstellungen: Ip-Adresse der HB-RF-ETH eintragen.
+3. RaspberryMatic neustarten (via WebUI oder SSH mit dem Kommando `reboot`). Oder falls nun erst noch das Funkmodul umgebaut werden muss, RaspberryMatic herunterfahren (`poweroff`), Funkmodul auf das HB-RF-ETH umbauen, HB-RF-ETH in Betrieb nehmen und erst dann RaspberryMatic wieder hochfahren.
+
+Alternativ kann die IP-Adresse auch per SSH in die Datei `/etc/config/hb_rf_eth` eingetragen werden.
 
 ## Anbindung wieder entfernen
 
-1. Datei `/etc/config/hb_rf_eth` löschen (z.B. via `rm -f /etc/config/hb_rf_eth` Kommando).
+1. Einstellungen -> Systemsteuerung -> Erweiterte Einstellungen: Ip-Adresse der HB-RF-ETH entfernen.
 2. RaspberryMatic neustarten.
 
 # Individueller Diagramm/Backup-Speicherpfad
