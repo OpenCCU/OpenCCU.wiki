@@ -150,11 +150,11 @@ Da Proxmox VE als zugrundeliegendes Betriebssystem ein Debian-basiertes Linux Sy
    ```bash
    sudo hostnamectl hostname pvearm
    ```
-5. **`/etc/network/interfaces` anpassen:** Um eine statische IP-Adresse für die kommende Proxmox Installation vorzunehmen sollte man die `/etc/network/interfaces` um folgende Einträge hin *erweitern*, d.h. diese Einträge hinzufügen:
+5. **`/etc/network/interfaces` anpassen:** Um eine statische IP-Adresse für die kommende Proxmox Installation vorzunehmen sollte man die `/etc/network/interfaces` um folgende Einträge hin *erweitern*, 
    ```bash
    sudo nano /etc/network/interfaces
    ```
-
+d.h. diese Einträge ändern oder hinzufügen:
    ```
    auto lo
    iface lo inet loopback
@@ -170,11 +170,11 @@ Da Proxmox VE als zugrundeliegendes Betriebssystem ein Debian-basiertes Linux Sy
 	   bridge-fd 0
    ```
    **:warning: Hinweis:** Hinter `address` sollte man hierbei die ausgewählte statische IPv4 Adresse angeben sowie hinter `gateway` die IPv4 Adresse des Routers/Gateways. Auch sollte man beachten, dass ggf. das Hauptinterface nicht `end0` heisst, sondern `eth0` oder ähnlich. Hierzu kann man ggf. sich die aktuellen Netzwerksettings via `ip a` Befehl auflisten lassen.
-6. **`/etc/hosts` anpassen:** Nach der Änderung des hostname und der Netzwerkeinstellungen sollte man nnun in der `/etc/hosts` mit einem geeigneten Editor die Zeile mit dem `127.0.1.1` Eintrag löschen und entsprechend die Datei auf folgendes Muster hin ändern:
+6. **`/etc/hosts` anpassen:** Nach der Änderung des hostname und der Netzwerkeinstellungen sollte man nnun in der `/etc/hosts` mit einem geeigneten Editor 
    ```bash
    sudo nano /etc/hosts
    ```
-
+die Zeile mit dem `127.0.1.1` Eintrag löschen und entsprechend die Datei auf folgendes Muster hin ändern:
    ```
    127.0.0.1   localhost
    192.168.1.2 pvearm pvearm.fritz.box
@@ -209,7 +209,11 @@ Da Proxmox VE als zugrundeliegendes Betriebssystem ein Debian-basiertes Linux Sy
     1. General mail configuration type: Satellite system
     2. SMTP relay host: [IP-Adresse des lokalen SMTP servers]
     ```
-11. **`/boot/firmware/cmdline.txt` anpassen:** Damit auch LXC/CT Container korrekt in der ARM-basierten Proxmox VE Installation funktionieren sollte man noch (bei einem RaspberryPi) in der `/boot/firmware/cmdline.txt` folgende Kernel optionen hinzufügen:
+11. **`/boot/firmware/cmdline.txt` anpassen:** Damit auch LXC/CT Container korrekt in der ARM-basierten Proxmox VE Installation funktionieren sollte man noch (bei einem RaspberryPi) in der `/boot/firmware/cmdline.txt` 
+    ```bash
+    sudo nano /boot/firmware/cmdline.txt
+    ```
+    folgende Kernel optionen am Ende hinzufügen:
     ```
     cgroup_enable=cpuset cgroup_enable=memory cgroup_memory=1
     ```
