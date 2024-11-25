@@ -154,7 +154,7 @@ Da Proxmox VE als zugrundeliegendes Betriebssystem ein Debian-basiertes Linux Sy
    ```bash
    sudo nano /etc/network/interfaces
    ```
-d.h. diese Einträge ändern oder hinzufügen:
+   d.h. diese Einträge ändern oder hinzufügen:
    ```
    auto lo
    iface lo inet loopback
@@ -174,7 +174,7 @@ d.h. diese Einträge ändern oder hinzufügen:
    ```bash
    sudo nano /etc/hosts
    ```
-die Zeile mit dem `127.0.1.1` Eintrag löschen und entsprechend die Datei auf folgendes Muster hin ändern:
+   die Zeile mit dem `127.0.1.1` Eintrag löschen und entsprechend die Datei auf folgendes Muster hin ändern:
    ```
    127.0.0.1   localhost
    192.168.1.2 pvearm pvearm.fritz.box
@@ -185,7 +185,7 @@ die Zeile mit dem `127.0.1.1` Eintrag löschen und entsprechend die Datei auf fo
    ff02::2     ip6-allrouters
    ```
    D.h. einen Eintrag mit der geplanten festen IP-Adresse (hier als Beispiel `192.168.1.2`) des Hosts anstelle des `127.0.1.1` Eintrages samt neuem hostname und FQDN dort einzutragen.
-6. **APT update durchführen:** Nun sollte man via des folgenden Befehles ein generelles System update durchführen lassen und dann das System auch automatisch neustarten:
+7. **APT update durchführen:** Nun sollte man via des folgenden Befehles ein generelles System update durchführen lassen und dann das System auch automatisch neustarten:
    ```bash
    sudo apt update && sudo apt full-upgrade && sudo apt install unzip && sudo reboot
    ```
