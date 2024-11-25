@@ -151,6 +151,10 @@ Da Proxmox VE als zugrundeliegendes Betriebssystem ein Debian-basiertes Linux Sy
    sudo hostnamectl hostname pvearm
    ```
 5. **`/etc/network/interfaces` anpassen:** Um eine statische IP-Adresse für die kommende Proxmox Installation vorzunehmen sollte man die `/etc/network/interfaces` um folgende Einträge hin *erweitern*, d.h. diese Einträge hinzufügen:
+   ```bash
+   sudo nano /etc/network/interfaces
+   ```
+
    ```
    auto lo
    iface lo inet loopback
@@ -167,6 +171,10 @@ Da Proxmox VE als zugrundeliegendes Betriebssystem ein Debian-basiertes Linux Sy
    ```
    **:warning: Hinweis:** Hinter `address` sollte man hierbei die ausgewählte statische IPv4 Adresse angeben sowie hinter `gateway` die IPv4 Adresse des Routers/Gateways. Auch sollte man beachten, dass ggf. das Hauptinterface nicht `end0` heisst, sondern `eth0` oder ähnlich. Hierzu kann man ggf. sich die aktuellen Netzwerksettings via `ip a` Befehl auflisten lassen.
 6. **`/etc/hosts` anpassen:** Nach der Änderung des hostname und der Netzwerkeinstellungen sollte man nnun in der `/etc/hosts` mit einem geeigneten Editor die Zeile mit dem `127.0.1.1` Eintrag löschen und entsprechend die Datei auf folgendes Muster hin ändern:
+   ```bash
+   sudo nano /etc/hosts
+   ```
+
    ```
    127.0.0.1   localhost
    192.168.1.2 pvearm pvearm.fritz.box
