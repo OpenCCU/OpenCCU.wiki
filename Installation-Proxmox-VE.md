@@ -170,7 +170,7 @@ Da Proxmox VE als zugrundeliegendes Betriebssystem ein Debian-basiertes Linux Sy
 	   bridge-fd 0
    ```
    **:warning: Hinweis:** Hinter `address` sollte man hierbei die ausgewählte statische IPv4 Adresse angeben sowie hinter `gateway` die IPv4 Adresse des Routers/Gateways. Auch sollte man beachten, dass ggf. das Hauptinterface nicht `end0` heisst, sondern `eth0` oder ähnlich. Hierzu kann man ggf. sich die aktuellen Netzwerksettings via `ip a` Befehl auflisten lassen.
-6. **`/etc/hosts` anpassen:** Nach der Änderung des hostname und der Netzwerkeinstellungen sollte man nnun in der `/etc/hosts` mit einem geeigneten Editor 
+6. **`/etc/hosts` anpassen:** Nach der Änderung des hostname und der Netzwerkeinstellungen sollte man nun in der `/etc/hosts` mit einem geeigneten Editor 
    ```bash
    sudo nano /etc/hosts
    ```
@@ -209,6 +209,7 @@ Da Proxmox VE als zugrundeliegendes Betriebssystem ein Debian-basiertes Linux Sy
     1. General mail configuration type: Satellite system
     2. SMTP relay host: [IP-Adresse des lokalen SMTP servers]
     ```
+    oder die Option `local` auswählen.
 11. **`/boot/firmware/cmdline.txt` anpassen:** Damit auch LXC/CT Container korrekt in der ARM-basierten Proxmox VE Installation funktionieren sollte man noch (bei einem RaspberryPi) in der `/boot/firmware/cmdline.txt` 
     ```bash
     sudo nano /boot/firmware/cmdline.txt
