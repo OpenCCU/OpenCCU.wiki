@@ -22,7 +22,7 @@ Wer eine eigene private PKI betreibt und das Root-Zertifikat bereits auf seine G
   * Die Liste der Zertifikate der Intermediate-CA(s)
   * Abschließend das eigentliche Server-Zertifikat
 
-Es werden nur die binären Teile der Zertifikate verwendet. Der Name des Zertifikats muss zwingend "server.pem" lauten. Die Struktur sieht damit wie folgt für eine Zertifikatskette mit Root-CA und einer Intermediate-CA aus:
+Es werden nur die binären Teile der Zertifikate verwendet. Der Name des Zertifikats muss zwingend "server.pem" lauten. Die Struktur sieht damit wie folgt für eine Zertifikatskette mit Root-CA und einer Intermediate-CA aus:\
 -----BEGIN PRIVATE KEY-----\
 Zertifikatscode des Private Keys\
 -----END PRIVATE KEY-----\
