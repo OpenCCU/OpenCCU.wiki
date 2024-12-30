@@ -24,16 +24,16 @@ Wer eine eigene private PKI betreibt und das Root-Zertifikat bereits auf seine G
 
 Es werden nur die binären Teile der Zertifikate verwendet. Der Name des Zertifikats muss zwingend "server.pem" lauten. Die Struktur sieht damit wie folgt für eine Zertifikatskette mit Root-CA und einer Intermediate-CA aus:
 `-----BEGIN PRIVATE KEY-----
-... Zertifikatscode des Private Keys ...
+Zertifikatscode des Private Keys
 -----END PRIVATE KEY-----
 -----BEGIN CERTIFICATE-----
-... Zertifikatscode der Root-CA...
+Zertifikatscode der Root-CA
 -----END CERTIFICATE-----
 -----BEGIN CERTIFICATE-----
-... Zertifikatscode der Intermediate-CA...
+Zertifikatscode der Intermediate-CA
 -----END CERTIFICATE-----
 -----BEGIN CERTIFICATE-----
-... Zertifikatscode des Server-Zertifikats...
+Zertifikatscode des Server-Zertifikats
 -----END CERTIFICATE-----
 `
 
