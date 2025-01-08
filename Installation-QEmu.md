@@ -22,7 +22,7 @@ Wenn man als Virtualisierungsumgebung direkt QEmu unter einem Linux System nutze
    qemu-system-x86_64 -vnc :1 -m 2048 --enable-kvm \
                     -drive file=RaspberryMatic.qcow2,if=virtio \
                     -netdev user,id=network0 -net nic,model=virtio,macaddr=00:00:00:00:00:01 -net tap,ifname=tap0 \
-                    -chardev socket,path=/tmp/qga.sock,server,nowait,id=qga0 \
+                    -chardev socket,path=/tmp/qga.sock,server=on,wait=off,id=qga0 \
                     -device virtio-serial -device virtserialport,chardev=qga0,name=org.qemu.guest_agent.0
    ```
    Danach sollte dann die RaspberryMatic VM starten. Wenn man sich dann z.B. mit einem vncviewer auf port :1 via 
