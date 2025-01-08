@@ -17,7 +17,7 @@ Wenn man als Virtualisierungsumgebung direkt QEmu unter einem Linux System nutze
    ```sh
    qemu-img resize RaspberryMatic.qcow2 +5G
    ```
-5. Das erste mal starten: Nun kann bereits mit dem folgenden Kommando RaspberryMatkc innerhalb von QEmu KVM gestartet werden:
+5. Das erste mal starten: Nun kann bereits mit dem folgenden Kommando RaspberryMatic innerhalb von QEmu KVM gestartet werden:
    ```sh
    qemu-system-x86_64 -vnc :1 -m 2048 --enable-kvm \
                     -drive file=RaspberryMatic.qcow2,if=virtio \
