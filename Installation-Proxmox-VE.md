@@ -128,7 +128,11 @@ Möchte man die Installation der RaspberryMatic VM unter einer x86-basierten Pro
 
 Möchte man ein performantes ARM-basiertes System wie ein RaspberryPi4 oder RaspberryPi5 als Virtualisierungsumgebung einsetzen um darauf mehrere virtuelle Maschinen (VM) wie z.B. eine RaspberryMatic VM und andere Linux VM parallel zu betreiben, kann man auf solchen Systemen seit einiger Zeit durch entsprechende Arbeiten der OpenSource Community auch Proxmox VE installieren. Hierfür existiert dann auch die Möglichkeit ein virtuelles RaspberryMatic System hierüber zu betreiben. Da die Installation einer solchen ARM-basierten Proxmox VE Installation jedoch vom Standardfall abweicht, soll im Folgenden als Hilfestellung eine kleine Schritt-für-Schritt Anleitung gegeben werden wie man solch eine Proxmox VE Grundinstallation auf seinem RaspberryPi4 oder RaspberryPi5 durchführen kann.
 
-Da Proxmox VE als zugrundeliegendes Betriebssystem ein Debian-basiertes Linux System voraussetzt, muss man als erstes eine solche Debian Grundinstallation auf der ausgewählten ARM-Hardware vornehmen. Hierzu kann man für einen RaspberryPi4 oder RaspberryPi5 entweder RaspberryPiOS oder aber auch auf das potentere Armbian setzen. Im Folgenden soll daher auf die Proxmox VE Installation eines RaspberryPi5 via Armbian eingegangen werden:
+Da Proxmox VE als zugrundeliegendes Betriebssystem ein Debian-basiertes Linux System voraussetzt, muss man als erstes eine solche Debian Grundinstallation auf der ausgewählten ARM-Hardware vornehmen. Hierzu kann man für einen RaspberryPi4 oder RaspberryPi5 entweder RaspberryPiOS oder aber auch auf das potentere Armbian setzen. 
+
+Für eine Installation auf Basis von RaspberryPiOS sind in der folgenden Anleitung zwei zusätzliche Schritte zu beachten. Diese sind mit [RaspberryPiOS] gekennzeichnet. Die Installation des RaspberryPiOS selbst wird hier nicht beschrieben, ist bei neueren EEPROM-Versionen (ab 12.2024) bequem über den netzfähigen Imager direkt auf das Bootmedium (auch USB-Stick oder PCIe-SSD) möglich. Dabei im Imager unbedingt die SSH-Option aktivieren und Lokalisierungen eintragen.
+
+Im Folgenden soll daher auf die Proxmox VE Installation eines RaspberryPi5 via Armbian eingegangen werden:
 
 1. **Armbian Image runterladen:** Um Armbian in der jeweilig passenden Version für seine ARM-Hardware herunterzuladen kann man das passende Grund-Image von der [Armbian aarch64 Downloadseite](https://www.armbian.com/download/?device_support=Standard%20support&arch=aarch64) herunterladen. Hierbei sollte man jeweils das `Armbian Bookworm` Image in der `Minimal CLI` Variante herunterladen. So z.B. für einen RaspberryPi5 scrollt man auf der Downloadseite (https://www.armbian.com/rpi5b/) ganz nach unten und lädt hierbei das "Minimal CLI" Bookworm Image herunter: ![](images/ova/proxmox-arm/proxmox-arm-step1.png)
 2. **Armbian Image flashen:** Nach dem herunterladen der passenden Armbian Image Datei (z.B. `Armbian_..._minimal.img.xz`) kann man diese via geeigneter Anwendungen (z.B. [Etcher](https://etcher.balena.io/)) auf das passende Medium (z.B. SD Karte) flashen: ![](images/ova/proxmox-arm/proxmox-arm-step2.png)
@@ -146,6 +150,16 @@ Da Proxmox VE als zugrundeliegendes Betriebssystem ein Debian-basiertes Linux Sy
    10. Is the above information OK? 1 (Yes)
    ```
    Danach sollte dann Armbian in einen Kommandozeilen Prompt wechseln. Von hier aus kann man dann entsprechend weiterarbeiten oder aber auch via SSH Zugang zu der IP-Adresse des Systems (Ausgabe von `ip a` zeigt die IP-Adresse) die weiteren Einstellungen vornehmen.
+
+   [RaspberryPiOS] : SSH-Terminal öffnen und dort das root-Password setzen. Dieses wird später für den Proxmox-Login benötigt:
+   ```bash
+   sudo passwd root
+   ```
+   [RaspberryPiOS] : Standardmäßig fehlen jetzt einige Pakete in RaspberryPiOS, die nun mit dem folgenden Befehl an dieser Stelle nachinstalliert werden, damit die Netzwerk-Konfigurationen vorgenommen werden können :
+   ```bash
+   sudo apt install ifupdown2 && sudo reboot
+   ```
+
 4. **Hostname ändern:** Nun sollte man den Namen des Hosts entsprechend auf den finalen Hostnamen ändern:
    ```bash
    sudo hostnamectl hostname pvearm
@@ -170,6 +184,9 @@ Da Proxmox VE als zugrundeliegendes Betriebssystem ein Debian-basiertes Linux Sy
 	   bridge-fd 0
    ```
    **:warning: Hinweis:** Hinter `address` sollte man hierbei die ausgewählte statische IPv4 Adresse angeben sowie hinter `gateway` die IPv4 Adresse des Routers/Gateways. Auch sollte man beachten, dass ggf. das Hauptinterface nicht `end0` heisst, sondern `eth0` oder ähnlich. Hierzu kann man ggf. sich die aktuellen Netzwerksettings via `ip a` Befehl auflisten lassen.
+
+   [RaspberryPiOS] : Hier "eth0" verwenden.
+
 6. **`/etc/hosts` anpassen:** Nach der Änderung des hostname und der Netzwerkeinstellungen sollte man nun in der `/etc/hosts` mit einem geeigneten Editor 
    ```bash
    sudo nano /etc/hosts
