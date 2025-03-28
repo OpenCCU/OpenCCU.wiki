@@ -141,4 +141,18 @@ Bei ordnungsgemäß hochgefahrenem Recovery-System:
 
 Zusätzlich kann es noch LEDs auf dem jeweilig verwendeten Funkmodul (z.B. `RPI-RF-MOD`, HomeMatic LAN-Gateway) geben die auch einen entsprechenden Status - jedoch bezogen auf die HomeMatic Funktionalität - wiedergeben. Diese sind wie folgt:
 
-`RPI-RF-MOD`:
+### RPI-RF-MOD
+
+| Blinkcode | Auslöser | Übliche Bedeutung |
+| ----------| ------ | ------- |
+| Dauerhaft gelbes Leuchten | - | Zentrale startet |
+| Langsames blaues Blinken | Kein Internet und Keine IP aber Netzwerk-Link vorhanden | Verbindung zum Netzwerk wird aufgebaut |
+| Schnelles gelbes Blinken | Kein Internet und Keine IP und kein Netzwerk-Link vorhanden | Keine Verbindung zum Netzwerk/Router |
+| Dauerhaft blaues Leuchten | - | Standardbetrieb, Verbindung zum Netzwerk aufgebaut, keine Probleme |
+| Schnelles blaues Blinken | Kein Internet aber IP und Netzwerk-Link vorhanden | Keine Internetverbindung |
+| Dauerhaft rotes Leuchten | Ein notwendiger Dienst (`eq3configd`, `ReGaHss`, `ssdpd`, `HMIPServer`, `multimacd`, `rfd`) ist nicht verfügbar | System nicht bereit (mindestens eine Systemkomponente konnte nicht gestartet werden) |
+| Abwechselnd blaues und gelbes Blinken | Internet verfügbar aber Service-Meldung | Service-Meldung oder Gerätefirmware-Update vorhanden |
+| Abwechselnd blaues und rotes Blinken | Internet verfügbar aber Alarm-Meldung | Alarm-Meldung vorhanden |
+| Dauerhaft magentafarbenes Leuchten | – | Recovery System erfolgreich gestartet |
+| Langsames magentafarbenes Blinken | - | Recovery System startet |
+| Schnelles magentafarbenes Blinken | - | Recovery System gestartet und Firmware-Update wird durchgeführt |
