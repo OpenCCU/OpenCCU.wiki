@@ -121,22 +121,24 @@ Folgende CCU Addon Pakete sind für die verschiedenen Hardwareversionen von Rasp
 
 ## Status LED Funktion
 
-Je nach eingesetzter Hardware Platform (RaspberryPi, Tinkerboard, etc.) werden die verschiedenen LEDs auf diesen embedded Boards für gewisse Statusanzeigen verwendet. Hierbei hat sich folgendes Schema durchgesetzt:
+Je nach eingesetzter Hardware (RaspberryPi, Tinkerboard, ODROID, etc.) werden die verschiedenen LEDs die auf diesen embedded Boards zu finden sind für gewisse Statusanzeigen durch RaspberryMatic mit verwendet wenn dieses auf diesen Boards direkt installiert ist. Folgende LED Funktionen werden hierbei abgebildet:
 
 Beim Hochfahren/Runterfahren:
-* grüne LED: blinkt bei jeder Aktivität mit der SD-Karte. D.h. gibt die Zugriffe auf die SD Karte wieder.
-* rote LED: ist im Timer-Modus und blinkt in regelmäßigen Abständen (nicht mit CPU korreliert). D.h. Es wird damit signalisiert das das System sich im administrativem Modus befindet.
+* grüne LED: blinkt bei jeder Aktivität der genutzten SD-Karte bzw. dem genutzten Datenträger.
+* rote LED: blinkt in regelmäßigen Abständen. D.h. Es wird damit signalisiert das das System sich im administrativem Modus befindet.
 
-Im fertig hochgefahrenem System:
-* grüne LED: Befindet sich im 'heartbeat' Modus. D.h. Diese blinkt mit zunehmender CPU Auslastung im sogn. Herzschlagmodus entsprechend schneller bis hin zu einem dauerhaften leuchten wenn alle CPU Ressourcen aufgebraucht sind. Diese gibt den Alivestatus bzw. die Auslastung des Systems wieder.
-* rote LED: blinkt bei jeder Aktivität mit der SD-Karte bzw. dem Medium. D.h. gibt die Zugriffe auf die SD Karte wieder.
+Im korrekt hochgefahrenem System:
+* grüne LED: befindet sich im 'heartbeat' Modus. D.h. Diese blinkt mit zunehmender CPU Auslastung im sogenannten "Herzschlagmodus" entsprechend schneller bis hin zu einem dauerhaften leuchten wenn alle CPU Ressourcen aufgebraucht sind. Diese gibt die Auslastung des Systems wieder.
+* rote LED: blinkt bei jeder Aktivität mit der SD-Karte bzw. dem genutzten Datenträger.
 
 Bei ordnungsgemäß heruntergefahrenem System:
-* grüne LED: blinkt im regelmäßigen Zyklus (kein Heartbeat). D.h. Alles OK.
-* rote LED: leuchtet dauerhaft. D.h. Korrekt Heruntergefahren, Stromquelle kann entfernt werden.
+* grüne LED: blinkt in regelmäßigen Abständen.
+* rote LED: leuchtet dauerhaft. D.h. Korrekt heruntergefahren, Stromquelle kann entfernt werden.
 
 Bei ordnungsgemäß hochgefahrenem Recovery-System:
-* grüne LED: blinkt bei jeder Aktivität mit der SD-Karte. D.h. gibt die Zugriffe auf die SD Karte wieder.
-* grüne LED: Befindet sich im 'heartbeat' Modus. D.h. Diese blinkt mit zunehmender CPU Auslastung im sogn. Herzschlagmodus entsprechend schneller bis hin zu einem dauerhaften leuchten wenn alle CPU Ressourcen aufgebraucht sind. Diese gibt den Alivestatus bzw. die Auslastung des Systems wieder.
+* grüne LED: blinkt bei jeder Aktivität der genutzten SD-Karte bzw. dem genutzten Datenträger.
+* grüne LED: befindet sich im 'heartbeat' Modus. D.h. Diese blinkt mit zunehmender CPU Auslastung im sogenannten "Herzschlagmodus" entsprechend schneller bis hin zu einem dauerhaften leuchten wenn alle CPU Ressourcen aufgebraucht sind. Diese gibt die Auslastung des Systems wieder.
 
-Darüberhinaus kann es noch LEDs auf dem jeweilig verwendeten Funkmodul (z.B. `RPI-RF-MOD`) geben die auch einen entsprechenden Status - jedoch bezogen auf die HomeMatic Funktionalität - wiedergibt.
+Zusätzlich kann es noch LEDs auf dem jeweilig verwendeten Funkmodul (z.B. `RPI-RF-MOD`, HomeMatic LAN-Gateway) geben die auch einen entsprechenden Status - jedoch bezogen auf die HomeMatic Funktionalität - wiedergeben. Diese sind wie folgt:
+
+`RPI-RF-MOD`:
