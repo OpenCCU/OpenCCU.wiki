@@ -151,8 +151,8 @@ Zusätzlich kann es noch LEDs auf dem jeweilig verwendeten Funkmodul (z.B. `RPI-
 | Dauerhaft blaues Leuchten | - | Standardbetrieb, Verbindung zum Netzwerk aufgebaut, keine Probleme |
 | Schnelles blaues Blinken | Kein Internet aber IP und Netzwerk-Link vorhanden | Keine Internetverbindung |
 | Dauerhaft rotes Leuchten | Ein notwendiger Dienst (`eq3configd`, `ReGaHss`, `ssdpd`, `HMIPServer`, `multimacd`, `rfd`) ist nicht verfügbar | System nicht bereit (mindestens eine Systemkomponente konnte nicht gestartet werden) |
-| Abwechselnd blaues und gelbes Blinken | Internet verfügbar aber Service-Meldung | Service-Meldung oder Gerätefirmware-Update vorhanden |
-| Abwechselnd blaues und rotes Blinken | Internet verfügbar aber Alarm-Meldung | Alarm-Meldung vorhanden |
+| Abwechselnd blaues und gelbes Blinken | Internet verfügbar aber Service-Meldung | WebUI Service-Meldung (inkl. Deaktivierte) oder Gerätefirmware-Update vorhanden |
+| Abwechselnd blaues und rotes Blinken | Internet verfügbar aber Alarm-Meldung | WebUI Alarm-Meldung vorhanden |
 | Dauerhaft magentafarbenes Leuchten | – | Recovery System erfolgreich gestartet |
 | Langsames magentafarbenes Blinken | - | Recovery System startet |
 | Schnelles magentafarbenes Blinken | - | Recovery System gestartet und Firmware-Update wird durchgeführt |
