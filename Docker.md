@@ -1,0 +1,1 @@
+Information about using RaspberryMatic with Docker can be found here: https://github.com/jens-maus/RaspberryMatic/wiki/Installation-Docker-OCI
