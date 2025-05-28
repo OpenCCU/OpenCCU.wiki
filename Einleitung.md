@@ -46,7 +46,7 @@ oder auf folgender selbst zusammengestellter SBC/Kommunikations Hardware- bzw. u
    | [RPI-RF-MOD](https://www.elv.de/homematic-funk-modulplatine-fuer-raspberry-pi-3-rpi-rf-mod-komplettbausatz.html) | GPIO Radio Module HAT | :white_check_mark: | :white_check_mark: | :white_check_mark:<br/><sub>`+ HMW-LGW`</sub> | :white_check_mark:<br/><sub>`+ HmIPW-DRAP`</sub> |
    | [HmIP-RFUSB](https://www.elv.de/elv-homematic-ip-rf-usb-stick-hmip-rfusb-fuer-alternative-steuerungsplattformen-arr-bausatz.html) | USB Radio Module Stick | :white_check_mark:<br/><sub>(seit 3.61.7)</sub> | :white_check_mark: | :white_check_mark:<br/><sub>`+ HMW-LGW`<br/>(seit 3.61.7)</sub> | :white_check_mark:<br/><sub>`+ HmIPW-DRAP`<br/>(seit 3.61.7)</sub> |
    | __Limitierte Funktionalität:__ | | | | |
-   | [HM-MOD-RPI-PCB](http://www.elv.de/homematic-funkmodul-fuer-raspberry-pi-bausatz.html) | GPIO Radio Module HAT | :white_check_mark: | :white_check_mark: | :white_check_mark:<br/><sub>`+ HMW-LGW`</sub> | :x: |
+   | [HM-MOD-RPI-PCB](https://de.elv.com/p/elv-bausatz-homematic-ip-funkmodul-fuer-raspberry-pi-hm-mod-rpi-pcb-P142141/) | GPIO Radio Module HAT | :white_check_mark: | :white_check_mark: | :white_check_mark:<br/><sub>`+ HMW-LGW`</sub> | :x: |
    | [HmIP-RFUSB-TK](https://www.smarthome.de/geraete/smarthome-funkstick-fuer-homematic-ip-weiss)<br/><sub>_Telekom OEM Version_</sub> | USB Radio Module Stick | :x: | :white_check_mark: | :x: | :x: |
    | [HM-CFG-USB-2](https://wiki.fhem.de/wiki/HM-CFG-USB_USB_Konfigurations-Adapter)<br/><sub>(nicht mehr verfügbar)</sub> | USB Radio Module Stick | :white_check_mark: | :x: | :white_check_mark:<br/><sub>`+ HMW-LGW`</sub> | :x: |
    | __Nicht nutzbar:__ | | | | |
