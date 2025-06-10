@@ -4,7 +4,7 @@ Setzt man als Virtualisierungsumgebung [Proxmox Virtual Environment (VE)](https:
 
 Bei dem wird entweder eine [Proxmox VE Standardinstallation](https://www.proxmox.com/de/proxmox-virtual-environment/erste-schritte) unter einer x86-basierter Hardware (z.B. IntelNUC) als Host unterstützt, jedoch auch eine manuell vorgenommene ARM-basierte Proxmox VE Installation z.B. unter einem performanten SBC wie einem RaspberryPi5 via ARM-Ports von Proxmox VE (siehe https://github.com/jiangcuo/Proxmox-Port). Zu Letzterem existiert unter dem Abschnitt [Proxmox VE (ARM) Grundinstallation](#proxmox-ve-arm-grundinstallation) auch eine Kurzanleitung wie man z.B. unter einem RaspberryPi5 eine solche ARM-basierte Proxmox VE Grundinstallation vornehmen kann.
 
-Hinweis: Der oben zitiert Port von Proxmox VE auf Github wird nur noch bis Version 8.3 unterstützt und nicht mehr aktualisiert. Wegen Namensrechten wurde eine neuer Port PXVIRT auf Github begonnen, siehe hier https://docs.pxvirt.lierfang.com/en/README.html bzw, für eine Installation hier : https://docs.pxvirt.lierfang.com/en/setup/Linux-on-port.html
+Hinweis: Der oben zitiert Port von Proxmox VE für ARM (AARCH64) auf Github wird nur noch bis Version 8.3 unterstützt und nicht mehr aktualisiert. Wegen Namensrechten wurde eine neuer Port PXVIRT auf Github begonnen, siehe hier https://docs.pxvirt.lierfang.com/en/README.html bzw, für eine Installation hier : https://docs.pxvirt.lierfang.com/en/setup/Linux-on-port.html
 
 ## Installation
 
