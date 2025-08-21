@@ -126,7 +126,8 @@ Möchte man die Installation der RaspberryMatic VM unter einer x86-basierten Pro
 
 ## Proxmox-VE (ARM) Grundinstallation
 
-Hinweis: Der im Folgenden zitierte Port von Proxmox VE für ARM (AARCH64) auf Github wird nur noch bis Version 8.3 unterstützt und nicht mehr aktualisiert. Es wurde eine neuer Port (sog. PXVIRT) auf GitHub begonnen, siehe hier https://docs.pxvirt.lierfang.com/en/README.html bzw, für eine Installation hier : https://docs.pxvirt.lierfang.com/en/setup/Linux-on-port.html. Hier wird beschrieben, wie man von Proxmox VE 8.3 AArch64 auf PXVIRT migrieren kann.: https://docs.pxvirt.lierfang.com/en/setup/Migrating-from-pve.html. 
+> [!IMPORTANT]
+> Der im Folgenden zitierte Port von Proxmox VE für ARM (AARCH64) auf Github wird nur noch bis Version 8.3 unterstützt und nicht mehr aktualisiert. Es wurde eine neuer Port (sog. PXVIRT) auf GitHub begonnen, siehe hier https://docs.pxvirt.lierfang.com/en/README.html bzw, für eine Installation hier : https://docs.pxvirt.lierfang.com/en/setup/Linux-on-port.html. Hier wird beschrieben, wie man von Proxmox VE 8.3 AArch64 auf PXVIRT migrieren kann.: https://docs.pxvirt.lierfang.com/en/setup/Migrating-from-pve.html. 
 
 Möchte man ein performantes ARM-basiertes System wie ein RaspberryPi4 oder RaspberryPi5 als Virtualisierungsumgebung einsetzen um darauf mehrere virtuelle Maschinen (VM) wie z.B. eine RaspberryMatic VM und andere Linux VM parallel zu betreiben, kann man auf solchen Systemen seit einiger Zeit durch entsprechende Arbeiten der OpenSource Community auch Proxmox VE installieren. Hierfür existiert dann auch die Möglichkeit ein virtuelles RaspberryMatic System hierüber zu betreiben. Da die Installation einer solchen ARM-basierten Proxmox VE Installation jedoch vom Standardfall abweicht, soll im Folgenden als Hilfestellung eine kleine Schritt-für-Schritt Anleitung gegeben werden wie man solch eine Proxmox VE Grundinstallation auf seinem RaspberryPi4 oder RaspberryPi5 durchführen kann.
 
