@@ -43,8 +43,8 @@ oder auf folgender selbst zusammengestellter SBC/Kommunikations Hardware- bzw. u
    |  | | HomeMatic<br/>Funk | homematicIP<br/>Funk | HomeMatic<br/>Wired | homematicIP<br/>Wired
    | ----------- | ------ | :-------: | :---------: | :-------------: | :---------------: |
    | __Empfohlen:__ | | | | |
-   | [RPI-RF-MOD](https://www.elv.de/homematic-funk-modulplatine-fuer-raspberry-pi-3-rpi-rf-mod-komplettbausatz.html) | GPIO Radio Module HAT | :white_check_mark: | :white_check_mark: | :white_check_mark:<br/><sub>`+ HMW-LGW`</sub> | :white_check_mark:<br/><sub>`+ HmIPW-DRAP`</sub> |
-   | [HmIP-RFUSB](https://www.elv.de/elv-homematic-ip-rf-usb-stick-hmip-rfusb-fuer-alternative-steuerungsplattformen-arr-bausatz.html) | USB Radio Module Stick | :white_check_mark:<br/><sub>(seit 3.61.7)</sub> | :white_check_mark: | :white_check_mark:<br/><sub>`+ HMW-LGW`<br/>(seit 3.61.7)</sub> | :white_check_mark:<br/><sub>`+ HmIPW-DRAP`<br/>(seit 3.61.7)</sub> |
+   | [RPI-RF-MOD](https://de.elv.com/p/elv-bausatz-smart-home-funk-modulplatine-fuer-raspberry-pi-3-b-rpi-rf-mod-P152941/) | GPIO Radio Module HAT | :white_check_mark: | :white_check_mark: | :white_check_mark:<br/><sub>`+ HMW-LGW`</sub> | :white_check_mark:<br/><sub>`+ HmIPW-DRAP`</sub> |
+   | [HmIP-RFUSB](https://de.elv.com/p/elv-arr-bausatz-homematic-ip-rf-usb-stick-fuer-alternative-steuerungsplattformen-hmip-rfusb-P152306/) | USB Radio Module Stick | :white_check_mark:<br/><sub>(seit 3.61.7)</sub> | :white_check_mark: | :white_check_mark:<br/><sub>`+ HMW-LGW`<br/>(seit 3.61.7)</sub> | :white_check_mark:<br/><sub>`+ HmIPW-DRAP`<br/>(seit 3.61.7)</sub> |
    | __Limitierte Funktionalität:__ | | | | |
    | [HM-MOD-RPI-PCB](https://de.elv.com/p/elv-bausatz-homematic-ip-funkmodul-fuer-raspberry-pi-hm-mod-rpi-pcb-P142141/) | GPIO Radio Module HAT | :white_check_mark: | :white_check_mark: | :white_check_mark:<br/><sub>`+ HMW-LGW`</sub> | :x: |
    | [HmIP-RFUSB-TK](https://www.smarthome.de/geraete/smarthome-funkstick-fuer-homematic-ip-weiss)<br/><sub>_Telekom OEM Version_</sub> | USB Radio Module Stick | :x: | :white_check_mark: | :x: | :x: |
