@@ -1,4 +1,4 @@
-![](images/logo.png)<br/>
+![](images/logo2.png)<br/>
 ### Your own flexible & cloud-free homematicIP® CCU smart home solution
 
 <sub>[Click here for 🇬🇧🇺🇸 english documentation](Home-‐-EN)</sub>
