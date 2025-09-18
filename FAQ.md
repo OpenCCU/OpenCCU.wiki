@@ -1,6 +1,6 @@
 # Allgemein
 
-Bei Problemen und/oder Fragen jeglicher Art zu RaspberryMatic oder HomeMatic lohnt sich eine Suche im [HomeMatic-Forum](https://homematic-forum.de/). Die allermeisten Probleme wurden dort bereits besprochen und entsprechende Lösungen präsentiert.
+Bei Problemen und/oder Fragen jeglicher Art zu OpenCCU oder HomeMatic lohnt sich eine Suche im [HomeMatic-Forum](https://homematic-forum.de/). Die allermeisten Probleme wurden dort bereits besprochen und entsprechende Lösungen präsentiert.
 
 # Duty Cycle
 
@@ -19,13 +19,13 @@ Viele Aktoren und einige Sensoren zeigen es über eine rote LED an, wenn sie sel
 Meist wird ein zu hoher Duty Cycle von schlechter Programmierung ausgelöst, z.B. in dem in Programmen Aktoren Befehle gesendet bekommen obwohl sie sich bereits im gewünschten Zustand befinden.
 Hier lohnt sich eine Suche im [HomeMatic-Forum](https://homematic-forum.de/), das Thema Duty Cycle ist dort bereits ausführlich diskutiert und in vielen Beiträgen finden sich hilfreiche Hinweise auch für die eigene Situation.
 
-Ein weiterer Grund können schlecht konfigurierte Aktoren sein, v.a. Energiemess-Aktoren können bei falscher Einstellung sehr oft Unmengen an Daten an die RaspberryMatic senden und so den Duty Cycle in die Höhe treiben.
+Ein weiterer Grund können schlecht konfigurierte Aktoren sein, v.a. Energiemess-Aktoren können bei falscher Einstellung sehr oft Unmengen an Daten an die OpenCCU senden und so den Duty Cycle in die Höhe treiben.
 
 # Abstürze / Instabilitäten
 
-## Meine RaspberryMatic stürzt regelmäßig nachts ab oder startet automatisch neu. Woran kann das liegen?
+## Meine OpenCCU stürzt regelmäßig nachts ab oder startet automatisch neu. Woran kann das liegen?
 
 Verantwortlich hierfür kann der nächtliche "Bad Blocks"-Check oder das wöchentlich durchgeführte "FSTrim" sein.
 Eigentlich sind diese Checks dazu gedacht, rechtzeitig vor Fehlern der SD-Karte per Alarmmeldung zu warnen, unter bestimmten Umständen führt aber bereits das Ausführen der Prüfung zum Absturz oder Neustart der RaspberyMatic.
-In diesem Fall kann man davon ausgehen das die SD-Karte bereits einen Defekt hat. Daher sollte schleunigst ein [Backup erstellt](BackupRestore) und anschließend RaspberryMatic auf einer neuen SD-Karte [frisch installiert](Installation#grundinstallation-hardware) und das vorher erstellte Backup [wiederhergestellt](BackupRestore) werden.
+In diesem Fall kann man davon ausgehen das die SD-Karte bereits einen Defekt hat. Daher sollte schleunigst ein [Backup erstellt](BackupRestore) und anschließend OpenCCU auf einer neuen SD-Karte [frisch installiert](Installation#grundinstallation-hardware) und das vorher erstellte Backup [wiederhergestellt](BackupRestore) werden.
 Empfehlenswert ist die Verwendung von hochwertigen "High Endurance" SD-Karten.

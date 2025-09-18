@@ -37,6 +37,6 @@ Zertifikatscode des Server-Zertifikats\
 -----END CERTIFICATE-----
 
 Neben dem Upload des Zertifikats per WebGUI kann auch die Installation über scp erfolgen:\
-`scp server.pem root@<raspberrymatic DNS Name oder IP>:/usr/local/etc/config`
+`scp server.pem root@<openccu DNS Name oder IP>:/usr/local/etc/config`
 
 Bei der Nutzung dieses Weges wird der **Webserver nicht automatisch neu gestartet**. Das Zertifikat wird erst nach einem Neustart des Webservers aktiv!

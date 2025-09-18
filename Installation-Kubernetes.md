@@ -1,6 +1,6 @@
 # Introduction
 
-It is possible to deploy the RaspberryMatic in Kubernetes nodes running on x86_64, arm or arm64. This allows to combine with other home automation components and High Availability solutions.
+It is possible to deploy the OpenCCU in Kubernetes nodes running on x86_64, arm or arm64. This allows to combine with other home automation components and High Availability solutions.
 
 # Requirements
 
@@ -8,7 +8,7 @@ It is possible to deploy the RaspberryMatic in Kubernetes nodes running on x86_6
 
 ### Prepare host to run Kubernetes (microk8s):
 
-**NOTE**: there are [tutorials](https://microk8s.io/tutorials) for non-Linux platforms but they have not being tested with RaspberryMatic. If you try them please share your experience and contribute to the wiki if you got it working.
+**NOTE**: there are [tutorials](https://microk8s.io/tutorials) for non-Linux platforms but they have not being tested with OpenCCU. If you try them please share your experience and contribute to the wiki if you got it working.
 
 1. Ensure you installed snap:
    ```sh
@@ -50,14 +50,14 @@ It is possible to deploy the RaspberryMatic in Kubernetes nodes running on x86_6
    sudo modprobe eq3_char_loop
    ```   
 
-# Install RaspberryMatic Helm chart
+# Install OpenCCU Helm chart
 
-1. Install the RaspberryMatic Helm repository:
+1. Install the OpenCCU Helm repository:
    ```sh
-   sudo microk8s helm repo add raspberrymatic https://jens-maus.github.io/RaspberryMatic
+   sudo microk8s helm repo add openccu https://openccu.github.io/OpenCCU
    ```
 
-2. Install RaspberryMatic:
+2. Install OpenCCU:
    
    We are upgrading the helm chart to use the [common library chart from bjw-s]((https://bjw-s.github.io/helm-charts/docs/common-library). This
    adds more options to tune while removes the boiler plate in our Helm chart. This unfortunately means a small disruptive change as the persistence
@@ -65,24 +65,24 @@ It is possible to deploy the RaspberryMatic in Kubernetes nodes running on x86_6
 
    - New (Versions > `3.65.11.20221005`):
 
-     You need to select the volume to persist the [Raspberrymatic data](https://bjw-s.github.io/helm-charts/docs/common-library/common-library-storage/).
+     You need to select the volume to persist the [OpenCCU data](https://bjw-s.github.io/helm-charts/docs/common-library/common-library-storage/).
      The default is creating a new persistent volume claim. If you do not enable the persistence the data is lost across reboots (only good for testing)
      ```sh
-     sudo microk8s helm install raspberrymatic raspberrymatic/raspberrymatic --set persistence.data.enabled=true
+     sudo microk8s helm install openccu openccu/openccu --set persistence.data.enabled=true
      ```
      Another usual option is to use the hostPath:
      ```sh
-     sudo microk8s helm install raspberrymatic raspberrymatic/raspberrymatic  --set persistence.data.enabled=true --set persistence.data.type=hostPath --set persistence.data.hostPath=<persistent data directory> 
+     sudo microk8s helm install openccu openccu/openccu  --set persistence.data.enabled=true --set persistence.data.type=hostPath --set persistence.data.hostPath=<persistent data directory> 
      ```  
    - Old (Versions <= `3.65.11.20221005`):
      ```sh
-     sudo microk8s helm install raspberrymatic raspberrymatic/raspberrymatic
+     sudo microk8s helm install openccu openccu/openccu
      ```  
      Note: if you are not using the storage add-on you need to select the hostPath:
      ```sh
-     sudo microk8s helm install --set persistence.hostPath=<persistent data directory> raspberrymatic raspberrymatic/raspberrymatic
+     sudo microk8s helm install --set persistence.hostPath=<persistent data directory> openccu openccu/openccu
      ```  
 
 3. If the deployment is successful you will get instructions to connect to the WebUI.
 
-4. For additional options please check the RaspberryMatic Helm chart [instructions](https://artifacthub.io/packages/helm/raspberrymatic/raspberrymatic)
+4. For additional options please check the OpenCCU Helm chart [instructions](https://artifacthub.io/packages/helm/openccu/openccu)

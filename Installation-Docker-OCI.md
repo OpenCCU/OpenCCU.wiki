@@ -1,6 +1,6 @@
-It is possible to run RaspberryMatic also as a docker/OCI container on existing amd64, aarch64/arm64 or arm-based systems. While the docker version comes with almost all functionality that a "normal" RaspberryMatic system provides, some functionality like, e.g. the network setup or WebUI-based update mechanism has been explicitly disabled since these operations are usually performed on the system hosting the docker container itself rather than within the container.
+It is possible to run OpenCCU also as a docker/OCI container on existing amd64, aarch64/arm64 or arm-based systems. While the docker version comes with almost all functionality that a "normal" OpenCCU system provides, some functionality like, e.g. the network setup or WebUI-based update mechanism has been explicitly disabled since these operations are usually performed on the system hosting the docker container itself rather than within the container.
 
-Furthermore, while almost the same hardware requirements in terms of homematic rf-modules apply like with a standard RaspberryMatic system, the kernel drivers for, e.g. the `RPI-RF-MOD`, `HM-MOD-RPI-PCB` or `HmIP-RFUSB` as well as for the `HB-RF-USB`/`HB-RF-USB-2` and the `HB-RF-ETH` have to be installed on the hosting machine rather than within the container. The container then just uses these preloaded kernel drivers.
+Furthermore, while almost the same hardware requirements in terms of homematic rf-modules apply like with a standard OpenCCU system, the kernel drivers for, e.g. the `RPI-RF-MOD`, `HM-MOD-RPI-PCB` or `HmIP-RFUSB` as well as for the `HB-RF-USB`/`HB-RF-USB-2` and the `HB-RF-ETH` have to be installed on the hosting machine rather than within the container. The container then just uses these preloaded kernel drivers.
 This driver installation can be either performed using a dedicated `install-docker.sh` installation script or manually. In either cases, kernel modules are installed that are kindly developed and distributed by the author of [piVCCU](https://github.com/alexreinert/piVCCU) (@alexreinert). 
 
 > [!IMPORTANT]
@@ -27,7 +27,7 @@ After having applied these steps your host system should be equipped to run all 
 
 ## Installation Procedure
 
-For installing all necessary requirements to create and run the RaspberryMatic docker container one can either use an automatic script-based method (`install-docker.sh`) or follow manual installation steps which use either `docker pull`, `docker load` or even a `docker compose` based approach to run/manage the RaspberryMatic container.
+For installing all necessary requirements to create and run the OpenCCU docker container one can either use an automatic script-based method (`install-docker.sh`) or follow manual installation steps which use either `docker pull`, `docker load` or even a `docker compose` based approach to run/manage the OpenCCU container.
 
 Please note, that in the following documentation sections one has to specify/replace certain placeholders like `<IP-ADDRESS>`, `<INTERFACE>`, etc. with their respective substitutions in configuration files, scripts or executions of helper scripts. To chose the right substitution values for these placeholders they are explained here:
 
@@ -39,15 +39,15 @@ Please note, that in the following documentation sections one has to specify/rep
 
 ### Automatic Installation
 
-For users with a lower amount of Linux or docker knowledge or for users who want to use an easy installation procedure, a dedicated all-in-one installation script (`install-docker.sh`) can be used to install all additional prerequisites for the RaspberryMatic container so that it can be correctly created and will run on the docker equipped host system:
+For users with a lower amount of Linux or docker knowledge or for users who want to use an easy installation procedure, a dedicated all-in-one installation script (`install-docker.sh`) can be used to install all additional prerequisites for the OpenCCU container so that it can be correctly created and will run on the docker equipped host system:
 
 1. Execute the following command to install all necessary dependencies and create the container:
    ```sh
-   wget -qO - https://raspberrymatic.de/install-docker.sh | bash -
+   wget -qO - https://openccu.de/install-docker.sh | bash -
    ```
    The script will make sure all dependencies are installed and might request `sudo` rights to do so. If this is the case and the script notifies to do so please re-run it with `sudo` rights accordingly:
    ```sh
-   sudo sh -c "wget -qO - https://raspberrymatic.de/install-docker.sh | bash -"
+   sudo sh -c "wget -qO - https://openccu.de/install-docker.sh | bash -"
    ```
 
    In addition, this script might request some additional information from you, like specifying a reserved ip address (`<IP-ADDRESS>`) which will be assigned to the container as well as a so-called auxiliary ip address (`<AUX-ADDRESS>`) which will be assigned to the host system itself so that it can communicate with the started docker container. Furthermore, it will try to identify the network interface (`<INTERFACE>`), the subnet (`<SUBNET>`) and the default gateway ip (`<GATEWAY>`) automatically, but allows a user to change it during the installation procedure.
@@ -58,7 +58,7 @@ For users with a lower amount of Linux or docker knowledge or for users who want
    ```
    **NOTE:** Omit `-i` if you want to start the container non-interactive and put it in background.
 
-This script can also be used from time to time to ensure the docker installation is still correct or according to the lastest changes of RaspberryMatic. Furthermore, in case you run into some issues (e.g. because you updated the host system itself) this script could help to get the docker environment running again. Make sure, however, to update the script over time (in case you downloaded it) because we might introduce changes to it as we move forward.
+This script can also be used from time to time to ensure the docker installation is still correct or according to the lastest changes of OpenCCU. Furthermore, in case you run into some issues (e.g. because you updated the host system itself) this script could help to get the docker environment running again. Make sure, however, to update the script over time (in case you downloaded it) because we might introduce changes to it as we move forward.
 
 ### Manual Installation
 
@@ -66,7 +66,7 @@ If you prefer to install all prerequisites, dependencies manually on your docker
 
 #### Container Host Dependencies
 
-To install all necessary third-party dependencies on the docker host system for the RaspberryMatic container to work correctly the following step have to be performed one after another:
+To install all necessary third-party dependencies on the docker host system for the OpenCCU container to work correctly the following step have to be performed one after another:
 
 1. Install [pivccu-modules-dkms](https://github.com/alexreinert/piVCCU) kernel modules (required for `RPI-RF-MOD`, `HM-MOD-RPI-PCB` or `HmIP-RFUSB` use) by executing:
    ```sh
@@ -141,7 +141,7 @@ To install all necessary third-party dependencies on the docker host system for 
       sudo apt install pivccu-modules-dkms
       sudo sh -c 'echo eq3_char_loop >/etc/modules-load.d/eq3_char_loop.conf'
       ```
-7. Create a dedicated `macvlan` docker network named `ccu` for the RaspberryMatic container to use (can be skipped if you are going to use the `docker compose` method to setup and run the container):
+7. Create a dedicated `macvlan` docker network named `ccu` for the OpenCCU container to use (can be skipped if you are going to use the `docker compose` method to setup and run the container):
    ```sh
    docker network create -d macvlan \
                          --opt parent=<INTERFACE> \
@@ -183,9 +183,9 @@ For finally creating the docker container one can use different manual methods (
 
 1. Use `docker pull` to retrieve the latest version:
    ```sh
-   docker pull ghcr.io/jens-maus/raspberrymatic:latest
+   docker pull ghcr.io/openccu/openccu:latest
    ```
-2. Create the raspberrymatic docker container:
+2. Create the openccu docker container:
    ```sh
    docker create --name ccu \
                  --read-only \
@@ -194,7 +194,7 @@ For finally creating the docker container one can use different manual methods (
                  --volume /run/udev/control:/run/udev/control \
                  --privileged --restart always --stop-timeout 30 \
                  --network ccu --ip <IP-ADDRESS> --hostname ccu \
-                 ghcr.io/jens-maus/raspberrymatic:latest
+                 ghcr.io/openccu/openccu:latest
    ```
 3. Start the docker container:
    ```sh
@@ -203,15 +203,15 @@ For finally creating the docker container one can use different manual methods (
    **NOTE:** Omit `-i` if you want to start the container non-interactive and put it in background.
 #### Using `docker load`:
 
-1. Download the latest docker/oci image version of RaspberryMatic:
+1. Download the latest docker/oci image version of OpenCCU:
    ```sh
-   wget https://github.com/jens-maus/RaspberryMatic/releases/download/3.XX.XX.YYYYMMDD/RaspberryMatic-3.XX.XX.YYYYMMDD-oci_amd64.tgz
+   wget https://github.com/OpenCCU/OpenCCU/releases/download/3.XX.XX.YYYYMMDD/OpenCCU-3.XX.XX.YYYYMMDD-oci_amd64.tgz
    ```
 2. Use `docker load` to load the downloaded into the docker environment:
    ```sh
-   docker load < RaspberryMatic-3.XX.XX.YYYYMMDD-oci_amd64.tgz
+   docker load < OpenCCU-3.XX.XX.YYYYMMDD-oci_amd64.tgz
    ```
-3. Run the raspberrymatic docker using cmd-line:
+3. Run the openccu docker using cmd-line:
    ```sh
    docker create --name ccu \
                  --read-only \
@@ -220,7 +220,7 @@ For finally creating the docker container one can use different manual methods (
                  --volume /run/udev/control:/run/udev/control \
                  --privileged --restart always --stop-timeout 30 \
                  --network ccu --ip <IP-ADDRESS> --hostname ccu \
-                 ghcr.io/jens-maus/raspberrymatic:amd64-3.XX.XX.YYYYMMDD
+                 ghcr.io/openccu/openccu:amd64-3.XX.XX.YYYYMMDD
    ```
 4. Start the docker container:
    ```sh
@@ -233,8 +233,8 @@ For finally creating the docker container one can use different manual methods (
    ```yaml
    version: "3.8"
    services:
-     raspberrymatic:
-       image: ghcr.io/jens-maus/raspberrymatic:latest
+     openccu:
+       image: ghcr.io/openccu/openccu:latest
        container_name: ccu
        hostname: ccu
        read_only: true
@@ -278,7 +278,7 @@ For finally creating the docker container one can use different manual methods (
 2. In case radio communication takes sometimes up to several seconds or randomly fails ensure the container instance has enough cpu shares to process radio messages in time. This can be done by adding `--cap=sys_nice` and tweaking `--cpu-reserved` and/or `--cpu-shares` in your `docker run` command line or by adding the following in your `docker-compose.yml`:
 
    ```yaml
-      raspberrymatic:
+      openccu:
         ...
         cap_add:
           - SYS_NICE         
@@ -292,7 +292,7 @@ For finally creating the docker container one can use different manual methods (
               memory: 256M
    ```
 
-3. (partly obsolete): If during container startup you receive `cpu.rt_runtime_us == 0` errors in the `docker logs ccu` output of your RaspberryMatic startup, your host system is using a linux kernel with `CONFIG_RT_GROUP_SCHED` real-time scheduling capabilities and did not assign enough real-time shares to the docker daemon, thus the RaspberryMatic container.
+3. (partly obsolete): If during container startup you receive `cpu.rt_runtime_us == 0` errors in the `docker logs ccu` output of your OpenCCU startup, your host system is using a linux kernel with `CONFIG_RT_GROUP_SCHED` real-time scheduling capabilities and did not assign enough real-time shares to the docker daemon, thus the OpenCCU container.
 
    - Modify/Create the `/etc/docker/daemon.json` file to contain/look like:
      ```json
@@ -301,7 +301,7 @@ For finally creating the docker container one can use different manual methods (
      }
      ```
      Afterwards, make sure you restart the docker daemon accordingly (e.g. `sudo systemctl restart docker`).
-   - Depending on the method you are using to start the RaspberryMatic docker container make sure to either
+   - Depending on the method you are using to start the OpenCCU docker container make sure to either
      1. If using `install-docker.sh`:
 
         No action required as the latest `install-docker.sh` script should automatically set the necessary additional command-line options.
@@ -335,14 +335,14 @@ docker exec -it ccu /bin/sh
 ```
 
 ### Update to newer versions
-The RaspberryMatic docker has to be updated from the host machine (the recommended "docker way"). Use either the same instructions like in using `install-docker.sh` and the other subsections (e.g. using `docker pull`) so that you retrieve the very latest version of the RaspberryMatic docker with the next execution.
+The OpenCCU docker has to be updated from the host machine (the recommended "docker way"). Use either the same instructions like in using `install-docker.sh` and the other subsections (e.g. using `docker pull`) so that you retrieve the very latest version of the OpenCCU docker with the next execution.
 
 ## Uninstallation
 
-If you decide to get rid of the whole RaspberryMatic container installation or if you would like to cleanup before trying to install the container in a fresh environment you can do so by running the `install-docker.sh` script with an `uninstall` parameter:
+If you decide to get rid of the whole OpenCCU container installation or if you would like to cleanup before trying to install the container in a fresh environment you can do so by running the `install-docker.sh` script with an `uninstall` parameter:
 
 ```sh
-wget -qO - https://raspberrymatic.de/install-docker.sh | sudo bash -s uninstall
+wget -qO - https://openccu.de/install-docker.sh | sudo bash -s uninstall
 ```
 
 This command will make sure to uninstall, remove and purge all relevant configuration files, docker container and docker network dependencies so that after a fresh reboot of your docker host system only the user data volume should still be present.
@@ -357,7 +357,7 @@ You can pass variables to the `install-docker.sh` script to change the defaults 
   - Default: "ccu_data"
 - `CCU_OCI_REPO`
   - Container repository to use
-  - Default: "ghcr.io/jens-maus/raspberrymatic"
+  - Default: "ghcr.io/openccu/openccu"
 - `CCU_OCI_TAG`
   - Container image tag to use
   - Default: "latest"

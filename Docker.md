@@ -1,1 +1,1 @@
-Information about using RaspberryMatic with Docker can be found here: [[Installation-Docker-OCI]]
+Information about using OpenCCU with Docker can be found here: [[Installation-Docker-OCI]]

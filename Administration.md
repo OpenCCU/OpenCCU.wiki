@@ -5,17 +5,17 @@
 _Der wichtigste Punkt zuerst:_ Vor jedem Firmware Update/Upgrade [ein Backup erstellen](#backup--restore) und dieses sicher verwahren.
 
 Ein reguläres Firmware-Update/Upgrade findet analog zur CCU2 bzw. CCU3 wie folgt statt:
-1. Auf der alten RaspberryMatic Version mittels WebUI einloggen und unter _Einstellungen -> Systemsteuerung -> Sicherheit -> Backup erstellen_ ein Backup der aktuellen Einstellungen/Konfiguration, etc. durchführen und die heruntergeladene `*.sbk` Datei sicher verwahren.
-2. Über _Einstellungen -> Systemsteuerung -> Zentralen-Wartung -> Herunterladen_ kommt man auf die [Download-Seite](https://github.com/jens-maus/RaspberryMatic/releases/latest) für die Updates. Dort die passende Update-Datei herunterladen.
+1. Auf der alten OpenCCU Version mittels WebUI einloggen und unter _Einstellungen -> Systemsteuerung -> Sicherheit -> Backup erstellen_ ein Backup der aktuellen Einstellungen/Konfiguration, etc. durchführen und die heruntergeladene `*.sbk` Datei sicher verwahren.
+2. Über _Einstellungen -> Systemsteuerung -> Zentralen-Wartung -> Herunterladen_ kommt man auf die [Download-Seite](https://github.com/OpenCCU/OpenCCU/releases/latest) für die Updates. Dort die passende Update-Datei herunterladen.
    
    **Achtung:** Darauf achten die richtige Version für die verwendete Plattform herunterzuladen.
 3. Unter _Einstellungen -> Systemsteuerung -> Zentralen-Wartung -> Heruntergeladene Software auswählen_ die Zip-Datei auswählen und dann darunter _Hochladen_ drücken.
 
    **Achtung:** Sicherstellen das wirklich die `*.zip` Datei hochgeladen wird und kein ausgepacktes Archiv oder ähnliches.
-4. Nun kann es je nach Netzwerkanbindung bis zu 30 - 60 Minuten dauern, bis das Update auf die RaspberryMatic übertragen wurde.
+4. Nun kann es je nach Netzwerkanbindung bis zu 30 - 60 Minuten dauern, bis das Update auf die OpenCCU übertragen wurde.
 
    **Achtung:** Nicht den Browser schließen oder die Seite neu laden.
-5. Wenn das Hochladen fertig ist kann man durch Drücken von _Start Update_ das eigentliche Update anstoßen. Auch das kann ggf. nochmal etliche Minuten dauern und kann auch mitunter mehrere Neustarts erzwingen. Hier kann man aber bei Bedarf nach einigen Minuten einen Refresh der momentan angezeigten WebUI durchführen und sollte dann zu einer Textausgabe kommen die den Status des Firmware-Updates anzeigt oder aber aufgefordert werden zu warten bis RaspberryMatic neu gestartet wurde.
+5. Wenn das Hochladen fertig ist kann man durch Drücken von _Start Update_ das eigentliche Update anstoßen. Auch das kann ggf. nochmal etliche Minuten dauern und kann auch mitunter mehrere Neustarts erzwingen. Hier kann man aber bei Bedarf nach einigen Minuten einen Refresh der momentan angezeigten WebUI durchführen und sollte dann zu einer Textausgabe kommen die den Status des Firmware-Updates anzeigt oder aber aufgefordert werden zu warten bis OpenCCU neu gestartet wurde.
 6. Nach dem Update begrüßt einen irgendwann wieder der Login-Bildschirm der WebUI. Ein weiterer Indikator für ein wieder hochgefahrenes System ist bei RaspberryPi oder Tinkerboard die grüne LED des Boards selbst (nicht des Funkmodules), die bei betriebsbereitem System im sogenannten "Heartbeat"-Modus regelmäßig blinkt. Bei NUC bzw. OVA Variante hilft ggf. ein Blick auf die Konsole.
 
 Sollte es nach dem Update zu Darstellungs- oder Funktionsfehlern in der WebUI kommen, sollte der Browser-Cache gelöscht werden.
@@ -23,10 +23,10 @@ Sollte es nach dem Update zu Darstellungs- oder Funktionsfehlern in der WebUI ko
 ### Vorgehen bei fehlgeschlagenem Update/Upgrade
 Sollte das Firmware Update/Upgrade einmal wider erwarten schief gehen oder nicht durchgeführt werden können, so kann man das Update auch problemlos über das sogenannte "Recovery System" durchführen lassen. Dieses erreicht man in dem man den Button _Einstellungen -> Systemsteuerung -> Zentralen-Wartung -> In Recovery Modus neustarten)_ dazu nutzt das System neustarten zu lassen. Danach sollte es dann normal via Webbrowser erreichbar sein, jedoch eine andere WebUI zeigen bei der mann dann auch die Möglichkeit hat Administrative Dinge vorzunehmen, um eben auch darüber ein Firmware Update/Upgrade durchführen zu lassen.
 
-Sollte auch dieser Update/Upgrade-Pfad fehlschlagen, hat man in jedem Falle dann noch die Möglichkeit wie bei einer [Neuinstallation](Installation) (bei Raspberry Pi und Tinkerboard am Besten mit einer neuen SD-Karte, bei OVA ggf. eine neue VM erstellen) vorzugehen, um anschließend wenn RaspberryMatic hochgefahren ist, das vorher sicher verwahrte Backup über _Einstellungen -> Systemsteuerung -> Sicherheit -> Backup_ zurückzuspielen.
+Sollte auch dieser Update/Upgrade-Pfad fehlschlagen, hat man in jedem Falle dann noch die Möglichkeit wie bei einer [Neuinstallation](Installation) (bei Raspberry Pi und Tinkerboard am Besten mit einer neuen SD-Karte, bei OVA ggf. eine neue VM erstellen) vorzugehen, um anschließend wenn OpenCCU hochgefahren ist, das vorher sicher verwahrte Backup über _Einstellungen -> Systemsteuerung -> Sicherheit -> Backup_ zurückzuspielen.
 
 ## Backup & Restore
-Ein Backup enthält alle Nutzungs-/Konfigurationsdaten der RaspberryMatic (Programme, Einstellungen, usw.) sowie alle installierten CCU-Add-Ons.
+Ein Backup enthält alle Nutzungs-/Konfigurationsdaten der OpenCCU (Programme, Einstellungen, usw.) sowie alle installierten CCU-Add-Ons.
 Mittels eines zurückgespielten Backups kann also schnell wieder ein funktionierender Zustand hergestellt werden.
 
 _HINWEIS:_
@@ -40,7 +40,7 @@ Backups sollten regelmäßig - mindestens jedoch vor und nach größeren Änderu
 2. Zu _Einstellungen -> Systemsteuerung -> Sicherheit_ navigieren
 3. Auf den Button `Backup erstellen` drücken
 
-   Die RaspberryMatic wird nun je nach Backup-Größe und verwendeter Hardware einige Sekunden bis etliche Minuten brauchen, um im Hintergrund das Backup zu erstellen um es dann an den Browser zu senden. Die WebUI bzw. der Browser-Tab sollte solange nicht verlassen werden.
+   Die OpenCCU wird nun je nach Backup-Größe und verwendeter Hardware einige Sekunden bis etliche Minuten brauchen, um im Hintergrund das Backup zu erstellen um es dann an den Browser zu senden. Die WebUI bzw. der Browser-Tab sollte solange nicht verlassen werden.
 4. Wenn das Backup erstellt wurde, bietet es der Browser zum Download an und man kann es sicher verwahren
 
 ### Manuelles Backup via Kommandozeile (SSH)
@@ -57,7 +57,7 @@ Hier sollte vorher entweder ein USB-Stick mit einem unterstützten Dateisystem e
 
 ### Automatisches Backup (CronBackup) auf USB-Stick / NAS Laufwerk
 
-Ist ein USB-Stick an der RaspberryMatic dauerhaft angeschlossen und mit einem unterstützten Dateisystem formatiert wie FAT32, NTFS, EXT4 oder F2FS, wird automatisch jede Nacht um 00:07 ein Backup auf dem USB-Stick erstellt und dort verwahrt. Ist diese Funktion nicht gewünscht kann man diese durch das Anlegen einer leeren Datei `/etc/config/NoCronBackup` dieses automatische, nächtliche Backup deaktivieren. Zusätzlich dazu kann man in einer Datei `/etc/config/CronBackupPath` einen alternativen Pfad angeben wo das nächtliche Backup gespeichert werden soll. Dies bietet sich z.B. dann an, wenn man sein NAS System sowieso via NFS oder CIFS an RaspberryMatic angebunden hat und dort das nächtliche Backup ablegen lassen will. Standardmäßig ist bei diesem sogenannten "CronBackup" eine Rotationszeit von 30 Tagen eingestellt. D.h. er wird nach 30 erfolgten, nächtlichen Backups dann die älteste Datei entsprechend überschreiben. Möchte man diese Zeitspanne verändern kann man dies in der Datei `/etc/config/CronBackupMaxBackups` hinterlegen. Das eintragen einer 0 in diese Datei wird dann dafür sorgen, dass unendlich viele Backups in dem angegebenen Pfad abgelegt werden und keine automatische Löschung durchgeführt wird.
+Ist ein USB-Stick an der OpenCCU dauerhaft angeschlossen und mit einem unterstützten Dateisystem formatiert wie FAT32, NTFS, EXT4 oder F2FS, wird automatisch jede Nacht um 00:07 ein Backup auf dem USB-Stick erstellt und dort verwahrt. Ist diese Funktion nicht gewünscht kann man diese durch das Anlegen einer leeren Datei `/etc/config/NoCronBackup` dieses automatische, nächtliche Backup deaktivieren. Zusätzlich dazu kann man in einer Datei `/etc/config/CronBackupPath` einen alternativen Pfad angeben wo das nächtliche Backup gespeichert werden soll. Dies bietet sich z.B. dann an, wenn man sein NAS System sowieso via NFS oder CIFS an OpenCCU angebunden hat und dort das nächtliche Backup ablegen lassen will. Standardmäßig ist bei diesem sogenannten "CronBackup" eine Rotationszeit von 30 Tagen eingestellt. D.h. er wird nach 30 erfolgten, nächtlichen Backups dann die älteste Datei entsprechend überschreiben. Möchte man diese Zeitspanne verändern kann man dies in der Datei `/etc/config/CronBackupMaxBackups` hinterlegen. Das eintragen einer 0 in diese Datei wird dann dafür sorgen, dass unendlich viele Backups in dem angegebenen Pfad abgelegt werden und keine automatische Löschung durchgeführt wird.
 
 ## Restore / Wiederherstellung
 
@@ -66,24 +66,24 @@ Ist ein USB-Stick an der RaspberryMatic dauerhaft angeschlossen und mit einem un
 1. In der WebUI anmelden
 2. Zu _Einstellungen -> Systemsteuerung -> Sicherheit_ navigieren
 3. Im Bereich `Backup-Verwaltung` über den Button `Durchsuchen` die gewünschte Backup-Datei auswählen
-4. Durch Klick auf `Backup einspielen` den Restore-Prozess beginnen, es dauert nun einen Moment bis das Backup zur RaspberryMatic übertragen wurde
+4. Durch Klick auf `Backup einspielen` den Restore-Prozess beginnen, es dauert nun einen Moment bis das Backup zur OpenCCU übertragen wurde
    Zu beachten: Hat man einen eigenen "Sicherheitsschlüssel" vergeben, muss dieser nun zusätzlich eingegeben werden.
-5. Ein Klick auf `System-Backup einspielen` startet die RaspberryMatic neu und übernimmt das zuvor ausgewählte Backup.
+5. Ein Klick auf `System-Backup einspielen` startet die OpenCCU neu und übernimmt das zuvor ausgewählte Backup.
 
 ### Restore via Kommandozeile (SSH)
 
-Die Backup-Datei muss dafür entweder vorher z.B. per SCP auf die RaspberryMatic kopiert werden oder auf einem direkt angeschlossenen Datenträger wie z.B. einem USB-Stick oder NFS mount vom NAS vorhanden sein.
+Die Backup-Datei muss dafür entweder vorher z.B. per SCP auf die OpenCCU kopiert werden oder auf einem direkt angeschlossenen Datenträger wie z.B. einem USB-Stick oder NFS mount vom NAS vorhanden sein.
 
 1. Via SSH-Zugang (Nutzer: `root`) einloggen
 2. Folgenden Befehl ausführen:
    ````/bin/restoreBackup.sh <PFAD_ZUM_BACKUP>````
-   also z.B. `/bin/restoreBackup.sh /mnt/usb0/Raspberrymatic-3.51.6.20200621-2020-07-22-0110.sbk` für ein Backup vom angeschlossenen USB-Stick.
+   also z.B. `/bin/restoreBackup.sh /mnt/usb0/OpenCCU-3.51.6.20200621-2020-07-22-0110.sbk` für ein Backup vom angeschlossenen USB-Stick.
 3. Nach erfolgtem Restore einen Neustart über das Kommando `reboot` durchführen
 
-Danach sollte dann RaspberryMatic neustarten und das ausgewählte Backup entsprechend zurückgespielt worden sein.
+Danach sollte dann OpenCCU neustarten und das ausgewählte Backup entsprechend zurückgespielt worden sein.
 
 ## CCU-Addons / Zusatzsoftware
-Folgende CCU Addon Pakete sind für die verschiedenen Hardwareversionen von RaspberryMatic voll- oder nur mit gewissen Einschränkungen kompatibel:
+Folgende CCU Addon Pakete sind für die verschiedenen Hardwareversionen von OpenCCU voll- oder nur mit gewissen Einschränkungen kompatibel:
 
 | Addon | min.<br/>Version | CCU3/ELV-Charly<br/>RaspberryPi/Tinkerboard | Virtuell/OVA<br/>intelNUC | Bemerkung
 | ----------- | :------: | :-------: | :---------: | :---------------: |
@@ -105,7 +105,7 @@ Folgende CCU Addon Pakete sind für die verschiedenen Hardwareversionen von Rasp
 | [LGTV Addon](https://github.com/j-a-n/homematic-addon-lgtv) | 0.8.12 | :heavy_check_mark: | :heavy_check_mark: |
 | [homeputer CL Studio](https://www.cl-control.de/software/downloads.html) | ? | :heavy_check_mark: | :heavy_exclamation_mark: | 
 | [Print / ProgrammeDrucken](https://github.com/litti/hm-print/releases/latest) | 2.1 | :heavy_check_mark: | :heavy_check_mark: |
-| [Check-MK](https://github.com/alexreinert/homematic_check_mk)| 1.3.0 | :heavy_check_mark: | :heavy_check_mark: | [Check-MK](https://checkmk.de/) Agent Plugin für das Monitoring des RaspberryMatic
+| [Check-MK](https://github.com/alexreinert/homematic_check_mk)| 1.3.0 | :heavy_check_mark: | :heavy_check_mark: | [Check-MK](https://checkmk.de/) Agent Plugin für das Monitoring des OpenCCU
 | [hm-tools](https://github.com/fhetty/hm-tools/releases/latest) | 0.5.0 | :heavy_check_mark: | :heavy_check_mark: | 
 | [JB-HB-Devices](https://github.com/jp112sdl/JP-HB-Devices-addon/releases/latest) | - | :heavy_check_mark: | :heavy_check_mark: |
 | [HB-UW-Sen-THPL Universalsensor](https://github.com/jp112sdl/Wettersensor/tree/master/Contrib/CCURM) | - | :heavy_check_mark: | :heavy_check_mark: | 
@@ -117,11 +117,11 @@ Folgende CCU Addon Pakete sind für die verschiedenen Hardwareversionen von Rasp
 | [HomeMatic Virtual Interface](https://github.com/thkl/Homematic-Virtual-Interface) | - | :heavy_check_mark: | :heavy_exclamation_mark: |
 | [ioBroker Addon](https://github.com/zautrix/hm-iobroker) | - | :heavy_check_mark: | :heavy_exclamation_mark: |
 | [HAP-HomeMatic](https://github.com/thkl/hap-homematic) | 0.0.11 | :heavy_check_mark: | ? |
-| [hm-watchdog](https://github.com/jens-maus/hm-watchdog) | -| :heavy_exclamation_mark: | :heavy_exclamation_mark: | Funktionalität wurde in RaspberryMatic integriert.
+| [hm-watchdog](https://github.com/jens-maus/hm-watchdog) | -| :heavy_exclamation_mark: | :heavy_exclamation_mark: | Funktionalität wurde in OpenCCU integriert.
 
 ## Status LED Funktion
 
-Je nach eingesetzter Hardware (RaspberryPi, Tinkerboard, ODROID, etc.) werden die verschiedenen LEDs die auf diesen embedded Boards zu finden sind für gewisse Statusanzeigen durch RaspberryMatic mit verwendet wenn dieses auf diesen Boards direkt installiert ist. Folgende LED Funktionen werden hierbei abgebildet:
+Je nach eingesetzter Hardware (RaspberryPi, Tinkerboard, ODROID, etc.) werden die verschiedenen LEDs die auf diesen embedded Boards zu finden sind für gewisse Statusanzeigen durch OpenCCU mit verwendet wenn dieses auf diesen Boards direkt installiert ist. Folgende LED Funktionen werden hierbei abgebildet:
 
 Beim Hochfahren/Runterfahren:
 * grüne LED: blinkt bei jeder Aktivität der genutzten SD-Karte bzw. dem genutzten Datenträger.

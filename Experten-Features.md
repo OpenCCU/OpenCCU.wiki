@@ -1,34 +1,34 @@
-Zusätzlich zur Standardfunktionalitäten die über die normale Weboberfläche (WebUI) konfiguriert werden können können in RaspberryMatic auch noch gewisse "Experten Features" genutzt werden. Bei diesen handelt es sich um zusätzliche Funktionalitäten die nicht nur via Kommandozeile aktiviert/deaktiviert werden müssen, sondern die mitunter auch aus gutem Grund nicht standardmäßig über eine Konfigurationsmöglichkeit in der WebUI verfügen. 
+Zusätzlich zur Standardfunktionalitäten die über die normale Weboberfläche (WebUI) konfiguriert werden können können in OpenCCU auch noch gewisse "Experten Features" genutzt werden. Bei diesen handelt es sich um zusätzliche Funktionalitäten die nicht nur via Kommandozeile aktiviert/deaktiviert werden müssen, sondern die mitunter auch aus gutem Grund nicht standardmäßig über eine Konfigurationsmöglichkeit in der WebUI verfügen. 
 
 Es ist daher bei den hier aufgelisteten Experten-Features etwas Vorsicht geboten, da diese mitunter auch negative Effekte auf die Stabilität/Verfügbarkeit haben können.
 
 ## WLAN/WiFi Nutzung
 
-Entgegen der Standardeinstellung RaspberryMatic nur via Ethernet/LAN anzubinden kann man es prinzipiell auch via WLAN mit seinem Heimnetzwerk verbinden.
+Entgegen der Standardeinstellung OpenCCU nur via Ethernet/LAN anzubinden kann man es prinzipiell auch via WLAN mit seinem Heimnetzwerk verbinden.
 
 **Warnung**: Dieser Weg wird aber ausdrücklich nicht empfohlen, da WLAN/WiFi nicht die Stabilität eines kabelgebundenen Netzwerkes erreicht und es zu Problemen beim Zugriff oder auch bei Abfragen von externen Ressourcen kommen kann. Daher sollte die Anbindung via WLAN nur erfolgen wenn es keinerlei andere Möglichkeit gibt.
 
-RaspberryMatic unterstützt die folgende getestete WLAN Hardware:
+OpenCCU unterstützt die folgende getestete WLAN Hardware:
 * Onboard WLAN des RaspberryPi4, RaspberryPi3 bzw. RaspberryPi Zero W
 * [Edimax EW-7612UAN V2 – RTL81xx based USB WiFi stick](http://www.edimax.com/edimax/merchandise/merchandise_detail/data/edimax/in/wireless_adapters_n300/ew-7612uan_v2/)
 * [ThePiHut - RT2xx based USB WiFi stick](https://thepihut.com/collections/raspberry-pi-wifi/products/usb-wifi-adapter-for-the-raspberry-pi)
 
 Andere WLAN Hardware wurde nicht getestet und es könnte damit prinzipiell gewisse Probleme geben.
 
-**Hinweis**: Ein paralleler Betrieb von LAN und WLAN Anschluss ist nicht möglich. D.h. man muss das Ethernet-Kabel abgezogen haben wenn RaspberryMatic hochfährt damit er das WLAN als präferiertes Netzwerk überhaupt initialisiert.
+**Hinweis**: Ein paralleler Betrieb von LAN und WLAN Anschluss ist nicht möglich. D.h. man muss das Ethernet-Kabel abgezogen haben wenn OpenCCU hochfährt damit er das WLAN als präferiertes Netzwerk überhaupt initialisiert.
 
 ### WLAN/WiFi Verbindung einrichten
 
-Möchte man trotzdem dafür sorgen, dass sich RaspberryMatic statt mit einem kabelgebunden Netzwerk, mit einem existierenden WLAN/WiFi Router/Hotspot verbindet, kann man das genutzte Medium (z.B. die SD-Karte) an einen normalen PC anbinden und dort unter der FAT32-basierten Boot-Partition (`/boot`) eine Datei `SetupWIFI` (Groß-/Kleinschreibung beachten, keine Dateiendung!) mit den folgenden zwei Zeilen anlegen:
+Möchte man trotzdem dafür sorgen, dass sich OpenCCU statt mit einem kabelgebunden Netzwerk, mit einem existierenden WLAN/WiFi Router/Hotspot verbindet, kann man das genutzte Medium (z.B. die SD-Karte) an einen normalen PC anbinden und dort unter der FAT32-basierten Boot-Partition (`/boot`) eine Datei `SetupWIFI` (Groß-/Kleinschreibung beachten, keine Dateiendung!) mit den folgenden zwei Zeilen anlegen:
 
 ```
 SSID
 WLAN-Passwort
 ```
 
-D.h. es darf nur 2 Zeilen in der Datei existieren. In der ersten steht der Name (SSID) des WLANs, in der zweiten Zeile der passende _PreShared Key_ (WLAN-Passwort). Führt man dann einen Start von diesem Medium aus und lässt das Ethernet-Kabel abgesteckt, so erkennt RaspberryMatic automatisch beim Hochfahren die Existenz dieser Datei und versucht sich dann mit dem angegeben WLAN-Netzwerk zu verbinden.
+D.h. es darf nur 2 Zeilen in der Datei existieren. In der ersten steht der Name (SSID) des WLANs, in der zweiten Zeile der passende _PreShared Key_ (WLAN-Passwort). Führt man dann einen Start von diesem Medium aus und lässt das Ethernet-Kabel abgesteckt, so erkennt OpenCCU automatisch beim Hochfahren die Existenz dieser Datei und versucht sich dann mit dem angegeben WLAN-Netzwerk zu verbinden.
 
-Alternativ kann das auch bei einem bereits installierten/lauffähigen System durchgeführt werden. Statt die `SetupWIFI` Datei auf der `/boot` Partition anzulegen, kann man diese einfach unter `/etc/config` anlegen und führt einen normalen Neustart der Zentrale durch. Wird die Datei dann unter `/etc/config` gefunden, so legt RaspberryMatic auch hierbei die passende `/etc/config/wpa_supplicant.conf` Datei an, die dann die notwendigen Daten (SSID, WLAN-Passwort) des WLAN/WiFi Netzwerkes beinhaltet.
+Alternativ kann das auch bei einem bereits installierten/lauffähigen System durchgeführt werden. Statt die `SetupWIFI` Datei auf der `/boot` Partition anzulegen, kann man diese einfach unter `/etc/config` anlegen und führt einen normalen Neustart der Zentrale durch. Wird die Datei dann unter `/etc/config` gefunden, so legt OpenCCU auch hierbei die passende `/etc/config/wpa_supplicant.conf` Datei an, die dann die notwendigen Daten (SSID, WLAN-Passwort) des WLAN/WiFi Netzwerkes beinhaltet.
 
 ## Bluetooth-Nutzung
 
@@ -36,7 +36,7 @@ TBD
 
 ## LAN-Gateway Betrieb
 
-RaspberryMatic kann man prinzipiell auch als reines _BidCos LAN-Gateway_ betreiben und somit an eine CCU oder anderes RaspberryMatic angebunden werden um die Reichweite seiner BidCos-RF (HomeMatic) Geräte analog zu einem `HM-LGW-O-TW-W-EU` zu erweitern. Hierbei gilt allerdings zu beachten, das auf Grund von technischen Einschränkungen des LAN-Gateway-Protokolles damit __keine__ Reichweitenverlängerung von homematicIP Geräten möglich ist. Lediglich für BidCos-RF (HomeMatic) Geräte lässt RaspberryMatic als "LAN-Gateway" betreiben um die Reichweite für Funkkomponenten zu vergrößern. Des Weiteren ist zu beachten, das die Funktionalität RaspberryMatic als reinen LAN-Gateway zu nutzen erst ab Firmware 3.67.10.20230114 nicht nur mit einem `HM-MOD-RPI-PCB`, sondern auch mit einem `RPI-RF-MOD` oder `HmIP-RFUSB` Funkmodul funktioniert. Möchte man hingegen die Reichweite von homematicIP Geräten verlängern, dann geht dies **ausschließlich** via der reichweitenverlängerten Eigenschaften z.B. eines `HmIP-PSM` oder via Einsatz eines `HmIP-HAP` der an RaspberryMatic angelernt dann erlaubt weiter entfernte Funkgeräte aus der homematicIP Produktlinie zu betreiben.
+OpenCCU kann man prinzipiell auch als reines _BidCos LAN-Gateway_ betreiben und somit an eine CCU oder anderes OpenCCU angebunden werden um die Reichweite seiner BidCos-RF (HomeMatic) Geräte analog zu einem `HM-LGW-O-TW-W-EU` zu erweitern. Hierbei gilt allerdings zu beachten, das auf Grund von technischen Einschränkungen des LAN-Gateway-Protokolles damit __keine__ Reichweitenverlängerung von homematicIP Geräten möglich ist. Lediglich für BidCos-RF (HomeMatic) Geräte lässt OpenCCU als "LAN-Gateway" betreiben um die Reichweite für Funkkomponenten zu vergrößern. Des Weiteren ist zu beachten, das die Funktionalität OpenCCU als reinen LAN-Gateway zu nutzen erst ab Firmware 3.67.10.20230114 nicht nur mit einem `HM-MOD-RPI-PCB`, sondern auch mit einem `RPI-RF-MOD` oder `HmIP-RFUSB` Funkmodul funktioniert. Möchte man hingegen die Reichweite von homematicIP Geräten verlängern, dann geht dies **ausschließlich** via der reichweitenverlängerten Eigenschaften z.B. eines `HmIP-PSM` oder via Einsatz eines `HmIP-HAP` der an OpenCCU angelernt dann erlaubt weiter entfernte Funkgeräte aus der homematicIP Produktlinie zu betreiben.
 
 ### Hinweise
 * Der LAN-Gateway-Betrieb gilt nur für BidCos-RF (traditionelles 'homematic'), **homematicIP** (HmIP) wird __nicht__ unterstützt.
@@ -50,12 +50,12 @@ RaspberryMatic kann man prinzipiell auch als reines _BidCos LAN-Gateway_ betreib
 
    ```touch /usr/local/HMLGW```
 
-4. RaspberryMatic neustarten (ggf. `reboot` Befehl eingeben)
+4. OpenCCU neustarten (ggf. `reboot` Befehl eingeben)
 
-Danach sollte RaspberryMatic normal hochfahren, jedoch in der Ausgabezeile seiner Versionsnummer dann den String `LAN-GW Mode (<IP-Adresse>)` unter Angabe seiner IP-Adresse ausgeben. Diese IP-Adresse kann dann in der eigentlichen CCU bzw. im Haupt-RaspberryMatic bei der Einrichtung des LAN-Gateway angegeben werden.
+Danach sollte OpenCCU normal hochfahren, jedoch in der Ausgabezeile seiner Versionsnummer dann den String `LAN-GW Mode (<IP-Adresse>)` unter Angabe seiner IP-Adresse ausgeben. Diese IP-Adresse kann dann in der eigentlichen CCU bzw. im Haupt-OpenCCU bei der Einrichtung des LAN-Gateway angegeben werden.
 
 ### Rückkehr zu "Nicht-LAN-Gateway-Betrieb"
-Möchte man RaspberryMatic nicht mehr im LAN-Gateway Modus betreiben muss man lediglich via SSH/SFTP die Datei `/usr/local/HMLGW` wieder löschen und RaspberryMatic neustarten. Danach sollte es dann im Normalen modus hochfahren und die WebUI dann wieder verfügbar sein. Alternativ kann man auch einen Monitor+Tastatur anschließen und muss dann lediglich nach dem hochfahren ALT+F2 drücken und dort dann als `root` sich einloggen. 
+Möchte man OpenCCU nicht mehr im LAN-Gateway Modus betreiben muss man lediglich via SSH/SFTP die Datei `/usr/local/HMLGW` wieder löschen und OpenCCU neustarten. Danach sollte es dann im Normalen modus hochfahren und die WebUI dann wieder verfügbar sein. Alternativ kann man auch einen Monitor+Tastatur anschließen und muss dann lediglich nach dem hochfahren ALT+F2 drücken und dort dann als `root` sich einloggen. 
 
 Danach kann man dann via SSH oder lokalem Login einfach folgenden Befehl eingeben und danach sollte das System dann unmittelbar wieder in den normalen Modus umbooten:
 
@@ -64,8 +64,8 @@ rm -f /usr/local/HMLGW && reboot
 ```
 
 ## USV Client/Server (NUT)
-Nennt man eine unterbrechungsfreie Stromversorgung (USV) sein Eigen kann man seit der beta5 Version von RaspberryMatic dieses entweder als sogenannten Network UPS Tools (NUT) Client mit einem NUT Server verbinden oder aber eine von NUT (http://networkupstools.org/) unterstützte USV direkt via USB an den RaspberryPi anschliessen.
-Um RaspberryMatic z.B. als NUT Client in Betrieb zu nehmen (wenn man z.B. seine USV an ein Synology NAS angeschlossen hat) kann man wie folgt vorgehen:
+Nennt man eine unterbrechungsfreie Stromversorgung (USV) sein Eigen kann man seit der beta5 Version von OpenCCU dieses entweder als sogenannten Network UPS Tools (NUT) Client mit einem NUT Server verbinden oder aber eine von NUT (http://networkupstools.org/) unterstützte USV direkt via USB an den RaspberryPi anschliessen.
+Um OpenCCU z.B. als NUT Client in Betrieb zu nehmen (wenn man z.B. seine USV an ein Synology NAS angeschlossen hat) kann man wie folgt vorgehen:
 
 1. SSH Zugang via WebUI freischalten (_Systemsteuerung->Sicherheit->SSH_)
 2. Via SSH Zugang als `root` zur Konsole die Datei `/etc/config/nut/nut.conf` anpassen und dort sicherstellen das der folgende Eintrag vorgenommen wurde (standardmäßig steht da `none`):
@@ -81,18 +81,18 @@ Um RaspberryMatic z.B. als NUT Client in Betrieb zu nehmen (wenn man z.B. seine 
 
    ```/etc/init.d/S51nut restart```
 
-Danach sollte der NUT Daemon `upsmon` laufen und die USV entsprechend überwachen und dann bei Ausfall der Stromes als erstes eine Alarmmeldung innerhalb des HomeMatic-Systems generieren und dann bei zu langem Ausfall auch RaspberryMatic automatisch geordnet herunterfahren.
+Danach sollte der NUT Daemon `upsmon` laufen und die USV entsprechend überwachen und dann bei Ausfall der Stromes als erstes eine Alarmmeldung innerhalb des HomeMatic-Systems generieren und dann bei zu langem Ausfall auch OpenCCU automatisch geordnet herunterfahren.
 
 **HINWEIS**: Der Betrieb auch als NUT Server (d.h. direkter Anschluss einer USV via USB) sollte prinzipiell über die Konfigurationsdateien unter `/etc/config/nut` möglich sein, da dies aber noch nicht ausreichend getestet wurde soll hier lediglich auf die [Dokumentation zu NUT](http://networkupstools.org/documentation.html) verwiesen werden da dies analog dazu möglich sein sollte die NUT Konfiguration somit auf seine eigenen Bedürfnisse anzupassen.
 
 ## USB-Boot
-Bei RaspberryMatic ist es mitunter möglich bei Einsatz eines RaspberryPi3 oder RaspberryPi4 das gesamte System von einem USB-Medium (Memory Stick bzw. USB Festplatte/SSD) zu betreiben. Hierzu ist es notwendig die `*.img` Datei statt auf einer microSD Karte auf einem USB Memory Stick oder USB Festplatte/SSD mit dem selben Imaging Tool (Etcher – https://etcher.io) auf den USB Datenträger zu kopieren und dann diesen an den RaspberryPi3/Pi4 anzuschliessen.
+Bei OpenCCU ist es mitunter möglich bei Einsatz eines RaspberryPi3 oder RaspberryPi4 das gesamte System von einem USB-Medium (Memory Stick bzw. USB Festplatte/SSD) zu betreiben. Hierzu ist es notwendig die `*.img` Datei statt auf einer microSD Karte auf einem USB Memory Stick oder USB Festplatte/SSD mit dem selben Imaging Tool (Etcher – https://etcher.io) auf den USB Datenträger zu kopieren und dann diesen an den RaspberryPi3/Pi4 anzuschliessen.
 
 _Bitte beachten:_
-Die Möglichkeit von USB zu booten kann technisch bedingt momentan NUR ein RaspberryPi3 bzw. RaspberryPi4 leisten. Andere Modelle bieten diese Möglichkeit momentan nicht. Wenn ein RaspberryPi3 eingesetzt wird und dieser vorher noch NIE via USB gebootet wurde (z.B. fabrikneu) ist es trotzdem notwendig die neueste Version von RaspberryMatic ein einzelnes mal von microSD booten zu lassen. Bei diesem initialen Boot der neuen Version wird dann der RaspberryPi3 so umprogrammiert das die USB Boot Funktion aktiviert wird. Danach kann dann die microSD Karte gegen den USB Stick/Festplatte/SSD getauscht werden (sicherstellen das microSD Karte entfernt wurde!) und der RaspberryPi3 sollte dann von dem USB Medium booten und auch darauf arbeiten.
+Die Möglichkeit von USB zu booten kann technisch bedingt momentan NUR ein RaspberryPi3 bzw. RaspberryPi4 leisten. Andere Modelle bieten diese Möglichkeit momentan nicht. Wenn ein RaspberryPi3 eingesetzt wird und dieser vorher noch NIE via USB gebootet wurde (z.B. fabrikneu) ist es trotzdem notwendig die neueste Version von OpenCCU ein einzelnes mal von microSD booten zu lassen. Bei diesem initialen Boot der neuen Version wird dann der RaspberryPi3 so umprogrammiert das die USB Boot Funktion aktiviert wird. Danach kann dann die microSD Karte gegen den USB Stick/Festplatte/SSD getauscht werden (sicherstellen das microSD Karte entfernt wurde!) und der RaspberryPi3 sollte dann von dem USB Medium booten und auch darauf arbeiten.
 Bei Betrieb des RaspberryPi3 via eines USB Mediums gilt zu beachten, dass der RaspberryPi3 lediglich über USB2.0 verfügt und dadurch die Schreib-/Lesegeschwindigkeit nicht dem entspricht welche bei Betrieb via microSD Karte geleistet werden kann. Es muss daher mit einer verminderten Schreib-/Lesegeschwindigkeit gerechnet werden.
 
-Bei Einsatz eines RaspberryPi4 zum USB-Boot muss beachtet werden, dass dieser über eine notwendigerweise aktuelle EEPROM Firmware verfügt. Dazu kann es notwendig sein diesen RaspberryPi4 einmalig via RaspberryPiOS zu booten damit dieses EEPROM aktualisiert wird (siehe [Zusatzinfos](https://www.raspberrypi.org/documentation/hardware/raspberrypi/bcm2711_bootloader_config.md#usbmassstorageboot)). Zusätzlich wird dann beim Booten von RaspberryMatic via USB sichergestellt das die jeweils aktuellste EEPROM Version installiert ist. Des Weiteren kann es notwendig sein, beim Booten ohne installierte SD Karte die Option `sd_poll_once=on` bei `dtparam` in der `/boot/config.txt` Datei zu vermerken. Dies sollte dann ausgegebene Warnungen wie `mmc0: timeout waiting for hardware interrupt` vermeiden. Sollte das Booten via USB mit einem RaspberryPi4 mit der aktuellen RaspberryMatic Version nicht funktionieren, kann das mitunter and fehlenden Anpassungen für die genutzte SSD liegen (siehe hierzu[Finding the VID and PID of your USB SSD](https://www.raspberrypi.org/forums/viewtopic.php?t=245931)). Wenn dann die passende Adapter-ID dann gefunden ist können diese "quirks" Parameter in der `/boot/cmdline.txt` hinterlegt werden.
+Bei Einsatz eines RaspberryPi4 zum USB-Boot muss beachtet werden, dass dieser über eine notwendigerweise aktuelle EEPROM Firmware verfügt. Dazu kann es notwendig sein diesen RaspberryPi4 einmalig via RaspberryPiOS zu booten damit dieses EEPROM aktualisiert wird (siehe [Zusatzinfos](https://www.raspberrypi.org/documentation/hardware/raspberrypi/bcm2711_bootloader_config.md#usbmassstorageboot)). Zusätzlich wird dann beim Booten von OpenCCU via USB sichergestellt das die jeweils aktuellste EEPROM Version installiert ist. Des Weiteren kann es notwendig sein, beim Booten ohne installierte SD Karte die Option `sd_poll_once=on` bei `dtparam` in der `/boot/config.txt` Datei zu vermerken. Dies sollte dann ausgegebene Warnungen wie `mmc0: timeout waiting for hardware interrupt` vermeiden. Sollte das Booten via USB mit einem RaspberryPi4 mit der aktuellen OpenCCU Version nicht funktionieren, kann das mitunter and fehlenden Anpassungen für die genutzte SSD liegen (siehe hierzu[Finding the VID and PID of your USB SSD](https://www.raspberrypi.org/forums/viewtopic.php?t=245931)). Wenn dann die passende Adapter-ID dann gefunden ist können diese "quirks" Parameter in der `/boot/cmdline.txt` hinterlegt werden.
 
 _Weitere Hinweise zum USB-Boot:_
 * die beste Performance bekommt man mit einem Pi4B und einer mittels USB3 --> SATA Adapter angeschlossenen SSD (am USB3 Port angeschlossen)
@@ -118,11 +118,11 @@ z.B. `system.Exec("echo usb-host >/sys/class/leds/led1/trigger");`
 
 ## Monit-WatchDog Weboberfläche
 
-In neueren RaspberryMatic Versionen ist ja ein sogenannter Software-WatchDog names "Monit" integriert der automatisch abgestürzte oder nicht mehr reagierende Prozesse neustartet um sicherzustellen das alle essentiellen CCU Dienste jederzeit problemlos funktionieren.
+In neueren OpenCCU Versionen ist ja ein sogenannter Software-WatchDog names "Monit" integriert der automatisch abgestürzte oder nicht mehr reagierende Prozesse neustartet um sicherzustellen das alle essentiellen CCU Dienste jederzeit problemlos funktionieren.
 
-Normalerweise läuft dieser WatchDog völlig autark im Hintergrund und übernimmt dort die Überwachung. Zusätzlich zum Kommandozeileninterface via SSH existiert jedoch auch die Möglichkeit eine Weboberfläche hierfür anzeigen zu lassen. Um diese Oberfläche in Raspberrymatic zu aktivieren und dessen Webseite freizugeben kann man wie folgt vorgehen:
+Normalerweise läuft dieser WatchDog völlig autark im Hintergrund und übernimmt dort die Überwachung. Zusätzlich zum Kommandozeileninterface via SSH existiert jedoch auch die Möglichkeit eine Weboberfläche hierfür anzeigen zu lassen. Um diese Oberfläche in OpenCCU zu aktivieren und dessen Webseite freizugeben kann man wie folgt vorgehen:
 
-1. Als erstes müsst ihr euch auf der Raspberrymatic per SSH einloggen.
+1. Als erstes müsst ihr euch auf der OpenCCU per SSH einloggen.
 2. Dort erstellt man die Datei `monit.cfg` im Verzeichnis `/usr/local/etc/`.
 
    Am einfachsten ruft man hierfür den Editor `vi` über `vi /usr/local/etc/monit.cfg` auf.
@@ -149,26 +149,26 @@ Danach sollte dann er Zugriff auf die Monit Weboberfläche über folgende URL m�
 
 # HB-RF-ETH Anbindung
 
-Mit dem [HB-RF-ETH von Alexander Reinert](https://github.com/alexreinert/PCB#hb-rf-eth) (siehe auch [Einleitung -> Voraussetzungen](Einleitung#vorraussetzungen)) ist es ab Firmware 3.55.10.20210213 möglich ein Funkmodul (RPI-RF-MOD oder HM-MOD-RPI-PCB) über das Netzwerk abgesetzt zu betreiben, z.B. mit virtualisierter RaspberryMatic oder um es vom Störnebel eines RaspberryPi/Tinkerboard, etc. entfernt zu betreiben.
+Mit dem [HB-RF-ETH von Alexander Reinert](https://github.com/alexreinert/PCB#hb-rf-eth) (siehe auch [Einleitung -> Voraussetzungen](Einleitung#vorraussetzungen)) ist es ab Firmware 3.55.10.20210213 möglich ein Funkmodul (RPI-RF-MOD oder HM-MOD-RPI-PCB) über das Netzwerk abgesetzt zu betreiben, z.B. mit virtualisierter OpenCCU oder um es vom Störnebel eines RaspberryPi/Tinkerboard, etc. entfernt zu betreiben.
 
 **Bitte beachten:**
 * Das HB-RF-ETH sollte ausschließlich per verkabeltem Netzwerk betrieben werden. Ein Betrieb über WLAN/WiFi oder gar VPN kann auf Grund der zu hohen Latenzen nicht oder nicht zuverlässig funktionieren.
 * Es kann nie mehr als ein über ein HB-RF-ETH angebundenes Funkmodul genutzt werden. Es ist zwar prinzipiell möglich ein RPI-RF-MOD z.B. am GPIO und eins via HB-RF-ETH anzubinden, allerdings wird dann ein Funkmodul nur für HomeMatic (BidCos-RF) und das andere nur für homematicIP verwendet werden. D.h. eine gewünschte Reichweitenverlängerung muss wie gehabt ggf. per LAN-Gateway (HomeMatic/BidCos-RF) und/oder HAP (homematicIP) erfolgen.
-* Beim Start und im Betrieb der RaspberryMatic muss das HB-RF-ETH mit Funkmodul im Netzwerk stabil erreichbar sein. Bei Unterbrechung der Verbindung wird ein Alarm auf der RaspberryMatic generiert. Zur Wiederinbetriebnahme muss die RaspberryMatic mitunter neugestartet werden.
-* Sollte das HB-RF-ETH während der Nutzung z.B. durch einen Netzwerkausfall oder auch nur kurzzeitig nicht von der RaspberryMatic Zentrale erreichbar sein, kann eine Wiederverbindung technisch bedingt lediglich durch einen kompletten Zentralen/CCU/RaspberryMatic Neustart erfolgen. In diesem Fall muss die Zentrale also komplett neugestartet werden.
+* Beim Start und im Betrieb der OpenCCU muss das HB-RF-ETH mit Funkmodul im Netzwerk stabil erreichbar sein. Bei Unterbrechung der Verbindung wird ein Alarm auf der OpenCCU generiert. Zur Wiederinbetriebnahme muss die OpenCCU mitunter neugestartet werden.
+* Sollte das HB-RF-ETH während der Nutzung z.B. durch einen Netzwerkausfall oder auch nur kurzzeitig nicht von der OpenCCU Zentrale erreichbar sein, kann eine Wiederverbindung technisch bedingt lediglich durch einen kompletten Zentralen/OpenCCU Neustart erfolgen. In diesem Fall muss die Zentrale also komplett neugestartet werden.
 
-## Einbinden in RaspberryMatic
+## Einbinden in OpenCCU
 
 1. Dem HB-RF-ETH eine feste IP-Adresse verpassen (entweder über den Router (DHCP-Reservierung) oder direkt in der Weboberfläche des HB-RF-ETH).
 2. Einstellungen -> Systemsteuerung -> Erweiterte Einstellungen: Ip-Adresse der HB-RF-ETH eintragen.
-3. RaspberryMatic neustarten (via WebUI oder SSH mit dem Kommando `reboot`). Oder falls nun erst noch das Funkmodul umgebaut werden muss, RaspberryMatic herunterfahren (`poweroff`), Funkmodul auf das HB-RF-ETH umbauen, HB-RF-ETH in Betrieb nehmen und erst dann RaspberryMatic wieder hochfahren.
+3. OpenCCU neustarten (via WebUI oder SSH mit dem Kommando `reboot`). Oder falls nun erst noch das Funkmodul umgebaut werden muss, OpenCCU herunterfahren (`poweroff`), Funkmodul auf das HB-RF-ETH umbauen, HB-RF-ETH in Betrieb nehmen und erst dann OpenCCU wieder hochfahren.
 
 Alternativ kann die IP-Adresse auch per SSH in die Datei `/etc/config/hb_rf_eth` eingetragen werden.
 
 ## Anbindung wieder entfernen
 
 1. Einstellungen -> Systemsteuerung -> Erweiterte Einstellungen: Ip-Adresse der HB-RF-ETH entfernen.
-2. RaspberryMatic neustarten.
+2. OpenCCU neustarten.
 
 # Individueller Diagramm/Backup-Speicherpfad
 Mit der anzulegenden Datei `/etc/config/CustomStoragePath` kann man das Standard-Speicherverzeichnis für Diagramme und Backups (regulär ein genutzter USB-Stick bei einem RaspberryPi bzw. `/usr/local/sdcard` bei USB-Boot und .ova-basierten Systemen) auf ein beliebiges Nutzerverzeichnis abändern. Lokale Verzeichnisse sind hierbei genauso möglich wie bereits gemountete Netzwerk-Verzeichnisse, z.B. von NAS Systemen.
@@ -197,8 +197,8 @@ Die folgende Tabelle stellt hierbei die unterstützten rc-Skripte mit der Beschr
 | (5) | `/usr/local/etc/rc.postlocal`| Normal, Lan-GW | NACH dem Setzen der LED's, am Ende des Bootvorganges |
 
 **Bitte beachten**: 
-* `rc.prelocal` ist ab RaspberryMatic 3.59.6.20210911 verfügbar
-* `rc.postlocal` ist ab RaspberryMatic Snapshot 3.71.12.20230927-398374 verfügbar (offizielles Release wird nachgetragen)  
+* `rc.prelocal` ist ab OpenCCU 3.59.6.20210911 verfügbar
+* `rc.postlocal` ist ab OpenCCU Snapshot 3.71.12.20230927-398374 verfügbar (offizielles Release wird nachgetragen)  
 
 Eine Besonderheit bei der Nutzung dieser rc-Skripte ist, dass deren Ausführung unterdrückt wird, sobald man die Zentrale via WebUI oder Recovery System in den "abgesicherten Modus" booten lässt. Das soll verhindern, dass ein Nutzer aus versehen in diesen selbst definierbaren Shell-Skripten Dinge ausführen lässt die es verhindern, dass die Zentrale korrekt hochfährt.
 
@@ -246,4 +246,4 @@ Die folgende Tabelle stellt hierbei das unterstützte rc-Skript mit der Beschrei
 | (1) | `/usr/local/etc/rc.shutdown`| Normal, Lan-GW, Safemode  | DIREKT zu Beginn des Herunterfahrens, NACH dem Setzen der LED's|
 
 **Bitte beachten**: 
-* `rc.shutdown` ist voraussichtlich ab RaspberryMatic 3.71.12.2023xxxx verfügbar
+* `rc.shutdown` ist voraussichtlich ab OpenCCU 3.71.12.2023xxxx verfügbar

@@ -1,7 +1,7 @@
 ![](images/logo.png)<br/>
 <sub>[Click here for 🇬🇧🇺🇸 english documentation](Home-‐-EN)</sub>
 
-Bei _RaspberryMatic_ handelt es sich um ein alternatives, OpenSource-basiertes Betriebssystem für den Betrieb einer unabhängigen _HomeMatic-CCU-Zentrale_ zur Cloud-freien Steuerung/Verwaltung von HomeMatic/BidCos-RF bzw. homematicIP SmartHome/IoT Hardware der Firmengruppe eQ3/ELV.
+Bei _OpenCCU_ handelt es sich um ein alternatives, OpenSource-basiertes Betriebssystem für den Betrieb einer unabhängigen _HomeMatic-CCU-Zentrale_ zur Cloud-freien Steuerung/Verwaltung von HomeMatic/BidCos-RF bzw. homematicIP SmartHome/IoT Hardware der Firmengruppe eQ3/ELV.
 
 ### Dokumentation
 1. [Einleitung](Einleitung)
@@ -37,7 +37,7 @@ Bei _RaspberryMatic_ handelt es sich um ein alternatives, OpenSource-basiertes B
      * [Umstieg von CCU3](Installation#umstieg-von-ccu3)
      * [Umstieg von CCU2](Installation#umstieg-von-ccu2)
      * [Umstieg von CCU1](Installation#umstieg-von-ccu1)
-     * [Umstieg zu virtuellem RaspberryMatic](Installation#umstieg-zu-virtuellem-raspberrymatic)
+     * [Umstieg zu virtuellem OpenCCU](Installation#umstieg-zu-virtuellem-openccu)
    * [Deinstallation](Deinstallation)
 3. [Administration](Administration)
    * [Firmware Update/Upgrade](Administration#firmware-updateupgrade)

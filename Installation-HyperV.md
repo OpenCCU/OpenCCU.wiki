@@ -12,7 +12,7 @@ Nutzen kann man Hyper-V ab Windows 10 Pro (10 Home hat Hyper-V nicht an Bord) od
 1. **Bereitstellen:** VHD(X)-Datei auf dem Hyper-V-Server ablegen (Standardpfad ist `C:\Users\Public\Documents\Hyper-V\Virtual Hard Disks`, kann aber jeder beliebige Pfad auf dem Computer sein).
 2. **VM erstellen:** In der Hyper-V-Konsole rechts auf `Neu` -> `Virtueller Computer...`, Name und Speicherpfad vergeben.
    ![Name und Pfad](images/ova/hyperv/hyperv-schritt2.png)
-3. **Generation angeben:** RaspberryMatic unterstützt kein UEFI-Boot unter Hyper-V, was für Gen2-VMs erforderlich wäre, daher muss zwingend `Generation 1` ausgewählt werden.
+3. **Generation angeben:** OpenCCU unterstützt kein UEFI-Boot unter Hyper-V, was für Gen2-VMs erforderlich wäre, daher muss zwingend `Generation 1` ausgewählt werden.
    ![Generation](images/ova/hyperv/hyperv-schritt3.png)
 4. **Festplatte:** `Vorhandene virtuelle Festplatte` auswählen und den Pfad zur VHD(X) angeben.
    ![VHD wählen](images/ova/hyperv/hyperv-schritt4.png)
@@ -22,7 +22,7 @@ Nutzen kann man Hyper-V ab Windows 10 Pro (10 Home hat Hyper-V nicht an Bord) od
    ![VHD vergrößern](images/ova/hyperv/hyperv-schritt6.png)
    ![VHD Größe](images/ova/hyperv/hyperv-schritt7.png)
    
-   **Dieser Schritt ist wichtig! Vergisst man ihn, startet RaspberryMatic wegen Platzmangels nicht richtig und gibt Fehlermeldungen aus.**
+   **Dieser Schritt ist wichtig! Vergisst man ihn, startet OpenCCU wegen Platzmangels nicht richtig und gibt Fehlermeldungen aus.**
 7. **Erster Start:** Über die Hyper-V-Konsole sieht man nach dem Boot nur einen blinkenden Cursor auf schwarzem Grund, mit der Tastenkombination ALT+F2 kann man sich aber weitere Infos zum Bootvorgang anzeigen lassen und ggf. Fehlern auf die Spur kommen.
 
 # Updates

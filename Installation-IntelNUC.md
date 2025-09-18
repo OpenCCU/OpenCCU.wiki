@@ -1,6 +1,6 @@
 <img src="images/nuc/nuc-schritt0.png" width="250px" align="right">
 
-Möchte man RaspberryMatic auf vollwertiger, performanter x86 Hardware einsetzen und hat ggf. für den Betrieb noch ein "intel NUC" System übrig, dann kann man mit der folgenden Anleitung dieses direkt auf einer internen SSD bzw. Festplatte wie folgt installieren.
+Möchte man OpenCCU auf vollwertiger, performanter x86 Hardware einsetzen und hat ggf. für den Betrieb noch ein "intel NUC" System übrig, dann kann man mit der folgenden Anleitung dieses direkt auf einer internen SSD bzw. Festplatte wie folgt installieren.
 
 #### intelNUC Systeme:
 
@@ -17,7 +17,7 @@ Möchte man RaspberryMatic auf vollwertiger, performanter x86 Hardware einsetzen
 
 #### Installationsanleitung:
 
-1. Unter [Releases](https://github.com/jens-maus/RaspberryMatic/releases/latest) die aktuellste Version für die intelNUC-Hardware als `RaspberryMatic-X.XX.XX.YYYYMMDD-intelnuc.zip` Archiv herunterladen.
+1. Unter [Releases](https://github.com/OpenCCU/OpenCCU/releases/latest) die aktuellste Version für die intelNUC-Hardware als `OpenCCU-X.XX.XX.YYYYMMDD-intelnuc.zip` Archiv herunterladen.
 2. **Die .zip-Datei entpacken:** Im Folgenden sollte man die `*.zip` Datei dann entsprechend entpacken damit man eine `*.img` Datei erhält die man dann im Folgenden nutzt.
 3. **.img Datei via "Etcher" auf USB Stick flashen:** Danach sollte man dann mittels eines Imaging/Flash-Tools wie "[Etcher](https://www.balena.io/etcher/)" die `*.img` Datei auf einen temporären USB-Stick (Mindestgröße 2GB) flashen/kopieren lassen.
 4. **Von USB-Stick boot:** Nach Anschliessen des USB Sticks sollte man nach dem Anschalten des intelNUC die F10 Taste gedrückt halten und dort dann auszuwählen das man vom angeschlossenen USB-Stick direkt booten möchte.
@@ -25,4 +25,4 @@ Möchte man RaspberryMatic auf vollwertiger, performanter x86 Hardware einsetzen
 7. **System clonen:** Sobald das System dann in den CCU-Recovery Modus gewechselt hat sollte man sich mit dem Webbrowser mit der Recovery-WebUI verbinden (http://homematic-raspi/) und dort dann `Clone System `auswählen: ![](images/nuc/nuc-schritt1.png)
 8. **Zielgerät auswählen:** Im Untermenü sollte man dann in der dort angezeigten Drop-Down-Liste alle zusätzlich angeschlossenen (internen) Geräte angezeigt bekommen auf die man das aktuell auf dem USB Stick befindliche System clonen lassen kann. Hier sollte man also das Zielgerät entsprechend auswählen: ![](images/nuc/nuc-schritt2.png)
 9. **Kopiervorgang durchführen:** Nach starten des Cloning-Prozesses sollte man warten bis dieser wie folgt abgeschlossen ist: ![](images/nuc/nuc-schritt3.png)
-10. **Das erste mal starten:** Nach Beendigung des Kopiervorganges sollte man dann den intelNUC abschalten, den USB-Stick herausziehen und dann nur mit dem angeschlossenen (ggf. internen) Zielgerät starten. Danach sollte dann x86-RaspberryMatic hoffentlich wie gewohnt hochfahren und wenn man ein USB angeschlossenes Funkmodul (ggf. via HB-RF-USB) auch bereits angeschlossen hat sollte auch dieses korrekt funktionieren und die WebUI nach dem Startvorgang unter http://homematic-raspi/) für die weitere Konfiguration erreichbar sein.
+10. **Das erste mal starten:** Nach Beendigung des Kopiervorganges sollte man dann den intelNUC abschalten, den USB-Stick herausziehen und dann nur mit dem angeschlossenen (ggf. internen) Zielgerät starten. Danach sollte dann x86-OpenCCU hoffentlich wie gewohnt hochfahren und wenn man ein USB angeschlossenes Funkmodul (ggf. via HB-RF-USB) auch bereits angeschlossen hat sollte auch dieses korrekt funktionieren und die WebUI nach dem Startvorgang unter http://homematic-raspi/) für die weitere Konfiguration erreichbar sein.

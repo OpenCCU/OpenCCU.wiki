@@ -1,7 +1,7 @@
 # Attention
 
 ## Work in Progress
-The container version of RaspberryMatic is an experimental feature - see [issue](https://github.com/jens-maus/RaspberryMatic/issues/786)
+The container version of OpenCCU is an experimental feature - see [issue](https://github.com/OpenCCU/OpenCCU/issues/786)
 
 ## Advanced setup
 Running in Kubernetes or its variants (OpenShift, MicroK8S, etc) requires good knowledge of the platform. So you should only try if you know the platforms and you are familiar with deploying your own features there.
@@ -10,7 +10,7 @@ For an easier way to deploy as container please deploy in Docker.
 
 # Introduction
 
-It is possible to deploy the RaspberryMatic in Kubernetes. This allows to combine with other home automation components and High Availability solutions
+It is possible to deploy the OpenCCU in Kubernetes. This allows to combine with other home automation components and High Availability solutions
 
 # Requirements
 - working K8S cluster in x86, arm or arm64

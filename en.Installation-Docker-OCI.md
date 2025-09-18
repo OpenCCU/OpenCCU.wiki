@@ -1,6 +1,6 @@
-Since version 3.55.10, it is possible to run RaspberryMatic also as a docker/OCI container on existing amd64, aarch64/arm64 or arm-based systems. While the docker version comes with almost all functionality that a "normal" RaspberryMatic system provides, some functionality like, e.g. the network setup or WebUI-based update mechanism has been explicitly disabled since these operations are usually performed on the system hosting the docker container itself rather than within the container.
+Since version 3.55.10, it is possible to run OpenCCU also as a docker/OCI container on existing amd64, aarch64/arm64 or arm-based systems. While the docker version comes with almost all functionality that a "normal" OpenCCU system provides, some functionality like, e.g. the network setup or WebUI-based update mechanism has been explicitly disabled since these operations are usually performed on the system hosting the docker container itself rather than within the container.
 
-Furthermore, while almost the same hardware requirements in terms of homematic rf-modules apply like with a standard RaspberryMatic system, the kernel drivers for, e.g. the RPI-RF-MOD or HM-MOD-RPI-PCB as well as for the HB-RF-USB/HB-RF-USB-2 and the HB-RF-ETH have to be installed on the hosting machine rather than within the container. The container then just uses these preloaded kernel drivers. 
+Furthermore, while almost the same hardware requirements in terms of homematic rf-modules apply like with a standard OpenCCU system, the kernel drivers for, e.g. the RPI-RF-MOD or HM-MOD-RPI-PCB as well as for the HB-RF-USB/HB-RF-USB-2 and the HB-RF-ETH have to be installed on the hosting machine rather than within the container. The container then just uses these preloaded kernel drivers. 
 This driver installation can be either performed using a dedicated `deploy.sh` installation script or manually. In either cases, kernel modules are installed that are kindly developed and distributed by the author of [piVCCU](https://github.com/alexreinert/piVCCU) (@alexreinert). 
 
 ## Debian/Ubuntu-based Host system
@@ -38,7 +38,7 @@ This driver installation can be either performed using a dedicated `deploy.sh` i
    sudo modprobe eq3_char_loop
    ```   
 
-### RaspberryMatic Docker Installation
+### OpenCCU Docker Installation
 
 #### Using `deploy.sh` script:
 
@@ -47,7 +47,7 @@ Please note that the current version of the `deploy.sh` script directly applies 
 
 1. Download `deploy.sh`:
    ```sh
-   wget https://raw.githubusercontent.com/jens-maus/RaspberryMatic/master/buildroot-external/board/oci/deploy.sh
+   wget https://raw.githubusercontent.com/OpenCCU/OpenCCU/master/buildroot-external/board/oci/deploy.sh
    chmod 755 deploy.sh
    ```
 2. Execute the script:
@@ -61,30 +61,30 @@ Please note that the current version of the `deploy.sh` script directly applies 
 
 1. Use `docker pull` to retrieve the latest version:
    ```sh
-   docker pull ghcr.io/jens-maus/raspberrymatic:latest
+   docker pull ghcr.io/openccu/openccu:latest
    ```
-2. Run the raspberrymatic docker using cmd-line:
+2. Run the openccu docker using cmd-line:
    ```sh
    docker run --tty --interactive --name ccu --volume=ccu_data:/usr/local \
               --publish=8080:80 --privileged --restart=always --stop-timeout=30 \
-              --hostname homematic-raspi ghcr.io/jens-maus/raspberrymatic:latest
+              --hostname homematic-raspi ghcr.io/openccu/openccu:latest
    ```
 
 #### Using `docker load`:
 
-1. Download the latest docker/oci image version of RaspberryMatic:
+1. Download the latest docker/oci image version of OpenCCU:
    ```sh
-   wget https://github.com/jens-maus/RaspberryMatic/releases/download/3.XX.XX.YYYYMMDD/RaspberryMatic-3.XX.XX.YYYYMMDD-oci_amd64.tgz
+   wget https://github.com/OpenCCU/OpenCCU/releases/download/3.XX.XX.YYYYMMDD/OpenCCU-3.XX.XX.YYYYMMDD-oci_amd64.tgz
    ```
 2. Use `docker load` to load the downloaded into the docker environment:
    ```sh
-   docker load < RaspberryMatic-3.XX.XX.YYYYMMDD-oci_amd64.tgz
+   docker load < OpenCCU-3.XX.XX.YYYYMMDD-oci_amd64.tgz
    ```
-3. Run the raspberrymatic docker using cmd-line:
+3. Run the openccu docker using cmd-line:
    ```sh
    docker run --tty --interactive --name ccu --volume=ccu_data:/usr/local \
               --publish=8080:80 --privileged --restart=always --stop-timeout=30 \
-              --hostname homematic-raspi raspberrymatic:amd64-latest
+              --hostname homematic-raspi openccu:amd64-latest
    ```
 
 #### Using `docker compose`
@@ -92,8 +92,8 @@ Please note that the current version of the `deploy.sh` script directly applies 
 1. Add the following to your `docker-compose.yml`:
    ```yaml
    services:
-     raspberrymatic:
-       image: ghcr.io/jens-maus/raspberrymatic:latest
+     openccu:
+       image: ghcr.io/openccu/openccu:latest
        container_name: ccu
        hostname: homematic-raspi
        privileged: true
@@ -123,7 +123,7 @@ http://<IP>:8080/
 If you come from [angelnu docker CCU](https://github.com/angelnu/docker-ccu) you can update following the same install instructions as above. Your data will be preserved. If you previously changed the default data volume or container name please see the additional settings below to adjust.
 
 ### Update to newer versions
-The RaspberryMatic docker has to be updated from the host machine (the recommended "docker way"). Use either the same instructions like in using `deploy.sh` and the other subsections (e.g. using `docker pull`) so that you retrieve the very latest version of the RaspberryMatic docker with the next execution.
+The OpenCCU docker has to be updated from the host machine (the recommended "docker way"). Use either the same instructions like in using `deploy.sh` and the other subsections (e.g. using `docker pull`) so that you retrieve the very latest version of the OpenCCU docker with the next execution.
 
 ### Additional `deploy.sh` settings
 
@@ -145,7 +145,7 @@ You can pass variables to change the defaults in the script:
   - Default: "ccu_data"
 - `CCU_OCI_REPO`
   - Container repository to use
-  - Default: "ghcr.io/jens-maus/raspberrymatic"
+  - Default: "ghcr.io/openccu/openccu"
 - `CCU_OCI_TAG`
   - Container image tag to use
   - Default: "latest"

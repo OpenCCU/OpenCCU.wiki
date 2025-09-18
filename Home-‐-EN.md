@@ -4,7 +4,7 @@
 🚧 **WORK-IN-PROGRESS** 🚧 <br/>
 Please help to translate the mostly [german documentation](Home) to english!
 
-_RaspberryMatic_ is an alternative, open source based operating system for running an independent cloud-less _HomeMatic control center (CCU)_ for configuring/using HomeMatic/homematicIP IoT devices developed by eQ3/ELV.
+_OpenCCU_ is an alternative, open source based operating system for running an independent cloud-less _HomeMatic control center (CCU)_ for configuring/using HomeMatic/homematicIP IoT devices developed by eQ3/ELV.
 
 ### Documentation
 1. [Introduction](Introduction)
@@ -40,7 +40,7 @@ _RaspberryMatic_ is an alternative, open source based operating system for runni
      * [Upgrade from CCU3](en.Installation#upgrade-from-ccu3)
      * [Upgrade from CCU2](en.Installation#upgrade-from-ccu2)
      * [Upgrade from CCU1](en.Installation#upgrade-from-ccu1)
-     * [Upgrade to virtual RaspberryMatic](en.Installation#virtual-upgrade)
+     * [Upgrade to virtual OpenCCU](en.Installation#virtual-upgrade)
    * [Deinstallation](en.Deinstallation)
 3. [Administration](en.Administration)
    * [Firmware Update/Upgrade](en.Administration#firmware-updateupgrade)
