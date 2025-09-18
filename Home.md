@@ -1,4 +1,4 @@
-![OpenCCU](images/logo.png)
+![OpenCCU](images/openccu-logo.png)
 ### Your own flexible & cloud-free homematicIP® CCU smart home solution
 
 <sub>[Click here for 🇬🇧🇺🇸 english documentation](Home-‐-EN)</sub>

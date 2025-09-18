@@ -1,4 +1,4 @@
-![OpenCCU](images/logo.png)
+![OpenCCU](images/openccu-logo.png)
 [Dokumentation 🇩🇪](Home) | [Documentation 🇺🇸](Home-‐-EN)
 
 1. [Einleitung](Einleitung) | [Introduction](en.Introduction)

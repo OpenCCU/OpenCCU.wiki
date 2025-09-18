@@ -1,4 +1,4 @@
-![](images/logo.png)<br>
+![OpenCCU](images/openccu-logo.png)<br>
 <sub>[Hier drücken für 🇩🇪🇦🇹🇨🇭 deutschsprachige Dokumentation](Home)</sub>
 
 🚧 **WORK-IN-PROGRESS** 🚧 <br/>
