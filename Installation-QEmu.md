@@ -1,37 +1,46 @@
 <img src="images/ova/qemu/qemu-schritt0.png" width="250px" align="right">
 
-Wenn man als Virtualisierungsumgebung direkt QEmu unter einem Linux System nutzen möchte um ein virtuelles OpenCCU System zu betrieben, so kann man mit der folgenden Schritt-für-Schritt Anleitung eine Grundinstallation eines virtuellen OpenCCU Systems unter QEmu vornehmen:
+Wenn du **QEMU/KVM** unter Linux als Virtualisierungsumgebung verwenden möchtest, kannst du mit den folgenden Schritten ein virtuelles **OpenCCU**‑System grundlegend installieren und starten.
 
-1. **Download:** Bei Nutzung von "QEmu KVM" sollte man die `*.ova` Datei zur Installation nutzen. Diese kann man von [Releases](https://github.com/OpenCCU/OpenCCU/releases/latest) direkt als `*.ova` Datei herunterladen. Bitte hierbei beachten, das die `*.zip` Datei nur für spätere WebUI-basierte Updates der virtuellen Maschine benötigt wird. D.h. für die Grundinstallation braucht man lediglich einmalig die `*.ova` Datei.
-2. **.ova Datei entpacken:** In QEmu KVM kann die *.ova nicht direkt mit einem Schritt importiert werden. Deshalb muss erst einmal die `*.ova` Datei wie folgt entpackt werden:
+## Schritt‑für‑Schritt
+
+1. **Download**  
+   Für QEMU/KVM sollte die **`*.ova`** verwendet werden. Lade sie unter **[Releases](https://github.com/OpenCCU/OpenCCU/releases/latest)** herunter.  
+   *Hinweis:* Die **`*.zip`** wird **nur** für **spätere WebUI‑Updates** der bereits installierten VM benötigt. Für die **Erstinstallation** reicht die **`*.ova`**.
+
+2. **OVA entpacken**  
+   QEMU/KVM kann eine OVA nicht in einem Schritt importieren. Entpacke die Datei daher zunächst:
    ```sh
    mkdir OpenCCU
    cd OpenCCU
    tar xvf ../OpenCCU-X.XX.XX.XXXXXXXX.ova
    ```
-3. **.vmdk in kompatibles .qcow2 konvertieren:** Da in QEmu nicht direkt `*.vmdk` Dateien genutzt werden können muss mit dem folgenden Befehl erst die `*.vmdk` Datei in eine `*.qcow2` Datei konvertiert werden:
+
+3. **VMDK → QCOW2 konvertieren**  
+   Die in der OVA enthaltene **`*.vmdk`** ist in QEMU unpraktisch. Wandle sie in **`*.qcow2`** um:
    ```sh
    qemu-img convert -O qcow2 OpenCCU.vmdk OpenCCU.qcow2
    ```
-4. **Vergrößern der .qcow2 Datei:** Damit die Größe der Nutzerpartition (`/usr/local`) innerhalb von OpenCCU ausreichend ist kann mit dem folgenden Befehl die `*.qcow2` Datei wie folgt um z.B. 5GB auf ~6GB vergrößert werden (Minimum sollten 3GB sein):
+
+4. **QCOW2 vergrößern**  
+   Damit die Nutzerpartition (`/usr/local`) ausreichend Platz hat, vergrößere die **`*.qcow2`** z. B. um **5 GB** (Minimum **3 GB**):
    ```sh
    qemu-img resize OpenCCU.qcow2 +5G
    ```
-5. Das erste mal starten: Nun kann bereits mit dem folgenden Kommando OpenCCU innerhalb von QEmu KVM gestartet werden:
+
+5. **Erster Start**  
+   Starte OpenCCU mit QEMU/KVM, z. B. so:
    ```sh
-   qemu-system-x86_64 -vnc :1 -m 2048 --enable-kvm \
-                    -drive file=OpenCCU.qcow2,if=virtio \
-                    -netdev user,id=network0 -net nic,model=virtio,macaddr=00:00:00:00:00:01 -net tap,ifname=tap0 \
-                    -chardev socket,path=/tmp/qga.sock,server=on,wait=off,id=qga0 \
-                    -device virtio-serial -device virtserialport,chardev=qga0,name=org.qemu.guest_agent.0
+   qemu-system-x86_64 -vnc :1 -m 2048 --enable-kvm        -drive file=OpenCCU.qcow2,if=virtio        -netdev user,id=network0 -net nic,model=virtio,macaddr=00:00:00:00:00:01 -net tap,ifname=tap0        -chardev socket,path=/tmp/qga.sock,server=on,wait=off,id=qga0        -device virtio-serial -device virtserialport,chardev=qga0,name=org.qemu.guest_agent.0
    ```
-   Danach sollte dann die OpenCCU VM starten. Wenn man sich dann z.B. mit einem vncviewer auf port :1 via 
-   folgendem Kommando verbindet sollte die Konsole wie gewohnt zu sehen sein und man sollte OpenCCU beim 
-   starten zuschauen können:
+   Anschließend kannst du dich per **VNC** verbinden, z. B.:
    ```sh
    vncviewer :1
    ```
-6. **Mit USB Verbindung zu Funkmodul starten:** Möchte man dann der OpenCCU nun z.B. ein `HB-RF-USB` zuweisen das an den Host bereits angeschlossen ist so kann man die folgenden zusätzlichen Kommandozeilenparameter zum vorherigen Kommando noch hinzufügen:
+   Die VM‑Konsole sollte sichtbar sein und den Boot‑Vorgang anzeigen.
+
+6. **USB‑Funkmodul durchreichen (optional)**  
+   Soll ein am Host angeschlossenes **`HB‑RF‑USB`** an die VM weitergereicht werden, ergänze die Startzeile um:
    ```sh
-   -usb -device usb-host,vendorid=0x0403,productid=0x6f70 
+   -usb -device usb-host,vendorid=0x0403,productid=0x6f70
    ```
