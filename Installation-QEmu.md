@@ -31,7 +31,11 @@ Wenn du **QEMU/KVM** unter Linux als Virtualisierungsumgebung verwenden möchtes
 5. **Erster Start**  
    Starte OpenCCU mit QEMU/KVM, z. B. so:
    ```sh
-   qemu-system-x86_64 -vnc :1 -m 2048 --enable-kvm        -drive file=OpenCCU.qcow2,if=virtio        -netdev user,id=network0 -net nic,model=virtio,macaddr=00:00:00:00:00:01 -net tap,ifname=tap0        -chardev socket,path=/tmp/qga.sock,server=on,wait=off,id=qga0        -device virtio-serial -device virtserialport,chardev=qga0,name=org.qemu.guest_agent.0
+   qemu-system-x86_64 -vnc :1 -m 2048 --enable-kvm \
+                      -drive file=OpenCCU.qcow2,if=virtio \
+                      -netdev user,id=network0 -net nic,model=virtio,macaddr=00:00:00:00:00:01 -net tap,ifname=tap0 \
+                      -chardev socket,path=/tmp/qga.sock,server=on,wait=off,id=qga0 \
+                      -device virtio-serial -device virtserialport,chardev=qga0,name=org.qemu.guest_agent.0
    ```
    Anschließend kannst du dich per **VNC** verbinden, z. B.:
    ```sh
