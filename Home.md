@@ -40,6 +40,7 @@ _OpenCCU_ ist ein alternatives, **Open-Source-basiertes** Betriebssystem für de
      * [Umstieg von CCU2](Installation#umstieg-von-ccu2)
      * [Umstieg von CCU1](Installation#umstieg-von-ccu1)
      * [Umstieg zu virtuellem OpenCCU](Installation#umstieg-zu-virtuellem-openccu)
+     * [Migration von FHEM](Migration-FHEM)
    * [Deinstallation](Deinstallation)
 3. [Administration](Administration)
    * [Firmware-Update/-Upgrade](Administration#firmware-updateupgrade)
