@@ -1,28 +1,28 @@
-Da es sich bei OpenCCU um ein ganzheitliches Betriebssystem handelt, kann es nicht im klassischen Sinne "deinstalliert" werden. Stattdessen muss mit geeigneten Methoden der Datenträger auf dem OpenCCU installiert wurde entfernt/formatiert und ggf. durch das vorherige/originale Betriebssystem wieder ersetzt werden. Hierbei gilt natürlich zu beachten, das man vor solch einer "Deinstallation" von OpenCCU vorher ein entsprechendes [System-Backup](Administration#backup--restore) anlegen sollte, falls man zu einem späteren Zeitpunkt wieder zu OpenCCU zurückwechseln oder dieses Backup in einem anderen System weiterverwenden möchte.
+Da es sich bei **OpenCCU** um ein eigenständiges Betriebssystem handelt, lässt es sich nicht im klassischen Sinne **„deinstallieren“**. Stattdessen muss der **Datenträger**, auf dem OpenCCU installiert wurde, **gelöscht/neu formatiert** oder durch das **vorherige/ursprüngliche Betriebssystem** ersetzt werden. Vor einer solchen Maßnahme sollte **immer** ein entsprechendes **[System‑Backup](Administration#backup--restore)** angelegt werden – falls du später zu OpenCCU zurückwechseln oder dieses Backup auf einem anderen System weiterverwenden möchtest.
 
-Im Folgenden soll individuell auf die jeweilige Platform/Hardware eingegangen werden von der man OpenCCU deinstallieren möchte.
+Im Folgenden wird die Vorgehensweise je nach **Plattform/Hardware** beschrieben, von der OpenCCU entfernt werden soll.
 
-## CCU3 Hardware
+## CCU3‑Hardware
 
-Möchte man gerne von OpenCCU wieder zur originalen CCU3 Firmware der Firma eQ3 zurückgehen, so sollte man wie folgt vorgehen:
+Wenn du von OpenCCU wieder zur **originalen CCU3‑Firmware** der Firma eQ‑3 zurückgehen möchtest, gehe wie folgt vor:
 
-1. Ein [System-Backup](Administration#backup--restore) der aktuellen OpenCCU Konfiguration durchführen.
-2. Die CCU3 herunterfahren, demontieren und die SD-Karte entfernen.
-3. Das folgende CCU3-Grund-Image herunterladen: https://openccu.de/ccu3-3.0.16.img.zip
-4. Das heruntergeladene Image nun mit geeigneten "Imaging-Tools" wie z.B. Etcher (https://www.balena.io/etcher/) auf die SD-Karte flashen.
-5. Die CCU3 wieder zusammenbauen und starten, dann booten lassen und im Grundsystem die zum aktuellen Backup kompatible CCU3 Firmwareversion installieren lassen.
-6. Dann das unter Punkt (1) erstellte Backup zurückspielen. Hierbei gilt zu beachten, das zur Zeit des Einspielens des Backups die installierte CCU3 Firmwareversion gleich oder größer als die der zurvor unter OpenCCU installierten sein muss.
+1. Ein **[System‑Backup](Administration#backup--restore)** der aktuellen OpenCCU‑Konfiguration erstellen.
+2. Die **CCU3 herunterfahren**, das Gehäuse öffnen und die **SD‑Karte entnehmen**.
+3. Das folgende **CCU3‑Grund‑Image** herunterladen: https://openccu.de/ccu3-3.0.16.img.zip
+4. Das heruntergeladene Image mit einem geeigneten **Imaging‑Tool** – z. B. **Etcher** (https://www.balena.io/etcher/) – auf die SD‑Karte **flashen**.
+5. Die CCU3 wieder zusammenbauen und **starten**; anschließend im Grundsystem die zur **aktuellen Sicherung kompatible CCU3‑Firmwareversion** installieren.
+6. Das in Schritt 1 erstellte **Backup zurückspielen**. **Wichtig:** Zum Zeitpunkt des Einspielens muss die installierte **CCU3‑Firmwareversion gleich oder neuer** sein als die zuvor unter OpenCCU verwendete.
 
-Danach sollte die CCU3 wieder normal hochfahren und die Konfigurationsdaten der vorher installierten OpenCCU Version beinhalten.
+Danach sollte die CCU3 wieder normal hochfahren und die **Konfigurationsdaten** der zuvor installierten OpenCCU‑Version enthalten.
 
-## Einplatinencomputer (ELV-Charly/RaspberryPi, ASUS Tinkerboard)
+## Einplatinencomputer (ELV‑Charly/Raspberry Pi, ASUS Tinker Board)
 
-Um OpenCCU von einer Einplatinencomputerinstallation wie RaspberryPi/Tinkerboard oder ELV-Charly zu entfernen muss man lediglich die SD-Karte entfernen und auf diese ein anderes Betriebssystem installieren. Sollte das System, wie z.B. das Tinkerboard, über eine eingebaute eMMC verfügen so muss man hierbei statt der SD Karte diese mit einem anderen Betriebssystem bespielen um OpenCCU zu deinstallieren.
+Um OpenCCU von einem **Einplatinencomputer** (z. B. **Raspberry Pi**, **ASUS Tinker Board**, **ELV‑Charly**) zu entfernen, genügt es, die **SD‑Karte** zu entnehmen und diese mit einem anderen Betriebssystem **neu zu beschreiben**. Verfügt das System – wie das **Tinker Board S** – über eine **eingebaute eMMC**, muss **statt der SD‑Karte** die **eMMC** mit einem anderen Betriebssystem bespielt werden.
 
-## IntelNUC
+## Intel NUC
 
-Wenn man ein intelNUC-basiertes OpenCCU einsetzt, so kann zur Deinstallation das genutzte Datenträgermedium mit dem neu gewünschten Betriebssystem überspielen.
+Bei einem **Intel NUC**‑basierten OpenCCU wird zur Deinstallation das verwendete **Speichermedium** einfach mit dem **gewünschten Betriebssystem** überschrieben bzw. neu installiert.
 
 ## Virtuelle Appliance (OVA)
 
-Zur "Deinstallation" von OpenCCU kann die genutzte virtuelle Maschine einfach gelöscht oder mit einem anderen Betriebssystem installiert werden.
+Zur „Deinstallation“ von OpenCCU in einer **virtuellen Umgebung** kann die verwendete **virtuelle Maschine** entweder **gelöscht** oder mit einem anderen Betriebssystem **neu aufgesetzt** werden.
