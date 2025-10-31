@@ -1,34 +1,34 @@
-Zusätzlich zur Standardfunktionalitäten die über die normale Weboberfläche (WebUI) konfiguriert werden können können in OpenCCU auch noch gewisse "Experten Features" genutzt werden. Bei diesen handelt es sich um zusätzliche Funktionalitäten die nicht nur via Kommandozeile aktiviert/deaktiviert werden müssen, sondern die mitunter auch aus gutem Grund nicht standardmäßig über eine Konfigurationsmöglichkeit in der WebUI verfügen. 
+Zusätzlich zu den Standardfunktionen, die über die normale Weboberfläche (WebUI) konfiguriert werden können, stellt OpenCCU weitere **„Experten‑Features“** bereit. Dabei handelt es sich um zusätzliche Funktionalitäten, die in der Regel **über die Kommandozeile** aktiviert/deaktiviert werden und **bewusst nicht** als Schalter in der WebUI verfügbar sind – mitunter aus guten Gründen.
 
-Es ist daher bei den hier aufgelisteten Experten-Features etwas Vorsicht geboten, da diese mitunter auch negative Effekte auf die Stabilität/Verfügbarkeit haben können.
+Bitte diese Funktionen mit **Umsicht** einsetzen; je nach Umgebung können sie sich **negativ** auf Stabilität und Verfügbarkeit auswirken.
 
 ## WLAN/WiFi Nutzung
 
-Entgegen der Standardeinstellung OpenCCU nur via Ethernet/LAN anzubinden kann man es prinzipiell auch via WLAN mit seinem Heimnetzwerk verbinden.
+Entgegen der Standardeinstellung, OpenCCU ausschließlich per Ethernet/LAN anzubinden, kann die Zentrale prinzipiell auch per **WLAN/Wi‑Fi** mit dem Heimnetz verbunden werden.
 
-**Warnung**: Dieser Weg wird aber ausdrücklich nicht empfohlen, da WLAN/WiFi nicht die Stabilität eines kabelgebundenen Netzwerkes erreicht und es zu Problemen beim Zugriff oder auch bei Abfragen von externen Ressourcen kommen kann. Daher sollte die Anbindung via WLAN nur erfolgen wenn es keinerlei andere Möglichkeit gibt.
+**Warnung:** Diese Betriebsart wird **nicht empfohlen**, da WLAN in der Regel nicht die Stabilität einer kabelgebundenen Verbindung erreicht und es zu Zugriffsproblemen oder Ausfällen bei externen Abfragen kommen kann. WLAN sollte nur genutzt werden, wenn **keine kabelgebundene Alternative** möglich ist.
 
-OpenCCU unterstützt die folgende getestete WLAN Hardware:
-* Onboard WLAN des RaspberryPi4, RaspberryPi3 bzw. RaspberryPi Zero W
-* [Edimax EW-7612UAN V2 – RTL81xx based USB WiFi stick](http://www.edimax.com/edimax/merchandise/merchandise_detail/data/edimax/in/wireless_adapters_n300/ew-7612uan_v2/)
-* [ThePiHut - RT2xx based USB WiFi stick](https://thepihut.com/collections/raspberry-pi-wifi/products/usb-wifi-adapter-for-the-raspberry-pi)
+OpenCCU unterstützt die folgende **getestete** WLAN‑Hardware:
+* Onboard‑WLAN des **Raspberry Pi 4**, **Raspberry Pi 3** bzw. **Raspberry Pi Zero W**
+* [Edimax EW‑7612UAN V2 – RTL81xx‑basierter USB‑WiFi‑Stick](http://www.edimax.com/edimax/merchandise/merchandise_detail/data/edimax/in/wireless_adapters_n300/ew-7612uan_v2/)
+* [ThePiHut – RT2xx‑basierter USB‑WiFi‑Stick](https://thepihut.com/collections/raspberry-pi-wifi/products/usb-wifi-adapter-for-the-raspberry-pi)
 
-Andere WLAN Hardware wurde nicht getestet und es könnte damit prinzipiell gewisse Probleme geben.
+Andere WLAN‑Adapter wurden **nicht** getestet und können Probleme verursachen.
 
-**Hinweis**: Ein paralleler Betrieb von LAN und WLAN Anschluss ist nicht möglich. D.h. man muss das Ethernet-Kabel abgezogen haben wenn OpenCCU hochfährt damit er das WLAN als präferiertes Netzwerk überhaupt initialisiert.
+**Hinweis:** Ein **paralleler Betrieb** von **LAN** und **WLAN** ist nicht möglich. Das **Ethernet‑Kabel** muss beim Hochfahren **abgezogen** sein, damit WLAN als präferiertes Netzwerk überhaupt initialisiert wird.
 
 ### WLAN/WiFi Verbindung einrichten
 
-Möchte man trotzdem dafür sorgen, dass sich OpenCCU statt mit einem kabelgebunden Netzwerk, mit einem existierenden WLAN/WiFi Router/Hotspot verbindet, kann man das genutzte Medium (z.B. die SD-Karte) an einen normalen PC anbinden und dort unter der FAT32-basierten Boot-Partition (`/boot`) eine Datei `SetupWIFI` (Groß-/Kleinschreibung beachten, keine Dateiendung!) mit den folgenden zwei Zeilen anlegen:
+Soll OpenCCU statt über LAN ein vorhandenes WLAN/ Wi‑Fi nutzen, kann das verwendete Installations‑Medium (z. B. die **SD‑Karte**) an einen PC angeschlossen und auf der **FAT32‑Boot‑Partition** (`/boot`) eine Datei **`SetupWIFI`** (Groß‑/Kleinschreibung beachten, **keine** Dateiendung) mit **genau zwei Zeilen** angelegt werden:
 
 ```
 SSID
 WLAN-Passwort
 ```
 
-D.h. es darf nur 2 Zeilen in der Datei existieren. In der ersten steht der Name (SSID) des WLANs, in der zweiten Zeile der passende _PreShared Key_ (WLAN-Passwort). Führt man dann einen Start von diesem Medium aus und lässt das Ethernet-Kabel abgesteckt, so erkennt OpenCCU automatisch beim Hochfahren die Existenz dieser Datei und versucht sich dann mit dem angegeben WLAN-Netzwerk zu verbinden.
+Zeile 1 enthält die **SSID**, Zeile 2 den **Pre‑Shared Key** (WLAN‑Passwort). Beim nächsten Start (ohne Ethernet‑Kabel) erkennt OpenCCU die Datei automatisch und versucht, eine Verbindung zum angegebenen WLAN aufzubauen.
 
-Alternativ kann das auch bei einem bereits installierten/lauffähigen System durchgeführt werden. Statt die `SetupWIFI` Datei auf der `/boot` Partition anzulegen, kann man diese einfach unter `/etc/config` anlegen und führt einen normalen Neustart der Zentrale durch. Wird die Datei dann unter `/etc/config` gefunden, so legt OpenCCU auch hierbei die passende `/etc/config/wpa_supplicant.conf` Datei an, die dann die notwendigen Daten (SSID, WLAN-Passwort) des WLAN/WiFi Netzwerkes beinhaltet.
+Alternativ ist dies auch auf einem **bereits laufenden** System möglich: Die Datei `SetupWIFI` unter **`/etc/config`** anlegen und anschließend **neu starten**. Wird die Datei dort gefunden, erzeugt OpenCCU automatisch eine passende **`/etc/config/wpa_supplicant.conf`** mit den WLAN‑Zugangsdaten.
 
 ## Bluetooth-Nutzung
 
@@ -36,214 +36,212 @@ TBD
 
 ## LAN-Gateway Betrieb
 
-OpenCCU kann man prinzipiell auch als reines _BidCos LAN-Gateway_ betreiben und somit an eine CCU oder anderes OpenCCU angebunden werden um die Reichweite seiner BidCos-RF (HomeMatic) Geräte analog zu einem `HM-LGW-O-TW-W-EU` zu erweitern. Hierbei gilt allerdings zu beachten, das auf Grund von technischen Einschränkungen des LAN-Gateway-Protokolles damit __keine__ Reichweitenverlängerung von homematicIP Geräten möglich ist. Lediglich für BidCos-RF (HomeMatic) Geräte lässt OpenCCU als "LAN-Gateway" betreiben um die Reichweite für Funkkomponenten zu vergrößern. Des Weiteren ist zu beachten, das die Funktionalität OpenCCU als reinen LAN-Gateway zu nutzen erst ab Firmware 3.67.10.20230114 nicht nur mit einem `HM-MOD-RPI-PCB`, sondern auch mit einem `RPI-RF-MOD` oder `HmIP-RFUSB` Funkmodul funktioniert. Möchte man hingegen die Reichweite von homematicIP Geräten verlängern, dann geht dies **ausschließlich** via der reichweitenverlängerten Eigenschaften z.B. eines `HmIP-PSM` oder via Einsatz eines `HmIP-HAP` der an OpenCCU angelernt dann erlaubt weiter entfernte Funkgeräte aus der homematicIP Produktlinie zu betreiben.
+OpenCCU kann auch als reines **BidCos‑LAN‑Gateway** betrieben und an eine **CCU** oder eine andere **OpenCCU** angebunden werden, um die **Reichweite** für **BidCos‑RF (HomeMatic)**‑Geräte – analog zum `HM-LGW-O-TW-W-EU` – zu vergrößern. Aufgrund technischer Einschränkungen des LAN‑Gateway‑Protokolls ist **keine Reichweitenverlängerung** für **Homematic IP (HmIP)** möglich. Die LAN‑Gateway‑Funktion in OpenCCU unterstützt BidCos‑RF seit jeher; seit **3.67.10.20230114** funktioniert sie nicht nur mit `HM-MOD-RPI-PCB`, sondern auch mit `RPI-RF-MOD` und `HmIP-RFUSB`.
+
+Wer die Reichweite von **HmIP** erhöhen möchte, muss dies über dafür vorgesehene Geräte/Wege tun (z. B. **„reichweitenverlängerte“** Aktoren wie `HmIP-PSM` oder über einen `HmIP-HAP`, der an OpenCCU angelernt wird).
 
 ### Hinweise
-* Der LAN-Gateway-Betrieb gilt nur für BidCos-RF (traditionelles 'homematic'), **homematicIP** (HmIP) wird __nicht__ unterstützt.
-* Ein LAN Gateway sollte grundsätzlich per Netzwerk-Kabel ans Heimnetz angebunden sein, beim Betrieb via WLAN kann es zu Verbindungsstörungen kommen.
-* Wie bei einem originalen LAN-Gateway (`HM-LGW-O-TW-W-EU`) wird keinerlei WebUI oder ähnliches beim Hochfahren im LAN-GW Modus in Betrieb genommen. 
+* Der LAN‑Gateway‑Betrieb gilt **nur** für **BidCos‑RF** (klassisches „HomeMatic“); **Homematic IP** wird **nicht** unterstützt.
+* Ein LAN‑Gateway sollte **grundsätzlich per Kabel** angebunden sein; bei WLAN‑Betrieb drohen Verbindungsstörungen.
+* Wie beim originalen LAN‑Gateway (`HM-LGW-O-TW-W-EU`) wird **keine WebUI** gestartet, wenn OpenCCU im LAN‑GW‑Modus läuft.
 
 ### Einrichtung
-1. Firewall für _Homematic XML-RPC API_ via WebUI freigegeben (Systemsteuerung->Firewall konfigurieren)
-2. SSH Zugang via WebUI freischalten (Systemsteuerung->Sicherheit->SSH)
-3. Via SSH Zugang als Nutzer 'root' zur Konsole das folgende Kommando ausführen:
+1. In der WebUI die **Firewall** für die *Homematic XML‑RPC API* freigeben (`Systemsteuerung → Firewall konfigurieren`).
+2. **SSH‑Zugang** in der WebUI freischalten (`Systemsteuerung → Sicherheit → SSH`).
+3. Per SSH als Benutzer `root` anmelden und folgendes Kommando ausführen:
+   ```
+   touch /usr/local/HMLGW
+   ```
+4. OpenCCU **neu starten** (z. B. mit `reboot`).
 
-   ```touch /usr/local/HMLGW```
+Nach dem Neustart fährt OpenCCU normal hoch, zeigt in der Versionszeile jedoch **`LAN-GW Mode (<IP-Adresse>)`** an. Diese IP‑Adresse kann anschließend in der „Haupt‑CCU/OpenCCU“ bei der **LAN‑Gateway‑Konfiguration** eingetragen werden.
 
-4. OpenCCU neustarten (ggf. `reboot` Befehl eingeben)
-
-Danach sollte OpenCCU normal hochfahren, jedoch in der Ausgabezeile seiner Versionsnummer dann den String `LAN-GW Mode (<IP-Adresse>)` unter Angabe seiner IP-Adresse ausgeben. Diese IP-Adresse kann dann in der eigentlichen CCU bzw. im Haupt-OpenCCU bei der Einrichtung des LAN-Gateway angegeben werden.
-
-### Rückkehr zu "Nicht-LAN-Gateway-Betrieb"
-Möchte man OpenCCU nicht mehr im LAN-Gateway Modus betreiben muss man lediglich via SSH/SFTP die Datei `/usr/local/HMLGW` wieder löschen und OpenCCU neustarten. Danach sollte es dann im Normalen modus hochfahren und die WebUI dann wieder verfügbar sein. Alternativ kann man auch einen Monitor+Tastatur anschließen und muss dann lediglich nach dem hochfahren ALT+F2 drücken und dort dann als `root` sich einloggen. 
-
-Danach kann man dann via SSH oder lokalem Login einfach folgenden Befehl eingeben und danach sollte das System dann unmittelbar wieder in den normalen Modus umbooten:
-
+### Rückkehr zu „Nicht‑LAN‑Gateway‑Betrieb“
+Soll OpenCCU wieder im **Normalbetrieb** laufen, die Datei **`/usr/local/HMLGW`** löschen und neu starten. Alternativ lokal anmelden (z. B. Monitor+Tastatur, `ALT+F2`, Login `root`) und ausführen:
 ```
 rm -f /usr/local/HMLGW && reboot
 ```
 
 ## USV Client/Server (NUT)
-Nennt man eine unterbrechungsfreie Stromversorgung (USV) sein Eigen kann man seit der beta5 Version von OpenCCU dieses entweder als sogenannten Network UPS Tools (NUT) Client mit einem NUT Server verbinden oder aber eine von NUT (http://networkupstools.org/) unterstützte USV direkt via USB an den RaspberryPi anschliessen.
-Um OpenCCU z.B. als NUT Client in Betrieb zu nehmen (wenn man z.B. seine USV an ein Synology NAS angeschlossen hat) kann man wie folgt vorgehen:
 
-1. SSH Zugang via WebUI freischalten (_Systemsteuerung->Sicherheit->SSH_)
-2. Via SSH Zugang als `root` zur Konsole die Datei `/etc/config/nut/nut.conf` anpassen und dort sicherstellen das der folgende Eintrag vorgenommen wurde (standardmäßig steht da `none`):
+Wer eine **unterbrechungsfreie Stromversorgung (USV)** nutzt, kann OpenCCU ab **beta5** entweder als **NUT‑Client** mit einem NUT‑Server verbinden oder – sofern von **[NUT](http://networkupstools.org/)** unterstützt – eine USV **direkt per USB** am Raspberry Pi betreiben.
 
-   ```MODE=netclient```
+**Beispiel: OpenCCU als NUT‑Client** (z. B. USV am Synology NAS):
 
-3. In der Datei `/etc/config/nut/upsmon.conf` sicherstellen das die `MONITOR` Zeile (ganz oben) aaskommentiert ist (entfernen des `#`) und der korrekte Eintrag zum NUT Server wie folgt steht:
+1. **SSH** in der WebUI freischalten (*Systemsteuerung → Sicherheit → SSH*).
+2. Per SSH als `root` anmelden und **`/etc/config/nut/nut.conf`** anpassen:  
+   `MODE=netclient` (Standard ist `none`).
+3. In **`/etc/config/nut/upsmon.conf`** die **`MONITOR`‑Zeile aktivieren** (Kommentarzeichen `#` entfernen) und korrekt setzen, z. B.:
+   ```
+   MONITOR ups@bigserver 1 <USERNAME> <PASSWORD> slave
+   ```
+   Statt `ups@bigserver` z. B. `ups@<IP-ADRESSE>` verwenden. Für **Synology NAS** gilt: Benutzername `monuser`, Passwort `secret` (es ist **kein** Benutzer auf dem NAS anzulegen).
+4. NUT‑Dienst neu starten:
+   ```
+   /etc/init.d/S51nut restart
+   ```
 
-   ```MONITOR ups@bigserver 1 <USERNAME> <PASSWORD> slave```
+Danach läuft der NUT‑Daemon **`upsmon`** und überwacht die USV. Bei Stromausfall wird zunächst eine **Alarmmeldung** im HomeMatic‑System erzeugt; bei längerem Ausfall fährt OpenCCU **geordnet** herunter.
 
-   Hierbei sollte statt `ups@bigserver` so etwas wie "ups@IP-ADRESSE" stehen und statt `<USERNAME>` und `<PASSWORD>` eben Nutzername+Passwort (für ein Synology NAS muss immer Nutzername: `monuser` und Passwort: `secret` verwendet werden, d.h. es muss kein NAS nutzer oder ähnliches angelegt werden).
-4. Den NUT Dienst mittels folgendem Kommando neustarten:
-
-   ```/etc/init.d/S51nut restart```
-
-Danach sollte der NUT Daemon `upsmon` laufen und die USV entsprechend überwachen und dann bei Ausfall der Stromes als erstes eine Alarmmeldung innerhalb des HomeMatic-Systems generieren und dann bei zu langem Ausfall auch OpenCCU automatisch geordnet herunterfahren.
-
-**HINWEIS**: Der Betrieb auch als NUT Server (d.h. direkter Anschluss einer USV via USB) sollte prinzipiell über die Konfigurationsdateien unter `/etc/config/nut` möglich sein, da dies aber noch nicht ausreichend getestet wurde soll hier lediglich auf die [Dokumentation zu NUT](http://networkupstools.org/documentation.html) verwiesen werden da dies analog dazu möglich sein sollte die NUT Konfiguration somit auf seine eigenen Bedürfnisse anzupassen.
+**Hinweis:** Der Betrieb als **NUT‑Server** (direkter USB‑Anschluss) ist prinzipiell über die Konfiguration unter **`/etc/config/nut`** möglich, wurde aber noch nicht umfassend getestet. Siehe die **[NUT‑Dokumentation](http://networkupstools.org/documentation.html)** für die Anpassung der Konfiguration an eigene Bedürfnisse.
 
 ## USB-Boot
-Bei OpenCCU ist es mitunter möglich bei Einsatz eines RaspberryPi3 oder RaspberryPi4 das gesamte System von einem USB-Medium (Memory Stick bzw. USB Festplatte/SSD) zu betreiben. Hierzu ist es notwendig die `*.img` Datei statt auf einer microSD Karte auf einem USB Memory Stick oder USB Festplatte/SSD mit dem selben Imaging Tool (Etcher – https://etcher.io) auf den USB Datenträger zu kopieren und dann diesen an den RaspberryPi3/Pi4 anzuschliessen.
 
-_Bitte beachten:_
-Die Möglichkeit von USB zu booten kann technisch bedingt momentan NUR ein RaspberryPi3 bzw. RaspberryPi4 leisten. Andere Modelle bieten diese Möglichkeit momentan nicht. Wenn ein RaspberryPi3 eingesetzt wird und dieser vorher noch NIE via USB gebootet wurde (z.B. fabrikneu) ist es trotzdem notwendig die neueste Version von OpenCCU ein einzelnes mal von microSD booten zu lassen. Bei diesem initialen Boot der neuen Version wird dann der RaspberryPi3 so umprogrammiert das die USB Boot Funktion aktiviert wird. Danach kann dann die microSD Karte gegen den USB Stick/Festplatte/SSD getauscht werden (sicherstellen das microSD Karte entfernt wurde!) und der RaspberryPi3 sollte dann von dem USB Medium booten und auch darauf arbeiten.
-Bei Betrieb des RaspberryPi3 via eines USB Mediums gilt zu beachten, dass der RaspberryPi3 lediglich über USB2.0 verfügt und dadurch die Schreib-/Lesegeschwindigkeit nicht dem entspricht welche bei Betrieb via microSD Karte geleistet werden kann. Es muss daher mit einer verminderten Schreib-/Lesegeschwindigkeit gerechnet werden.
+Mit **Raspberry Pi 3/4** ist es möglich, OpenCCU **vollständig von USB‑Medium** (USB‑Stick bzw. USB‑Festplatte/SSD) zu betreiben. Dazu die `*.img`‑Datei **statt** auf eine microSD‑Karte mit demselben Imaging‑Tool (z. B. Etcher – https://etcher.io) auf den **USB‑Datenträger** schreiben und diesen am Pi 3/4 **anschließen**.
 
-Bei Einsatz eines RaspberryPi4 zum USB-Boot muss beachtet werden, dass dieser über eine notwendigerweise aktuelle EEPROM Firmware verfügt. Dazu kann es notwendig sein diesen RaspberryPi4 einmalig via RaspberryPiOS zu booten damit dieses EEPROM aktualisiert wird (siehe [Zusatzinfos](https://www.raspberrypi.org/documentation/hardware/raspberrypi/bcm2711_bootloader_config.md#usbmassstorageboot)). Zusätzlich wird dann beim Booten von OpenCCU via USB sichergestellt das die jeweils aktuellste EEPROM Version installiert ist. Des Weiteren kann es notwendig sein, beim Booten ohne installierte SD Karte die Option `sd_poll_once=on` bei `dtparam` in der `/boot/config.txt` Datei zu vermerken. Dies sollte dann ausgegebene Warnungen wie `mmc0: timeout waiting for hardware interrupt` vermeiden. Sollte das Booten via USB mit einem RaspberryPi4 mit der aktuellen OpenCCU Version nicht funktionieren, kann das mitunter and fehlenden Anpassungen für die genutzte SSD liegen (siehe hierzu[Finding the VID and PID of your USB SSD](https://www.raspberrypi.org/forums/viewtopic.php?t=245931)). Wenn dann die passende Adapter-ID dann gefunden ist können diese "quirks" Parameter in der `/boot/cmdline.txt` hinterlegt werden.
+**Bitte beachten:**  
+USB‑Boot wird **nur** vom **Raspberry Pi 3** und **Raspberry Pi 4** unterstützt. Beim Pi 3, der **noch nie** per USB gebootet hat (z. B. fabrikneu), ist ein **einmaliger Start von microSD** nötig – dabei wird der USB‑Boot im EEPROM aktiviert. Anschließend die microSD entfernen und vom USB‑Medium booten. Beim Pi 3 ist aufgrund von **USB 2.0** mit **geringerer I/O‑Leistung** als bei microSD zu rechnen.
 
-_Weitere Hinweise zum USB-Boot:_
-* die beste Performance bekommt man mit einem Pi4B und einer mittels USB3 --> SATA Adapter angeschlossenen SSD (am USB3 Port angeschlossen)
-* USB3 --> SATA Adapter mit ASM1053 / ASM1153 Chipsatz sind zu empfehlen
-* USB3 --> SATA Adapter mit JMSxxx Chipsatz sind problematisch, können aber mittels Anpassungen in der `/boot/cmdline.txt` (siehe oben) funktionieren
-* USB2/3 Sticks funktionieren, bringen aber keinen Vorteil und sind nicht zu empfehlen
+Beim **Raspberry Pi 4** muss eine **aktuelle EEPROM‑Firmware** vorhanden sein. Ggf. einmalig mit **Raspberry Pi OS** booten und das EEPROM aktualisieren (siehe **[Zusatzinfos](https://www.raspberrypi.org/documentation/hardware/raspberrypi/bcm2711_bootloader_config.md#usbmassstorageboot)**). OpenCCU prüft beim Booten von USB, ob eine aktuelle EEPROM‑Version installiert ist. Zudem kann bei Start **ohne** SD‑Karte folgender Eintrag in **`/boot/config.txt`** nötig sein:
+```
+dtparam=sd_poll_once=on
+```
+Das vermeidet Warnungen wie `mmc0: timeout waiting for hardware interrupt`. Falls USB‑Boot mit Pi 4 **nicht** funktioniert, kann dies an **Adapter‑Spezifika** liegen (siehe *Finding the VID and PID of your USB SSD* im Raspberry‑Pi‑Forum). Die ermittelten „**quirks**“ können in **`/boot/cmdline.txt`** hinterlegt werden.
 
-_Einschränkungen / Limitierungen beim USB-Boot:_
+**Weitere Hinweise zum USB‑Boot:**
+* Beste Performance: **Pi 4B** + **SSD** via **USB‑3 → SATA‑Adapter** (am USB‑3‑Port).
+* **ASM1053/ASM1153**‑Adapter sind empfehlenswert.
+* **JMSxxx**‑Adapter können problematisch sein; ggf. über `cmdline.txt`‑„quirks“ lauffähig.
+* USB‑2/‑3‑Sticks funktionieren, bringen jedoch **keinen Vorteil** und sind **nicht empfohlen**.
 
-Grundsätzlich sollte nur das USB-Bootmedium angesteckt sein. Ein weiteres USB-Medium ist nicht notwendig da alle Benutzerdaten im /usr - Bereich auf dem Bootmedium gespeichert werden. Möchte man doch ein zweites USB-Medium nutzen sollte man folgendes beachten.
-* der Pi4B bootet immer korrekt vom richtigen USB-Medium (das 2. USB-Medium darf natürlich nicht bootfähig sein)
-* der Pi3B(+) bootet nicht korrekt wenn das 2. USB-Medium mit FAT / FAT32 / NTFS formatiert ist. Mit F2FS Formatierung wird gebootet.
+**Einschränkungen / Limitierungen beim USB‑Boot:**  
+Grundsätzlich sollte **nur das Boot‑USB‑Medium** angeschlossen sein. Ein weiteres USB‑Medium ist nicht nötig, da Benutzerdaten unter **`/usr`** auf dem Boot‑Medium abgelegt werden. Soll dennoch ein zweites Medium genutzt werden, beachten:
+* **Pi 4B**: bootet korrekt vom vorgesehenen USB‑Medium (zweites Medium darf **nicht bootfähig** sein).
+* **Pi 3B(+)**: bootet **nicht korrekt**, wenn das zweite USB‑Medium mit **FAT/FAT32/NTFS** formatiert ist; mit **F2FS** startet der Boot.
 
-_Tweaks für USB-Boot:_
+**Tweaks für USB‑Boot:**  
+Systembedingt zeigt die rote Raspi‑LED nicht die Aktivität (R/W) des USB‑Boot‑Mediums an. Ein anderer LED‑Trigger kann gesetzt werden:
+* Nur Boot‑Medium am USB:  
+  ```
+  echo usb-host >/sys/class/leds/led1/trigger
+  ```
+* Mehrere USB‑Geräte angeschlossen (USB‑Platine, USV etc.):  
+  ```
+  echo activity >/sys/class/leds/led1/trigger
+  ```
 
-Systembedingt kann die rote Raspi-LED nicht die Aktivität (lesen/schreiben) des USB-Bootmediums (wie bei der SD-Karte) anzeigen.
-Man kann aber einen anderen "Trigger" für die LED wählen.
-* ist einzig das Bootmedium an USB angeschlossen bietet sich `usb-host` an. Per ssh setzen mit `echo usb-host >/sys/class/leds/led1/trigger` 
-* sind mehrere USB-Geräte angeschlossen (USB-Platine, USV etc.) bietet sich `activity` an. Per ssh setzen mit `echo activity >/sys/class/leds/led1/trigger`
-
-Zum automatischen setzen des Triggers nach Reboot kann man ein WebUI-Programm mit leerem WENN anlegen. In das DANN kommt ein Einzeilerscript:
-z.B. `system.Exec("echo usb-host >/sys/class/leds/led1/trigger");`
+Für das **automatische Setzen** des Triggers nach Neustart kann ein WebUI‑Programm mit **leerem WENN** angelegt werden; in **DANN** ein Einzeiler, z. B.:  
+`system.Exec("echo usb-host >/sys/class/leds/led1/trigger");`
 
 ## Monit-WatchDog Weboberfläche
 
-In neueren OpenCCU Versionen ist ja ein sogenannter Software-WatchDog names "Monit" integriert der automatisch abgestürzte oder nicht mehr reagierende Prozesse neustartet um sicherzustellen das alle essentiellen CCU Dienste jederzeit problemlos funktionieren.
+Neuere OpenCCU‑Versionen integrieren den Software‑Watchdog **Monit**, der abgestürzte oder nicht reagierende Prozesse automatisch **neu startet**, damit alle CCU‑Dienste zuverlässig laufen.
 
-Normalerweise läuft dieser WatchDog völlig autark im Hintergrund und übernimmt dort die Überwachung. Zusätzlich zum Kommandozeileninterface via SSH existiert jedoch auch die Möglichkeit eine Weboberfläche hierfür anzeigen zu lassen. Um diese Oberfläche in OpenCCU zu aktivieren und dessen Webseite freizugeben kann man wie folgt vorgehen:
+Standardmäßig arbeitet Monit **im Hintergrund**. Zusätzlich zum CLI‑Zugriff via SSH kann eine **Weboberfläche** aktiviert werden:
 
-1. Als erstes müsst ihr euch auf der OpenCCU per SSH einloggen.
-2. Dort erstellt man die Datei `monit.cfg` im Verzeichnis `/usr/local/etc/`.
-
-   Am einfachsten ruft man hierfür den Editor `vi` über `vi /usr/local/etc/monit.cfg` auf.
-3. In diese Datei schreibt ihr folgenden Inhalt wenn ihr "Nutzername" und "Passwort" zum zugriff nutzen wollt:
+1. Per **SSH** auf der OpenCCU anmelden.
+2. Datei **`/usr/local/etc/monit.cfg`** erstellen (z. B. mit `vi /usr/local/etc/monit.cfg`).
+3. Beispiel‑Konfiguration **mit Nutzer/Passwort**:
    ```
    set httpd port 2812
-       allow 192.168.x.x/24 # Dein Netz oder eine/mehrere Host IP's
-       allow user:passwort # Wenn das Passwort Sonderzeichen enthält, muss es in "" gesetzt werden.
+       allow 192.168.x.x/24  # Eigenes Netz oder Host-IP(s)
+       allow user:passwort   # Bei Sonderzeichen Passwort in "..." setzen
    ```
-   oder man schreibt folgenden Inhalt für die nutzung einer verschlüsselten `htpasswd` datei:
+   Beispiel **mit htpasswd‑Datei**:
    ```
    set httpd port 2812
-       allow 192.168.x.x/24 # Dein Netz oder eine/mehrere Host IP's
+       allow 192.168.x.x/24  # Eigenes Netz oder Host-IP(s)
        allow md5 /pfad/zur/htpasswd-datei
    ```
-4. Nach speichern und beenden von vi kehrt man zur Kommandozeile zurück.
-5. Dort lasst ihr den Monit dienst die Konfigurationsdaten neu einlesen via: `monit reload`
+4. Monit die Konfiguration neu einlesen lassen: `monit reload`
+5. In der **Firewall** den Port **2812** für den Zugriff freigeben.
 
-Sollte man einen Schreibfehler in der monit.cfg Datei haben, so wird euch die Kommandozeile drauf hinweisen. Man kann über `vi /usr/local/etc/monit.cfg` die Datei dann wieder öffnen und den Fehler beheben. Jetzt muss man noch in der Firewall den Port 2812 für den Zugriff auf die Monit Prozess-Überwachung freigeben.
-
-Danach sollte dann er Zugriff auf die Monit Weboberfläche über folgende URL möglich sein:
-
-`http://ip-der-ccu:2812`
+Danach ist Monit über folgende URL erreichbar:  
+`http://<IP-der-CCU>:2812`
 
 # HB-RF-ETH Anbindung
 
-Mit dem [HB-RF-ETH von Alexander Reinert](https://github.com/alexreinert/PCB#hb-rf-eth) (siehe auch [Einleitung -> Voraussetzungen](Einleitung#vorraussetzungen)) ist es ab Firmware 3.55.10.20210213 möglich ein Funkmodul (RPI-RF-MOD oder HM-MOD-RPI-PCB) über das Netzwerk abgesetzt zu betreiben, z.B. mit virtualisierter OpenCCU oder um es vom Störnebel eines RaspberryPi/Tinkerboard, etc. entfernt zu betreiben.
+Mit dem [HB‑RF‑ETH von Alexander Reinert](https://github.com/alexreinert/PCB#hb-rf-eth) (siehe auch **[Einleitung → Voraussetzungen](Einleitung#vorraussetzungen)**) ist es ab **3.55.10.20210213** möglich, ein Funkmodul (`RPI-RF-MOD` oder `HM-MOD-RPI-PCB`) **abgesetzt über das Netzwerk** zu betreiben – z. B. für **virtualisierte OpenCCU** oder um das Funkmodul **entstört** (weg vom Pi/Tinkerboard) zu platzieren.
 
 **Bitte beachten:**
-* Das HB-RF-ETH sollte ausschließlich per verkabeltem Netzwerk betrieben werden. Ein Betrieb über WLAN/WiFi oder gar VPN kann auf Grund der zu hohen Latenzen nicht oder nicht zuverlässig funktionieren.
-* Es kann nie mehr als ein über ein HB-RF-ETH angebundenes Funkmodul genutzt werden. Es ist zwar prinzipiell möglich ein RPI-RF-MOD z.B. am GPIO und eins via HB-RF-ETH anzubinden, allerdings wird dann ein Funkmodul nur für HomeMatic (BidCos-RF) und das andere nur für homematicIP verwendet werden. D.h. eine gewünschte Reichweitenverlängerung muss wie gehabt ggf. per LAN-Gateway (HomeMatic/BidCos-RF) und/oder HAP (homematicIP) erfolgen.
-* Beim Start und im Betrieb der OpenCCU muss das HB-RF-ETH mit Funkmodul im Netzwerk stabil erreichbar sein. Bei Unterbrechung der Verbindung wird ein Alarm auf der OpenCCU generiert. Zur Wiederinbetriebnahme muss die OpenCCU mitunter neugestartet werden.
-* Sollte das HB-RF-ETH während der Nutzung z.B. durch einen Netzwerkausfall oder auch nur kurzzeitig nicht von der OpenCCU Zentrale erreichbar sein, kann eine Wiederverbindung technisch bedingt lediglich durch einen kompletten Zentralen/OpenCCU Neustart erfolgen. In diesem Fall muss die Zentrale also komplett neugestartet werden.
+* HB‑RF‑ETH ausschließlich über **verkabeltes Netzwerk** betreiben. **WLAN/VPN** kann aufgrund höherer Latenzen unzuverlässig sein.
+* Es kann nie **mehr als ein** über HB‑RF‑ETH angebundenes Funkmodul genutzt werden. Werden zwei Module (GPIO + HB‑RF‑ETH) angeschlossen, wird eines für **HomeMatic (BidCos‑RF)** und das andere nur für **Homematic IP** genutzt – **keine** Reichweitenverlängerung. Für Reichweite ggf. **LAN‑Gateway** (BidCos‑RF) bzw. **HAP** (HmIP) verwenden.
+* Während Start und Betrieb muss das HB‑RF‑ETH **stabil erreichbar** sein. Bei Verbindungsunterbrechung wird ein **Alarm** generiert; ggf. ist ein **Neustart** von OpenCCU erforderlich.
 
 ## Einbinden in OpenCCU
 
-1. Dem HB-RF-ETH eine feste IP-Adresse verpassen (entweder über den Router (DHCP-Reservierung) oder direkt in der Weboberfläche des HB-RF-ETH).
-2. Einstellungen -> Systemsteuerung -> Erweiterte Einstellungen: Ip-Adresse der HB-RF-ETH eintragen.
-3. OpenCCU neustarten (via WebUI oder SSH mit dem Kommando `reboot`). Oder falls nun erst noch das Funkmodul umgebaut werden muss, OpenCCU herunterfahren (`poweroff`), Funkmodul auf das HB-RF-ETH umbauen, HB-RF-ETH in Betrieb nehmen und erst dann OpenCCU wieder hochfahren.
+1. Dem HB‑RF‑ETH eine **feste IP‑Adresse** geben (Router‑Reservierung oder direkt in dessen Weboberfläche).
+2. **Einstellungen → Systemsteuerung → Erweiterte Einstellungen**: **IP‑Adresse** des HB‑RF‑ETH eintragen.
+3. OpenCCU **neu starten** (`reboot`) – oder, falls das Funkmodul erst noch umgebaut wird, die Zentrale **herunterfahren** (`poweroff`), Funkmodul umbauen, HB‑RF‑ETH in Betrieb nehmen und **danach** OpenCCU starten.
 
-Alternativ kann die IP-Adresse auch per SSH in die Datei `/etc/config/hb_rf_eth` eingetragen werden.
+Alternativ kann die IP‑Adresse per SSH in **`/etc/config/hb_rf_eth`** eingetragen werden.
 
 ## Anbindung wieder entfernen
 
-1. Einstellungen -> Systemsteuerung -> Erweiterte Einstellungen: Ip-Adresse der HB-RF-ETH entfernen.
-2. OpenCCU neustarten.
+1. **Einstellungen → Systemsteuerung → Erweiterte Einstellungen**: IP‑Adresse des HB‑RF‑ETH **entfernen**.
+2. OpenCCU **neu starten**.
 
 # Individueller Diagramm/Backup-Speicherpfad
-Mit der anzulegenden Datei `/etc/config/CustomStoragePath` kann man das Standard-Speicherverzeichnis für Diagramme und Backups (regulär ein genutzter USB-Stick bei einem RaspberryPi bzw. `/usr/local/sdcard` bei USB-Boot und .ova-basierten Systemen) auf ein beliebiges Nutzerverzeichnis abändern. Lokale Verzeichnisse sind hierbei genauso möglich wie bereits gemountete Netzwerk-Verzeichnisse, z.B. von NAS Systemen.
 
-Dazu wird in die `/etc/config/CustomStoragePath` der zu nutzende absolute Pfad zum Nutzerverzeichnis wie folgt eingetragen.
+Mit der Datei **`/etc/config/CustomStoragePath`** kann das **Standard‑Speicherverzeichnis** für Diagramme und Backups (i. d. R. USB‑Stick am Raspberry Pi bzw. `/usr/local/sdcard` bei USB‑Boot und OVA‑Systemen) auf ein beliebiges **Nutzerverzeichnis** umgestellt werden – lokal oder auf ein **gemountetes Netzlaufwerk** (z. B. NAS).
 
-* `/mnt` (z.B. für ein gemountetes Netzwerklaufwerk)
+Inhalt von **`/etc/config/CustomStoragePath`**: absoluter Pfad, z. B.
+* `/mnt` (z. B. für ein gemountetes Netzwerklaufwerk)
 
-Wurde die Datei angelegt und mit einem passenden Verzeichnis ausgefüllt ist ein Reboot der Zentrale nötig damit die Option greift.
+Nach dem Anlegen/Ändern ist ein **Neustart** erforderlich.
 
-**Hinweis:**
-Verzeichnisse die nicht standardmäßig auf der Zentrale verfügbar sind und erst beim Hochfahren angebunden (gemountet) werden müssen (z.B. NFS, CIFS/SMB basierte Netzwerklaufwerke) bindet man idealerweise mit Hilfe der sogn. [`rc.prelocal`](#anbinden-eines-externen-nas-nfscifs-netzwerk-laufwerkes) Datei beim hochfahren an, damit man sie dann via `CustomStoragePath` daraufhin nutzen kann.
-  
+**Hinweis:** Verzeichnisse, die erst beim Hochfahren eingebunden werden (z. B. NFS, CIFS/SMB), sollten über **[`rc.prelocal`](#anbinden-eines-externen-nas-nfscifs-netzwerk-laufwerkes)** gemountet werden, damit sie anschließend via `CustomStoragePath` verfügbar sind.
+
 # Eigene Aktionen während des Bootvorgangs
 
-Möchte man beim Hochfahren der Zentrale zu bestimmten Zeitpunkten des Bootvorganges eigene Aktionen via Linux Shell-Kommandos ausführen (um ggf. ein NAS Verzeichnis anzubinden) gibt es die Möglichkeit über das Anlegen sogn. "rc-Skripte" eigene Shell-Kommandos auszuführen. Existieren diese rc-Skripte nicht, so wird deren Ausführung übergangen.
+Um beim Start der Zentrale zu definierten Zeitpunkten **eigene Shell‑Kommandos** auszuführen (z. B. Mount eines NAS), können sog. **rc‑Skripte** angelegt werden. Existiert ein Skript nicht, wird es **übersprungen**.
 
-Die folgende Tabelle stellt hierbei die unterstützten rc-Skripte mit der Beschreibung des jeweiligen Zeitpunktes der Ausführzeit dieser Skripte dar:
+| #   | Skriptpfad                   | Modus          | Ausführzeitpunkt |
+|:---:|:-----------------------------|:---------------|:------------------|
+| (1) | `/usr/local/etc/rc.init`     | Normal, LAN‑GW | **vor** der grundlegenden Systeminitialisierung |
+| (2) | `/usr/local/etc/rc.postinit` | Normal, LAN‑GW | **nach** der Systeminitialisierung |
+| (3) | `/usr/local/etc/rc.prelocal` | Normal         | **vor** Start der zentralen HomeMatic‑Dienste |
+| (4) | `/usr/local/etc/rc.local`    | Normal         | **nach** dem Start aller Add‑ons |
+| (5) | `/usr/local/etc/rc.postlocal`| Normal, LAN‑GW | **nach** dem Setzen der LEDs, am Ende des Bootvorgangs |
 
-| #   | Skriptpfad                   | Modus          | Ausführzeitpunkt                    | 
-| :-- | :--------------------------- | :------------- | :---------------------------------- |
-| (1) | `/usr/local/etc/rc.init`     | Normal, Lan-GW | VOR der grundlegenden Initialisierung des Systems|
-| (2) | `/usr/local/etc/rc.postinit` | Normal, Lan-GW | NACH der Initialisierung des Systems|
-| (3) | `/usr/local/etc/rc.prelocal` | Normal         | VOR dem Start aller zentralen HomeMatic Dienste |
-| (4) | `/usr/local/etc/rc.local`    | Normal         | NACH dem Start aller Addons |
-| (5) | `/usr/local/etc/rc.postlocal`| Normal, Lan-GW | NACH dem Setzen der LED's, am Ende des Bootvorganges |
+**Bitte beachten:**
+* `rc.prelocal` ist ab **3.59.6.20210911** verfügbar.
+* `rc.postlocal` ist ab **Snapshot 3.71.12.20230927‑398374** verfügbar (offizielles Release wird nachgetragen).
+* Beim Booten im **„abgesicherten Modus“** (WebUI/Recovery) werden **alle rc‑Skripte unterdrückt**, damit fehlerhafte Skripte das Hochfahren nicht verhindern.
 
-**Bitte beachten**: 
-* `rc.prelocal` ist ab OpenCCU 3.59.6.20210911 verfügbar
-* `rc.postlocal` ist ab OpenCCU Snapshot 3.71.12.20230927-398374 verfügbar (offizielles Release wird nachgetragen)  
+Die Skripte müssen mit dem **Shebang** beginnen (`#!/bin/sh`) und der **`ash`/`dash`‑Syntax** folgen (keine **`bash`‑Spezifika**). Außerdem benötigen sie **Ausführrechte** (`chmod a+rx <DATEI>`). Skripte am besten zunächst **interaktiv per SSH** testen.
 
-Eine Besonderheit bei der Nutzung dieser rc-Skripte ist, dass deren Ausführung unterdrückt wird, sobald man die Zentrale via WebUI oder Recovery System in den "abgesicherten Modus" booten lässt. Das soll verhindern, dass ein Nutzer aus versehen in diesen selbst definierbaren Shell-Skripten Dinge ausführen lässt die es verhindern, dass die Zentrale korrekt hochfährt.
+Nachfolgend kurze Beispiele für typische Anwendungsfälle:
 
-Des Weiteren ist es wichtig, dass diese Skripte/Dateien **immer** mit dem folgenden sogn. shell-"shebang" (`#!/bin/sh`) anfangen und sich syntaktisch an die sognannte `ash` bzw. `dash` shell anlehnen. D.h. die oft in der Linux-Welt übliche `bash` steht standardmäßig nicht zur Verfügung und folglich dürfen die auszuführenden Shell-Kommandos und die Shell-Syntax keine `bash`-Besonderheiten aufweisen. Auch ist es wichtig, dass diese rc-Skripte mit ausführbaren Rechten angelegt werden. D.h. nach dem Anlegen der Dateien **muss** man sicherstellen das mittels Kommando `chmod a+rx <DATEI>` die jeweilige rc-Datei vollumfänglich mit Lese+Ausführrechten ausgestattet ist. Es wird daher angeraten, diese Skripte erst innerhalb einer interaktiven SSH/Konsolen-Verbindung zu testen, damit nicht ungewollte Fehlermeldungen beim Starten der Zentrale auftreten.
+### Anbinden eines externen NAS (NFS/CIFS) Netzwerk-Laufwerkes
 
-Im Folgenden sollen kurze Beispiele einer gängigen Nutzung dieser rc-Skripte gegeben werden die gerade für Nutzer mit weniger Linux/Unix-Erfahrung Ansatzpunkte für eine effektive Nutzung dieser Skripte geben soll:
-
-### Anbinden eines externen NAS (NFS/CIFS) Netzwerk-Laufwerkes:
-
-Mounten/Anbinden des NAS Pfades `/fritz.nas/test/RM_B` an `/mnt` vom NAS/CIFS Server `192.168.1.1` via `/usr/local/etc/rc.prelocal` Skript:
+Mounten einer CIFS‑Freigabe in **`/usr/local/etc/rc.prelocal`**:
 ```sh
 #!/bin/sh
 mount -t cifs -o noserverino,vers=3.11,username=USER,password=PASS //192.168.1.1/fritz.nas/test/RM_B /mnt
 ```
 
-Und möchte man eine NFS Freigabe (z.B. von einem Synology NAS) in ähnlicher Art und Weise anbinden, so würde das `/usr/local/etc/rc.prelocal` Skript wie folgt aussehen:
+Mounten einer NFS‑Freigabe in **`/usr/local/etc/rc.prelocal`**:
 ```sh
 #!/bin/sh
 mount -t nfs -o nolock,hard,intr,relatime 192.168.1.1:/volume1/Backup/Freigabe /mnt
 ```
 
-**Hinweis:**
-Aktionen in der `rc.prelocal` werden beim Hochfahren unmittelbar vor dem Starten der CCU Add-Ons, vor dem Starten der zentralen HomeMatic-Dienste und mit bereits verfügbarem Netzwerk ausgeführt. Des Weiteren muss sichergestellt werden, dass das `rc.prelocal` Skript ausführbare Rechte besitzt (kann mittels `chmod u+rx /usr/local/etc/rc.prelocal` erfolgen).
+**Hinweis:** `rc.prelocal` wird **vor** dem Start der CCU‑Add‑ons und **vor** den zentralen Diensten mit **bereits verfügbarem Netzwerk** ausgeführt. Ausführrechte setzen, z. B.:  
+`chmod u+rx /usr/local/etc/rc.prelocal`
 
-### Anbinden einer lokalen Partition (z.B. zusätzliche USB-SSD):
-Mounten/Anbinden einer vorformatierten, lokalen Festplatte/SSD (z.B. `/dev/sda4`) an `/mnt` via `/usr/local/etc/rc.postinit` Skript:
+### Anbinden einer lokalen Partition (z. B. zusätzliche USB‑SSD)
+
+Mount einer vorbereiteten lokalen Partition (z. B. `/dev/sda4`) in **`/usr/local/etc/rc.postinit`**:
 ```sh
 #!/bin/sh
 mount /dev/sda4 /mnt
 ```
 
-### Ausschalten der Onboard-LEDs (RaspberryPi, Tinkerboard):
-Seit der Version 3.59.6.20211009 können die Onboard-LED's eines RaspberryPi/Tinkerboard die z.B. via Heartbeat-Modus den Status der Hardware wiedergeben direkt über "Einstellungen -> Systemsteuerung -> Erweiterte Einstellungen" deaktiviert bzw. reaktiviert werden.
+### Ausschalten der Onboard‑LEDs (Raspberry Pi, Tinker Board)
+
+Seit **3.59.6.20211009** können die Onboard‑LEDs eines Raspberry Pi/Tinker Board direkt über  
+**„Einstellungen → Systemsteuerung → Erweiterte Einstellungen“** deaktiviert bzw. reaktiviert werden.
 
 # Eigene Aktionen während des Herunterfahrens
 
-**Vorschau**:
+**Vorschau:**
 
-Möchte man beim Herunterfahren der Zentrale eigene Aktionen via Linux Shell-Kommandos ausführen (um ggf. ein NAS Verzeichnis zu trennen) gibt es die Möglichkeit über das Anlegen eines sogn. "rc-Skriptes" eigene Shell-Kommandos auszuführen. Existiert dieses rc-Skript nicht, so wird dessen Ausführung übergangen.
+Auch beim **Herunterfahren** können eigene Shell‑Kommandos ausgeführt werden. Fehlt das Skript, wird es übersprungen.
 
-Die folgende Tabelle stellt hierbei das unterstützte rc-Skript mit der Beschreibung des Zeitpunktes der Ausführzeit dieses Skriptes dar:
+| #   | Skriptpfad                    | Modus                         | Ausführzeitpunkt |
+|:---:|:------------------------------|:------------------------------|:------------------|
+| (1) | `/usr/local/etc/rc.shutdown`  | Normal, LAN‑GW, Safe‑Mode     | **direkt zu Beginn** des Shutdowns, **nach** dem Setzen der LEDs |
 
-| #   | Skriptpfad                  | Modus           | Ausführzeitpunkt                    | 
-| :-- | :-------------------------- | :-------------- | :---------------------------------- |
-| (1) | `/usr/local/etc/rc.shutdown`| Normal, Lan-GW, Safemode  | DIREKT zu Beginn des Herunterfahrens, NACH dem Setzen der LED's|
-
-**Bitte beachten**: 
-* `rc.shutdown` ist voraussichtlich ab OpenCCU 3.71.12.2023xxxx verfügbar
+**Bitte beachten:**  
+* `rc.shutdown` ist voraussichtlich ab **3.71.12.2023xxxx** verfügbar.
