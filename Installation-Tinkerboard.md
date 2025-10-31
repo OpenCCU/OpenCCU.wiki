@@ -1,12 +1,31 @@
-Bei Einsatz eines ASUS Tinkerboard als Hardwareplattform für OpenCCU existiert die Möglichkeit entweder das ursprüngliche "ASUS Tinkerboard" Modell oder das aktuellere, mit einer eMMC vertriebene, "ASUS Tinkerboard S" einzusetzen. Die Grundinstallation unterscheidet sich hierbei nur in ein paar wenigen Punkten und kann wie folgt erfolgen:
+Bei Verwendung eines **ASUS Tinker Board** als Hardwareplattform für **OpenCCU** kannst du sowohl das ursprüngliche **„Tinker Board“** als auch das neuere **„Tinker Board S“** (mit **integrierter eMMC**) einsetzen. Die Grundinstallation unterscheidet sich nur in wenigen Punkten und erfolgt wie folgt:
 
-1. Unter [Releases](https://github.com/OpenCCU/OpenCCU/releases/latest) die aktuellste Version für die eingesetzte Tinkerboard-Hardware als `OpenCCU-X.XX.XX.YYYYMMDD-tinkerboard.zip` Archiv herunterladen.
-2. Das Archiv mittels geeigneter Archivierungstools entpacken bzw. mit einem Doppelklick auf das Archiv alle darin beinhalteten Dateien extrahieren lassen.
-3. Bei Einsatz eines "Tinkerboard S" Modells (mit integrierter eMMC) kann man nun das Tinkerboard S via microUSB -> USB Adapter an den verwendeten Rechner anschliessen auf dem sich das ausgepackte Archiv befindet.
-4. Nun die im Archiv beinhaltete `*.img` Datei mittels Imagingtools wie "[Etcher](https://www.balena.io/etcher/)" auf eine freie microSD-Karte bzw. auf die interne eMMC flashen/kopieren lassen.
-5. Ggf. die microSD-Karte in das Tinkerboard schieben (nicht für "Tinkerboard S" notwendig).
-6. Nach zusammenlöten eines geeigneten Funkmodules dieses auf den GPIO Bus des Tinkerboard stecken bzw. via USB anschliessen und das Gehäuse schließen.
-7. Danach das dafür vorgesehenen Steckernetzteil an den Stromanschluss des Funkmodules bzw. das Tinkerboard anschliessen und mit dem Stromnetz verbinden.
-8. Dann startet das Tinkerboard automatisch und die rote LED des Boards sollte in regelmäßigen Abständen blinken um das Hochfahren zu signalisieren.
-9. Sobald die grüne LED an der Stirnseite des Tinkerboard in regelmäßiger Frequenz blinkt ist das System ordnungsgemäß hochgefahren.
-10. Nun kann mittels Eingabe der Zeichenkette – https://homematic-raspi/ – in einem geeignetem Webbrowser auf die WebUI von OpenCCU zugegriffen werden.
+1. **Release herunterladen**  
+   Unter **[Releases](https://github.com/OpenCCU/OpenCCU/releases/latest)** die zur eingesetzten Tinker‑Board‑Variante passende Datei **`OpenCCU-X.XX.XX.YYYYMMDD-tinkerboard.zip`** laden.
+
+2. **ZIP entpacken**  
+   Das Archiv mit einem geeigneten Tool entpacken; danach steht eine **`*.img`**‑Datei bereit.
+
+3. **Tinker Board S verbinden (nur bei eMMC‑Modell)**  
+   Beim **Tinker Board S** das Board per **Micro‑USB‑zu‑USB‑Kabel** mit dem Rechner verbinden, auf dem sich die entpackte Image‑Datei befindet.
+
+4. **Image flashen**  
+   Die **`*.img`** mit einem Imaging‑Tool wie **[Etcher](https://www.balena.io/etcher/)** auf eine **microSD‑Karte** **oder** (beim Tinker Board S) direkt auf die **interne eMMC** schreiben.
+
+5. **Speichermedium einsetzen**  
+   Gegebenenfalls die **microSD‑Karte** in das Tinker Board einsetzen (beim **Tinker Board S** nicht erforderlich, wenn auf eMMC geflasht wurde).
+
+6. **Funkmodul anschließen**  
+   Ein passendes Funkmodul **zusammenlöten** und entweder **auf den GPIO‑Header stecken** (z. B. `RPI‑RF‑MOD`, `HM‑MOD‑RPI‑PCB`) **oder per USB verbinden** (z. B. `HmIP‑RFUSB`, `HB‑RF‑USB`, `HB‑RF‑USB‑2`). Anschließend das Gehäuse schließen.
+
+7. **In Betrieb nehmen**  
+   Das Tinker Board **mit dem Netzwerk verbinden** (empfohlen: **Ethernet/LAN**) und das **Steckernetzteil** anschließen.
+
+8. **Bootvorgang beobachten**  
+   Das Board startet automatisch. Die **rote LED** blinkt in regelmäßigen Abständen und signalisiert das Hochfahren.
+
+9. **System bereit**  
+   Sobald die **grüne LED** regelmäßig blinkt, ist das System ordnungsgemäß hochgefahren.
+
+10. **WebUI aufrufen**  
+    Im Browser **`http://openccu/`** öffnen (alternativ die vom DHCP‑Server vergebene **IP‑Adresse** verwenden), um die **OpenCCU‑WebUI** zu erreichen.
