@@ -1,42 +1,64 @@
 <img src="images/ova/qemu/qemu-schritt0.png" width="250px" align="right">
 
+Mit **[UNRAID](https://unraid.net/)** kannst du eine **virtuelle OpenCCU** komfortabel betreiben. Die folgende Anleitung beschreibt die **Grundinstallation** einer OpenCCU‑VM unter UNRAID.
 
-Hier wird erklärt wie man [UNRAID](https://unraid.net/) nutzen kann um OpenCCU als VM Gast zu laden. Man kann mit den folgenden Schritten eine Grundinstallation eines virtuellen OpenCCU Systems unter UNRAID vornehmen:
+> **Hinweis:** Für die **Erstinstallation** unter UNRAID wird die **`*.ova`** verwendet. Die **`*.zip`** ist ausschließlich für **spätere WebUI‑basierte Updates** einer bereits installierten VM gedacht.
 
-1. **Terminal starten:** die Installation kann nicht per Weboberfläche von UNRAID erfolgen, somit muss die Installation in einer Konsole vorgenommen werden. Hierfür verwendet man einen passenden SSH-Client (z.B. Putty) oder klick in der Weboberfläche von UNRAID auf das `>_` Symbol oben rechts kommt somit direkt in ein Kommandoterminal.
-2. **Download:** Bei Nutzung von UNRAID sollte man die `*.ova` Datei zur Installation nutzen. Diese kann man von [Releases](https://github.com/OpenCCU/OpenCCU/releases/latest) direkt als `*.ova` Datei herunterladen. Bitte hierbei beachten, das die `*.zip` Datei nur für spätere WebUI-basierte Updates der virtuellen Maschine benötigt wird. D.h. für die Grundinstallation braucht man lediglich einmalig die `*.ova` Datei.
-3. **.ova Datei entpacken:** In UNRAID kann die *.ova nicht direkt mit einem Schritt importiert werden. Deshalb muss erst einmal die `*.ova` Datei wie folgt entpackt werden:
+---
+
+## Schritt‑für‑Schritt
+
+1. **Terminal öffnen**  
+   Die Einrichtung erfolgt am **Shell‑Prompt**, nicht über den reinen VM‑Wizard. Öffne eine Konsole per **SSH** (z. B. mit *PuTTY*) **oder** klicke in der UNRAID‑Weboberfläche oben rechts auf das **`>_`‑Symbol**.
+
+2. **Release herunterladen**  
+   Lade unter **[Releases](https://github.com/OpenCCU/OpenCCU/releases/latest)** die aktuelle **`*.ova`** herunter.
+
+3. **OVA entpacken**  
+   UNRAID kann eine OVA nicht direkt importieren. Entpacke die OVA und lege die Dateien im VM‑Verzeichnis ab:
    ```sh
-   mkdir OpenCCU
-   cd OpenCCU
-   tar xvf ../OpenCCU-X.XX.XX.XXXXXXXX.ova
-   mv ../OpenCCU /mnt/user/domains/OpenCCU
+   mkdir -p /mnt/user/domains/OpenCCU
    cd /mnt/user/domains/OpenCCU
+   tar xvf /pfad/zur/OpenCCU-X.XX.XX.YYYYMMDD.ova
    ```
-4. **.vmdk in kompatibles .qcow2 konvertieren:** Da in UNRAID nicht direkt `*.vmdk` Dateien genutzt werden können muss mit dem folgenden Befehl erst die `*.vmdk` Datei in eine `*.qcow2` Datei konvertiert werden:
+   Danach sollten u. a. **`OpenCCU.vmdk`**, **`OpenCCU.ovf`** und **`OpenCCU.mf`** im Verzeichnis liegen.
+
+4. **VMDK → QCOW2 konvertieren**  
+   Wandle die VMDK in das für UNRAID/QEMU passende **QCOW2**‑Format um:
    ```sh
    qemu-img convert -O qcow2 OpenCCU.vmdk OpenCCU.qcow2
    ```
-5. **Vergrößern der .qcow2 Datei:** Damit die Größe der Nutzerpartition (`/usr/local`) innerhalb von OpenCCU ausreichend ist kann mit dem folgenden Befehl die `*.qcow2` Datei wie folgt um z.B. 5GB auf ~6GB vergrößert werden (Minimum sollten 3GB sein):
+
+5. **QCOW2 vergrößern**  
+   Gib der virtuellen Festplatte ausreichend Platz für `/usr/local` (Beispiel: **+5 GB**, Minimum ~3 GB, empfohlen ≥ 6 GB):
    ```sh
    qemu-img resize OpenCCU.qcow2 +5G
    ```
-6. **Config für das UI erzeugen:** Damit man wie gewohnt die VM über die Weboberfläche von UNRAID starten kann geht man in der Weboberfläche zu den "VMS" und klickt dort auf "add VM" und wählt als System "Linux". Dann vergibt man einen Namen und wählt aus wie viele Kerne die VM erhalten soll. Für die restlichen Einstellungen in dem Fenster geht man wie folgt vor:
-   * Logical CPUs: mind. 2 Kerne auswählen (je nach Leistungsfähigkeit des Hosts)
-   * Initial Memory: **2048MB**
-   * BIOS: **SeaBIOS**
-   * Primary vDisk Location: **Manual** im danebenstehenden Eingabefeld gibt man dann den Pfad zu der .qcow2 Datei an, also **/mnt/user/domains/OpenCCU/OpenCCU.qcow2**
-   * VNC Keyboard: **German (de)**
-   * USB Devices: die Checkbox bei **Future Technology Devices International HB-RF-USB (xxxx:xxxx)** aktivieren um das Funkmodul `HB-RF-USB` einzubinden
 
-   Die restlichen Optionen sind default nutzbar, hier jedoch noch einige die noch einmal überprüft werden sollte:
-   * Primary vDisk Bus: **VirtIO**
-   * Machine: **Q34-x.x**
-   * USB Controller: **2.0 (EHCI)**
-   * OS Install ISO: _leer lassen_
-7. **Optional, nicht benötigte Dateien löschen**: alle Dateien bis auf die OpenCCU.qcow2 können nun gelöscht werden (die ova nicht vergessen).
+6. **VM im WebUI anlegen**  
+   Öffne **„VMS“ → „Add VM“ → „Linux“** und konfiguriere die neue VM wie folgt:
+   - **Name:** `OpenCCU` (oder eigener Name)  
+   - **Logical CPUs:** mindestens **2 Kerne** (je nach Hostleistung mehr)  
+   - **Initial Memory:** **2048 MB**  
+   - **BIOS:** **SeaBIOS**  
+   - **Primary vDisk Location:** **Manual** → Pfad: **`/mnt/user/domains/OpenCCU/OpenCCU.qcow2`**  
+   - **Primary vDisk Bus:** **VirtIO**  
+   - **Machine:** **Q35‑x.x**  
+   - **VNC Keyboard:** **German (de)**  
+   - **USB Controller:** **2.0 (EHCI)**  
+   - **OS Install ISO:** *leer lassen*
+
+   **USB‑Funkmodul durchreichen (optional):**  
+   Aktiviere unter **USB Devices** die Checkbox bei **„Future Technology Devices International HB‑RF‑USB (xxxx:xxxx)“**, um z. B. ein `HB‑RF‑USB` an die VM zuzuweisen.
+
+7. **Nicht benötigte Dateien aufräumen (optional)**  
+   Nach der Konvertierung werden nur noch die **`OpenCCU.qcow2`** und ggf. die **OVA** benötigt. Du kannst die anderen Dateien löschen:
    ```sh
-   rm OpenCCU.mf OpenCCU.ovf OpenCCU.vmdk
+   rm -f OpenCCU.mf OpenCCU.ovf OpenCCU.vmdk
    ```
 
-   Nach Erstellung kann die VM gestartet werden und die Autostart Funktion für diese VM aktiviert (toggle button ganz rechts neben der neu erstellten VM). Man kann dann wie gewohnt über die Weboberfläche in UNRAID eine VNC Verbindung aufbauen oder nutzt einen VNC Client zum verbinden.
+8. **Start & Autostart**  
+   Starte die VM. Aktiviere optional den **Autostart** (Schieberegler rechts neben der VM in der Liste). Verbinde dich bei Bedarf per **VNC** (über das WebUI oder einen lokalen VNC‑Client).
+
+9. **WebUI aufrufen**  
+   Nach erfolgreichem Boot bezieht die VM eine IP‑Adresse. Öffne die OpenCCU‑Weboberfläche unter **`http://openccu/`** oder über die vom DHCP vergebene **IP**.
