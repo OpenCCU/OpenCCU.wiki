@@ -1,88 +1,89 @@
-# Introduction
+OpenCCU can be deployed on Kubernetes nodes running **x86_64**, **arm**, or **arm64**. This allows you to co‑locate OpenCCU with other home‑automation components and to leverage Kubernetes features such as high availability.
 
-It is possible to deploy the OpenCCU in Kubernetes nodes running on x86_64, arm or arm64. This allows to combine with other home automation components and High Availability solutions.
+---
 
-# Requirements
+## Requirements
 
-## Debian/Ubuntu-based Host system
+### Debian/Ubuntu‑based host system
 
-### Prepare host to run Kubernetes (microk8s):
+#### Prepare the host to run Kubernetes (MicroK8s)
 
-**NOTE**: there are [tutorials](https://microk8s.io/tutorials) for non-Linux platforms but they have not being tested with OpenCCU. If you try them please share your experience and contribute to the wiki if you got it working.
+> **Note:** There are official **[MicroK8s tutorials](https://microk8s.io/tutorials)** for non‑Linux platforms. They have **not** been tested with OpenCCU. If you try them, please share your experience and contribute to the wiki if you get it working.
 
-1. Ensure you installed snap:
+1. Ensure **snapd** is installed:
    ```sh
    sudo apt install snapd
    ```
-2. Install the microk8s snap
-```sh
+2. Install **MicroK8s**:
+   ```sh
    sudo snap install microk8s --classic
    ```
-3. Install base add-ons 
+3. Enable base add‑ons:
    ```sh
    sudo microk8s enable dns helm storage
    ```
-
-3. Make sure microk8s is ready:
+4. Verify readiness:
    ```sh
    sudo microk8s status
    ```
 
+#### Prepare the host for Homematic / Homematic IP devices
 
-### Prepare host to use Homematic and Homematic IP devices:
-
-1. Install [pivccu-modules-dkms](https://github.com/alexreinert/piVCCU) kernel modules (required for RPI-RF-MOD/HM-MOD-RPI-PCB use):
+1. Install **piVCCU kernel modules** (required for GPIO/USB RF modules like `RPI‑RF‑MOD` / `HM‑MOD‑RPI‑PCB` / `HmIP‑RFUSB`):
    ```sh
    wget -qO - https://apt.pivccu.de/piVCCU/public.key | sudo gpg --dearmor -o /usr/share/keyrings/pivccu-archive-keyring.gpg
    sudo sh -c 'echo "deb [signed-by=/usr/share/keyrings/pivccu-archive-keyring.gpg] https://apt.pivccu.de/piVCCU stable main" >/etc/apt/sources.list.d/pivccu.list'
    sudo apt update
    sudo apt install build-essential bison flex libssl-dev
    sudo apt install pivccu-modules-dkms
-
    ```
-2. Install `eq3_char_loop` kernel module to automatic module load section:
+2. Ensure the **`eq3_char_loop`** module is loaded on boot:
    ```sh
-   sudo sh -c 'echo eq3_char_loop >/etc/modules-load.d/eq3_char_loop.conf'
+   echo eq3_char_loop | sudo tee /etc/modules-load.d/eq3_char_loop.conf
    ```
-3. Start+Load all necessary kernel modules on host:
+3. Start / load the required kernel modules now:
    ```sh
    sudo service pivccu-dkms start
    sudo modprobe eq3_char_loop
-   ```   
+   ```
 
-# Install OpenCCU Helm chart
+---
 
-1. Install the OpenCCU Helm repository:
+## Install the OpenCCU Helm chart
+
+1. Add the OpenCCU Helm repository:
    ```sh
    sudo microk8s helm repo add openccu https://openccu.github.io/OpenCCU
    ```
 
-2. Install OpenCCU:
-   
-   We are upgrading the helm chart to use the [common library chart from bjw-s]((https://bjw-s.github.io/helm-charts/docs/common-library). This
-   adds more options to tune while removes the boiler plate in our Helm chart. This unfortunately means a small disruptive change as the persistence
-   settings are slightly different.
+2. Install OpenCCU
 
-   - New (Versions > `3.65.11.20221005`):
+   The chart has been upgraded to use the **[bjw‑s common library chart](https://bjw-s.github.io/helm-charts/docs/common-library)**. This adds more tuning options and removes boilerplate from our chart, but it slightly changes **persistence** settings.
 
-     You need to select the volume to persist the [OpenCCU data](https://bjw-s.github.io/helm-charts/docs/common-library/common-library-storage/).
-     The default is creating a new persistent volume claim. If you do not enable the persistence the data is lost across reboots (only good for testing)
+   - **New chart versions** (`> 3.65.11.20221005`):
+
+     Choose how to persist **OpenCCU data** (see the library’s **[storage docs](https://bjw-s.github.io/helm-charts/docs/common-library/common-library-storage/)**). By default, a new PVC is created. If you do **not** enable persistence, data will be **lost across reboots** (only suitable for testing).
+
+     Use a PVC:
      ```sh
-     sudo microk8s helm install openccu openccu/openccu --set persistence.data.enabled=true
+     sudo microk8s helm install openccu openccu/openccu        --set persistence.data.enabled=true
      ```
-     Another usual option is to use the hostPath:
+
+     Or use a **hostPath** on the node:
      ```sh
-     sudo microk8s helm install openccu openccu/openccu  --set persistence.data.enabled=true --set persistence.data.type=hostPath --set persistence.data.hostPath=<persistent data directory> 
-     ```  
-   - Old (Versions <= `3.65.11.20221005`):
+     sudo microk8s helm install openccu openccu/openccu        --set persistence.data.enabled=true        --set persistence.data.type=hostPath        --set persistence.data.hostPath=<persistent data directory>
+     ```
+
+   - **Old chart versions** (`<= 3.65.11.20221005`):
      ```sh
      sudo microk8s helm install openccu openccu/openccu
-     ```  
-     Note: if you are not using the storage add-on you need to select the hostPath:
+     ```
+     If you are **not** using the `storage` add‑on, provide a hostPath:
      ```sh
-     sudo microk8s helm install --set persistence.hostPath=<persistent data directory> openccu openccu/openccu
-     ```  
+     sudo microk8s helm install openccu openccu/openccu        --set persistence.hostPath=<persistent data directory>
+     ```
 
-3. If the deployment is successful you will get instructions to connect to the WebUI.
+3. If the deployment succeeds, Helm prints **NOTES** with instructions on how to connect to the **WebUI**.
 
-4. For additional options please check the OpenCCU Helm chart [instructions](https://artifacthub.io/packages/helm/openccu/openccu)
+4. For additional options, see the chart on **Artifact Hub**:  
+   <https://artifacthub.io/packages/helm/openccu/openccu>
