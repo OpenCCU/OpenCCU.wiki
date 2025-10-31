@@ -1,34 +1,45 @@
 ## Bekannte Probleme
-Im Folgenden findet sich eine Liste mit bekannten Problemen bzw. Bugs und ggf. auch mit möglichen Szenarien, wie man diese Fehler umgehen kann bzw. ob diese bereits bekannt/behoben wurden. Bitte hierbei beachten, dass die Lösungsansätze hier experimentell sind und nur von geübten HomeMatic/Linux-Nutzern vorgenommen werden sollten.
 
-* **Schlechte Empfangs/Sendequalität des Funkmodul:**
+Im Folgenden sind bekannte Probleme (Bugs, Einschränkungen) samt möglicher Workarounds aufgeführt. **Bitte beachten:** Die vorgeschlagenen Maßnahmen sind teils **experimentell** und richten sich an **erfahrene HomeMatic/Linux‑Anwender**. Änderungen erfolgen auf eigenes Risiko.
 
-  Die Antenne des von eQ3/ELV vertriebenen Funkmoduls für den RaspberryPi (HM-MOD-RPI-PCB, RPI-RF-MOD) hat tendenziell eine schlechtere Empfangs/Sendequalität als eine CCU2 selbst. Um somit alle HomeMatic Geräte in einem Haus korrekt zu erreichen, kann es mitunter notwendig sein, einen oder mehrere Funkgateways bzw. eine alternative Antennenvariante (siehe http://homematic-forum.de/forum/viewtopic.php?f=27&t=27287) einzusetzen.
+### 1) Geringe Sende-/Empfangsleistung des Funkmoduls
 
-* **Keine RealTimeClock (RTC) im RaspberryPi:**
+Die Antenne der von eQ‑3/ELV vertriebenen Funkmodule für den Raspberry Pi (**HM‑MOD‑RPI‑PCB**, **RPI‑RF‑MOD**) erreicht in der Praxis mitunter eine geringere Reichweite als die CCU2. Um alle Geräte zuverlässig zu erreichen, können **Funk‑Gateways** oder eine **alternative Antenne** sinnvoll sein (siehe Diskussion im Forum: <http://homematic-forum.de/forum/viewtopic.php?f=27&t=27287>).
 
-  Da ein RaspberryPi standardmäßig über keine sogenannte RealTimeClock (RTC) verfügt, kommt es beim Hochfahren dazu, dass die Uhrzeit bis zur erfolgreichen Synchronisation mit einem Zeitserver (NTP Server) auf den 1.1.1970 gestellt ist und somit mitunter CCU-Funktionen nur eingeschränkt funktionieren können. Wie man ein solches RTC-Modul in einem RaspberryPi innerhalb von OpenCCU in Betrieb nehmen kann, ist hier beschrieben: http://homematic-forum.de/forum/viewtopic.php?f=56&t=27684
+### 2) Keine RTC (Real‑Time‑Clock) am Raspberry Pi
 
-* **homematicIP-Geräte bzw. das homematicIP-Anlernen funktioniert nicht nach einem CCU2-Konfigurations-Restore:**
+Da ein Raspberry Pi ab Werk **keine RTC** besitzt, steht die Systemzeit nach dem Booten bis zur NTP‑Synchronisation häufig auf **1.1.1970**. Das kann CCU‑Funktionen beeinträchtigen. Wie eine RTC unter OpenCCU in Betrieb genommen werden kann, ist hier beschrieben: <http://homematic-forum.de/forum/viewtopic.php?f=56&t=27684>.
 
-  Je nachdem zu welchem Zeitpunkt bzw. mit welcher CCU2-Firmware an einer CCU2 ein homematicIP-Gerät angelernt wurde, kann es bei einem Umstieg von einer CCU2 zu OpenCCU dazu kommen, dass homematicIP-Geräte unter OpenCCU nicht funktionieren und/oder der homematicIP-Anlernmodus nicht mehr gestartet werden kann. Der Grund hierfür ist, dass die bzw. ein homematicIP-Gerät(e) mit einer Betafirmware der CCU2 mit homematicIP-Support angelernt wurden und hier ein fester Netzwerkschlüssel verwendet wurde, der so unter OpenCCU nicht mehr funktioniert. In diesem Fall muss man leider wie folgt vorgehen und alle homematicIP-Geräte (inkl. Werksreset) neu anlernen:
+### 3) Homematic IP funktioniert nach CCU2‑Restore nicht (Anlernmodus gesperrt)
 
-  1. Via SSH (als Nutzer `root`) folgendes Kommando unter OpenCCU ausführen:
+Je nach Zeitpunkt/Firmwarestand, mit dem an einer **CCU2** Homematic IP‑Geräte angelernt wurden, kann es nach einem Umstieg zu OpenCCU passieren, dass **Homematic IP** nicht funktioniert bzw. der **Anlernmodus** nicht startet. Ursache ist häufig ein **fest hinterlegter Netzwerkschlüssel** aus einer früheren CCU2‑Beta‑Firmware, der unter OpenCCU **nicht** gültig ist.
 
-     ```rm -rf /etc/config/hmip_*.conf /etc/config/crRFD/*```
-  2. OpenCCU neustarten
-  3. Probieren, ob nach dem neuen Hochfahren der homematicIP-Anlernmodus wieder funktioniert
-  4. Alle homematicIP-Geräte werksresetten und komplett neu anlernen
+**Vorgehen (alles unter OpenCCU ausführen):**
 
-* **Status für die Firmware-Updates nicht einsehbar:**
+1. Per **SSH** als `root` anmelden und Konfigurationsreste entfernen:
+   ```bash
+   rm -rf /etc/config/hmip_*.conf /etc/config/crRFD/*
+   ```
+2. **Neustart** von OpenCCU.
+3. Prüfen, ob der **Homematic IP‑Anlernmodus** wieder startet.
+4. **Alle Homematic IP‑Geräte auf Werkseinstellungen** zurücksetzen und **neu anlernen**.
 
-  Das OpenCCU-System überträgt die Firmware-Daten im Hintergrund an die Geräte. Da diese Funktionalität komplett im Closed Source HMIPServer.jar von eQ3 liegt, kann OpenCCU keine Fortschrittsanzeige oder ähnliches implementieren. Sollte EQ3 den HMIPServer.jar in Zukunft ebenfalls im Quellcode freigeben, kann an diesem Fall gearbeitet werden.
+> **Achtung:** Der obige `rm -rf`‑Befehl löscht Konfigurationsdateien unwiderruflich. Vorher **Backup** erstellen!
 
-Weitere gemeldete/verifizierte Probleme bzw. Lösungsansätze können natürlich auch im [Issue-Tracker](https://github.com/OpenCCU/OpenCCU/issues) gefunden werden. Bitte diesen auch nutzen, um neue, verifizierte und reproduzierbare Probleme zu melden.
+### 4) Kein Fortschritt bei Geräte‑Firmware‑Updates sichtbar
 
-## Mitarbeit / Weiterentwicklung
-Da es sich bei OpenCCU um ein freies nicht-kommerzielles Community-Projekt handelt, ist es stark auf die Hilfestellung und das Feedback der Community angewiesen. Damit auch in Zukunft eine Weiterentwicklung auf hohem Niveau gewährleistet werden kann, soll hier explizit zur Beteiligung an der Weiterentwicklung von OpenCCU aufgerufen werden; denn es gibt diesbzgl. noch einige Ideen, die umgesetzt werden könnten. Neben direkten Weiterentwicklungen kann man sich natürlich auch (falls das KnowHow fehlt) auf anderen Wegen an der Entwicklung von OpenCCU beteiligen:
+OpenCCU überträgt Geräte‑Firmware **im Hintergrund**. Die damit verbundenen Abläufe liegen vollständig in der proprietären **`HMIPServer.jar`** von eQ‑3. OpenCCU kann daher **keine** Fortschrittsanzeige implementieren. Sollte eQ‑3 den HMIPServer künftig **als Open Source** bereitstellen, kann diese Funktionalität überprüft und ggf. ergänzt werden.
 
-* **Direkte Entwicklungsbeteiligung:** Bitte mittels Pull-Requests oder direkten Patches im [OpenCCU-Projekt auf GitHub](https://github.com/OpenCCU/OpenCCU) beteiligen.
-* **Melden von Fehlern / Bug reports:** Bitte den [GitHub-Issue-Tracker](https://github.com/OpenCCU/OpenCCU/issues) des OpenCCU-Projektes nutzen
-* **Melden von Erweiterung/Featurewünschen:** Bitte den [GitHub-Issue-Tracker](https://github.com/OpenCCU/OpenCCU/issues) des OpenCCU-Projektes nutzen
+---
+
+Weitere gemeldete/verifizierte Probleme sowie mögliche Lösungen finden sich im **[Issue‑Tracker](https://github.com/OpenCCU/OpenCCU/issues)**. Bitte diesen auch verwenden, um **neue, reproduzierbare** Fehler zu melden (inkl. Versionsangaben, Hardware/Hypervisor, Reproduktionsschritte, Logs).
+
+## Mitarbeit & Weiterentwicklung
+
+OpenCCU ist ein **freies, nicht‑kommerzielles Community‑Projekt** und lebt von **Feedback** und **Beiträge**n der Nutzenden. So kannst du helfen:
+
+- **Direkte Entwicklung:** Per **Pull Request** oder Patch im **[OpenCCU‑Repository](https://github.com/OpenCCU/OpenCCU)** mitarbeiten.
+- **Fehler melden:** Reproduzierbare Bugs im **[Issue‑Tracker](https://github.com/OpenCCU/OpenCCU/issues)** dokumentieren.
+- **Feature‑Wünsche einreichen:** Ebenfalls über den **[Issue‑Tracker](https://github.com/OpenCCU/OpenCCU/issues)** (mit Anwendungsfall, Nutzen, ggf. Mockups).
+
+Vielen Dank für deine Unterstützung – jede Rückmeldung hilft, OpenCCU weiter zu verbessern.
