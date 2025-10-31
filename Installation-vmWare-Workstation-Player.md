@@ -1,14 +1,37 @@
 <img src="images/ova/player/player_schritt0.jpg" width="250px" align="right">
 
-Setzt man das von vmWare für Windows vertriebene "vmWare Workstation Player" zur Virtualisierung von x86 Maschinen ein, so kann man mittels der folgendenB Schritt-für-Schritt Anleitung eine Grundinstallation eines virtuellen OpenCCU Systems vornehmen:
+Setzt man den von **VMware** für Windows vertriebenen **VMware Workstation Player** zur Virtualisierung von x86‑Maschinen ein, kann man mit der folgenden Schritt‑für‑Schritt‑Anleitung eine **Grundinstallation** eines virtuellen **OpenCCU**‑Systems vornehmen.
 
-1. **Download:** Bei Nutzung von "vmware Workstation Player" sollte man die `*.ova` Datei zur Installation nutzen. Diese kann man von [Releases](https://github.com/OpenCCU/OpenCCU/releases/latest) direkt als `*.ova` Datei herunterladen. Bitte hierbei beachten, das die `*.zip` Datei nur für spätere WebUI-basierte Updates der virtuellen Maschine benötigt wird. D.h. für die Grundinstallation braucht man lediglich einmalig die `*.ova` Datei.
-2. **.ova Datei entpacken:** Auf Grund von Einschränkungen in vmWare Workstation kann man momentan leider nicht direkt die *.ova Datei importieren, sondern muss diese mit geeigneten Tools (z.B. WinRAR, tar, etc.) entpacken. Daraus entstehen dann 3 Dateien (*.ovf, *.vmdk, *.mf). Die *.mf Datei muss dann entsprechend gelöscht werden.
-3. **Virtuelle Maschine via .ovf importieren:** In die Oberfläche von VMWare Player wechseln und in der rechten Fensterhälfte "Open a virtual Machine" auswählen und im darauf folgenden Fenster die `*.ovf` Datei aus dem Zielpfad des vorherigen schrittes wählen: ![](images/ova/player/player_schritt1.jpg)
-4. **Speicherort auswählen:** Im folgenden Fenster einen Namen für die VM vergeben und den Zielspeicherort der VM auswählen und mit Klick auf "Import" fertigstellen: ![](images/ova/player/player_schritt2.jpg)
-5. **Maschinen-Einstellungen aufrufen:** Die VM befindet sich nun in der Übersicht und kann ausgewählt werden. Mit einem Klick auf "Edit virtual machine settings" die Maschinen-Einstellungen aufrufen: ![](images/ova/player/player_schritt3.jpg)
-6. **USB-Konfiguration bearbeiten:** Im Bereich "USB Controller" die "USB compatibility" von "USB 1.1" auf "USB 2.0" ändern und mit "OK" speichern: ![](images/ova/player/player_schritt4.jpg)
-7. **USB-Gerät zuweisen:** Im Datei Explorer in das Verzeichnis browsen, wo die VM als Ziel gespeichert wurden und dort die *.vmx-Datei mit einem Text-Editor öffnen. Am Ende der Datei die Zeile
-   ```usb.autoConnect.device0 = "0x1B1F:0xC020"```
-   anfügen und speichern. Die Parameter beziehen sich auf einen HB-RF-USB. Um die genaue Device-Bezeichnung herauszufinden kann gem. der Anleitung in folgendem Link vorgegangen werden: https://kb.vmware.com/s/article/1648
-8. **Das erste mal starten:** Nach diesen Aktionen sollte es nun möglich sein die virtuelle OpenCCU das erste mal zu starten um dann in der virtuellen Konsole/Bildschirm den normalen Bootvorgang zu sehen. Dies sollte dann hoffentlich dazu führen das sich die neue virtuelle OpenCCU dann mit Ihrer neuen IP-Adresse meldet und man ganz normal dann in einem Webbrowser zur WebUI der virtuellen OpenCCU gelangen sollte.
+1. **Download**  
+   Für die Installation mit VMware Workstation Player sollte die **`*.ova`** verwendet werden. Lade sie unter **[Releases](https://github.com/OpenCCU/OpenCCU/releases/latest)** herunter.  
+   *Hinweis:* Die **`*.zip`** wird ausschließlich für **spätere WebUI‑basierte Updates** einer bereits installierten VM benötigt. Für die **Erstinstallation** genügt die **`*.ova`**.
+
+2. **OVA entpacken**  
+   Aufgrund von Einschränkungen in VMware Workstation Player kann die **`*.ova`** aktuell **nicht direkt** importiert werden. Entpacke die Datei daher mit einem geeigneten Tool (z. B. **7‑Zip**, **WinRAR**, **tar**). Es entstehen drei Dateien (**`*.ovf`**, **`*.vmdk`**, **`*.mf`**). Die **`*.mf`** bitte **löschen**.
+
+3. **Virtuelle Maschine über `*.ovf` importieren**  
+   In der Oberfläche von VMware Workstation Player **„Open a Virtual Machine“** wählen und im folgenden Dialog die **`*.ovf`** aus dem Zielpfad des **vorherigen Schritts** auswählen.  
+   ![](images/ova/player/player_schritt1.jpg)
+
+4. **Speicherort auswählen**  
+   Im nächsten Fenster einen **Namen** für die VM vergeben, den **Zielspeicherort** auswählen und mit **„Import“** abschließen.  
+   ![](images/ova/player/player_schritt2.jpg)
+
+5. **Maschineneinstellungen öffnen**  
+   Die VM erscheint nun in der Übersicht. Wähle sie aus und klicke auf **„Edit virtual machine settings“**.  
+   ![](images/ova/player/player_schritt3.jpg)
+
+6. **USB‑Konfiguration anpassen**  
+   Unter **„USB Controller“** die **USB compatibility** von **USB 1.1** auf **USB 2.0** ändern und mit **„OK“** speichern.  
+   ![](images/ova/player/player_schritt4.jpg)
+
+7. **USB‑Gerät automatisch verbinden (optional)**  
+   Öffne im Zielverzeichnis der VM die **`*.vmx`**‑Datei mit einem Text‑Editor und füge am Ende folgende Zeile hinzu (Beispiel für **HB‑RF‑USB**):
+   ```
+   usb.autoConnect.device0 = "0x1B1F:0xC020"
+   ```
+   Die korrekte Geräte‑Kennung (Vendor/Product IDs) lässt sich wie in diesem VMware‑Artikel beschrieben ermitteln:  
+   <https://kb.vmware.com/s/article/1648>
+
+8. **Erster Start**  
+   Jetzt kann die virtuelle OpenCCU **gestartet** werden. In der virtuellen Konsole/auf dem Bildschirm siehst du den **Bootvorgang**. Danach sollte sich die VM mit einer **neuen IP‑Adresse** im Netzwerk melden. Öffne anschließend in einem Webbrowser die **WebUI** unter **`http://openccu/`** (alternativ über die vom DHCP vergebene **IP‑Adresse**).
