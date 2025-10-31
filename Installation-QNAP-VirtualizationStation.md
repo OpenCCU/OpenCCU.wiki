@@ -1,22 +1,52 @@
+# Installation — QNAP VirtualizationStation
 <img src="images/ova/qnap/qnap-schritt0.png" width="250px" align="right">
 
-Besitzt man ein von der Firma "QNAP" vertriebenes NAS/RAID System und erlaubt dieses die Installation des Zusatzpaketes "VirtualizationStation" dann kann man mit folgender Schritt-für-Schritt Anleitung eine Grundinstallation eines virtuellen OpenCCU Systemes vornehmen:
+Wenn dein QNAP‑NAS das Zusatzpaket **VirtualizationStation** unterstützt, kannst du damit eine **virtuelle OpenCCU** komfortabel bereitstellen. Die folgende Schritt‑für‑Schritt‑Anleitung führt durch die **Grundinstallation**.
 
-1. **Download:** Für ein QNAP NAS System sollte man die `*.ova` Datei zur Installation nutzen. Diese kann man von [Releases](https://github.com/OpenCCU/OpenCCU/releases/latest) direkt als `*.ova` Datei herunterladen. Bitte hierbei beachten, das die `*.zip` Datei nur für spätere WebUI-basierte Updates der virtuellen Maschine benötigt wird. D.h. für die Grundinstallation braucht man für _QNAP VirtualizationStation_ lediglich einmalig die `*.ova` Datei.
-2. **Virtuelle Maschine importieren:** Hierzu in das Webinterface der QNAP einloggen, VirtualizationStation öffnen und dann rechts oben "VM importieren":
+> **Hinweis:** Für die **Erstinstallation** auf QNAP wird die **`*.ova`** benötigt. Die **`*.zip`** ist ausschließlich für **spätere WebUI‑Updates** der bereits installierten VM gedacht.
 
+---
+
+## Schritt‑für‑Schritt
+
+1. **Download**  
+   Lade die aktuelle **`*.ova`** unter **[Releases](https://github.com/OpenCCU/OpenCCU/releases/latest)** herunter.  
+   *Die `*.zip` wird erst für spätere Updates benötigt.*
+
+2. **VM importieren**  
+   Melde dich im QNAP‑Webinterface an, öffne **VirtualizationStation** und klicke rechts oben auf **„VM importieren“**.  
    ![](images/ova/qnap/qnap-schritt1.png)
-3. **Importmethode auswählen:** Im folgenden Dialog "Eine Datei vom PC hochladen" auswählen und dann mit "Durchsuchen" die vorher heruntergeladene *.ova Datei auswählen: ![](images/ova/qnap/qnap-schritt2.png)
-4. **Speicherort auswählen:** Dann im nächsten Schritt den Speicherort der neuen virtuellen Maschine auswählen: ![](images/ova/qnap/qnap-schritt3.png)
-5. **Autostart deaktivieren:** Im selben Dialog dann "Erweiterte Einstellungen" klicken um den automatischen Start nach einem Import zu deaktivieren (es müssen vor einem ersten Start noch Anpassungen im Folgenden vorgenommen werden): ![](images/ova/qnap/qnap-schritt4.png)
-6. **Import starten:** Danach kann der Import gestartet werden und im Hauptinterface gewartet werden bis dieser abgeschlossen ist:
 
+3. **Importmethode wählen**  
+   Wähle **„Eine Datei vom PC hochladen“** und klicke auf **„Durchsuchen“**, um die zuvor geladene **`*.ova`** auszuwählen.  
+   ![](images/ova/qnap/qnap-schritt2.png)
+
+4. **Speicherort festlegen**  
+   Wähle das **Ziel‑Speichervolumen** für die neue VM.  
+   ![](images/ova/qnap/qnap-schritt3.png)
+
+5. **Autostart vorerst deaktivieren**  
+   Öffne **„Erweiterte Einstellungen“** und **deaktiviere den automatischen Start** nach dem Import. (Vor dem ersten Start sind noch Anpassungen nötig.)  
+   ![](images/ova/qnap/qnap-schritt4.png)
+
+6. **Import starten**  
+   Starte den Import und warte im Hauptfenster, bis der Vorgang abgeschlossen ist.  
    ![](images/ova/qnap/qnap-schritt5.png)
-7. **Virtuelle Festplattengröße einstellen:** Bevor die _OpenCCU VM_ nun das erste mal gestartet werden kann muss man erst noch die initiale Festplattengröße wie folgt anpassen/ändern: ![](images/ova/qnap/qnap-schritt6.png)
-8. **Grafikausgabe einstellen:** Zusätzlich zur Festplattengröße muss danach noch unter dem Punkt "Video" sichergestellt werden das dort als Grafikausgabegerät "VMVGA" angegeben ist damit die Konsolenausgabe danach korrekt funktioniert.
-9. **USB Konfiguration:** Danach noch unter Einstellungen "USB => Gerät verbinden" auswählen: ![](images/ova/qnap/qnap-schritt7.png)
-10. **USB Funkmodul hinzufügen:** Im darauffolgenden Dialog dann das jeweilige USB Funkmodul auswählen und somit der virtuellen Maschine zuweisen:
 
-   ![](images/ova/qnap/qnap-schritt8.png)
+7. **Virtuelle Festplatte vergrößern**  
+   Vor dem ersten Start die **virtuelle Disk** vergrößern (empfohlen **≥ 16 GB**), damit `/usr/local` ausreichend Platz hat.  
+   ![](images/ova/qnap/qnap-schritt6.png)
 
-11. **Das erste mal starten:** Nach diesen Aktionen sollte es nun möglich sein die virtuelle OpenCCU das erste mal zu starten um dann in der virtuellen Konsole/Bildschirm den normalen Bootvorgang zu sehen. Dies sollte dann hoffentlich dazu führen das sich die neue virtuelle OpenCCU dann mit Ihrer neuen IP-Adresse meldet und man ganz normal dann in einem Webbrowser zur WebUI der virtuellen OpenCCU gelangen sollte.
+8. **Grafikausgabe einstellen**  
+   Unter **„Video“** als Adapter **„VMVGA“** auswählen, damit die Konsolenausgabe korrekt funktioniert.
+
+9. **USB‑Passthrough konfigurieren** (falls ein USB‑Funkmodul genutzt wird)  
+   Öffne **„USB → Gerät verbinden“** …  
+   ![](images/ova/qnap/qnap-schritt7.png)
+
+10. **USB‑Funkmodul zuweisen**  
+    … und wähle dein **USB‑Funkmodul** aus, um es der VM zuzuordnen.  
+    ![](images/ova/qnap/qnap-schritt8.png)
+
+11. **Erststart**  
+    Starte die VM. In der **virtuellen Konsole** solltest du den Bootvorgang sehen. Nach erfolgreichem Start meldet sich OpenCCU im Netzwerk; rufe anschließend die WebUI unter **`http://openccu/`** (oder über die vom DHCP vergebene **IP‑Adresse**) auf.
