@@ -1,11 +1,11 @@
 <img src="images/nuc/nuc-schritt0.png" width="250px" align="right">
 
-Wenn du **OpenCCU** auf performanter **x86‑Hardware** betreiben möchtest und z. B. einen **Intel NUC** zur Verfügung hast, kannst du OpenCCU wie folgt **direkt auf eine interne SSD/Festplatte** installieren.
+Wenn du **OpenCCU** auf performanter **x86‑Hardware** betreiben möchtest und z. B. einen **Intel NUC** zur Verfügung hast, kannst du OpenCCU wie folgt **direkt auf einer internen SSD/Festplatte** installieren.
 
 ## Installationsschritte
 
 1. **Release herunterladen**  
-   Unter **[Releases](https://github.com/OpenCCU/OpenCCU/releases/latest)** die aktuelle NUC‑Variante als Archiv **`OpenCCU-X.XX.XX.YYYYMMDD-intelnuc.zip`** laden.
+   Unter **[Releases](https://github.com/OpenCCU/OpenCCU/releases/latest)** die aktuelle generic-x86_64 Variante als Archiv **`OpenCCU-X.XX.XX.YYYYMMDD-generic-x86_64.zip`** laden.
 
 2. **ZIP entpacken**  
    Das `*.zip` entpacken, sodass eine **`*.img`**‑Datei zur Verfügung steht.

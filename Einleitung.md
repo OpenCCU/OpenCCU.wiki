@@ -15,9 +15,9 @@ oder auf folgender selbst zusammengestellter SBC/Kommunikations Hardware- bzw. u
 
 1. Hardware/Virtualisierungsumgebung:
     * _Hardware_:
-      * [Raspberry Pi](Installation-Raspberry Pi)
-      * [ASUS Tinker Board](Installation-Tinker Board)
-      * [Intel NUC](Installation-IntelNUC)
+      * [Raspberry Pi](Installation-RaspberryPi)
+      * [ASUS Tinker Board](Installation-TinkerBoard)
+      * [Generic x86_64](Installation-Generic-x86_64)
 
     * _Virtualisierungsumgebung_:
       * [Proxmox Virtual Environment](Installation-Proxmox-VE)

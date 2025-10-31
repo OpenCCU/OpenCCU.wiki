@@ -35,7 +35,7 @@ The following sections describe how you can install and operate OpenCCU using de
 [ELV-Charly](https://github.com/OpenCCU/OpenCCU/wiki/Installation-ELV-Charly)
 [RaspberryPi](https://github.com/OpenCCU/OpenCCU/wiki/Installation-RaspberryPi)
 [ASUS Tinkerboard](https://github.com/OpenCCU/OpenCCU/wiki/Installation-Tinkerboard)
-[Intel NUC](https://github.com/OpenCCU/OpenCCU/wiki/Installation-IntelNUC)
+[Generic x86_64](https://github.com/OpenCCU/OpenCCU/wiki/Installation-Generic-x86_64)
 Basic installation (virtual)
 In addition to installations on real hardware, there is also the option of installing OpenCCU in modern virtualization environments such as vmWare ESXi, Proxmox, VirtualBox, Synology VMM, etc. as a virtual x86 machine and using it together with a suitable [USB-based HomeMatic radio module](https://github.com/OpenCCU/OpenCCU/wiki/Einleitung#vorraussetzungen) . OpenCCU is *.ovareleased as a so-called archive that can be imported directly into common virtualization solutions with just a few clicks. This will be described separately for each supported virtualization platform below:
 

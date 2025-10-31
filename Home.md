@@ -19,7 +19,7 @@ _OpenCCU_ ist ein alternatives, **Open-Source-basiertes** Betriebssystem für de
      * [ELV-Charly](Installation-ELV-Charly)
      * [Raspberry Pi](Installation-RaspberryPi)
      * [ASUS Tinker Board](Installation-Tinkerboard)
-     * [Intel NUC](Installation-IntelNUC)
+     * [Generic x86_64](Installation-Generic-x86_64)
    * [Grundinstallation (Virtuell)](Installation#grundinstallation-virtuell)
      * [Proxmox Virtual Environment](Installation-Proxmox-VE)
      * [Home Assistant Add-on](Installation-HomeAssistant)

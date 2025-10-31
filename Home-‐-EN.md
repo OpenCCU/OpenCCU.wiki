@@ -20,7 +20,7 @@ _OpenCCU_ is an alternative, open source based operating system for running an i
      * [ELV-Charly](en.Installation-ELV-Charly)
      * [RaspberryPi](en.Installation-RaspberryPi)
      * [ASUS Tinkerboard](en.Installation-Tinkerboard)
-     * [Intel NUC](en.Installation-IntelNUC)
+     * [Generic x86_64](en.Installation-Generic-x86_64)
    * [Basic Installation (Virtual)](en.Installation#basic-installation-virtual)
      * [vmWare ESXi](en.Installation-vmWare-ESXi)
      * [Proxmox Virtual Environment](en.Installation-Proxmox-VE)

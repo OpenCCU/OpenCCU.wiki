@@ -34,7 +34,7 @@ In den folgenden Abschnitten wird beschrieben, wie man OpenCCU mit dedizierter H
 * [ELV-Charly](Installation-ELV-Charly)
 * [RaspberryPi](Installation-RaspberryPi)
 * [ASUS Tinkerboard](Installation-Tinkerboard)
-* [Intel NUC](Installation-IntelNUC)
+* [Generic x86_64](Installation-Generic-x86_64)
 
 ## Grundinstallation (Virtuell)
 
