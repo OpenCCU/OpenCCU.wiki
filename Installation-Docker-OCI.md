@@ -146,7 +146,11 @@ Install third‑party dependencies on the **Docker host** so the OpenCCU contain
    ```
 7. **Create a `macvlan` network** named `ccu` (skip if you use *docker compose* below to create it automatically):
    ```sh
-   docker network create -d macvlan                          --opt parent=<INTERFACE>                          --subnet <SUBNET>                          --gateway <GATEWAY>                          ccu
+   docker network create -d macvlan \
+                         --opt parent=<INTERFACE> \
+                         --subnet <SUBNET> \
+                         --gateway <GATEWAY> \
+                         ccu
    ```
    *Note:* Replace all `<…>` placeholders as described above.
 8. **Set up a “shim” link** so the **host can reach the container** (macvlan isolates host from containers by default):
@@ -187,7 +191,14 @@ You can create/run the container via **`docker pull`**, **`docker load`**, or **
    ```
 2. Create the container:
    ```sh
-   docker create --name ccu                  --read-only                  --volume ccu_data:/usr/local:rw                  --volume /lib/modules:/lib/modules:ro                  --volume /run/udev/control:/run/udev/control                  --privileged --restart always --stop-timeout 30                  --network ccu --ip <IP-ADDRESS> --hostname ccu                  ghcr.io/openccu/openccu:latest
+   docker create --name ccu \
+                 --read-only \
+                 --volume ccu_data:/usr/local:rw \
+                 --volume /lib/modules:/lib/modules:ro \
+                 --volume /run/udev/control:/run/udev/control \
+                 --privileged --restart always --stop-timeout 30 \
+                 --network ccu --ip <IP-ADDRESS> --hostname ccu \
+                 ghcr.io/openccu/openccu:latest
    ```
 3. Start it:
    ```sh
@@ -207,7 +218,14 @@ You can create/run the container via **`docker pull`**, **`docker load`**, or **
    ```
 3. Create the container:
    ```sh
-   docker create --name ccu                  --read-only                  --volume ccu_data:/usr/local:rw                  --volume /lib/modules:/lib/modules:ro                  --volume /run/udev/control:/run/udev/control                  --privileged --restart always --stop-timeout 30                  --network ccu --ip <IP-ADDRESS> --hostname ccu                  ghcr.io/openccu/openccu:amd64-3.XX.XX.YYYYMMDD
+   docker create --name ccu \
+                 --read-only \
+                 --volume ccu_data:/usr/local:rw \
+                 --volume /lib/modules:/lib/modules:ro \
+                 --volume /run/udev/control:/run/udev/control \
+                 --privileged --restart always --stop-timeout 30 \
+                 --network ccu --ip <IP-ADDRESS> --hostname ccu \
+                 ghcr.io/openccu/openccu:amd64-3.XX.XX.YYYYMMDD
    ```
 4. Start it:
    ```sh
