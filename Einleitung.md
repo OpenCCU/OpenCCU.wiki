@@ -1,8 +1,8 @@
-Bei _OpenCCU_ handelt es sich um ein alternatives, OpenSource-basiertes Betriebssystem für die kommerziell entwickelten _CCU3_ bzw. _ELV-Charly_ Zentralen zur Cloudfreien Nutzung von HomeMatic/BidCos-RF bzw. homematicIP Hardware der Firmengruppe eQ3/ELV. OpenCCU hat sich zum Ziel gesetzt, nicht nur den kompletten Funktionsumfang einer _HomeMatic CCU SmartHome-Zentrale_ für eine Cloudfreie Nutzung von HomeMatic/homematicIP Geräten für frei erhältliche Single-Board-Computern (SBC) wie z.B. den RaspberryPi, ASUS Tinkerboard oder aber auch als virtualisierte Variante für moderne Virtualisierungsumgebungen (z.B. Proxmox VE, VirtualBox, vmWare ESXi, etc.) nutzbar zu machen. Des Weiteren bringt es auf verschiedenen Ebenen (WebUI, Linux-Betriebsystem, etc.) Verbesserungen bzw. Bugfixes mit, welche in der originalen CCU3 Firmware von eQ3/ELV (noch) nicht vorhanden sind.
+Bei _OpenCCU_ handelt es sich um ein alternatives, OpenSource-basiertes Betriebssystem für die kommerziell entwickelten _CCU3_ bzw. _ELV-Charly_ Zentralen zur Cloudfreien Nutzung von HomeMatic/BidCos-RF bzw. Homematic IP Hardware der Firmengruppe eQ-3/ELV. OpenCCU hat sich zum Ziel gesetzt, nicht nur den kompletten Funktionsumfang einer _HomeMatic CCU Smart Home-Zentrale_ für eine Cloudfreie Nutzung von Homematic / Homematic IP Geräten für frei erhältliche Single-Board-Computern (SBC) wie z. B. den Raspberry Pi, ASUS Tinker Board oder aber auch als virtualisierte Variante für moderne Virtualisierungsumgebungen (z. B. Proxmox VE, VirtualBox, VMware ESXi, etc.) nutzbar zu machen. Des Weiteren bringt es auf verschiedenen Ebenen (WebUI, Linux-Betriebsystem, etc.) Verbesserungen bzw. Bugfixes mit, welche in der originalen CCU3 Firmware von eQ-3/ELV (noch) nicht vorhanden sind.
 
-Für die Kommunikation mit HomeMatic/homematicIP Geräten macht sich OpenCCU zu nutze, dass es seit vielen Jahren von eQ3/ELV neben USB-basierter Funk/Kommunikationshardware (`HmIP-RFUSB`, `HM-CFG-USB`) auch GPIO-basierte Funkmodule (`RPI-RF-MOD`, `HM-MOD-RPI-PCB`) gibt, die direkt auf die GPIO Schnittstelle eines SBC gesteckt werden können und zur Kommunikation mit BidCos-RF/HomeMatic (HmRF) und/oder homematicIP (HmIP) Komponenten genutzt werden können. Des Weiteren können diese auch mittels geeigneter GPIO Adapterplatinen wie z.B. `HB-RF-USB`/`HB-RF-USB-2` mittels USB oder auch via Ethernet/LAN (`HB-RF-ETH`) betrieben werden und erlauben somit auch den Einsatz entweder als voll virtuelle Maschine unter einer Virtualisierungsumgebung wie Proxmox VE oder auch als Docker Container innerhalb eines bereits bestehenden Betriebssystemes wie RaspberryPi OS oder als Add-on innerhalb von HomeAssistant.
+Für die Kommunikation mit Homematic / Homematic IP Geräten macht sich OpenCCU zu nutze, dass es seit vielen Jahren von eQ-3/ELV neben USB-basierter Funk/Kommunikationshardware (`HmIP-RFUSB`, `HM-CFG-USB`) auch GPIO-basierte Funkmodule (`RPI-RF-MOD`, `HM-MOD-RPI-PCB`) gibt, die direkt auf die GPIO Schnittstelle eines SBC gesteckt werden können und zur Kommunikation mit BidCos-RF/HomeMatic (HmRF) und/oder Homematic IP (HmIP) Komponenten genutzt werden können. Des Weiteren können diese auch mittels geeigneter GPIO Adapterplatinen wie z. B. `HB-RF-USB`/`HB-RF-USB-2` mittels USB oder auch via Ethernet/LAN (`HB-RF-ETH`) betrieben werden und erlauben somit auch den Einsatz entweder als voll virtuelle Maschine unter einer Virtualisierungsumgebung wie Proxmox VE oder auch als Docker Container innerhalb eines bereits bestehenden Betriebssystemes wie Raspberry Pi OS oder als Add-on innerhalb von Home Assistant.
 
-OpenCCU wird in Form kompletter Images (`*.img` bzw. `*.ova`) verteilt, die mit geeigneten Tools (z.B. Etcher, Raspberry Pi Imager) auf eine microSD Karte, USB-Stick/Festplatte, eMMC oder aber auch als komplette virtuelle Maschine genutzt werden kann und somit als eigenständiges Betriebssystem für die Kommunikation/Steuerung/Konfiguration von HomeMatic-Komponenten zum Einsatz kommt. Es verfolgt den Ansatz einer komplett eigenständigen Distribution und benötigt keinerlei Host-Betriebssystem wie z.B. Raspbian/Debian. Dies bringt eine Reihe von Vorteilen mit sich, die die Stabilität und Performance erhöht – hat jedoch auch den Nachteil das Drittsoftware (wie z.B. ioBroker, apache, mysql, etc.) nur über das integrierte "CCU-Addon" System auf demselben System betrieben werden kann. Insofern hat OpenCCU den Anspruch ein vollwertiger Betriebssystemersatz einer CCU-Zentrale zu sein und nicht ein bereits existierendes Linux-System um die Funktionalität einer CCU-Zentrale zu erweitern.
+OpenCCU wird in Form kompletter Images (`*.img` bzw. `*.ova`) verteilt, die mit geeigneten Tools (z. B. Etcher, Raspberry Pi Imager) auf eine microSD Karte, USB-Stick/Festplatte, eMMC oder aber auch als komplette virtuelle Maschine genutzt werden kann und somit als eigenständiges Betriebssystem für die Kommunikation/Steuerung/Konfiguration von HomeMatic-Komponenten zum Einsatz kommt. Es verfolgt den Ansatz einer komplett eigenständigen Distribution und benötigt keinerlei Host-Betriebssystem wie z. B. Raspbian/Debian. Dies bringt eine Reihe von Vorteilen mit sich, die die Stabilität und Performance erhöht – hat jedoch auch den Nachteil das Drittsoftware (wie z. B. ioBroker, apache, mysql, etc.) nur über das integrierte "CCU-Addon" System auf demselben System betrieben werden kann. Insofern hat OpenCCU den Anspruch ein vollwertiger Betriebssystemersatz einer CCU-Zentrale zu sein und nicht ein bereits existierendes Linux-System um die Funktionalität einer CCU-Zentrale zu erweitern.
 
 ## Voraussetzungen
 
@@ -15,32 +15,32 @@ oder auf folgender selbst zusammengestellter SBC/Kommunikations Hardware- bzw. u
 
 1. Hardware/Virtualisierungsumgebung:
     * _Hardware_:
-      * [RaspberryPi](Installation-RaspberryPi)
-      * [ASUS Tinkerboard](Installation-Tinkerboard)
+      * [Raspberry Pi](Installation-Raspberry Pi)
+      * [ASUS Tinker Board](Installation-Tinker Board)
       * [Intel NUC](Installation-IntelNUC)
 
     * _Virtualisierungsumgebung_:
       * [Proxmox Virtual Environment](Installation-Proxmox-VE)
-      * [Home Assistant Add-on](Installation-HomeAssistant)
+      * [Home Assistant Add-on](Installation-Home Assistant)
       * [Docker Container (OCI)](Installation-Docker-OCI)
       * [Linux Container (LXC)](Installation-LXC)
-      * [QEmu/KVM](Installation-QEmu)
+      * [QEMU/KVM](Installation-QEMU)
       * [Kubernetes/K8s](Installation-Kubernetes)
       * [Synology Virtual Machine Manager](Installation-Synology-VMM)
       * [QNAP VirtualizationStation](Installation-QNAP-VirtualizationStation)
-      * [UNRAID](Installation-UNRAID)
+      * [Unraid](Installation-Unraid)
       * [XCP-ng/XenServer](Installation-XCPng)
       * [Oracle VirtualBox](Installation-VirtualBox)
-      * [vmWare ESXi](Installation-vmWare-ESXi)
-      * [vmWare Workstation Player](Installation-vmWare-Workstation-Player)
-      * [HyperV](Installation-HyperV)
+      * [VMware ESXi](Installation-VMware-ESXi)
+      * [VMware Workstation Player](Installation-VMware-Workstation-Player)
+      * [Hyper-V](Installation-Hyper-V)
 
 2. Eine microSD/USB-Stick/SSD/eMMC oder virtuelle Festplattengröße von minimal 8 GB.
-3. Um die Kommunikation mit HomeMatic/BidCos-RF/homematicIP bzw. HomeMatic-Wired/homematicIP-Wired Geräten der Firma eQ3/ELV zu ermöglichen, muss eine oder eine Kombination der folgenden Funk/Wired-Access-Hardware zum Einsatz kommen:
+3. Um die Kommunikation mit HomeMatic/BidCos-RF/Homematic IP bzw. HomeMatic-Wired/Homematic IP-Wired Geräten der Firma eQ-3/ELV zu ermöglichen, muss eine oder eine Kombination der folgenden Funk/Wired-Access-Hardware zum Einsatz kommen:
 
    **RF-/Funkmodule:**
 
-   |  | | HomeMatic<br/>Funk | homematicIP<br/>Funk | HomeMatic<br/>Wired | homematicIP<br/>Wired
+   |  | | HomeMatic<br/>Funk | Homematic IP<br/>Funk | HomeMatic<br/>Wired | Homematic IP<br/>Wired
    | ----------- | ------ | :-------: | :---------: | :-------------: | :---------------: |
    | __Empfohlen:__ | | | | |
    | [RPI-RF-MOD](https://de.elv.com/p/elv-bausatz-smart-home-funk-modulplatine-fuer-raspberry-pi-3-b-rpi-rf-mod-P152941/) | GPIO Radio Module HAT | :white_check_mark: | :white_check_mark: | :white_check_mark:<br/><sub>`+ HMW-LGW`</sub> | :white_check_mark:<br/><sub>`+ HmIPW-DRAP`</sub> |
@@ -55,7 +55,7 @@ oder auf folgender selbst zusammengestellter SBC/Kommunikations Hardware- bzw. u
 
    **USB/LAN Adapter Platinen (für RPI-RF-MOD / HM-MOD-RPI-PCB):**
 
-   |  | | HomeMatic<br/>Funk | homematicIP<br/>Funk | HomeMatic<br/>Wired | homematicIP<br/>Wired
+   |  | | HomeMatic<br/>Funk | Homematic IP<br/>Funk | HomeMatic<br/>Wired | Homematic IP<br/>Wired
    | ----------- | ------ | :-------: | :---------: | :-------------: | :---------------: |
    | __Empfohlen:__ | | | | |
    | [HB-RF-USB-2](https://smartkram.de/produkt/platine-hb-rf-usb-2/)<br/><sub>([Discussion](https://homematic-forum.de/forum/viewtopic.php?f=76&t=58988#p583815))</sub> | USB Radio Module Adapter | :white_check_mark: | :white_check_mark: | :white_check_mark:<br/><sub>`+ HMW-LGW`</sub> | :white_check_mark:<br/><sub>`+ RPI-RF-MOD`<br/>`+ HmIPW-DRAP`</sub> |
@@ -65,14 +65,14 @@ oder auf folgender selbst zusammengestellter SBC/Kommunikations Hardware- bzw. u
 
    **Wired/RS485 LAN/Access-Gateway:**
 
-   |  | | HomeMatic<br/>Funk | homematicIP<br/>Funk | HomeMatic<br/>Wired | homematicIP<br/>Wired
+   |  | | HomeMatic<br/>Funk | Homematic IP<br/>Funk | HomeMatic<br/>Wired | Homematic IP<br/>Wired
    | ----------- | ------ | :-------: | :---------: | :-------------: | :---------------: |
    | [HmIPW-DRAP](https://de.elv.com/homematic-ip-wired-access-point-drap-vde-zertifiziert-152465) | LAN Wired Access Point | :x: | :x: | :x: | :white_check_mark:<br/><sub>`+ RPI-RF-MOD`<br/>`/ HmIP-RFUSB`</sub> |
    | [HMW-LGW](https://de.elv.com/homematic-wired-rs485-lan-gateway-hutschienenmontage-hmw-lgw-o-dr-gs-eu-fuer-smart-home-hausautomation-103755) | LAN Wired-Gateway | :x: | :x: | :white_check_mark: | :x: |
 
    **RF-/Funk LAN/Access-Gateway/Repeater:**
 
-   |  | | HomeMatic<br/>Funk | homematicIP<br/>Funk | HomeMatic<br/>Wired | homematicIP<br/>Wired
+   |  | | HomeMatic<br/>Funk | Homematic IP<br/>Funk | HomeMatic<br/>Wired | Homematic IP<br/>Wired
    | ----------- | ------ | :-------: | :---------: | :-------------: | :---------------: |
    | [HmIP-HAP](https://de.elv.com/homematic-ip-access-point-hmip-hap-fuer-smart-home-hausautomation-140887)<br/><sub>mind. 3.53.30+</sub> | LAN HmIP Access Point | :x: | :white_check_mark:<br/><sub>`+ RPI-RF-MOD`<br/>`/ HmIP-RFUSB`</sub> | :x: | :x: |
    | [HM-LGW](https://de.elv.com/homematic-funk-lan-gateway-hm-lgw-o-tw-w-eu-fuer-smart-home-hausautomation-104029) | LAN RF-Gateway | :white_check_mark: | :x: | :white_check_mark:<br/><sub>`+ HMW-LGW` | :x: |
@@ -84,40 +84,40 @@ oder auf folgender selbst zusammengestellter SBC/Kommunikations Hardware- bzw. u
 
 ## Features
 
-OpenCCU ist systembedingt zu der Betriebssystemsoftware einer CCU-Zentrale der Firma eQ3/ELV (CCU2/CCU3) (die den gleichen Versionsstand hat) 100% kompatibel. Dies bedeutet, dass nicht nur dieselben HomeMatic/homematicIP Geräte angelernt/genutzt werden können, auch verhält sich OpenCCU in Punkto Funktionalität und WebUI vollkommen kompatibel. Des Weiteren kann die komplette Konfiguration zwischen der Standard Betriebssystemsoftware von eQ3/ELV und OpenCCU ausgetauscht werden und ein Wechsel zwischen den beiden Betriebssystemen ist somit jederzeit möglich.
+OpenCCU ist systembedingt zu der Betriebssystemsoftware einer CCU-Zentrale der Firma eQ-3/ELV (CCU2/CCU3) (die den gleichen Versionsstand hat) 100% kompatibel. Dies bedeutet, dass nicht nur dieselben Homematic / Homematic IP Geräte angelernt/genutzt werden können, auch verhält sich OpenCCU in Punkto Funktionalität und WebUI vollkommen kompatibel. Des Weiteren kann die komplette Konfiguration zwischen der Standard Betriebssystemsoftware von eQ-3/ELV und OpenCCU ausgetauscht werden und ein Wechsel zwischen den beiden Betriebssystemen ist somit jederzeit möglich.
 
-Darüber hinaus bringt OpenCCU jedoch eine ganze Reihe von Verbesserungen/Erweiterungen, neuen Features und teilweise bereits integrierten Bugfixes mit sich, die entweder _noch_ nicht in der originalen CCU Firmware von der Firma eQ3/ELV übernommen wurde oder aus kommerzieller Sicht nicht übernommen werden soll.
+Darüber hinaus bringt OpenCCU jedoch eine ganze Reihe von Verbesserungen/Erweiterungen, neuen Features und teilweise bereits integrierten Bugfixes mit sich, die entweder _noch_ nicht in der originalen CCU Firmware von der Firma eQ-3/ELV übernommen wurde oder aus kommerzieller Sicht nicht übernommen werden soll.
 
 Ein Auszug über diese teilweise exklusiven Features die OpenCCU gegenüber einer CCU2/CCU3 Zentrale mit sich bringt kann hier eingesehen werden:
 
 #### Verbesserte Hardwareintegration
-  * Lauffähig auf **allen** RaspberryPi und ASUS Tinkerboard Single-Board-Computer Modellen
-  * Kann als virtualisierte x86 Variante unter Virtualisierungsumgebungen wie vmWare ESXi, Proxmox, VirtualBox, Synology VMM, etc. betrieben werden.
+  * Lauffähig auf **allen** Raspberry Pi und ASUS Tinker Board Single-Board-Computer Modellen
+  * Kann als virtualisierte x86 Variante unter Virtualisierungsumgebungen wie VMware ESXi, Proxmox, VirtualBox, Synology VMM, etc. betrieben werden.
   * Nutzung der onboard-LEDs zur Darstellung des Gesundheitsstatus des laufenden Systems, sodass die grüne LED im Normalzustand im Rhythmus der Systemauslastung blinkt und die rote LED entweder beim Hochfahren regelmäßig blinkt oder einen Fehler signalisiert.
-  * Entgegen der Standard-CCU können mit OpenCCU mehrere angeschlossene Funkmodule zu einem System kombiniert werden. So kann z.B. ein `HmIP-RFUSB` zusammen mit einem `HM-CFG-USB-2` betrieben werden, um jeweils homematicIP und HomeMatic/BidCos-RF Geräte anzusteuern und damit auch ein optimiertes DutyCycle Verhalten zu gewährleisten.
+  * Entgegen der Standard-CCU können mit OpenCCU mehrere angeschlossene Funkmodule zu einem System kombiniert werden. So kann z. B. ein `HmIP-RFUSB` zusammen mit einem `HM-CFG-USB-2` betrieben werden, um jeweils Homematic IP und HomeMatic/BidCos-RF Geräte anzusteuern und damit auch ein optimiertes DutyCycle Verhalten zu gewährleisten.
   * Eine OpenCCU Zentrale kann auch in Kombination mit einem `HM-MOD-RPI-PCB` Funkmodul zu einem reinen LAN-Gateway (`HM-LGW-O-TW-W-EU`) umgewandelt werden, sodass dieses als zusätzliche LAN Gateway für die HomeMatic/BidCos-RF Kommunikation mit einem Haupt-CCU System genutzt werden kann.
   * Unterstützung um OpenCCU auch komplett ohne GPIO/USB Funkmodul zu betreiben und als reine LAN-basierte Haupt-CCU zu verwenden und somit mit BidCos-RF LAN Gateways (`HM-LGW-O-TW-W-EU`) in einem Netzwerk zu betreiben.
-  * Unterstützung um das System auch via externer USB angeschlossener Geräte (USB-Stick, USB-SSD, etc.) zu betreiben oder auf einem etwaigen internen eMMC Speicher (z.B. ASUS Tinkerboard S) zu installieren.
-  * Mögliche WLAN/WiFi Anbindung mittels der onboard WiFi Funktionalitäten eines RaspberryPi, ASUS Tinkerboard oder via extern angeschlossener USB-WLAN Sticks.
-  * Mögliche Bluetooth Nutzung der onboard Bluetooth Funktionalität eines RaspberryPi, ASUS Tinkerboard oder via extern betriebener USB-Bluetooth Sticks.
-  * Möglichkeit des sogenannten "USB Gadget" Betriebes, um einen RaspberryPi Zero bzw. RaspberryPi Zero W via USB Kabel an ein anderes System anzuschliessen (Linux/macOS/Windows) und dieses als Ethernet-Router zu verwenden.
+  * Unterstützung um das System auch via externer USB angeschlossener Geräte (USB-Stick, USB-SSD, etc.) zu betreiben oder auf einem etwaigen internen eMMC Speicher (z. B. ASUS Tinker Board S) zu installieren.
+  * Mögliche WLAN/WiFi Anbindung mittels der onboard WiFi Funktionalitäten eines Raspberry Pi, ASUS Tinker Board oder via extern angeschlossener USB-WLAN Sticks.
+  * Mögliche Bluetooth Nutzung der onboard Bluetooth Funktionalität eines Raspberry Pi, ASUS Tinker Board oder via extern betriebener USB-Bluetooth Sticks.
+  * Möglichkeit des sogenannten "USB Gadget" Betriebes, um einen Raspberry Pi Zero bzw. Raspberry Pi Zero W via USB Kabel an ein anderes System anzuschließen (Linux/macOS/Windows) und dieses als Ethernet-Router zu verwenden.
   * Unterstützung für die Inbetriebnahme einer unterbrechungsfreien Stromversorgung (USV) via folgender Lösungen in Betrieb zu nehmen:
-    * [Network UPS Tools (NUT)](http://networkupstools.org/)– Um eine externe USV via USB oder Netzwerk (z.B. Synology NAS)
-    * GPIO-basierte USV Systeme die direkt auf den GPIO Bus eines RaspberryPi/Tinkerboard gesteckt werden:
+    * [Network UPS Tools (NUT)](http://networkupstools.org/)– Um eine externe USV via USB oder Netzwerk (z. B. Synology NAS)
+    * GPIO-basierte USV Systeme die direkt auf den GPIO Bus eines Raspberry Pi/Tinker Board gesteckt werden:
       * [S.USV](http://www.s-usv.de/)
       * [PiUSV+](https://www.reichelt.de/?ARTICLE=169883)
       * [PiModules UPS PIco](http://pimodules.com/)
       * [StromPi2](https://strompi.joy-it.net/strompi-2/)
       * [StromPi3](https://strompi.joy-it.net/strompi-3/) (muss im sogn. 'Serialless' Modus mit [aktueller Firmware](https://github.com/joy-it/strompi3) betrieben werden)
-   * Unterstützung für folgende sogenannte _Hardware Attached on Top (HAT)_ Boards die auf den GPIO eines RaspberryPi/Tinkerboard gesteckt werden und folgende Zusatzfunktionalität bieten:
+   * Unterstützung für folgende sogenannte _Hardware Attached on Top (HAT)_ Boards die auf den GPIO eines Raspberry Pi/Tinker Board gesteckt werden und folgende Zusatzfunktionalität bieten:
       * [PiDesktop](http://de.farnell.com/element14/pi-desktop/element-14-pi-desktop-hatencl/dp/2687142) – Gehäuse mit HAT uns separatem Power-Button und zusätzliche RTC-Clock (PCF8563)
-      * [PiFace Shim RTC](http://www.piface.org.uk/products/piface_clock/) – RealTimeClock (RTC) HAT für RaspberryPi
-      * [DS3231](https://thepihut.com/products/mini-rtc-module-for-raspberry-pi) – RealTimeClock (RTC) HAT für RaspberryPi
-      * [DS1307](https://thepihut.com/products/ds1307-rtc-module-with-battery-for-raspberry-pi) – RealTimeClock (RTC) HAT für RaspberryPi
+      * [PiFace Shim RTC](http://www.piface.org.uk/products/piface_clock/) – RealTimeClock (RTC) HAT für Raspberry Pi
+      * [DS3231](https://thepihut.com/products/mini-rtc-module-for-raspberry-pi) – RealTimeClock (RTC) HAT für Raspberry Pi
+      * [DS1307](https://thepihut.com/products/ds1307-rtc-module-with-battery-for-raspberry-pi) – RealTimeClock (RTC) HAT für Raspberry Pi
 
 #### Verbesserte Softwarekomponenten
   * Integration der aktuellsten Community-Versionen der Logikengine (ReGaHss) zur Bereitstellung aktuellster Bugfixes und neuer Features in der WebUI Logikschicht.
-  * Zusätzlich installierte Hilfsprogramme für die Nutzung z.B. via Kommandozeile:
+  * Zusätzlich installierte Hilfsprogramme für die Nutzung z. B. via Kommandozeile:
     * `wiringPi` - GPIO Bibliothek sowie Tools um direkt auf den GPIO Bus zugreifen zu können.
     * `chrony` - Nutzung von Chrony statt ntpd als Haupt-NTP daemon.
     * `jq` - JSON Parsing Werkzeug
@@ -131,7 +131,7 @@ Ein Auszug über diese teilweise exklusiven Features die OpenCCU gegenüber eine
 #### Verbesserte WebUI-Funktionalitäten
 Integration von inzwischen über 40 zusätzlichen Drittanbieter Modifikationen an der WebUI, um die folgenden zusätzlichen Features/Verbesserungen zu erhalten:
   * Möglichkeit, die Servicemeldungen für ausgewählte Geräte komplett zu deaktivieren/verbergen. Dies erlaubt nicht verwendete Geräte in eine Art "Ruhemodus" zu versetzen, sodass diese nicht dauernd Servicemeldungen bis zu Ihrer Wiederverwendung generieren.
-  * Direkte Auflistung von wichtigen Statusmeldungen (z.B. "config pending", "unreach", etc.) innerhalb der WebUI-Geräteliste sowie direkte Darstellung der RSSI Sende/Empfangswerte der angelernten funk-basierten HomeMatic/homematicIP Geräte.
+  * Direkte Auflistung von wichtigen Statusmeldungen (z. B. "config pending", "unreach", etc.) innerhalb der WebUI-Geräteliste sowie direkte Darstellung der RSSI Sende/Empfangswerte der angelernten funk-basierten Homematic / Homematic IP Geräte.
   * Zusätzliche Darstellung des Batterielevels und Ventilöffnungsgrades in der WebUI-Darstellung von Heizkörperventilaktoren (`HM-CC-RT-DN`, `HMIP-eTRV`).
   * Komplett redesignter, verbesserter Skript-Editor auf Basis von "CodeMirror" welche die folgenden Verbesserungen gegenüber dem rudimentären Skripting Editor der Standardsoftware mit sich bringt:
     * Anzeige der Liniennummern
@@ -139,10 +139,10 @@ Integration von inzwischen über 40 zusätzlichen Drittanbieter Modifikationen a
     * integrierte, RegEx-basierte Suchen&Ersetzen Funktion sowie Anzeige der Matches via Scrollbalken
     * integrierte "command completion", um beim Editieren von Skripten bereits Vorschläge für Funktionsnamen zu erhalten
     * Klammer-basiertes Code-folding zur besseren Strukturierung von Skripten
-    * Klammer-Hervorhebungen, um die jeweilige öffnende/ schliessende Klammer in einem Code Block während des Editierens hervorzuheben
-    * Automatisches Hinzufügen von schliessenden Klammerungen zur Vermeidung von Syntax Fehlern
+    * Klammer-Hervorhebungen, um die jeweilige öffnende/ schließende Klammer in einem Code Block während des Editierens hervorzuheben
+    * Automatisches Hinzufügen von schließenden Klammerungen zur Vermeidung von Syntax Fehlern
     * Aktivierbarer Fullscreen-Modus, um größere Skripte innerhalb der WebUI in einer verbesserten Ansicht zu erhalten
-    * Integration zusätzlicher Tastatur-Abkürzungen (z.B. `Ctrl-Q`: Automatisches Folding/Unfolding)
+    * Integration zusätzlicher Tastatur-Abkürzungen (z. B. `Ctrl-Q`: Automatisches Folding/Unfolding)
   * Möglichkeit, in WebUI Programmen in Bedingungen zusätzlich "gleich" und "ungleich" Vergleiche durchzuführen.
   * Möglichkeit, direkt von der WebUI aus einen erzwungenen Bootvorgang in das Recovery-System durchzuführen, ohne dass die Taste des Funkmodules dafür gedrückt sein muss.
   * Integration von verbesserten Routinen für den Datei Upload/Download größerer Dateien von/zur WebUI.
@@ -155,7 +155,7 @@ Integration von inzwischen über 40 zusätzlichen Drittanbieter Modifikationen a
   * Systemvariablen können nun trotz einer vorherigen Zuordnung einer Variablen zu einem Gerät noch zusätzlich als Nutzerfavorit konfiguriert und entsprechend angezeigt werden.
   * Verschiedenste Layout/Ansichts-Verbesserungen bei sämtlichen Tabellenanzeigen innerhalb der WebUI.
   * Verbesserte bzw. beschleunigte Anzeigen der Sortierung bzw. Filterung in WebUI-Tabellenansichten.
-  * Verbesserungen in der "DevConfig" Erweiterung, sodass hier korrekterweise nun auch die RSSI Werte von homematicIP Geräten angezeigt werden kann.
+  * Verbesserungen in der "DevConfig" Erweiterung, sodass hier korrekterweise nun auch die RSSI Werte von Homematic IP Geräten angezeigt werden kann.
 
 #### Verbesserte CCU Funktionalität
   * Automatische Generieren eine `DutyCycle` Systemvariablen für das onboard Funkmodul sowie jeden weiteren LAN-RF-Gateway zur direkten Überwachung der vorgeschriebenen Funkauslastung sowie automatische WebUI-Alarmierung falls der DutyCycle Wert über 98% steigt und damit ein vorübergehendes Aussetzen der Funkkommunikation bevorsteht.
@@ -164,8 +164,8 @@ Integration von inzwischen über 40 zusätzlichen Drittanbieter Modifikationen a
   * Die notwendigen Sicherheitszertifikate für die Nutzung einer verschlüsselten HTTPS-basierten Verbindung werden direkt innerhalb von OpenCCU generiert, statt diese Zertifikate auf unsicherem Wege über externe Server generieren zu lassen.
   * Auslieferung einer entsprechenden `robots.txt` Datei um etwaige Web-Crawler davon abzubringen, ein System mit in die Suche zu integrieren, falls dieses fälschlicherweise über das Internet verfügbar gemacht wurde.
   * Bei nicht mehr verfügbarem/freiem Arbeitsspeicher werden die notwendigen HomeMatic Dienste nun als eines der letzten Diensten vorzeitig beendet, sodass sichergestellt sein sollte, dass Dienste von etwaigen speicherhungrigen Addons zuerst beendet werden sollten, um somit nicht die generelle Stabilität zu gefährden.
-  * Durchführen automatischer nächtlicher Konfigurations-Backups, sobald ein USB Stick mit ausreichend Speicherplatz angeschlossen ist.
-  * Möglichkeit, die automatischen nächtlichen Konfigurations-Backups auf andere externe Geräten durchführen zu lassen (z.B. angebundenes NAS/NFS-Laufwerk).
+  * Durchführen automatischer nächtlicher Konfigurations-Backups, sobald ein USB-Stick mit ausreichend Speicherplatz angeschlossen ist.
+  * Möglichkeit, die automatischen nächtlichen Konfigurations-Backups auf andere externe Geräten durchführen zu lassen (z. B. angebundenes NAS/NFS-Laufwerk).
   * Möglichkeit, manuelle Konfigurations-Backups mittels der SSH Kommandozeile durchzuführen (`createBackup.sh`, `restoreBackup.sh`)
 
 ## Limitationen/Einschränkungen
@@ -176,7 +176,7 @@ Integration von inzwischen über 40 zusätzlichen Drittanbieter Modifikationen a
 
 ## Lizenz / Haftung
 
-_OpenCCU_ wird als vollwertiges OpenSource Projekt entwickelt und steht unter der Apache-2.0 Lizenz zur Verfügung. Somit kann OpenCCU als freie Software von Jedermann unentgeltlich bezogen und zeitlich unbegrenzt eingesetzt werden. Teile der in OpenCCU eingesetzten Software stehen jedoch selbst unter anderen OpenSource Lizenzen (wie LPGPL, GPL, BSD, etc.) zur Verfügung und werden somit auch unter den jeweiligen Lizenzbedingungen dieser zusätzlich mit ausgelieferten Software vertrieben. Des Weiteren werden die in OpenCCU mit enthaltenen HomeMatic spezifischen Softwarekomponenten, die aus dem von eQ3 im Rahmen des [OCCU](https://github.com/eq-3/occu) Projekt stammen, unter den Bedingungen der [HomeMatic Software Lizenzbedingungen](https://github.com/eq-3/occu/blob/master/LicenseDE.txt) mit ausgeliefert.
+_OpenCCU_ wird als vollwertiges OpenSource Projekt entwickelt und steht unter der Apache-2.0 Lizenz zur Verfügung. Somit kann OpenCCU als freie Software von Jedermann unentgeltlich bezogen und zeitlich unbegrenzt eingesetzt werden. Teile der in OpenCCU eingesetzten Software stehen jedoch selbst unter anderen OpenSource Lizenzen (wie LGPL, GPL, BSD, etc.) zur Verfügung und werden somit auch unter den jeweiligen Lizenzbedingungen dieser zusätzlich mit ausgelieferten Software vertrieben. Des Weiteren werden die in OpenCCU mit enthaltenen HomeMatic spezifischen Softwarekomponenten, die aus dem von eQ-3 im Rahmen des [OCCU](https://github.com/eq-3/occu) Projekt stammen, unter den Bedingungen der [HomeMatic Software Lizenzbedingungen](https://github.com/eq-3/occu/blob/master/LicenseDE.txt) mit ausgeliefert.
 
 ```
 Copyright 2015-2023 Jens Maus <mail@jens-maus.de> and Contributors
@@ -201,4 +201,4 @@ OPENCCU WIRD OHNE JEDE AUSDRÜCKLICHE ODER IMPLIZIERTE GARANTIE BEREITGESTELLT, 
 
 Bei OpenCCU handelt es sich um ein freies OpenSource Software Projekt, das zwar entsprechend der Apache-2.0 Lizenz eine kommerzielle Wiederverwendung bzw. Vermarktung rechtlich erlaubt. Es soll hier jedoch auch erwähnt werden, dass die inzwischen im Internet vielfach verfügbaren kommerziellen Angebote zum Kauf einer kompletten "OpenCCU CCU-Zentrale" in keiner Weise mit den Entwicklern von OpenCCU abgestimmt sind oder gar irgendwelche finanziellen Beteiligungen an den jeweiligen Verkäufen solcher vertriebenen Komplett-OpenCCU-Pakete existieren.
 
-Des Weiteren schliessen die OpenCCU Entwickler (auch entsprechend der Apache-2.0 Lizenz) jegliche Haftung gegenüber dem Käufer solcher kommerziell vertriebener OpenCCU Zentralen aus und behalten sich das Recht vor, etwaige Support/Hilfeanfragen mit dem Hinweis zu verweigern, dass bei diesen kommerziell erworbenen Zentralenlösungen keine Garantie für die korrekte Funktion gegeben werden kann, wenn nicht die offiziellen OpenCCU Versionen selbstständig installiert wurden.
+Des Weiteren schließen die OpenCCU Entwickler (auch entsprechend der Apache-2.0 Lizenz) jegliche Haftung gegenüber dem Käufer solcher kommerziell vertriebener OpenCCU Zentralen aus und behalten sich das Recht vor, etwaige Support/Hilfeanfragen mit dem Hinweis zu verweigern, dass bei diesen kommerziell erworbenen Zentralenlösungen keine Garantie für die korrekte Funktion gegeben werden kann, wenn nicht die offiziellen OpenCCU Versionen selbstständig installiert wurden.
