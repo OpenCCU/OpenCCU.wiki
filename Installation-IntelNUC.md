@@ -2,19 +2,6 @@
 
 Wenn du **OpenCCU** auf performanter **x86‑Hardware** betreiben möchtest und z. B. einen **Intel NUC** zur Verfügung hast, kannst du OpenCCU wie folgt **direkt auf eine interne SSD/Festplatte** installieren.
 
-## Unterstützte Intel NUC‑Modelle
-
-- **11. Gen (Panther Canyon):** [NUC11xAKix](https://www.intel.de/content/www/de/de/products/details/nuc/kits.html)
-- **10. Gen (Comet Lake):** [NUC10i3FNK / NUC10i3FNH](https://www.intel.com/content/www/us/en/products/boards-kits/nuc/kits/nuc10i3fnk.html)
-- **8. Gen (Coffee Lake):** [NUC8i3BEK / NUC8i3BEH](https://www.intel.com/content/www/us/en/products/boards-kits/nuc/kits/nuc8i3bek.html)
-- **7. Gen (Kaby Lake):** [NUC7i3BNK / NUC7i3BNH](https://www.intel.com/content/www/us/en/products/boards-kits/nuc/kits/nuc7i3bnk.html)
-- **6. Gen (Skylake):** [NUC6i3SYB / NUC6i5SYB](https://www.intel.com/content/www/us/en/products/boards-kits/nuc/kits/nuc6i3syk.html), [NUC6CAYH](https://www.intel.com/content/www/us/en/products/boards-kits/nuc/kits/nuc6cayh.html)
-- **5. Gen (Broadwell):** [NUC5i3RYB / NUC5i5RYB](http://www.intel.de/content/www/us/en/nuc/nuc-kit-nuc5i3ryk.html)
-- **4. Gen (Haswell):** [D34010WYB / D54250WYB](http://www.intel.de/content/www/us/en/nuc/nuc-kit-d34010wykh-board-d34010wyb.html)
-- **3. Gen (Atom):** [DE3815TYBE](http://www.intel.de/content/www/us/en/nuc/nuc-kit-de3815tykhe-board-de3815tybe.html)
-- **2. Gen (Ivy Bridge):** [D33217GK](http://www.intel.com/content/www/us/en/support/boards-and-kits/intel-nuc-boards/intel-nuc-board-d33217gk.html)
-- **1. Gen (Sandy Bridge):** [DCP847SKE](http://www.intel.de/content/www/us/en/nuc/nuc-kit-dccp847dye-board-dcp847ske.html)
-
 ## Installationsschritte
 
 1. **Release herunterladen**  
