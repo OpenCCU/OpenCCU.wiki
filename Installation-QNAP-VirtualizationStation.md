@@ -1,4 +1,3 @@
-# Installation — QNAP VirtualizationStation
 <img src="images/ova/qnap/qnap-schritt0.png" width="250px" align="right">
 
 Wenn dein QNAP‑NAS das Zusatzpaket **VirtualizationStation** unterstützt, kannst du damit eine **virtuelle OpenCCU** komfortabel bereitstellen. Die folgende Schritt‑für‑Schritt‑Anleitung führt durch die **Grundinstallation**.
