@@ -1,18 +1,44 @@
 <img src="images/rpi/rpi-schritt0.png" width="250px" align="right">
 
-Möchte man eigene RaspberryPi-basierte Hardware für den Betrieb von OpenCCU einsetzen, so kann man die Grundinstallation hiervon wie folgt vornehmen:
+Wenn du eigene **Raspberry‑Pi**‑basierte Hardware für den Betrieb von **OpenCCU** verwenden möchtest, kannst du die **Grundinstallation** wie folgt durchführen.
 
 ## Installation
 
-1. **Raspberry Pi Imager installation**: Bevor man OpenCCU auf eine microSD Karte für einen RaspberryPi installieren kann, sollte man erst den sogenannten *Raspberry Pi Imager* in der jeweils aktuellsten Version auf seinem jeweiligen Arbeitsbetriebssystem installieren: https://github.com/raspberrypi/rpi-imager/releases/latest
+1. **Raspberry Pi Imager installieren**  
+   Bevor OpenCCU auf eine **microSD‑Karte** geschrieben werden kann, den aktuellen *Raspberry Pi Imager* für das verwendete Betriebssystem installieren:  
+   <https://github.com/raspberrypi/rpi-imager/releases/latest>  
    ![](images/rpi/rpi-schritt1.png)
-2. **OpenCCU Version auswählen**: Hat man den "Raspberry Pi Imager" installiert kann man via `OS WÄHLEN` ein Menü aufgehen lassen bei dem man via `Other specific-purpose OS` -> `Home assistants and home automation` in die richtige Rubrik durchhangeln sollte bis dort "OpenCCU" ausgewählt werden kann: ![](images/rpi/rpi-schritt2.png)
-3. **Hardware auswählen**: Unterhalb von "RasbperryMatic" wählt man dann das Image aus, welches für das einzusetzende RaspberryPi Modell installiert werden soll: ![](images/rpi/rpi-schritt3.png)
-4. **Installationsmedium auswählen**: Im nächsten Schritt verbindet man die microSD Karte nun mit einem entsprechenden Adapter mit seinem Rechner und wählt diese dann daraufhin unter `SD-Karte` im Imager aus: ![](images/rpi/rpi-schritt4.png)
-5. **SD-Karte schreiben lassen**: Sind diese Vorbereitungen umgesetzt kann man durch drücken auf `SCHREIBEN` dafür sorgen das alle Daten auf der microSD Karte gelöscht werden und das entsprechend ausgewählte Image auf diese Karte dann geschrieben wird: ![](images/rpi/rpi-schritt5.png)
-6. **SD-Karte in Pi installieren**: Die nunmehr vorbereitete microSD-Karte kann nun in den RaspberryPi vorgesehenen microSD Kartenslot installiert werden.
-7. **Funkmodul installieren**: Nach Zusammenlöten eines geeigneten HomeMatic-Funkmodules kann dieses nun auf den GPIO-Bus des RaspberryPi gesteckt werden bzw. via USB angeschlossen werden und das Gehäuse entsprechend geschlossen.
-8. **In Betrieb nehmen**: Danach kann der RaspberryPi an das lokale Netzwerk via Netzwerkkabel angeschlossen werden und das dafür vorgesehene Steckernetzteil an den Stromanschluss des Funkmodules bzw. den RaspberryPi angeschlossen und mit dem Stromnetz verbunden werden.
-9. **Startvorgang beobachten**: Danach startet der RaspberryPi automatisch und die rote LED auf der RaspberryPi Platine sollte in regelmäßigen Abständen zu blinken beginnen um das Hochfahren zu signalisieren.
-10. **Startvorgang beendet**: Sobald die grüne LED an der Stirnseite des RaspberryPi in regelmäßiger Frequenz blinkt ist das System ordnungsgemäß hochgefahren.
-11. **Mit der WebUI verbinden**: Nun kann mittels Eingabe der URL https://homematic-raspi/ – in einem geeignetem Webbrowser auf die WebUI von OpenCCU zugegriffen werden und mit der HomeMatic Konfiguration begonnen werden.
+
+2. **OpenCCU im Imager auswählen**  
+   Nach dem Start des Imagers über **„OS WÄHLEN“** das Menü öffnen und zu **„Other specific‑purpose OS → Home assistants and home automation“** navigieren. Dort **„OpenCCU“** auswählen.  
+   ![](images/rpi/rpi-schritt2.png)
+
+3. **Passendes Raspberry‑Pi‑Image wählen**  
+   Unter **„OpenCCU“** das **zum eingesetzten Raspberry‑Pi‑Modell** passende Image auswählen (z. B. RPi 3/4/5).  
+   ![](images/rpi/rpi-schritt3.png)
+
+4. **Installationsmedium auswählen**  
+   Die **microSD‑Karte** per Kartenleser mit dem Rechner verbinden und im Imager unter **„SD‑Karte“** auswählen.  
+   ![](images/rpi/rpi-schritt4.png)
+
+5. **Image schreiben**  
+   Mit **„SCHREIBEN“** das ausgewählte Image auf die Karte schreiben (alle Daten auf der Karte werden gelöscht).  
+   ![](images/rpi/rpi-schritt5.png)
+
+6. **microSD‑Karte einsetzen**  
+   Die vorbereitete Karte in den **microSD‑Kartenslot** des Raspberry Pi einsetzen.
+
+7. **Funkmodul anschließen**  
+   Je nach Hardware entweder das **`RPI‑RF‑MOD`** (oder `HM‑MOD‑RPI‑PCB`) **auf den GPIO‑Header** stecken **oder** ein **USB‑Funkmodul** (z. B. **`HmIP‑RFUSB`**, **`HB‑RF‑USB`/`‑2`**) verbinden. Gehäuse anschließend schließen.
+
+8. **In Betrieb nehmen**  
+   Den Raspberry Pi per **Ethernet‑Kabel** mit dem lokalen Netzwerk verbinden und die **Stromversorgung** anschließen.
+
+9. **Startvorgang beobachten**  
+   Der Raspberry Pi startet automatisch. Die **Status‑LEDs** signalisieren den Bootvorgang; der **erste Start** kann **etwas länger** dauern.
+
+10. **Startvorgang beendet**  
+    Sobald die Status‑LEDs ein **stabiles** Verhalten anzeigen und der Pi im Netzwerk erscheint, ist das System betriebsbereit.
+
+11. **Mit der WebUI verbinden**  
+    Im Browser **`http://openccu/`** aufrufen (alternativ die per DHCP vergebene IP‑Adresse verwenden), um die **OpenCCU‑WebUI** zu öffnen und mit der HomeMatic‑/Homematic‑IP‑Konfiguration zu beginnen.
