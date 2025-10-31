@@ -71,7 +71,7 @@ _OpenCCU_ ist ein alternatives, **Open-Source-basiertes** Betriebssystem für de
 5. [Support, Mitarbeit](Support)
    * [Bekannte Probleme](Support#bekannte-probleme)
    * [Hilfe suchen](Support#hilfe-suchen)
-   * [FAQ – Häufig gestellte Fragen](Support#faq)
+   * [FAQ – Häufig gestellte Fragen](FAQ)
    * [Fehler melden](Support#bugreports)
    * [Features wünschen](Support#featurerequests)
    * [Mitarbeit / Weiterentwicklung](Support#mitarbeit--weiterentwicklung)

@@ -69,7 +69,7 @@ _OpenCCU_ is an alternative, open source based operating system for running an i
 5. [Support, Contributions](en.Support)
    * [Known Issues](en.Support#known-issues)
    * [Request Help](en.Support#reqiest-help)
-   * [FAQ - Frequently Asked Questions](en.Support#faq)
+   * [FAQ - Frequently Asked Questions](en.FAQ)
    * [Report Issues](en.Support#bugreports)
    * [Request Features](en.Support#featurerequests)
    * [Contributions / Development](en.Support#contributions--development)
