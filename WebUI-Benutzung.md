@@ -1,42 +1,59 @@
-## Log Daten und Log Level
-Meldungen und Ereignisse auf der Ebene von Aktoren und Sensoren (zum Beispiel: zyklische Statusmeldungen) sind zu finden unter: 
-* Startseite > Status und Bedienung > Systemprotokoll
+## Log‑Daten & Log‑Level
 
-Neben dem Aktualisieren und Löschen besteht hier zusätzlich die Möglichkeit des Herunterladen der Meldungen und Ereignis Daten über den Web Browser. In gewissen Grenzen lassen sich die Statusmeldungen über die Konfiguration der jeweiligen Geräte eingrenzen.
+Meldungen und Ereignisse auf Geräteebene (z. B. zyklische Statusmeldungen von Aktoren/Sensoren) findest du hier:
 
-Log Daten, Log Level und erweiterte Möglichkeiten des Logging via syslog lassen sich konfigurieren und finden unter: 
-* Startseite > Einstellungen > Systemsteuerung > Zentralen-Wartung > Fehlerprotokoll
+- **Startseite → Status und Bedienung → Systemprotokoll**  
+  Dort kannst du Einträge **aktualisieren**, **löschen** und die Daten über den Browser **herunterladen**. In gewissem Rahmen lassen sich die erzeugten Statusmeldungen über die **Gerätekonfiguration** einschränken.
 
-Auch hier besteht die Möglichkeit des Herunterladen der aktuellen Log Daten über den Web Browser.
+Weiterführende Log‑Funktionen – inkl. Log‑Level und **Syslog** – findest du unter:
 
-Die dritte Quelle von Log Daten und Log Level Konfiguration ist abhängig von der aktuellen Konfiguration und zu finden unter:
-* Startseite > Einstellungen > Systemsteuerung > Zusatzsoftware
+- **Startseite → Einstellungen → Systemsteuerung → Zentralen‑Wartung → Fehlerprotokoll**  
+  Auch hier können die aktuellen Log‑Daten über den Browser **exportiert** werden.
 
-Bei installierter Zusatzsoftware (AddOns) sind die Informationen zum Logging der jeweiligen AddOn Dokumentation zu entnehmen.
+Eine dritte Quelle für Log‑Daten und ggf. eigene Log‑Einstellungen ergibt sich abhängig von installierter Zusatzsoftware:
+
+- **Startseite → Einstellungen → Systemsteuerung → Zusatzsoftware**  
+  Detailinformationen und Konfigurationsmöglichkeiten entnimmst du bitte der **Dokumentation des jeweiligen Add‑ons**.
+
+---
 
 ## Installation eines Zertifikats einer privaten PKI
-Wer eine eigene private PKI betreibt und das Root-Zertifikat bereits auf seine Geräte verteilt hat, kann ein von seiner PKI signiertes Zertifikat im Webserver nutzen. Dies gelingt nur, wenn das Format des Zertifikats dem entspricht, das der Webserver erwartet:
-* Im Zertifikat muss an erster Stelle der Key für das Zertifikat stehen.
-* Danach folgt die Zertifikatskette bestehend aus
-  * Root-Zertifikat der CA
-  * Die Liste der Zertifikate der Intermediate-CA(s)
-  * Abschließend das eigentliche Server-Zertifikat
 
-Es werden nur die binären Teile der Zertifikate verwendet. Der Name des Zertifikats muss zwingend "server.pem" lauten. Die Struktur sieht damit wie folgt für eine Zertifikatskette mit Root-CA und einer Intermediate-CA aus:\
------BEGIN PRIVATE KEY-----\
-Zertifikatscode des Private Keys\
------END PRIVATE KEY-----\
------BEGIN CERTIFICATE-----\
-Zertifikatscode der Root-CA\
------END CERTIFICATE-----\
------BEGIN CERTIFICATE-----\
-Zertifikatscode der Intermediate-CA\
------END CERTIFICATE-----\
------BEGIN CERTIFICATE-----\
-Zertifikatscode des Server-Zertifikats\
+Wenn du eine **eigene PKI** betreibst und das **Root‑Zertifikat** bereits auf deine Endgeräte verteilt hast, kannst du im Webserver von OpenCCU ein **von deiner CA signiertes Zertifikat** verwenden. Voraussetzung ist das **vom Webserver erwartete Datei‑/Formatlayout**:
+
+- Die Datei muss **`server.pem`** heißen.
+- Die Inhalte werden in **einer** PEM‑Datei in **dieser Reihenfolge** abgelegt:
+  1. **Private Key** des Server‑Zertifikats
+  2. **Zertifikatskette** bestehend aus
+     - Root‑Zertifikat der **CA**
+     - Zertifikate der **Intermediate‑CAs**
+  3. **Server‑Zertifikat**
+
+Ein Beispielaufbau (PEM‑Blöcke jeweils vollständig einfügen):
+
+```
+-----BEGIN PRIVATE KEY-----
+…Inhalt des privaten Schlüssels…
+-----END PRIVATE KEY-----
+-----BEGIN CERTIFICATE-----
+…Zertifikat der Root‑CA…
 -----END CERTIFICATE-----
+-----BEGIN CERTIFICATE-----
+…Zertifikat der Intermediate‑CA…
+-----END CERTIFICATE-----
+-----BEGIN CERTIFICATE-----
+…Server‑Zertifikat…
+-----END CERTIFICATE-----
+```
 
-Neben dem Upload des Zertifikats per WebGUI kann auch die Installation über scp erfolgen:\
-`scp server.pem root@<openccu DNS Name oder IP>:/usr/local/etc/config`
+> Hinweis: Es werden nur die **eigentlichen Zertifikatsinhalte** verarbeitet. Achte auf vollständige und korrekt angeordnete PEM‑Blöcke.
 
-Bei der Nutzung dieses Weges wird der **Webserver nicht automatisch neu gestartet**. Das Zertifikat wird erst nach einem Neustart des Webservers aktiv!
+### Upload
+
+- **Per WebUI:** Upload über die entsprechende Seite in der Zentralen‑Wartung.
+- **Per SCP:** Alternativ kann die Datei per `scp` auf das System kopiert werden:
+  ```bash
+  scp server.pem root@<openccu‑DNS‑Name‑oder‑IP>:/usr/local/etc/config
+  ```
+
+> **Wichtig:** Nach einem Upload per SCP wird der **Webserver nicht automatisch neu gestartet**. Das neue Zertifikat ist erst **nach einem Neustart des Webservers** aktiv.
