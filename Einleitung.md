@@ -21,7 +21,7 @@ oder auf folgender selbst zusammengestellter SBC/Kommunikations Hardware- bzw. u
 
     * _Virtualisierungsumgebung_:
       * [Proxmox Virtual Environment](Installation-Proxmox-VE)
-      * [Home Assistant Add-on](Installation-Home Assistant)
+      * [Home Assistant Add-on](Installation-HomeAssistant)
       * [Docker Container (OCI)](Installation-Docker-OCI)
       * [Linux Container (LXC)](Installation-LXC)
       * [QEMU/KVM](Installation-QEMU)
