@@ -114,3 +114,28 @@ Möchte man von einer älteren CCU2/CCU3 oder von einem hardwarebasierten OpenCC
 ### Migration von FHEM
 
 Möchte man für die Steuerung seiner Homematic / Homematic IP Geräte von der inzwischen stark veralteten FHEM Hausautomationsplatform direkt auf OpenCCU wechseln, so kann man hierfür die separate [Migration von FHEM](Migration-FHEM) Kurzanleitung in diesem Dokumentationswiki nutzen.
+
+### Migration von RaspberryMatic
+
+Durch die im Oktober 2025 erfolgte Umbenennung von „RaspberryMatic“ zu „OpenCCU“ – einschließlich interner Umstellungen in der Firmware – ist der Wechsel **nicht** per automatischem Update möglich. D. h.: Wer eine bestehende RaspberryMatic-Installation auf OpenCCU „updaten“ möchte, muss dies **einmalig manuell** durchführen.
+
+Gehe dazu wie folgt vor:
+1. Lade unter **[Releases](https://github.com/OpenCCU/OpenCCU/releases)** das passende Installationsarchiv (`*.zip`) für deine aktuell genutzte Plattform (z. B. `rpi3`, `ova` usw.) herunter.
+2. Öffne in der RaspberryMatic-WebUI: `Einstellungen → Systemsteuerung → Zentralen-Wartung → Datei auswählen …`, lade das `*.zip` hoch und starte das Firmware-Update.
+3. Nach dem erfolgreichen Update ist OpenCCU installiert. **Künftige Updates** lassen sich wieder wie gewohnt über die **automatische Updatefunktion** einspielen.
+
+#### Migration des RaspberryMatic HA-Add-ons
+
+Auch beim Home-Assistant-Add-on ist kein automatischer Wechsel von „RaspberryMatic“ zu „OpenCCU“ möglich. Home Assistant kann dabei sogar melden, dass das RaspberryMatic-Add-on nicht mehr existiert und gelöscht werden soll. **Bestätige diese Löschung erst nach erfolgreicher Migration** und schließe die Meldung bis dahin mit dem „X“.
+
+Die Umstellung erfolgt einmalig manuell wie folgt:
+
+1. Im laufenden **RaspberryMatic-Add-on** ein **manuelles Backup** in der CCU WebUI erstellen und als `*.sbk` herunterladen.
+2. Das **RaspberryMatic-Add-on stoppen**, **Autostart deaktivieren** und ggf. die im Add-on freigegebenen **Port-Einstellungen** notieren.
+3. Das **OpenCCU-Add-on** zusätzlich in **Home Assistant** **installieren**.
+4. Für das OpenCCU-Add-on **Autostart** und **Seitenleistenanzeige** aktivieren sowie die zuvor notierten **Freigabe-Ports** dort wieder einrichten.
+5. **OpenCCU-Add-on starten** und in der **WebUI anmelden**.
+6. Unter `Einstellungen → Sicherheit → Backup einspielen` das zuvor erstellte **SBK-Backup** einspielen.
+7. In den Add-on-Einstellungen den **Hostnamen** notieren (z. B. `xxxxxx-openccu`).
+8. In Home Assistant unter `Einstellungen → Geräte & Dienste → Homematic(IP) Local → Optionen` den Hostnamen von **`xxxxxx-raspberrymatic`** auf **`xxxxxx-openccu`** ändern.
+9. **Home Assistant neu starten**. Wenn alles funktioniert, das alte **RaspberryMatic-Add-on** entfernen (inkl. **„Daten löschen“**).
