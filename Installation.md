@@ -110,3 +110,7 @@ Möchte man von einer älteren CCU2/CCU3 oder von einem hardwarebasierten OpenCC
 7. In der WebUI des virtuellen OpenCCU einloggen und das Backup (**ohne Add-ons**) einspielen.
 8. Anschließend alle zuvor manuell deinstallierten CCU-Add-ons wieder installieren. **Wichtig:** die **Kompatibilität** der Add-ons (insbesondere bzgl. x86 in virtuellen Umgebungen) **vorher prüfen**.
 9. Abschließend das virtuelle OpenCCU **neu starten**. Hinweis: abhängig von der vorhandenen Programmierung kann nach dem Start ein erhöhter **Duty Cycle** (d. h. Funkauslastung) auftreten. Es kann u. U. **> 1 h** dauern, bis Kommunikationsstörungen zu bestimmten Homematic-Geräten verschwinden.
+
+### Migration von FHEM
+
+Möchte man für die Steuerung seiner Homematic / Homematic IP Geräte von der inzwischen stark veralteten FHEM Hausautomationsplatform direkt auf OpenCCU wechseln, so kann man hierfür die separate [Migration von FHEM](Migration-FHEM) Kurzanleitung in diesem Dokumentationswiki nutzen.
