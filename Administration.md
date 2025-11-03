@@ -107,7 +107,7 @@ Folgende CCU‑Add‑on‑Pakete sind für die verschiedenen Hardwarevarianten v
 | [Philips Hue Add‑on](https://github.com/j-a-n/homematic-addon-hue) | 2.1.13 | :heavy_check_mark: | :heavy_check_mark: |  |
 | [Velux Add‑on](https://github.com/j-a-n/homematic-addon-velux) | 0.9.15 | :heavy_check_mark: | :heavy_check_mark: |  |
 | [LGTV Add‑on](https://github.com/j-a-n/homematic-addon-lgtv) | 0.8.12 | :heavy_check_mark: | :heavy_check_mark: |  |
-| [homeputer CL Studio](https://www.cl-control.de/software-downloads.html) | ? | :heavy_check_mark: | :heavy_exclamation_mark: |  |
+| [homeputer CL Studio](http://www.cl-control.de/software-downloads.html) | ? | :heavy_check_mark: | :heavy_exclamation_mark: |  |
 | [Print / ProgrammeDrucken](https://github.com/litti/hm-print/releases/latest) | 2.1 | :heavy_check_mark: | :heavy_check_mark: |  |
 | [Check‑MK](https://github.com/alexreinert/homematic_check_mk) | 1.3.0 | :heavy_check_mark: | :heavy_check_mark: | [Check‑MK](https://checkmk.de/)‑Agent‑Plugin für das Monitoring von OpenCCU |
 | [hm‑tools](https://github.com/fhetty/hm-tools/releases/latest) | 0.5.0 | :heavy_check_mark: | :heavy_check_mark: |  |

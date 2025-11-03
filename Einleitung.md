@@ -68,7 +68,7 @@ oder auf folgender selbst zusammengestellter SBC/Kommunikations Hardware- bzw. u
    |  | | HomeMatic<br/>Funk | Homematic IP<br/>Funk | HomeMatic<br/>Wired | Homematic IP<br/>Wired
    | ----------- | ------ | :-------: | :---------: | :-------------: | :---------------: |
    | [HmIPW-DRAP](https://de.elv.com/homematic-ip-wired-access-point-drap-vde-zertifiziert-152465) | LAN Wired Access Point | :x: | :x: | :x: | :white_check_mark:<br/><sub>`+ RPI-RF-MOD`<br/>`/ HmIP-RFUSB`</sub> |
-   | [HMW-LGW](https://de.elv.com/homematic-wired-rs485-lan-gateway-hutschienenmontage-hmw-lgw-o-dr-gs-eu-fuer-smart-home-hausautomation-103755) | LAN Wired-Gateway | :x: | :x: | :white_check_mark: | :x: |
+   | [HMW-LGW](https://de.elv.com/p/homematic-wired-rs485-lan-gateway-hutschienenmontage-hmw-lgw-o-dr-gs-eu-P103755) | LAN Wired-Gateway | :x: | :x: | :white_check_mark: | :x: |
 
    **RF-/Funk LAN/Access-Gateway/Repeater:**
 
@@ -78,7 +78,7 @@ oder auf folgender selbst zusammengestellter SBC/Kommunikations Hardware- bzw. u
    | [HM-LGW](https://de.elv.com/homematic-funk-lan-gateway-hm-lgw-o-tw-w-eu-fuer-smart-home-hausautomation-104029) | LAN RF-Gateway | :white_check_mark: | :x: | :white_check_mark:<br/><sub>`+ HMW-LGW` | :x: |
    | __Nicht mehr käuflich verfügbar:__ | | | | |
    | [HM-CFG-LAN](https://wiki.fhem.de/wiki/HM-CFG-LAN_LAN_Konfigurations-Adapter)<br/><sub>(nur mit FW 0.965)</sub> | LAN RF-Gateway | :white_check_mark: | :x: | :white_check_mark:<br/><sub>`+ HMW-LGW`</sub> | :x: |
-   | [HM-Sys-sRP-Pl](https://de.elv.com/homematic-104898-selektiver-funk-zwischenstecker-repeater-hm-sys-srp-pl-fuer-smart-home-hausautomation-104898) | HomeMatic-RF Repeater | :white_check_mark: | :x: | :white_check_mark:<br/><sub>`+ HMW-LGW`</sub> | :x: |
+   | [HM-Sys-sRP-Pl](https://wiki.fhem.de/wiki/HM-Sys-sRP-Pl_Funk-Zwischenstecker_Repeater) | HomeMatic-RF Repeater | :white_check_mark: | :x: | :white_check_mark:<br/><sub>`+ HMW-LGW`</sub> | :x: |
    | __Nicht nutzbar:__ | | | | |
    | [HmIP-WLAN-HAP](https://de.elv.com/homematic-ip-wlan-access-point-hmip-wlan-hap-fuer-smart-homehausautomation-153663) | WLAN HmIP Access Point | :x: | :x: | :x: | :x: |
 
