@@ -58,7 +58,6 @@ _OpenCCU_ ist ein alternatives, **Open-Source-basiertes** Betriebssystem für de
       * [HAP als HmIP-Gateway](Tipps#homematicip-accesspoint-hmip-hap-als-hmip-gateway)
       * [Negierte Bedingungen in Programmen](Tipps#negierte-bedingungen-in-programmen)
       * [Zeitmodul mit erweiterter Astro-Funktion](Tipps#zeitmodul-mit-erweiterter-astro-funktion-offset-und-limit)
-      * [Alarm-System HowTo](Tipps-AlarmSystem)
       * [Überwachung der Internet-Verbindung deaktivieren](Tipps#%C3%9Cberwachung-der-internet-verbindung-deaktivieren)
    * [Experten-Features](Experten-Features)
      * [WLAN/WiFi-Unterstützung](Experten-Features#wlanwifi-nutzung)

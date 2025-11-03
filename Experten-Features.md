@@ -92,7 +92,7 @@ Mit **Raspberry Pi 3/4** ist es möglich, OpenCCU **vollständig von USB‑Mediu
 **Bitte beachten:**  
 USB‑Boot wird **nur** vom **Raspberry Pi 3** und **Raspberry Pi 4** unterstützt. Beim Pi 3, der **noch nie** per USB gebootet hat (z. B. fabrikneu), ist ein **einmaliger Start von microSD** nötig – dabei wird der USB‑Boot im EEPROM aktiviert. Anschließend die microSD entfernen und vom USB‑Medium booten. Beim Pi 3 ist aufgrund von **USB 2.0** mit **geringerer I/O‑Leistung** als bei microSD zu rechnen.
 
-Beim **Raspberry Pi 4** muss eine **aktuelle EEPROM‑Firmware** vorhanden sein. Ggf. einmalig mit **Raspberry Pi OS** booten und das EEPROM aktualisieren (siehe **[Zusatzinfos](https://www.raspberrypi.org/documentation/hardware/raspberrypi/bcm2711_bootloader_config.md#usbmassstorageboot)**). OpenCCU prüft beim Booten von USB, ob eine aktuelle EEPROM‑Version installiert ist. Zudem kann bei Start **ohne** SD‑Karte folgender Eintrag in **`/boot/config.txt`** nötig sein:
+Beim **Raspberry Pi 4** muss eine **aktuelle EEPROM‑Firmware** vorhanden sein. Ggf. einmalig mit **Raspberry Pi OS** booten und das EEPROM aktualisieren (siehe **[Zusatzinfos](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#usb-mass-storage-boot)**). OpenCCU prüft beim Booten von USB, ob eine aktuelle EEPROM‑Version installiert ist. Zudem kann bei Start **ohne** SD‑Karte folgender Eintrag in **`/boot/config.txt`** nötig sein:
 ```
 dtparam=sd_poll_once=on
 ```

@@ -58,11 +58,11 @@ OpenCCU can be deployed on Kubernetes nodes running **x86_64**, **arm**, or **ar
 
 2. Install OpenCCU
 
-   The chart has been upgraded to use the **[bjw‑s common library chart](https://bjw-s.github.io/helm-charts/docs/common-library)**. This adds more tuning options and removes boilerplate from our chart, but it slightly changes **persistence** settings.
+   The chart has been upgraded to use the **[bjw‑s common library chart](https://bjw-s-labs.github.io/helm-charts/docs/common-library/)**. This adds more tuning options and removes boilerplate from our chart, but it slightly changes **persistence** settings.
 
    - **New chart versions** (`> 3.65.11.20221005`):
 
-     Choose how to persist **OpenCCU data** (see the library’s **[storage docs](https://bjw-s.github.io/helm-charts/docs/common-library/common-library-storage/)**). By default, a new PVC is created. If you do **not** enable persistence, data will be **lost across reboots** (only suitable for testing).
+     Choose how to persist **OpenCCU data** (see the library’s **[storage docs](https://bjw-s-labs.github.io/helm-charts/docs/common-library/)**). By default, a new PVC is created. If you do **not** enable persistence, data will be **lost across reboots** (only suitable for testing).
 
      Use a PVC:
      ```sh

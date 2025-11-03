@@ -50,8 +50,8 @@ oder auf folgender selbst zusammengestellter SBC/Kommunikations Hardware- bzw. u
    | [HmIP-RFUSB-TK](https://www.smarthome.de/geraete/smarthome-funkstick-fuer-homematic-ip-weiss)<br/><sub>_Telekom OEM Version_</sub> | USB Radio Module Stick | :x: | :white_check_mark: | :x: | :x: |
    | [HM-CFG-USB-2](https://wiki.fhem.de/wiki/HM-CFG-USB_USB_Konfigurations-Adapter)<br/><sub>(nicht mehr verfügbar)</sub> | USB Radio Module Stick | :white_check_mark: | :x: | :white_check_mark:<br/><sub>`+ HMW-LGW`</sub> | :x: |
    | __Nicht nutzbar:__ | | | | |
-   | [PB-HULIP](https://www.piotek.de/PB-HULIP)/[TRXC2-USB](https://shop.busware.de/product_info.php/products_id/128)<br/><sub>(unsupported! [see here](https://homematic-forum.de/forum/viewtopic.php?f=65&t=68238))</sub> | USB Radio Module Stick | :x: | :x: | :x: | :x: |
-   | [PB-HUL](https://www.piotek.de/PB-HUL)/[HB-OCCU-USB](https://shop.busware.de/product_info.php/products_id/129)<br/><sub>(unsupported! [see here](https://homematic-forum.de/forum/viewtopic.php?f=65&t=68238))</sub> | USB Radio Module Stick | :x: | :x: | :x: | :x: |
+   | PB-HULIP/TRXC2-USB<br/><sub>(unsupported! [see here](https://homematic-forum.de/forum/viewtopic.php?f=65&t=68238))</sub> | USB Radio Module Stick | :x: | :x: | :x: | :x: |
+   | PB-HUL/HB-OCCU-USB<br/><sub>(unsupported! [see here](https://homematic-forum.de/forum/viewtopic.php?f=65&t=68238))</sub> | USB Radio Module Stick | :x: | :x: | :x: | :x: |
 
    **USB/LAN Adapter Platinen (für RPI-RF-MOD / HM-MOD-RPI-PCB):**
 
@@ -105,13 +105,13 @@ Ein Auszug über diese teilweise exklusiven Features die OpenCCU gegenüber eine
     * [Network UPS Tools (NUT)](http://networkupstools.org/)– Um eine externe USV via USB oder Netzwerk (z. B. Synology NAS)
     * GPIO-basierte USV Systeme die direkt auf den GPIO Bus eines Raspberry Pi/Tinker Board gesteckt werden:
       * [S.USV](http://www.s-usv.de/)
-      * [PiUSV+](https://www.reichelt.de/?ARTICLE=169883)
+      * [PiUSV+](https://www.reichelt.de/de/de/shop/produkt/raspberry_pi_-_usv_-169883)
       * [PiModules UPS PIco](http://pimodules.com/)
-      * [StromPi2](https://strompi.joy-it.net/strompi-2/)
-      * [StromPi3](https://strompi.joy-it.net/strompi-3/) (muss im sogn. 'Serialless' Modus mit [aktueller Firmware](https://github.com/joy-it/strompi3) betrieben werden)
+      * [StromPi2](https://joy-it.net/de/products/rb-StromPi2)
+      * [StromPi3](https://joy-it.net/de/products/rb-strompi3)
    * Unterstützung für folgende sogenannte _Hardware Attached on Top (HAT)_ Boards die auf den GPIO eines Raspberry Pi/Tinker Board gesteckt werden und folgende Zusatzfunktionalität bieten:
-      * [PiDesktop](http://de.farnell.com/element14/pi-desktop/element-14-pi-desktop-hatencl/dp/2687142) – Gehäuse mit HAT uns separatem Power-Button und zusätzliche RTC-Clock (PCF8563)
-      * [PiFace Shim RTC](http://www.piface.org.uk/products/piface_clock/) – RealTimeClock (RTC) HAT für Raspberry Pi
+      * [PiDesktop](https://community.element14.com/products/devtools/product-pages/w/documents/22485/desktop-computer-kit-for-raspberry-pi) – Gehäuse mit HAT uns separatem Power-Button und zusätzliche RTC-Clock (PCF8563)
+      * PiFace Shim RTC – RealTimeClock (RTC) HAT für Raspberry Pi
       * [DS3231](https://thepihut.com/products/mini-rtc-module-for-raspberry-pi) – RealTimeClock (RTC) HAT für Raspberry Pi
       * [DS1307](https://thepihut.com/products/ds1307-rtc-module-with-battery-for-raspberry-pi) – RealTimeClock (RTC) HAT für Raspberry Pi
 
