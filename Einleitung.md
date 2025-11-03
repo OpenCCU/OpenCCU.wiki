@@ -179,7 +179,7 @@ Integration von inzwischen über 40 zusätzlichen Drittanbieter Modifikationen a
 _OpenCCU_ wird als vollwertiges OpenSource Projekt entwickelt und steht unter der Apache-2.0 Lizenz zur Verfügung. Somit kann OpenCCU als freie Software von Jedermann unentgeltlich bezogen und zeitlich unbegrenzt eingesetzt werden. Teile der in OpenCCU eingesetzten Software stehen jedoch selbst unter anderen OpenSource Lizenzen (wie LGPL, GPL, BSD, etc.) zur Verfügung und werden somit auch unter den jeweiligen Lizenzbedingungen dieser zusätzlich mit ausgelieferten Software vertrieben. Des Weiteren werden die in OpenCCU mit enthaltenen HomeMatic spezifischen Softwarekomponenten, die aus dem von eQ-3 im Rahmen des [OCCU](https://github.com/eq-3/occu) Projekt stammen, unter den Bedingungen der [HomeMatic Software Lizenzbedingungen](https://github.com/eq-3/occu/blob/master/LicenseDE.txt) mit ausgeliefert.
 
 ```
-Copyright 2015-2023 Jens Maus <mail@jens-maus.de> and Contributors
+Copyright 2015-2025 Jens Maus <mail@jens-maus.de> and Contributors
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
