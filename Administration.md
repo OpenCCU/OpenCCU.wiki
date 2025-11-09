@@ -52,12 +52,23 @@ Voraussetzung: Ein **USB‑Datenträger** (unterstütztes Dateisystem) ist einge
    ```
    `<BACKUPDIR>` z. B. durch `/mnt/usb0` ersetzen.
 
-### Automatisches Backup (CronBackup) auf USB‑Stick/NAS
+### Automatisches Backup (CronBackup)
 
-Ist dauerhaft ein USB‑Datenträger mit unterstütztem Dateisystem (FAT32, NTFS, ext4, F2FS) angeschlossen, erstellt OpenCCU **jede Nacht um 00:07** automatisch ein Backup und legt es dort ab.  
-Nicht gewünscht? Durch **Anlegen** einer **leeren Datei** `/etc/config/NoCronBackup` lässt sich das nächtliche Backup deaktivieren.
+Im Normalfall erzeugt OpenCCU jede Nacht ein automatisches Konfigurations- und Datenbackup und legt es je nach eingesetztem System (Hardware- oder Virtualisierungssystem) und korrektem Vorhandensein des mitunter notwendigen Datenträgers in einem vordefinierten Backupverzeichnis **jede Nacht um 00:07** ab. Wenn dies nicht gewünscht ist kann diese Funktion jedoch via `Einstellungen -> Systemsteuerung -> Erweiterte Einstellungen -> Automatische Backups` deaktiviert werden. Des Weiteren können unter `Erweiterte Einstellungen` auch ein ggf. alternatives Backupverzeichnis sowie die maximale Anzahl von in diesem Pfad aufzubewahrenden Backups definiert werden. Bei diesem Backupverzeichnis kann es sich auch im ein z.B. via NFS oder CIFS Protokoll angebundenes Netzwerklaufwerk eines NAS-Systems oder ähnliches handeln.
 
-Ein **alternativer Speicherpfad** kann in `/etc/config/CronBackupPath` definiert werden (z. B. ein per NFS/CIFS eingebundenes NAS). Standardmäßig werden **30 Backups rotiert**; die älteste Datei wird dann überschrieben. Die maximale Anzahl lässt sich in `/etc/config/CronBackupMaxBackups` anpassen. **Wert `0`** bedeutet: unbegrenzte Anzahl, **keine** automatische Löschung.
+#### Auf angeschlossenem USB‑Stick
+
+Ist dauerhaft ein USB‑Datenträger mit unterstütztem Dateisystem (FAT32, NTFS, ext4, F2FS) an das Hardwaresystem (z.B. RaspberryPi, CCU3, etc.) angeschlossen auf dem OpenCCU exklusiv läuft, so erstellt OpenCCU automatisch ein Backup und legt es dort ab.
+
+#### Home-Assistant Add-on (/backup/openccu)
+
+Betreibt man OpenCCU als HomeAssistant Add-on so werden die automatischen Konfigurationsbackups innerhalb von HomeAssistant unter dessen vorkonfiguriertem Backupfad (intern: `/backup/openccu`) abgelegt.
+
+Wenn man auf diese innerhalb von HomeAssistant erstellten OpenCCU Konfigurationsbackups zugreifen möchte, so muss man hierfür wie folgt vorgehen:
+
+1. **Advanced SSH & Web Terminal Add-on**   
+   Damit man die Konfigurationsbackup via SCP oder SFTP von seiner HomeAssistant Zentrale herunterladen kann muss man als erstes das sogenannte `Advanced SSH & Web Terminal` Add-on vom HomeAssistant Community Add-ons store installieren:
+   ![](images/ha/ha-addon-backup-step0.png)
 
 ## Restore / Wiederherstellung
 
