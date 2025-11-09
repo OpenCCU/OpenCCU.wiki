@@ -74,6 +74,10 @@ Wenn man auf diese innerhalb von HomeAssistant erstellten OpenCCU Konfigurations
    Um im späteren Verlauf die Konfigurationsbackupdateien (`*.sbk`) von HomeAssistant via SCP oder SFTP herunterladen zu können muss man im Add-on noch den Nutzername auf `root` ändern, ein Passwort vergeben sowie die `sftp` Option einschalten:
    ![](images/ha/ha-addon-backup-step1.png)
 
+3. **sbk-Backup mit SCP/SFTP-Client herunterladen**  
+   Nachdem der SCP/SFTP Zugang im SSH Add-on freigeschalten ist, kann man nun mit einem geeigneten SCP/SFTP Client sich mit dem Home Assistant Host verbinden und z.B. via `scp` Kommando die `*.sbk` Datei von einem anderen System herunterladen:
+   ![](images/ha/ha-addon-backup-step2.png)
+
 ## Restore / Wiederherstellung
 
 ### Restore über die WebUI
