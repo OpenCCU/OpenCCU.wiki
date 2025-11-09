@@ -18,7 +18,7 @@ Running OpenCCU as an add‑on embeds the full CCU functionality directly into t
 
 ## Pre‑installation steps
 
-Depending on your platform, perform the following preparations **before** installing the add‑on.
+Depending on your platform, perform the following preparations **before** installing the HA add‑on.
 
 ### Using Home Assistant OS
 
@@ -100,6 +100,9 @@ If you run **Home Assistant Supervised** on a Linux host, prepare the system to 
 ---
 
 ## Add‑on installation steps
+
+> [!IMPORTANT]
+> If you already run a virtualization environment such as Proxmox VE with **Home Assistant OS** as a VM, it is best practice to install OpenCCU as a full-fledged virtual machine rather than as an add-on within Home Assistant. Running OpenCCU as a Home Assistant add-on comes with limitations and administrative overhead that can unnecessarily complicate the maintenance of OpenCCU. If you have a virtualization environment, [install OpenCCU as a separate VM](Installation#grundinstallation-virtuell) alongside your Home Assistant OS VM, and then use the [**Homematic(IP) Local for OpenCCU** integration](HomeAssistant-Integration) within Home Assistant to connect to the OpenCCU VM.
 
 Prerequisite: a working **Home Assistant OS** or **Supervised** installation.
 
