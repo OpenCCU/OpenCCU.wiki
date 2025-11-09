@@ -66,7 +66,7 @@ Betreibt man OpenCCU als HomeAssistant Add-on so werden die automatischen Konfig
 
 Wenn man auf diese innerhalb von HomeAssistant erstellten OpenCCU Konfigurationsbackups zugreifen möchte, so muss man hierfür wie folgt vorgehen:
 
-1. **Advanced SSH & Web Terminal Add-on**   
+1. **Advanced SSH & Web Terminal Add-on** installieren  
    Damit man die Konfigurationsbackup via SCP oder SFTP von seiner HomeAssistant Zentrale herunterladen kann muss man als erstes das sogenannte `Advanced SSH & Web Terminal` Add-on vom HomeAssistant Community Add-ons store installieren:
    ![](images/ha/ha-addon-backup-step0.png)
 
