@@ -129,7 +129,7 @@ Gehe dazu wie folgt vor:
 Auch beim Home-Assistant-Add-on ist kein automatischer Wechsel von „RaspberryMatic“ zu „OpenCCU“ möglich. Daher muss man einmalig die Umstellung wie folgt manuell vornehmen:
 
 > [!WARNING]
-> <img src="images/ha/ha-addon-rm-repair-issue.png" width="400px" align="right">
+> <img src="images/ha/ha-addon-rm-repair-issue.png" width="300px" align="right">
 > Bitte beachten, dass Home Assistant aufgrund der Umbenennung des Add-ons von "RaspberryMatic" zu "OpenCCU" unter Umständen warnen kann, dass das "RaspberryMatic HA-Add-on" aus dem Repository entfernt wurde. Solange die Migration zu OpenCCU noch nicht abgeschlossen ist, den "Repair Issue"-Dialog **nicht** mit "Submit" oder "OK" bestätigen, sondern über das "X" oben links schließen.
 
 Die Umstellung erfolgt einmalig manuell wie folgt:
