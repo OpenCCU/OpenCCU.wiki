@@ -70,7 +70,7 @@ Wenn man auf diese innerhalb von HomeAssistant erstellten OpenCCU Konfigurations
    Damit man die Konfigurationsbackup via SCP oder SFTP von seiner HomeAssistant Zentrale herunterladen kann muss man als erstes das sogenannte `Advanced SSH & Web Terminal` Add-on vom HomeAssistant Community Add-ons store installieren:
    ![](images/ha/ha-addon-backup-step0.png)
 
-2. **SCP/SFTP aktivieren**
+2. **SCP/SFTP aktivieren**  
    Um im späteren Verlauf die Konfigurationsbackupdateien (`*.sbk`) von HomeAssistant via SCP oder SFTP herunterladen zu können muss man im Add-on noch den Nutzername auf `root` ändern, ein Passwort vergeben sowie die `sftp` Option einschalten:
    ![](images/ha/ha-addon-backup-step1.png)
 
