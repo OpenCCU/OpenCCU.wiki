@@ -139,8 +139,8 @@ Die Umstellung erfolgt einmalig manuell wie folgt:
 3. Das **OpenCCU-Add-on** zusätzlich in **Home Assistant** **installieren**.
 4. Für das OpenCCU-Add-on **Autostart** und **Seitenleistenanzeige** aktivieren sowie die zuvor notierten **Freigabe-Ports** dort wieder einrichten.
 5. **OpenCCU-Add-on starten** und in der **WebUI anmelden**.
-6. Unter `Einstellungen → Sicherheit → Backup einspielen` das zuvor erstellte **SBK-Backup** einspielen.
+6. Unter `Einstellungen → Systemsteuerung → Sicherheit → Backup-Verwaltung` das zuvor erstellte **SBK-Backup** einspielen.
 7. In den Add-on-Einstellungen den **Hostnamen** notieren (z. B. `xxxxxx-openccu`).
-8. In Home Assistant unter `Einstellungen → Geräte & Dienste → Homematic(IP) Local → Optionen` den Hostnamen von **`xxxxxx-raspberrymatic`** auf **`xxxxxx-openccu`** ändern.
-9. Falls danach nicht alle Geräte mit Namen gefunden werden in Home Assistant unter `Entwicklerwerkzeuge → Aktionen` die Aktion `homematicip_local.clear_cache` ausführen und die Erweiterung neu laden.
-10. **Home Assistant neu starten**. Wenn alles funktioniert, das alte **RaspberryMatic-Add-on** entfernen (inkl. **„Daten löschen“**).
+8. In Home Assistant unter `Einstellungen → Geräte & Dienste → Homematic(IP) Local for OpenCCU → Konfigurieren` den Hostnamen von **`xxxxxx-raspberrymatic`** auf **`xxxxxx-openccu`** ändern.
+9. **Home Assistant neu starten**. Wenn alles funktioniert, das alte **RaspberryMatic-Add-on** entfernen (inkl. **„Daten löschen“**).
+10. Falls danach nicht alle Geräte mit Namen gefunden werden in Home Assistant unter `Entwicklerwerkzeuge → Aktionen` die Aktion `homematicip_local.clear_cache` ausführen und die Erweiterung neu laden.
