@@ -12,7 +12,7 @@ Running OpenCCU as an add‑on embeds the full CCU functionality directly into t
 ## Known limitations
 > [!IMPORTANT]
 > Because Home Assistant add‑ons currently cannot route **multicast UDP** between networks, OpenCCU as an add‑on **cannot** teach‑in or use a **`HmIPW‑DRAP`** (Homematic IP Wired) or a **`HmIP‑HAP`** (as an HmIP range extender). See issue **#1373** for background: <https://github.com/OpenCCU/OpenCCU/issues/1373>.  
-> If `HmIP‑HAP`/`HmIPW‑DRAP` support is mandatory, a temporary **macvlan** workaround exists — see **[HmIP‑HAP/HmIPW‑DRAP Support Patch](#hmip-haphmipw-drap-support-patch)** below.
+> If `HmIP‑HAP`/`HmIPW‑DRAP` support is mandatory, a temporary **macvlan** workaround exists — see **[HmIP‑HAP/HmIPW‑DRAP Support Patch](Installation-HomeAssistant#hmiphaphmipwdrap-support-patch)** below.
 
 ---
 
