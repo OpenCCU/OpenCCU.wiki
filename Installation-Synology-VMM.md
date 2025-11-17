@@ -51,4 +51,4 @@ Wenn du bereits ein von **Synology** vertriebenes **DiskStation**‑NAS besitzt 
     ![](images/ova/synology/synology-schritt8.png)
 
 12. **Erststart**  
-    Starte die VM. In der **virtuellen Konsole** sollte der Bootvorgang sichtbar sein. Nach erfolgreichem Start bezieht OpenCCU eine IP‑Adresse; rufe die WebUI unter **`http://openccu/`** auf (alternativ die vom DHCP vergebene IP).
+    Starte die VM. In der **virtuellen Konsole** sollte der Bootvorgang sichtbar sein. Nach erfolgreichem Start bezieht OpenCCU eine IP‑Adresse; rufe die WebUI unter **`http://openccu/`** auf (alternativ die vom DHCP vergebene IP). Danach kann man sich via der Hilfe-Seite in der WebUI die technischen Infos anzeigen lassen, sodass heir auch das durchgereichte Funkmodul ersichtlich sein müsste.
