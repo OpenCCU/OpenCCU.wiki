@@ -58,8 +58,8 @@ oder auf folgender selbst zusammengestellter SBC/Kommunikations Hardware- bzw. u
    |  | | HomeMatic<br/>Funk | Homematic IP<br/>Funk | HomeMatic<br/>Wired | Homematic IP<br/>Wired
    | ----------- | ------ | :-------: | :---------: | :-------------: | :---------------: |
    | __Empfohlen:__ | | | | |
-   | [HB-RF-USB-2](https://smartkram.de/produkt/platine-hb-rf-usb-2/)<br/><sub>([Discussion](https://homematic-forum.de/forum/viewtopic.php?f=76&t=58988#p583815))</sub> | USB Radio Module Adapter | :white_check_mark: | :white_check_mark: | :white_check_mark:<br/><sub>`+ HMW-LGW`</sub> | :white_check_mark:<br/><sub>`+ RPI-RF-MOD`<br/>`+ HmIPW-DRAP`</sub> |
-   | [HB-RF-ETH](https://smartkram.de/produkt/platine-hb-rf-eth/)<br/><sub>mind. 3.55.10+ ([Discussion](https://homematic-forum.de/forum/viewtopic.php?f=76&t=60150))</sub> | LAN Radio Module Adapter | :white_check_mark: | :white_check_mark: | :white_check_mark:<br/><sub>`+ HMW-LGW`</sub> | :white_check_mark:<br/><sub>`+ RPI-RF-MOD`<br/>`+ HmIPW-DRAP`</sub> |
+   | [HB-RF-USB-2](https://www.viopcb.de/Bausatz-HB-RF-USB-2)<br/><sub>([Discussion](https://homematic-forum.de/forum/viewtopic.php?f=76&t=58988#p583815))</sub> | USB Radio Module Adapter | :white_check_mark: | :white_check_mark: | :white_check_mark:<br/><sub>`+ HMW-LGW`</sub> | :white_check_mark:<br/><sub>`+ RPI-RF-MOD`<br/>`+ HmIPW-DRAP`</sub> |
+   | [HB-RF-ETH](https://www.viopcb.de/Bausatz-HB-RF-ETH-mit-PoE)<br/><sub>mind. 3.55.10+ ([Discussion](https://homematic-forum.de/forum/viewtopic.php?f=76&t=60150))</sub> | LAN Radio Module Adapter | :white_check_mark: | :white_check_mark: | :white_check_mark:<br/><sub>`+ HMW-LGW`</sub> | :white_check_mark:<br/><sub>`+ RPI-RF-MOD`<br/>`+ HmIPW-DRAP`</sub> |
    | __Unterstützt:__ | | | | |
    | [HB-RF-USB](https://smartkram.de/produkt/platine-hb-rf-usb-tk/)<br/><sub>([Discussion](https://homematic-forum.de/forum/viewtopic.php?f=69&t=47691#p477528))</sub> | USB Radio Module Adapter | :white_check_mark: | :white_check_mark: | :white_check_mark:<br/><sub>`+ HMW-LGW`</sub> | :white_check_mark:<br/><sub>`+ RPI-RF-MOD`<br/>`+ HmIPW-DRAP`</sub> |
 
