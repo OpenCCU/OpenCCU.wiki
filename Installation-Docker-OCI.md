@@ -178,7 +178,7 @@ Install third‑party dependencies on the **Docker host** so the OpenCCU contain
    ```sh
    sudo chmod a+rx /etc/network/if-up.d/99-ccu-shim-network
    ```
- Example for RaspBerry Pi (Trixie) with Network Manager: 
+   Example for RaspBerry Pi (Trixie) with Network Manager: 
    ```sh
    sudo nmcli connection add type macvlan con-name ccu-shim ifname ccu-shim mode bridge dev <INTERFACE>
    sudo nmcli connection modify ccu-shim ipv4.addresses "<AUX-ADDRESS>"
