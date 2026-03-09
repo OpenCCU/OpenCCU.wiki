@@ -12,7 +12,7 @@ Attention: Make sure to download the correct version for the platform you are us
 
 Under Settings -> Control Panel -> Panel Maintenance -> Select Downloaded Software, select the zip file and then press Upload underneath .
 
-Attention: Make sure that the file is actually *.zipuploaded and not an unpacked archive or something similar.
+Attention: Make sure that the uploaded file is actually *.zip and not an unpacked archive or something similar.
 
 Depending on the network connection, it can take up to 30 - 60 minutes for the update to be transferred to the OpenCCU.
 
