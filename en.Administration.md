@@ -16,7 +16,7 @@ Attention: Make sure that the uploaded file is actually *.zip and not an unpacke
 
 Depending on the network connection, it can take up to 30 - 60 minutes for the update to be transferred to the OpenCCU.
 
-Warning: Do not close the browser or reload the page.
+**Warning: Do not close the browser or reload the page.**
 
 When the upload is finished, you can start the actual update by pressing Start Update . This can also take several minutes and can sometimes force several restarts. If necessary, you can refresh the currently displayed WebUI after a few minutes and you should then see a text output that shows the status of the firmware update or you will be asked to wait until OpenCCU has been restarted.
 
