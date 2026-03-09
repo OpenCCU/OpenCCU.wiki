@@ -1,3 +1,11 @@
+# Firmware Update/Upgrade
+## Firmware-Update via WebUI
+The most important point first: [create a backup](https://github.com/OpenCCU/OpenCCU/wiki/Administration#backup--restore) before every firmware update/upgrade and keep it safe.
+
+A regular firmware update/upgrade takes place analogously to CCU2 or CCU3 as follows:
+
+Log in to the old OpenCCU version using WebUI and under Settings -> Control Panel -> Security -> Create Backup, make a backup of the current settings/configuration, etc. and keep the downloaded *.sbk file safe.
+
 Via `Settings -> Control Panel -> Central Maintenance -> Download` you can access the [download page](https://github.com/OpenCCU/OpenCCU/releases/latest) for the updates. Download the appropriate update file there.
 
 Attention: Make sure to download the correct version for the platform you are using.
