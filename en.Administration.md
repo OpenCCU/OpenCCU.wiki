@@ -154,7 +154,7 @@ Depending on the hardware (Raspberry Pi, Tinker Board, ODROID, etc.), OpenCCU us
 
 **After a proper shutdown**
 - **Green LED:** Flashes at regular intervals.
-- **Red LED:** Lies continuously → System can be safely disconnected from power.
+- **Red LED:** shines continuously → System can be safely disconnected from power.
 
 **Recovery system started correctly**
 - **Green LED:** Flashes when accessing storage medium.
