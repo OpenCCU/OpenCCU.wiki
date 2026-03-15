@@ -7,12 +7,12 @@
 A regular firmware update/upgrade is performed analogously to CCU2/CCU3 as follows:
 
 1. Log in to the existing OpenCCU installation in the WebUI and create a backup of the current configuration under **Settings → System Control → Security → Create Backup**. Store the downloaded `*.sbk` file safely.
-2. Under **Settings → System Control → Central Maintenance → Download**, go to the **[Download page](https://github.com/OpenCCU/OpenCCU/releases/latest)** and download the **appropriate** update file for your platform.
-**Caution:** Be sure to select the correct file for your target platform.
-3. Under **Settings → Control Panel → Central Maintenance → Select Downloaded Software**, select the **ZIP file** and then **Upload**.
-**Important:** Upload the ***.zip* file – **not** an extracted archive.
-4. Depending on your network connection, the upload may take **10–60 minutes**.
-**Important:** Do **not** close or reload your browser/tab during this time.
+2. Under **Settings → System Control → Central Maintenance → Download**, go to the **[Download page](https://github.com/OpenCCU/OpenCCU/releases/latest)** and download the **appropriate** update file for your platform.<br>
+   **Caution:** Be sure to select the correct file for your target platform.
+3. Under **Settings → System Control → Central Maintenance → Select Downloaded Software**, select the **ZIP file** and then **Upload**.<br>
+   **Important:** Upload the ***.zip* file – **not** an extracted archive.
+4. Depending on your network connection, the upload may take **10–60 minutes**.<br>
+   **Important:** Do **not** close or reload your browser/tab during this time.
 5. After the upload is complete, initiate the update by clicking **Start Update**. The process may take several minutes and may require **multiple restarts**. If necessary, refresh the WebUI after a few minutes; a firmware update status page will appear, or a prompt to wait for a restart.
 6. After a successful update, the WebUI login will reappear. An additional indicator of a booted system (for Raspberry Pi/Tinker Board) is the green board LED, which pulses in heartbeat mode. For NUC/OVA, checking the console may help.
 
