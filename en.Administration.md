@@ -2,7 +2,7 @@
 
 ### Firmware Update via the WebUI
 
-**Important:** Create a backup (#backup--restore) before **every** update/upgrade and store it safely.
+**Important:** Create a [backup](#backup--restore) before **every** update/upgrade and store it safely.
 
 A regular firmware update/upgrade is performed analogously to CCU2/CCU3 as follows:
 
