@@ -20,7 +20,7 @@ If you experience display or functional problems in the web UI after the update,
 
 ### Procedure in case of a failed update/upgrade
 
-If an update/upgrade unexpectedly fails, it can be performed via the recovery system. To do this, go to Settings → Control Panel → Central Maintenance → Restart in Recovery Mode and initiate a restart. The recovery web UI will then be accessible, allowing you to perform administrative actions, including firmware updates.
+If an update/upgrade unexpectedly fails, it can be performed via the recovery system. To do this, go to **Settings → Control Panel → Central Maintenance → Restart** in Recovery Mode and initiate a restart. The recovery web UI will then be accessible, allowing you to perform administrative actions, including firmware updates.
 
 If this method also fails, a **reinstallation** (e.g., with a new SD card for the Raspberry Pi/Tinker Board, or with a new VM for OVA) according to **[Installation](Installation)** is always an option. Afterwards, the previously saved backup can be restored via **Settings → System Control → Security → Backup**.
 
@@ -36,7 +36,7 @@ A backup contains all usage/configuration data of the OpenCCU (programs, setting
 
 1. Log in to the WebUI.
 2. Navigate to **Settings → System Control → Security**.
-3. Select **Create Backup**.
+3. Select **Create Backup**.<br>
    Depending on the size and hardware, the backup process takes anywhere from a few seconds to several minutes. During this time, **do not leave** the web interface or the tab.
 4. Once complete, the browser will offer the file for download – then **archive it securely**.
 
@@ -54,7 +54,7 @@ Prerequisite: A **USB storage device** (supported file system) is plugged in **o
 
 ### Automatic Backup (CronBackup)
 
-Normally, OpenCCU creates an automatic configuration and data backup every night and saves it to a predefined backup directory at 00:07, depending on the system used (hardware or virtualization) and the availability of the necessary storage medium. If this is not desired, this function can be deactivated via `Settings -> Control Panel -> Advanced Settings -> Automatic Backups`. Furthermore, an alternative backup directory and the maximum number of backups to be stored in this path can be defined under `Advanced Settings`. This backup directory can also be a network drive, such as a NAS system connected via NFS or CIFS protocol, or similar.
+Normally, OpenCCU creates an automatic configuration and data backup **every night at 00:07** and saves it to a predefined backup directory, depending on the system used (hardware or virtualization) and the availability of the necessary storage medium. If this is not desired, this function can be deactivated via **Settings -> System Control -> Advanced Settings -> Automatic Backups**. Furthermore, an alternative backup directory and the maximum number of backups to be stored in this path can be defined under **Advanced Settings**. This backup directory can also be a network drive, such as a NAS system connected via NFS or CIFS protocol, or similar.
 
 #### On a connected USB drive
 
