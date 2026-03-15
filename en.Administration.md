@@ -69,10 +69,9 @@ To access OpenCCU configuration backups created within HomeAssistant, proceed as
 1. Install the **Advanced SSH & Web Terminal Add-on**
    To download the configuration backup from your HomeAssistant control unit via SCP or SFTP, you must first install the "Advanced SSH & Web Terminal" add-on from the HomeAssistant Community Add-ons store:
    ![](images/ha/ha-addon-backup-step0.png)
-2. Enable SCP/SFTP
+2. **Enable SCP/SFTP**<br>
    To download the configuration backup files (`*.sbk`) from HomeAssistant via SCP or SFTP, you must change the username to `root`, assign a password, and enable the `sftp` option in the add-on:
    ![](images/ha/ha-addon-backup-step1.png)
-
 3. **Downloading an .sbk Backup with an SCP/SFTP Client**
    After enabling SCP/SFTP access in the SSH add-on, you can connect to the Home Assistant host using a suitable SCP/SFTP client and download the `*.sbk` file from another system, for example, using the `scp` command:
    ![](images/ha/ha-addon-backup-step2.png)
