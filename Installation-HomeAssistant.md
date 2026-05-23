@@ -145,21 +145,20 @@ To make your Homematic / Homematic IP devices available as **HA entities**, add 
 
 ## HmIP‑HAP/HmIPW‑DRAP Support Patch
 
-Because of Docker networking limitations in Home Assistant, the OpenCCU add‑on usually **cannot** communicate with a **`HmIP‑HAP`** range extender or **`HmIPW‑DRAP`** (Homematic IP Wired gateway). If you **must** support these devices, apply the **macvlan patch** to connect the add‑on directly to your LAN:
+Because of Docker-related networking limitations in Home Assistant Apps, the OpenCCU HA-App **cannot** communicate with a **`HmIP‑HAP`** as a range extender or with a **`HmIPW‑DRAP`** as a HomematicIP Wired gateway. However, if you still **require** support for these devices, there is a dedicated **OpenCCU HAP/DRAP-Helper** HA-App that you can install alongside the normal OpenCCU HA-App. When kept running in parallel to the normal OpenCCU HA-App, this HAP/DRAP-Helper App will ensure that the running OpenCCU App Docker container gets a dedicated LAN IPv4 address assigned and routing tables setup so that the OpenCCU HA-App will be able to communicat with a `HmIP-HAP` or `HmIPW-DRAP` device.
 
-1. Reserve a **static IP** for the add‑on, **outside** your DHCP range: `<IP-ADDRESS>`.
-2. Install the **Advanced SSH & Web Terminal** add‑on (<https://github.com/hassio-addons/addon-ssh>) and **disable Protection mode** so `docker` can be used within the terminal.
-3. Ensure the OpenCCU add‑on is **running** and **disable its watchdog**. Note the **internal container hostname** (e.g., `5422eb72-openccu`) — **not** the HA host name.
-4. Run the patch in the HA host shell (via the SSH add‑on’s Web UI):
-   ```sh
-   wget -qO - https://raw.githubusercontent.com/OpenCCU/OpenCCU/master/scripts/patch-ha-addon-macvlan.sh | bash -
-   ```
-   The script auto‑detects interface, subnet, and gateway, then asks for the **OpenCCU container hostname** and the static **`<IP-ADDRESS>`**.
+To setup this special **OpenCCU HAP/DRAP-Helper** App, please perform the following steps:
 
-   > **Limitation**  
-   > The patch is **not persistent** across HA host reboots or add‑on restarts. Re‑apply the script after each reboot/restart until a future HA version adds native macvlan support for add‑ons.
+1. Install and start the regular "OpenCCU" HA-App (see [OpenCCU HA-App installation](https://github.com/OpenCCU/OpenCCU/wiki/Installation-HomeAssistant#addon-installation-steps)
+2. Additionally install the **OpenCCU HAP/DRAP-Helper** HA-App from the same repository.
+3. Set the "OpenCCU IP" config option in the HAP/DRAP-Helper App to a free, dedicated and static IPv4 address of your LAN.
+4. Ensure to disable the "Protection Mode" for this helper app.
+5. Enable "Start on boot" in the helper app configuration and also enable the WatchDog functionality to ensure that the Helper-App will be automatically restarted.
+6. Start the **OpenCCU HAP/DRAP-Helper** HA-App to keep it running.
+7. Start the normal **OpenCCU HA-App** and check the Log of the Helper-App to see if it can correctly assign the IPv4 address.
+8. Try to access the OpenCCU HA-App WebUI via the specified IPv4 address (e.g. `http://<IP-ADDRESS>/`) and adjust the **OpenCCU firewall** in the WebUI as needed. Note, that OpenCCU App port settings no longer apply; the App now connects **directly** to your LAN via the setup IPv4 address.
 
-5. After the patch, the OpenCCU WebUI is reachable at `http://<IP-ADDRESS>/`. Adjust the **OpenCCU firewall** in the WebUI as needed. Note that add‑on port settings no longer apply; the add‑on now connects **directly** to your LAN via macvlan.
+After these steps, the OpenCCU HA-App should be able to correctly communicate with your teached-in `HmIP-HAP` or `HmIPW-DRAP` devices.
 
 ---
 
