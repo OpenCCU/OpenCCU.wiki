@@ -1,18 +1,14 @@
 <img src="images/ha/ha-addon-step0.png" width="400px" align="right">
 
-You can install **OpenCCU** as a **[Home Assistant](https://www.home-assistant.io/)** add‑on. In this mode, OpenCCU runs as a lightweight virtual appliance (Docker‑based) inside **Home Assistant OS** or within a **Home Assistant Supervised** setup. As with hardware installations, Home Assistant OS can itself run on various systems—from a **Raspberry Pi** to an **Intel NUC** or as a virtual appliance on **Proxmox VE**, **VMware ESXi**, etc.
+You can install **OpenCCU** as a **[Home Assistant](https://www.home-assistant.io/)** App. In this mode, OpenCCU runs as a lightweight virtual appliance (Docker‑based) inside **Home Assistant OS** or within a **Home Assistant Supervised** setup. As with hardware installations, Home Assistant OS can itself run on various systems—from a **Raspberry Pi** to an **Generic x86_64** or as a virtual appliance under **Proxmox VE** or other similar virtualization environments.
 
-Running OpenCCU as an add‑on embeds the full CCU functionality directly into the **Home Assistant UI** and lets it run alongside other HA integrations (e.g., **Philips Hue**, **Sonos**). It also benefits from HAOS features such as **snapshots**.
+Running OpenCCU as HA-App embeds the full CCU functionality directly into **Home Assistant** and let it run alongside other HA integrations (e.g., **Philips Hue**, **Sonos**). It also benefits from HAOS features such as **snapshots**.
 
-> **Note**  
-> If you already have a working OpenCCU on dedicated hardware or in a VM and you only want Homematic / Homematic IP devices to appear in Home Assistant, follow the **[Home Assistant Integration](https://github.com/OpenCCU/OpenCCU/wiki/HomeAssistant-Integration)** guide instead.
+> [!NOTE] 
+> If you already have a working OpenCCU on seperate hardware or in a VM (e.g. under **Proxmox VE**) and you only want Homematic / Homematic IP devices to appear in Home Assistant, follow the **[Home Assistant Integration](https://github.com/OpenCCU/OpenCCU/wiki/HomeAssistant-Integration)** guide and also consider using the dedicated **OpenCCU Proxy** HA-App to make the OpenCCU WebUI available from within Home Assistant UI.
 
----
-
-## Known limitations
 > [!IMPORTANT]
-> Because Home Assistant add‑ons currently cannot route **multicast UDP** between networks, OpenCCU as an add‑on **cannot** teach‑in or use a **`HmIPW‑DRAP`** (Homematic IP Wired) or a **`HmIP‑HAP`** (as an HmIP range extender). See issue **#1373** for background: <https://github.com/OpenCCU/OpenCCU/issues/1373>.  
-> If `HmIP‑HAP`/`HmIPW‑DRAP` support is mandatory, a temporary **macvlan** workaround exists — see **[HmIP‑HAP/HmIPW‑DRAP Support Patch](Installation-HomeAssistant#hmiphaphmipwdrap-support-patch)** below.
+> Because Home Assistant Apps (due to Docker-based technology limitations) cannot route **Multicast UDP** traffic between networks, the normal OpenCCU App **cannot** teach‑in or use a **`HmIPW‑DRAP`** (HomematicIP Wired) or a **`HmIP‑HAP`** (as an HmIP range extender) device since these devices rely on Multicast UDP network communication functionality. However, if `HmIP‑HAP`/`HmIPW‑DRAP` connectivity is mandatory in your case and you still want to use OpenCCU as a direct integrated App within Home Assistant, you have to use the dedicated **[OpenCCU HAP/DRAP-Helper](Installation-HomeAssistant#hmiphaphmipwdrap-support-patch)** App.
 
 ---
 
