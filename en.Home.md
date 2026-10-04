@@ -76,13 +76,13 @@ _OpenCCU_ is an alternative, **open-source based** operating system for running 
      * [Individual Diagram/Backup Storage Path](Experten-Features#individueller-diagrammbackup-speicherpfad) _(DE)_
      * [Custom Actions during Boot](Experten-Features#eigene-aktionen-während-des-bootvorgangs) _(DE)_
      * [Custom Actions during Shutdown](Experten-Features#eigene-aktionen-während-des-herunterfahrens) _(DE)_
-5. [Support, Contributions](Support) _(DE)_
-   * [Known Issues](Support#bekannte-probleme) _(DE)_
-   * [Request Help](Support#hilfe-suchen) _(DE)_
-   * [FAQ – Frequently Asked Questions](FAQ) _(DE)_
-   * [Report Issues](Support#bugreports) _(DE)_
-   * [Request Features](Support#featurerequests) _(DE)_
-   * [Contributions / Development](Support#mitarbeit--weiterentwicklung) _(DE)_
+5. [Support, Contributions](en.Support)
+   * [Known Issues](en.Support#known-issues)
+   * [Request Help](en.Support#request-help)
+   * [FAQ – Frequently Asked Questions](en.FAQ)
+   * [Report Issues](en.Support#bug-reports)
+   * [Request Features](en.Support#feature-requests)
+   * [Contributions / Development](en.Support#contributions--development)
 6. [Miscellaneous](en.Miscellaneous)
    * [Acknowledgements](en.Miscellaneous#acknowledgements)
    * [Project History](en.Miscellaneous#project-history)
