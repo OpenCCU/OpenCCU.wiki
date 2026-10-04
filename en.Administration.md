@@ -85,7 +85,7 @@ OpenCCU automatically creates a configuration backup (`*.sbk`) **every night at 
 * `/media/usb0/backup` – on a connected USB storage device (see below),
 * `/backup/openccu` – when running as a Home Assistant app (see below).
 
-By default, a maximum of **30** backups are kept in the backup directory; older backups are deleted automatically. Under **Settings → Control panel → Advanced settings**, the automatic backup can be disabled via **Auto Backups**, an alternative backup directory can be defined via **Backup Storage Path** and the maximum number of backups to keep via **Backup Quantity (max.)**. The backup directory can also be a network drive of a NAS system mounted e.g. via NFS or CIFS (see [Custom Actions during Boot](Experten-Features#eigene-aktionen-während-des-bootvorgangs) _(DE)_).
+By default, a maximum of **30** backups are kept in the backup directory; older backups are deleted automatically. Under **Settings → Control panel → Advanced settings**, the automatic backup can be disabled via **Auto Backups**, an alternative backup directory can be defined via **Backup Storage Path** and the maximum number of backups to keep via **Backup Quantity (max.)**. The backup directory can also be a network drive of a NAS system mounted e.g. via NFS or CIFS (see [Custom Actions during Boot](en.Expert-Features#custom-actions-during-boot)).
 
 #### On a Connected USB Stick
 

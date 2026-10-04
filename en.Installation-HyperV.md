@@ -37,7 +37,7 @@
    ![VHD size](images/ova/hyperv/hyperv-schritt7.png)
 
 7. **First start / diagnosis**
-   Start the VM. The console display may only show a **blinking cursor**. With **`ALT` + `F2`**, additional information on the startup can be displayed to identify errors if necessary. After a successful start, the WebUI is accessible at **`http://openccu/`** (or the IP address assigned via DHCP). Then integrate the `HB-RF-ETH` under **Settings → Control panel → Advanced settings → IP address (HB-RF-ETH)** (see [HB-RF-ETH Connection](Experten-Features#hb-rf-eth-anbindung) _(DE)_) or configure the LAN gateway. Afterwards, the [first steps after installation](en.Installation#first-steps-after-installation) help with the further setup.
+   Start the VM. The console display may only show a **blinking cursor**. With **`ALT` + `F2`**, additional information on the startup can be displayed to identify errors if necessary. After a successful start, the WebUI is accessible at **`http://openccu/`** (or the IP address assigned via DHCP). Then integrate the `HB-RF-ETH` under **Settings → Control panel → Advanced settings → IP address (HB-RF-ETH)** (see [HB-RF-ETH Connection](en.Expert-Features#hb-rf-eth-connection)) or configure the LAN gateway. Afterwards, the [first steps after installation](en.Installation#first-steps-after-installation) help with the further setup.
 
 ## Updates
 

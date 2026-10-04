@@ -73,7 +73,7 @@ This is a known issue that can occur if OpenCCU starts without a valid system ti
 
 ### What do the alarm messages "WatchDog: …" in the WebUI mean?
 
-OpenCCU continuously monitors important system services and system states using [Monit](Experten-Features#monit-watchdog-weboberfläche) _(DE)_. If the monitoring detects a problem, an alarm message whose name starts with `WatchDog:` appears in the WebUI. The most important messages are:
+OpenCCU continuously monitors important system services and system states using [Monit](en.Expert-Features#monit-watchdog-web-interface). If the monitoring detects a problem, an alarm message whose name starts with `WatchDog:` appears in the WebUI. The most important messages are:
 
 | Message | Meaning | Remedy |
 | --- | --- | --- |

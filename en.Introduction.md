@@ -149,7 +149,7 @@ An excerpt of these partly exclusive features that OpenCCU offers compared to a 
     * `jq` – JSON parsing tool
     * `ethtool` – command line tool to obtain additional information about the network connection
     * `f2fs` – F2FS file system for optimized use of connected flash-based USB drives.
-    * `monit` – monitoring of all important system services including a [WatchDog web interface](Experten-Features#monit-watchdog-weboberfläche) _(DE)_
+    * `monit` – monitoring of all important system services including a [WatchDog web interface](en.Expert-Features#monit-watchdog-web-interface)
     * `tailscale` – integrated Tailscale VPN client for secure remote access
     * `net-snmp` – SNMP service for integration into network monitoring systems
     * `triggerAlarm.tcl` – allows user-defined triggering of WebUI alarm messages
@@ -207,9 +207,9 @@ Integration of now around 90 additional modifications to the WebUI, providing th
 
 ## Limitations
 
-* No web-based configuration/setup option for the WLAN/Bluetooth connection (see [Expert Features](Experten-Features#wlanwifi-nutzung) _(DE)_).
-* No web-based configuration/setup option for operation as a pure LAN gateway (see [Expert Features](Experten-Features#lan-gateway-betrieb) _(DE)_).
-* No web-based configuration/setup option for the NUT-based UPS connection (see [Expert Features](Experten-Features#usv-clientserver-nut) _(DE)_).
+* No web-based configuration/setup option for the WLAN/Bluetooth connection (see [Expert Features](en.Expert-Features#wlanwifi-usage)).
+* No web-based configuration/setup option for operation as a pure LAN gateway (see [Expert Features](en.Expert-Features#lan-gateway-mode)).
+* No web-based configuration/setup option for the NUT-based UPS connection (see [Expert Features](en.Expert-Features#ups-clientserver-nut)).
 * In the container variants (Docker/OCI, LXC, Kubernetes, Home Assistant), updates are performed via the respective platform and not via the WebUI. The network configuration and the kernel modules for the radio modules are provided by the host system.
 * When using the Home Assistant app, `HmIP-HAP` or `HmIPW-DRAP` can only be used together with the additional "OpenCCU HAP/DRAP-Helper" app.
 * The logic layer (ReGaHss) and the Homematic IP service (HMIPServer) are only provided by eQ-3 as binaries. Bugs in these components can therefore only be fixed by the manufacturer.

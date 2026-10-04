@@ -66,17 +66,18 @@ _OpenCCU_ is an alternative, **open-source based** operating system for running 
       * [Negated Conditions in Programs](Tipps#negierte-bedingungen-in-programmen) _(DE)_
       * [Time Module with Extended Astro Function](Tipps#zeitmodul-mit-erweiterter-astro-funktion-offset-und-limit) _(DE)_
       * [Disable Internet Connection Monitoring](Tipps#überwachung-der-internet-verbindung-deaktivieren) _(DE)_
-   * [Expert Features](Experten-Features) _(DE)_
-     * [WLAN/WiFi Support](Experten-Features#wlanwifi-nutzung) _(DE)_
-     * [Bluetooth Support](Experten-Features#bluetooth-nutzung) _(DE)_
-     * [LAN Gateway Mode](Experten-Features#lan-gateway-betrieb) _(DE)_
-     * [UPS Client/Server Mode](Experten-Features#usv-clientserver-nut) _(DE)_
-     * [USB Boot](Experten-Features#usb-boot) _(DE)_
-     * [Monit WatchDog Web Interface](Experten-Features#monit-watchdog-weboberfläche) _(DE)_
-     * [HB-RF-ETH Connection](Experten-Features#hb-rf-eth-anbindung) _(DE)_
-     * [Individual Diagram/Backup Storage Path](Experten-Features#individueller-diagrammbackup-speicherpfad) _(DE)_
-     * [Custom Actions during Boot](Experten-Features#eigene-aktionen-während-des-bootvorgangs) _(DE)_
-     * [Custom Actions during Shutdown](Experten-Features#eigene-aktionen-während-des-herunterfahrens) _(DE)_
+   * [Expert Features](en.Expert-Features)
+     * [WLAN/WiFi Support](en.Expert-Features#wlanwifi-usage)
+     * [Bluetooth Support](en.Expert-Features#bluetooth-usage)
+     * [LAN Gateway Mode](en.Expert-Features#lan-gateway-mode)
+     * [UPS Client/Server Mode](en.Expert-Features#ups-clientserver-nut)
+     * [USB Boot](en.Expert-Features#usb-boot)
+     * [Monit WatchDog Web Interface](en.Expert-Features#monit-watchdog-web-interface)
+     * [SNMP](en.Expert-Features#snmp)
+     * [HB-RF-ETH Connection](en.Expert-Features#hb-rf-eth-connection)
+     * [Individual Diagram/Backup Storage Path](en.Expert-Features#individual-diagrambackup-storage-path)
+     * [Custom Actions during Boot](en.Expert-Features#custom-actions-during-boot)
+     * [Custom Actions during Shutdown](en.Expert-Features#custom-actions-during-shutdown)
 5. [Support, Contributions](en.Support)
    * [Known Issues](en.Support#known-issues)
    * [Request Help](en.Support#request-help)

@@ -49,7 +49,7 @@ If you want to run **OpenCCU** on powerful standard hardware – e.g. an **Intel
    **Shut down** the system, **remove the USB stick** and start the system **only with the target storage device**.
 
 10. **Open the WebUI & check the radio module**
-    OpenCCU should now boot up normally. The WebUI is accessible at **`http://openccu/`** (or the IP assigned via DHCP). A connected **USB radio module** (e.g. `HmIP-RFUSB` or `HB-RF-USB-2`) should be detected directly; an `HB-RF-ETH` is integrated under **Settings → Control panel → Advanced settings → IP address (HB-RF-ETH)** (see [HB-RF-ETH Connection](Experten-Features#hb-rf-eth-anbindung) _(DE)_). Afterwards, the [first steps after installation](en.Installation#first-steps-after-installation) help with the further setup.
+    OpenCCU should now boot up normally. The WebUI is accessible at **`http://openccu/`** (or the IP assigned via DHCP). A connected **USB radio module** (e.g. `HmIP-RFUSB` or `HB-RF-USB-2`) should be detected directly; an `HB-RF-ETH` is integrated under **Settings → Control panel → Advanced settings → IP address (HB-RF-ETH)** (see [HB-RF-ETH Connection](en.Expert-Features#hb-rf-eth-connection)). Afterwards, the [first steps after installation](en.Installation#first-steps-after-installation) help with the further setup.
 
 ## Updates
 

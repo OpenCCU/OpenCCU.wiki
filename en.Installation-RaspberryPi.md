@@ -13,7 +13,7 @@ If you want to use your own **Raspberry Pi** based hardware for running **OpenCC
   | Raspberry Pi 3 Model B/B+/A+, Compute Module 3, Raspberry Pi Zero 2 W | `rpi3` |
 
   Older models (Raspberry Pi 1, Raspberry Pi Zero/Zero W, Raspberry Pi 2) are no longer supported since version 3.87.6.20260313; the last version available for these models is 3.85.7.20260131.
-* A **microSD card** (or a USB stick, a USB SSD or, with the Raspberry Pi 5, also an NVMe SSD, see [USB Boot](Experten-Features#usb-boot) _(DE)_) with at least **8 GB**.
+* A **microSD card** (or a USB stick, a USB SSD or, with the Raspberry Pi 5, also an NVMe SSD, see [USB Boot](en.Expert-Features#usb-boot)) with at least **8 GB**.
 * A suitable **power supply** – an insufficient power supply leads to instabilities and is reported with the alarm message `WatchDog: low-voltage`.
 * A [supported radio module](en.Introduction#requirements), e.g. `RPI-RF-MOD`, `HmIP-RFUSB` or `HB-RF-USB-2`.
 * A computer with a card reader and the [Raspberry Pi Imager](https://www.raspberrypi.com/software/).
@@ -48,7 +48,7 @@ If you want to use your own **Raspberry Pi** based hardware for running **OpenCC
    Depending on the hardware, either plug the **`RPI-RF-MOD`** (or `HM-MOD-RPI-PCB`) **onto the GPIO header** **or** connect a **USB radio module** (e.g. **`HmIP-RFUSB`**, **`HB-RF-USB`/`-2`**). Then close the case.
 
 8. **Put into operation**
-   Connect the Raspberry Pi to the local network via an **Ethernet cable** and connect the **power supply**. The Raspberry Pi Zero 2 W, which has no Ethernet port, requires a USB Ethernet adapter or a [WLAN connection](Experten-Features#wlanwifi-nutzung) _(DE)_ set up beforehand.
+   Connect the Raspberry Pi to the local network via an **Ethernet cable** and connect the **power supply**. The Raspberry Pi Zero 2 W, which has no Ethernet port, requires a USB Ethernet adapter or a [WLAN connection](en.Expert-Features#wlanwifi-usage) set up beforehand.
 
 9. **Observe the startup**
    The Raspberry Pi starts automatically. The **status LEDs** indicate the boot process (see [Status LED Function](en.Administration#status-led-function)); the **first start** may take **a little longer**.
