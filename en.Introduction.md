@@ -17,18 +17,18 @@ Since version 3.89.9, OpenCCU obtains the CCU base components (e.g. ReGaHss, HMI
 
 OpenCCU can be installed on the following commercially available complete hardware (computer + HomeMatic communication module):
 
-* [CCU3](Installation-CCU3) _(DE)_
-* [ELV-Charly](Installation-ELV-Charly) _(DE)_
+* [CCU3](en.Installation-CCU3)
+* [ELV-Charly](en.Installation-ELV-Charly)
 
 or on the following self-assembled SBC/communication hardware or in the following virtualization environments:
 
 1. Hardware/virtualization environment:
     * _Hardware_:
       * [Raspberry Pi](en.Installation-RaspberryPi) – Raspberry Pi 5, Raspberry Pi 4/400/CM4, Raspberry Pi 3/3+/CM3 as well as Raspberry Pi Zero 2 W
-      * Hardkernel ODROID – ODROID-N2/N2+, ODROID-C4, ODROID-C2
-      * ASUS Tinker Board 2/2S
-      * [Generic x86_64](Installation-Generic-x86_64) _(DE)_ – standard x86_64 systems (e.g. Intel NUC) with UEFI boot
-      * Generic aarch64 – standard ARM64 systems with UEFI boot
+      * [Hardkernel ODROID](en.Installation-ODROID) – ODROID-N2/N2+, ODROID-C4, ODROID-C2
+      * [ASUS Tinker Board 2/2S](en.Installation-Tinkerboard2)
+      * [Generic x86_64](en.Installation-Generic-x86_64) – standard x86_64 systems (e.g. Intel NUC) with UEFI boot
+      * [Generic aarch64](en.Installation-Generic-x86_64) – standard ARM64 systems with UEFI boot
 
     * _Virtualization environment_:
       * [Proxmox Virtual Environment](Installation-Proxmox-VE) _(DE)_
@@ -48,9 +48,9 @@ or on the following self-assembled SBC/communication hardware or in the followin
 
     > **Note:** Since version 3.87.6.20260313, OpenCCU is provided exclusively as a 64-bit system. Container variants (Docker/OCI, LXC, Kubernetes, Home Assistant) are therefore only available for **amd64** and **arm64** hosts. The following are no longer supported:
     > * Raspberry Pi 1, Raspberry Pi Zero/Zero W and Raspberry Pi 2 (last supported version: 3.85.7.20260131)
-    > * ASUS Tinker Board/Tinker Board S (successor: ASUS Tinker Board 2/2S)
+    > * [ASUS Tinker Board/Tinker Board S](en.Installation-Tinkerboard) (successor: ASUS Tinker Board 2/2S)
 
-2. A microSD card/USB stick/SSD/eMMC or virtual disk size of at least 8 GB. Storage media with only 4 GB are no longer sufficient since version 3.87.6.20260509 (2 GB root file system).
+2. A microSD card, USB stick, SSD or eMMC storage with at least 8 GB or, for virtual machines, a virtual disk with at least 6 GB (recommended: 8 GB). Storage media with only 4 GB are no longer sufficient since version 3.87.6.20260509 (2 GB root file system).
 3. At least 1 GB of RAM (absolute minimum), 2 GB or more are recommended.
 4. To enable communication with HomeMatic/BidCos-RF/Homematic IP or HomeMatic Wired/Homematic IP Wired devices of eQ-3/ELV, one or a combination of the following radio/wired access hardware must be used:
 

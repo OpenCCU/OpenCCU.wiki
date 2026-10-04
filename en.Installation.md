@@ -54,13 +54,13 @@ More detailed installation guides for all supported platforms can be found in th
 
 The following sections describe how to install and run OpenCCU on dedicated hardware:
 
-* [CCU3](Installation-CCU3) _(DE)_
-* [ELV-Charly](Installation-ELV-Charly) _(DE)_
+* [CCU3](en.Installation-CCU3)
+* [ELV-Charly](en.Installation-ELV-Charly)
 * [Raspberry Pi](en.Installation-RaspberryPi) – Raspberry Pi 5, Raspberry Pi 4/400/CM4, Raspberry Pi 3/3+/3 A+/CM3 as well as Raspberry Pi Zero 2 W
-* Hardkernel ODROID – ODROID-N2/N2+, ODROID-C4, ODROID-C2
-* ASUS Tinker Board 2/2S
-* [Generic x86_64](Installation-Generic-x86_64) _(DE)_ – standard x86_64 systems (e.g. Intel NUC) with UEFI boot
-* Generic aarch64 – standard ARM64 systems with UEFI boot
+* [Hardkernel ODROID](en.Installation-ODROID) – ODROID-N2/N2+, ODROID-C4, ODROID-C2
+* [ASUS Tinker Board 2/2S](en.Installation-Tinkerboard2)
+* [Generic x86_64](en.Installation-Generic-x86_64) – standard x86_64 systems (e.g. Intel NUC) with UEFI boot
+* [Generic aarch64](en.Installation-Generic-x86_64) – standard ARM64 systems with UEFI boot
 
 ## Basic Installation (Virtual)
 
@@ -95,7 +95,7 @@ Once the basic installation on your own hardware or in a virtualization environm
 
 Due to the extensive compatibility between the operating system/firmware used on the CCU3 and OpenCCU, manual adjustments are usually only necessary when switching from a CCU3 firmware to OpenCCU if you switch directly to a **virtual** OpenCCU system. More information on switching to a virtual OpenCCU can be found [here](#upgrade-to-a-virtual-openccu).
 
-If OpenCCU has been installed directly on the existing CCU3 hardware according to the [installation guide](Installation-CCU3) _(DE)_, the configuration **including** installed CCU add-ons should have been transferred automatically – no further steps are required. If, on the other hand, you switch from the CCU3 hardware to another hardware platform (e.g. Raspberry Pi, ODROID), the system backup (`*.sbk`) previously exported via the CCU3 WebUI can be imported via the OpenCCU WebUI after the fresh basic installation. No further steps are necessary.
+If OpenCCU has been installed directly on the existing CCU3 hardware according to the [installation guide](en.Installation-CCU3), the configuration **including** installed CCU add-ons should have been transferred automatically – no further steps are required. If, on the other hand, you switch from the CCU3 hardware to another hardware platform (e.g. Raspberry Pi, ODROID), the system backup (`*.sbk`) previously exported via the CCU3 WebUI can be imported via the OpenCCU WebUI after the fresh basic installation. No further steps are necessary.
 
 ### Upgrade from CCU2
 

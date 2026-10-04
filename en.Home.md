@@ -20,11 +20,12 @@ _OpenCCU_ is an alternative, **open-source based** operating system for running 
 2. [Installation](en.Installation)
    * [Quick Start](en.Installation#quick-start)
    * [Basic Installation (Hardware)](en.Installation#basic-installation-hardware)
-     * [CCU3](Installation-CCU3) _(DE)_
-     * [ELV-Charly](Installation-ELV-Charly) _(DE)_
+     * [CCU3](en.Installation-CCU3)
+     * [ELV-Charly](en.Installation-ELV-Charly)
      * [Raspberry Pi](en.Installation-RaspberryPi)
-     * [ASUS Tinker Board](Installation-Tinkerboard) _(DE)_
-     * [Generic x86_64](Installation-Generic-x86_64) _(DE)_
+     * [ODROID](en.Installation-ODROID)
+     * [ASUS Tinker Board 2/2S](en.Installation-Tinkerboard2)
+     * [Generic x86_64/aarch64](en.Installation-Generic-x86_64)
    * [Basic Installation (Virtual)](en.Installation#basic-installation-virtual)
      * [Proxmox Virtual Environment](Installation-Proxmox-VE) _(DE)_
      * [Home Assistant App](Installation-HomeAssistant)
