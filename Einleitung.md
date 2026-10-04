@@ -82,6 +82,8 @@ oder auf folgender selbst zusammengestellter SBC/Kommunikations Hardware- bzw. u
    | __Nicht nutzbar:__ | | | | |
    | [HmIP-WLAN-HAP](https://de.elv.com/homematic-ip-wlan-access-point-hmip-wlan-hap-fuer-smart-homehausautomation-153663) | WLAN HmIP Access Point | :x: | :x: | :x: | :x: |
 
+Welche HomeMatic- und Homematic IP-Geräte von OpenCCU unterstützt werden, zeigt die Liste der [unterstützten Geräte](Unterstützte-Geräte).
+
 ## Features
 
 OpenCCU ist systembedingt zu der Betriebssystemsoftware einer CCU-Zentrale der Firma eQ-3/ELV (CCU2/CCU3) (die den gleichen Versionsstand hat) 100% kompatibel. Dies bedeutet, dass nicht nur dieselben Homematic / Homematic IP Geräte angelernt/genutzt werden können, auch verhält sich OpenCCU in Punkto Funktionalität und WebUI vollkommen kompatibel. Des Weiteren kann die komplette Konfiguration zwischen der Standard Betriebssystemsoftware von eQ-3/ELV und OpenCCU ausgetauscht werden und ein Wechsel zwischen den beiden Betriebssystemen ist somit jederzeit möglich.
