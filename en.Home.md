@@ -18,14 +18,14 @@ _OpenCCU_ is an alternative, **open-source based** operating system for running 
    * [License & Liability](en.Introduction#license--liability)
    * [Commercial Distribution](en.Introduction#commercial-distribution)
 2. [Installation](en.Installation)
-   * [Quick Start](Installation#schnellstart) _(DE)_
-   * [Basic Installation (Hardware)](Installation#grundinstallation-hardware) _(DE)_
+   * [Quick Start](en.Installation#quick-start)
+   * [Basic Installation (Hardware)](en.Installation#basic-installation-hardware)
      * [CCU3](Installation-CCU3) _(DE)_
      * [ELV-Charly](Installation-ELV-Charly) _(DE)_
      * [Raspberry Pi](en.Installation-RaspberryPi)
      * [ASUS Tinker Board](Installation-Tinkerboard) _(DE)_
      * [Generic x86_64](Installation-Generic-x86_64) _(DE)_
-   * [Basic Installation (Virtual)](Installation#grundinstallation-virtuell) _(DE)_
+   * [Basic Installation (Virtual)](en.Installation#basic-installation-virtual)
      * [Proxmox Virtual Environment](Installation-Proxmox-VE) _(DE)_
      * [Home Assistant App](Installation-HomeAssistant)
      * [Docker Container (OCI)](Installation-Docker-OCI)
@@ -40,14 +40,15 @@ _OpenCCU_ is an alternative, **open-source based** operating system for running 
      * [VMware ESXi](Installation-vmWare-ESXi) _(DE)_
      * [VMware Workstation Player](Installation-vmWare-Workstation-Player) _(DE)_
      * [Hyper-V](Installation-HyperV) _(DE)_
-   * [Configuration Transfer](Installation#konfigurationsübernahme) _(DE)_
-     * [Upgrade from CCU3](Installation#umstieg-von-ccu3) _(DE)_
-     * [Upgrade from CCU2](Installation#umstieg-von-ccu2) _(DE)_
-     * [Upgrade from CCU1](Installation#umstieg-von-ccu1) _(DE)_
-     * [Upgrade to a virtual OpenCCU](Installation#umstieg-zu-virtuellem-openccu) _(DE)_
+   * [Configuration Transfer](en.Installation#configuration-transfer)
+     * [Upgrade from CCU3](en.Installation#upgrade-from-ccu3)
+     * [Upgrade from CCU2](en.Installation#upgrade-from-ccu2)
+     * [Upgrade from CCU1](en.Installation#upgrade-from-ccu1)
+     * [Upgrade to a Virtual OpenCCU](en.Installation#upgrade-to-a-virtual-openccu)
      * [Migration from FHEM](Migration-FHEM) _(DE)_
-     * [Migration from RaspberryMatic](Installation#migration-von-raspberrymatic) _(DE)_
-     * [Migration of the RaspberryMatic HA add-on](Installation#migration-des-raspberrymatic-ha-add-ons) _(DE)_
+     * [Migration from RaspberryMatic](en.Installation#migration-from-raspberrymatic)
+     * [Migration of the RaspberryMatic HA Add-on](en.Installation#migration-of-the-raspberrymatic-ha-add-on)
+   * [First Steps after Installation](en.Installation#first-steps-after-installation)
    * [Uninstallation](Deinstallation) _(DE)_
 3. [Administration](en.Administration)
    * [Firmware Update/Upgrade](en.Administration#firmware-updateupgrade)

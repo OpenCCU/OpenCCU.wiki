@@ -8,7 +8,7 @@ In addition to all **[Contributors](https://github.com/OpenCCU/OpenCCU/graphs/co
 
 OpenCCU was started in 2015 under the name **RaspberryMatic** as an alternative, open-source based operating system for a cloud-free HomeMatic/Homematic IP central control unit. On the occasion of the project's 10th anniversary, the **[renaming to OpenCCU](https://github.com/orgs/OpenCCU/discussions/3208)** was announced on 2025-09-19, together with a common development platform with eQ-3. The first release under the new name was **[OpenCCU 3.83.6.20251025](https://github.com/OpenCCU/OpenCCU/releases/tag/3.83.6.20251025)** published on 2025-10-25.
 
-Information on how to migrate an existing RaspberryMatic installation can be found under [Migration from RaspberryMatic](Installation#migration-von-raspberrymatic) _(DE)_ and [Migration of the RaspberryMatic HA add-on](Installation#migration-des-raspberrymatic-ha-add-ons) _(DE)_.
+Information on how to migrate an existing RaspberryMatic installation can be found under [Migration from RaspberryMatic](en.Installation#migration-from-raspberrymatic) and [Migration of the RaspberryMatic HA add-on](en.Installation#migration-of-the-raspberrymatic-ha-add-on).
 
 ## Literature & Talks
 
