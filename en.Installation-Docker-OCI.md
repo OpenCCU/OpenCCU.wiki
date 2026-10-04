@@ -1,21 +1,26 @@
-It is possible to run **OpenCCU** as a **Docker/OCI container** on existing **amd64**, **aarch64/arm64**, or **arm** systems. While the container provides almost all functionality of a “normal” OpenCCU system, certain features—such as **network setup** or the **WebUI-based update mechanism**—are intentionally disabled, since these operations are typically performed on the **host system** rather than inside the container.
+**OpenCCU** can be run as a **Docker/OCI container** on existing **amd64** or **arm64 (aarch64)** systems. The container provides almost all functionality of a "normal" OpenCCU system; certain features – such as the **network setup** or the **WebUI-based update mechanism** – are intentionally disabled, however, since these tasks are typically performed on the **host system** rather than inside the container.
 
-As with a standard OpenCCU installation, you will need compatible **Homematic RF modules**. However, the relevant **kernel drivers** for devices like `RPI-RF-MOD`, `HM-MOD-RPI-PCB`, `HmIP-RFUSB` as well as **HB-RF-USB / HB-RF-USB-2** and **HB-RF-ETH** must be installed **on the host**, not inside the container. The container will then use these preloaded drivers.
-You can install these drivers either via the dedicated **`install-docker.sh`** script or **manually**. In either case, the required kernel modules (kindly provided and maintained by **[@alexreinert](https://github.com/alexreinert)** via **[piVCCU](https://github.com/alexreinert/piVCCU)**) are installed on the host.
+As with a regular OpenCCU installation, compatible **Homematic radio modules** are required. However, the corresponding **kernel drivers** for radio modules such as `RPI-RF-MOD`, `HM-MOD-RPI-PCB`, `HmIP-RFUSB` as well as for the **HB-RF-USB / HB-RF-USB-2** and **HB-RF-ETH** adapters must be installed **on the host**, not inside the container; the container then uses these already loaded drivers. The drivers can be installed either via the **`install-docker.sh`** script or **manually**. In both cases, the kernel modules provided by **[@alexreinert](https://github.com/alexreinert)** via **[piVCCU](https://github.com/alexreinert/piVCCU)** are installed on the host.
 
 > [!IMPORTANT]
 > ### Known limitations
-> To communicate with a **`HmIP-HAP`** or **`HmIPW-DRAP`**, the approach below uses a **`macvlan`** Docker network. This requires **two static IP addresses**—`<IP-ADDRESS>` and `<AUX-ADDRESS>`—from your LAN that are **outside your DHCP range** (i.e., *not* assigned by your router). Assign `<IP-ADDRESS>` to the container and `<AUX-ADDRESS>` to the Docker host so **host and container can reach each other**.
+> To enable OpenCCU to communicate with an **`HmIP-HAP`** or **`HmIPW-DRAP`**, the following guide uses a **`macvlan`** Docker network. This requires **two static IP addresses** – `<IP-ADDRESS>` and `<AUX-ADDRESS>` – from your local network that are **outside the DHCP range** of your router. `<IP-ADDRESS>` is assigned to the container and `<AUX-ADDRESS>` to the Docker host so that **host and container can reach each other**.
 
 ---
 
-## Prerequisites
+## Requirements
 
-1. **Install Docker** on the host where the container will run:
+* A Debian-based **amd64** or **arm64** host system (e.g. Debian, Ubuntu, Raspberry Pi OS 64-bit, Armbian). 32-bit systems are no longer supported since OpenCCU 3.87.6.20260313.
+* A current version of the `pivccu-modules-dkms` kernel modules (at least **1.0.88**). Older versions cause the Homematic IP service in the container not to start or an `HmIP-RFUSB-TK` not to be detected.
+* A [supported radio module](en.Introduction#requirements).
+
+Install and prepare Docker on the host:
+
+1. **Install Docker**:
    ```sh
    sudo sh -c "wget -qO - https://get.docker.com | bash -"
    ```
-2. **Add your user** to the `docker` group so it can run Docker commands:
+2. **Add your user to the `docker` group** so that it can run Docker commands:
    ```sh
    sudo usermod -aG docker $USER
    exec su -l $USER
@@ -25,56 +30,56 @@ You can install these drivers either via the dedicated **`install-docker.sh`** s
    docker run hello-world
    ```
 
-After completing these steps, your host is ready to run standard Docker containers.
+Afterwards, the host is ready to run Docker containers.
 
 ---
 
-## Installation Procedure
+## Installation
 
-To set up all requirements and run the OpenCCU container you can either use the **script-based** approach (`install-docker.sh`) or follow the **manual** steps using `docker pull`, `docker load`, or a `docker compose`-based workflow.
+To set up all requirements and start the OpenCCU container, you can either use the `install-docker.sh` **script** or proceed **manually** with `docker pull`, `docker load` or **Docker Compose**.
 
-**Placeholders used below:** replace these with values that match your environment.
+**Placeholders used** – replace them with the values of your environment:
 
-- `<IP-ADDRESS>` — the **static IP** (e.g., `192.168.178.4`) to assign to the container; choose one from your LAN **outside** the DHCP range.
-- `<AUX-ADDRESS>` — an **auxiliary static IP** (e.g., `192.168.178.3`) to assign to the **host**, so host and container can communicate on the same subnet; again **outside** the DHCP range and **not** the host’s main IP.
-- `<INTERFACE>` — the host’s **primary network interface** (e.g., `eth0`) connected to your LAN.
-- `<SUBNET>` — the LAN subnet (e.g., `192.168.178.0/24`).
-- `<GATEWAY>` — the default gateway IP (e.g., `192.168.178.1`).
+- `<IP-ADDRESS>` – the **static IP address** (e.g. `192.168.178.4`) of the container; **outside** the DHCP range.
+- `<AUX-ADDRESS>` – an **auxiliary static IP address** (e.g. `192.168.178.3`) for the **host**, so that host and container can communicate in the same subnet; also **outside** the DHCP range and **not** the host's main IP.
+- `<INTERFACE>` – the **primary network interface** of the host (e.g. `eth0`).
+- `<SUBNET>` – the subnet of the local network (e.g. `192.168.178.0/24`).
+- `<GATEWAY>` – the IP address of the default gateway (e.g. `192.168.178.1`).
 
 ### Automatic Installation
 
-If you prefer a streamlined setup (or have limited Linux/Docker experience), use the all-in-one installer:
+For the simplest possible setup (or with little Linux/Docker experience), the installation script is recommended:
 
 1. Run:
    ```sh
    wget -qO - https://openccu.de/install-docker.sh | bash -
    ```
-   If the script requests elevated privileges, rerun it with `sudo`:
+   If the script requests elevated privileges, run it again with `sudo`:
    ```sh
    sudo sh -c "wget -qO - https://openccu.de/install-docker.sh | bash -"
    ```
-   During installation, the script may prompt for:
-   - `<IP-ADDRESS>` — container IP (static, non-DHCP)
-   - `<AUX-ADDRESS>` — auxiliary host IP (static, non-DHCP)
-   - `<INTERFACE>`, `<SUBNET>`, `<GATEWAY>` — auto-detected but can be adjusted
+   During the installation, the script may ask for the following values:
+   - `<IP-ADDRESS>` – IP address of the container (static, outside DHCP)
+   - `<AUX-ADDRESS>` – auxiliary IP address of the host (static, outside DHCP)
+   - `<INTERFACE>`, `<SUBNET>`, `<GATEWAY>` – detected automatically, but can be adjusted
 
 2. Start the container:
    ```sh
    docker start -i ccu
    ```
-   *Note:* Omit `-i` to start detached in the background.
+   *Note:* Without `-i`, the container starts in the background.
 
-You can rerun the script occasionally to verify your Docker setup or to adapt to changes in OpenCCU. If you downloaded the script, remember to **update it periodically** to pick up improvements.
+The script can be run again at any time to check the Docker setup, to adapt to changes in OpenCCU or to update OpenCCU. Further settings of the script are described in the [appendix](#additional-install-dockersh-settings).
 
 ### Manual Installation
 
-If you prefer full control (or are using tools like **Docker Compose**), follow these steps.
+For full control (or when using tools such as **Docker Compose**), proceed as follows.
 
 #### Host Dependencies
 
-Install third-party dependencies on the **Docker host** so the OpenCCU container can access Homematic RF hardware correctly:
+Install the following dependencies on the **Docker host** so that the OpenCCU container can access the Homematic radio hardware correctly:
 
-1. **Install `pivccu-modules-dkms`** (drivers for `RPI-RF-MOD`, `HM-MOD-RPI-PCB`, `HmIP-RFUSB`):
+1. **Install `pivccu-modules-dkms`** (drivers for `RPI-RF-MOD`, `HM-MOD-RPI-PCB`, `HmIP-RFUSB` as well as `HB-RF-USB(-2)`/`HB-RF-ETH`):
    ```sh
    sudo apt install wget ca-certificates build-essential bison flex libssl-dev gpg
    wget -qO - https://apt.pivccu.de/piVCCU/public.key | sudo gpg --dearmor -o /usr/share/keyrings/pivccu-archive-keyring.gpg
@@ -82,37 +87,30 @@ Install third-party dependencies on the **Docker host** so the OpenCCU container
    sudo apt update
    sudo apt install pivccu-modules-dkms
    ```
-2. **Raspberry Pi with GPIO-attached RF module** (`RPI-RF-MOD` / `HM-MOD-RPI-PCB`) — *not required for `HB-RF-USB`, `HB-RF-USB-2`, `HB-RF-ETH`, or `HmIP-RFUSB`*:
-   1. Install device-tree patches:
-      ```sh
-      sudo apt install pivccu-modules-raspberrypi
-      ```
-   2. Disable Bluetooth:
-      ```sh
-      sudo bash -c 'cat <<EOT >>/boot/config.txt
-      dtoverlay=disable-bt
-      EOT'
-      systemctl is-active --quiet hciuart.service && sudo systemctl disable hciuart.service
-      ```
-      *Note:* If `/boot/config.txt` does not exist, use `/boot/firmware/usercfg.txt`.
-   3. Disable serial console:
-      ```sh
-      sudo sed -i /boot/cmdline.txt -e "s/console=\(serial0\|ttyAMA0\),[0-9]\+ //"
-      ```
-      Alternate method (if you run into problems):
-      ```sh
-      sudo bash -c 'cat <<EOT >>/boot/config.txt
-      dtoverlay=miniuart-bt
-      core_freq=250
-      EOT'
-      ```
-      *Note:* If `/boot/config.txt` does not exist, use `/boot/firmware/usercfg.txt`.
-
-      Disable and **mask** any serial getty on `ttyAMA0`:
-      ```sh
-      sudo systemctl stop serial-getty@ttyAMA0.service && sudo systemctl disable serial-getty@ttyAMA0.service && sudo systemctl mask serial-getty@ttyAMA0.service 
-      ```
-3. **HmIP-RFUSB** — ensure **no conflicting udev rule** is present:
+   Compiling the modules requires the **kernel headers** of the running kernel, e.g. `linux-headers-rpi-v8` on Raspberry Pi OS (64-bit) or `linux-headers-$(uname -r)` on Debian/Ubuntu.
+2. **GPIO radio module** (`RPI-RF-MOD` / `HM-MOD-RPI-PCB`) – *not required for `HB-RF-USB`, `HB-RF-USB-2`, `HB-RF-ETH` or `HmIP-RFUSB`*:
+   * **Armbian:** Install the device tree overlays:
+     ```sh
+     sudo apt install pivccu-devicetree-armbian
+     ```
+   * **Raspberry Pi OS:**
+     1. Install the device tree overlays:
+        ```sh
+        sudo apt install pivccu-modules-raspberrypi
+        ```
+     2. Move Bluetooth to the mini UART (not on the Raspberry Pi 5):
+        ```sh
+        sudo bash -c 'cat <<EOT >>/boot/firmware/config.txt
+        dtoverlay=miniuart-bt
+        EOT'
+        ```
+     3. Disable the serial console:
+        ```sh
+        sudo sed -i /boot/firmware/cmdline.txt -e "s/console=\(serial0\|ttyAMA0\),[0-9]\+ //"
+        sudo systemctl stop serial-getty@ttyAMA0.service && sudo systemctl disable serial-getty@ttyAMA0.service && sudo systemctl mask serial-getty@ttyAMA0.service
+        ```
+     *Note:* On older Raspberry Pi OS versions, the files `config.txt` and `cmdline.txt` are located directly under `/boot/`.
+3. **HmIP-RFUSB** – ensure that **no conflicting udev rule** is present:
    ```sh
    sudo rm -f /etc/udev/rules.d/10-hmiprfusb.rules
    ```
@@ -125,26 +123,20 @@ Install third-party dependencies on the **Docker host** so the OpenCCU container
    ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="8c07", ENV{ID_MM_DEVICE_IGNORE}="1"
    EOF'
    ```
-5. **Load `eq3_char_loop`** at boot:
+5. **Load `eq3_char_loop` at boot**:
    ```sh
    sudo sh -c 'echo eq3_char_loop >/etc/modules-load.d/eq3_char_loop.conf'
    ```
-6. **Start/load required kernel modules** now:
+6. **Start/load the kernel modules now**:
    ```sh
    sudo service pivccu-dkms start
    sudo modprobe eq3_char_loop
    ```
-   *Note:* If `modprobe eq3_char_loop` fails, update kernel headers (common on Raspberry Pi OS 64-bit):
-   ```sh
-   sudo apt update
-   sudo apt install raspberrypi-kernel raspberrypi-kernel-headers raspberrypi-bootloader
-   ```
-   Then repeat:
+   *Note:* If `modprobe eq3_char_loop` fails, install or update the kernel headers (see step 1) and recompile the modules:
    ```sh
    sudo apt install --reinstall pivccu-modules-dkms
-   sudo sh -c 'echo eq3_char_loop >/etc/modules-load.d/eq3_char_loop.conf'
    ```
-7. **Create a `macvlan` network** named `ccu` (skip if you use *docker compose* below to create it automatically):
+7. **Create a `macvlan` network** named `ccu` (not needed when using *Docker Compose*, see below):
    ```sh
    docker network create -d macvlan \
                          --opt parent=<INTERFACE> \
@@ -152,17 +144,16 @@ Install third-party dependencies on the **Docker host** so the OpenCCU container
                          --gateway <GATEWAY> \
                          ccu
    ```
-   *Note:* Replace all `<…>` placeholders as described above.
-8. **Set up a “shim” link** so the **host can reach the container** (macvlan isolates host from containers by default):
+8. **Set up a "shim" link** so that the **host can reach the container** (macvlan isolates host and containers by default):
    ```sh
    sudo ip link add ccu-shim link <INTERFACE> type macvlan mode bridge
    sudo ip addr add <AUX-ADDRESS> dev ccu-shim
    sudo ip link set ccu-shim up
    sudo ip route add <IP-ADDRESS> dev ccu-shim protocol static
    ```
-   These `ip` commands are **not persistent**; run them on **every boot** or add them to a **boot-time script**.
+   These `ip` commands are **not persistent**; they must be run on **every boot** or added to a **boot-time script**.
 
-   Example for Debian/Ubuntu: create `/etc/network/if-up.d/99-ccu-shim-network`:
+   Example for Debian/Ubuntu with ifupdown – create the file `/etc/network/if-up.d/99-ccu-shim-network`:
    ```sh
    #!/bin/sh
    if [ "$IFACE" = "<INTERFACE>" ]; then
@@ -178,7 +169,7 @@ Install third-party dependencies on the **Docker host** so the OpenCCU container
    ```sh
    sudo chmod a+rx /etc/network/if-up.d/99-ccu-shim-network
    ```
-   Example for RaspBerry Pi (Trixie) with Network Manager: 
+   Example for systems with NetworkManager (e.g. Raspberry Pi OS):
    ```sh
    sudo nmcli connection add type macvlan con-name ccu-shim ifname ccu-shim mode bridge dev <INTERFACE>
    sudo nmcli connection modify ccu-shim ipv4.addresses "<AUX-ADDRESS>"
@@ -187,7 +178,7 @@ Install third-party dependencies on the **Docker host** so the OpenCCU container
    sudo nmcli connection modify ccu-shim connection.autoconnect yes
    sudo nmcli connection up ccu-shim
    ```
-   To verify if the settings are properly stored:
+   To verify that the settings have been stored correctly:
    ```sh
    nmcli device status
    ip route show
@@ -195,7 +186,7 @@ Install third-party dependencies on the **Docker host** so the OpenCCU container
 
 #### Container Setup / Startup
 
-You can create/run the container via **`docker pull`**, **`docker load`**, or **Docker Compose** (or use the `install-docker.sh` script). Replace all `<…>` placeholders accordingly.
+The container can be set up via **`docker pull`**, **`docker load`** or **Docker Compose** (or via the `install-docker.sh` script). Replace all `<…>` placeholders accordingly.
 
 ##### Using `docker pull`
 
@@ -218,11 +209,11 @@ You can create/run the container via **`docker pull`**, **`docker load`**, or **
    ```sh
    docker start -i ccu
    ```
-   *Note:* Omit `-i` to run detached.
+   *Note:* Without `-i`, the container starts in the background.
 
 ##### Using `docker load`
 
-1. Download the latest OpenCCU Docker/OCI image:
+1. Download the latest OpenCCU Docker/OCI image (on arm64 hosts, use `oci_arm64` instead of `oci_amd64`):
    ```sh
    wget https://github.com/OpenCCU/OpenCCU/releases/download/3.XX.XX.YYYYMMDD/OpenCCU-3.XX.XX.YYYYMMDD-oci_amd64.tgz
    ```
@@ -245,13 +236,12 @@ You can create/run the container via **`docker pull`**, **`docker load`**, or **
    ```sh
    docker start -i ccu
    ```
-   *Note:* Omit `-i` to run detached.
+   *Note:* Without `-i`, the container starts in the background.
 
-##### Using `docker compose`
+##### Using Docker Compose
 
-1. Add to your `docker-compose.yml`:
+1. Add the following to your `docker-compose.yml`:
    ```yaml
-   version: "3.8"
    services:
      openccu:
        image: ghcr.io/openccu/openccu:latest
@@ -288,10 +278,10 @@ You can create/run the container via **`docker pull`**, **`docker load`**, or **
 
 ---
 
-## Potential container startup errors
+## Potential Container Startup Errors
 
-1. **`ERROR: could not insert 'eq3_char_loop': Exec format error`**  
-   The required kernel modules could not be compiled for your host. Try:
+1. **`ERROR: could not insert 'eq3_char_loop': Exec format error`**
+   The required kernel modules could not be compiled for the host kernel. Remedy:
    ```sh
    sudo apt remove --purge linux-headers-*
    sudo rm -rf /usr/src/linux-headers-*
@@ -299,9 +289,16 @@ You can create/run the container via **`docker pull`**, **`docker load`**, or **
    sudo apt install linux-headers-generic
    sudo apt install --reinstall pivccu-modules-dkms
    ```
+   (On Raspberry Pi OS, install the `linux-headers-rpi-v8` package instead of `linux-headers-generic`.)
 
-2. **Slow or unreliable radio communication**  
-   Ensure the container has sufficient CPU shares to process radio messages in time. Add `--cap=sys_nice` and tweak CPU settings in `docker run`, or in Compose:
+2. **Homematic IP service does not start or `HmIP-RFUSB-TK` is not detected**
+   The kernel modules on the host are too old. Update `pivccu-modules-dkms` to at least version 1.0.88:
+   ```sh
+   sudo apt update && sudo apt install --only-upgrade pivccu-modules-dkms
+   ```
+
+3. **Slow or unreliable radio communication**
+   Make sure the container gets enough CPU time to process radio messages in time. For this purpose, add e.g. `--cap-add=SYS_NICE` as well as CPU settings to `docker create`, or in Compose:
    ```yaml
    openccu:
      # ...
@@ -317,10 +314,10 @@ You can create/run the container via **`docker pull`**, **`docker load`**, or **
            memory: 256M
    ```
 
-3. **(Partly obsolete) `cpu.rt_runtime_us == 0` errors** in `docker logs ccu`  
-   Your host kernel has `CONFIG_RT_GROUP_SCHED` enabled and the Docker daemon lacks sufficient real-time runtime.
+4. **(Partly obsolete) `cpu.rt_runtime_us == 0` errors** in `docker logs ccu`
+   The host kernel was compiled with `CONFIG_RT_GROUP_SCHED` and the Docker daemon lacks sufficient real-time runtime.
 
-   - Set Docker daemon option in `/etc/docker/daemon.json`:
+   - Set the Docker daemon option in `/etc/docker/daemon.json`:
      ```json
      {
        "cpu-rt-runtime": 950000
@@ -328,9 +325,9 @@ You can create/run the container via **`docker pull`**, **`docker load`**, or **
      ```
      Then restart Docker: `sudo systemctl restart docker`.
 
-   - Add appropriate options depending on your method:
-     - **`install-docker.sh`**: no action needed in recent versions.
-     - **`docker pull` / `docker load`** (run command): add
+   - Depending on the installation method, additionally:
+     - **`install-docker.sh`**: not required in recent versions.
+     - **`docker pull` / `docker load`**: add when creating the container:
        ```sh
        --cpu-rt-runtime 950000 --ulimit rtprio=99
        ```
@@ -346,31 +343,32 @@ You can create/run the container via **`docker pull`**, **`docker load`**, or **
 ## Container Usage
 
 ### WebUI access
-Point your browser to the container IP:
+Point your browser to the IP address of the container:
 ```
 http://<IP-ADDRESS>/
 ```
+Afterwards, the [first steps after installation](en.Installation#first-steps-after-installation) help with the further setup.
 
 ### Shell access
-Either enable SSH in the CCU WebUI, or:
+Either enable SSH in the WebUI, or:
 ```sh
 docker exec -it ccu /bin/sh
 ```
 
 ### Updating to newer versions
-Update from the **host** (the Docker-native way) using the same approach you used initially—e.g., rerun `install-docker.sh`, `docker pull`, or update via Compose—to fetch and start the **latest** image.
+Updates are performed from the **host** (the usual Docker way) using the same method as for the installation – i.e. by running `install-docker.sh` again, via `docker pull` and recreating the container, or via Docker Compose (`docker compose pull && docker compose up -d`). The configuration in the `ccu_data` volume is preserved.
 
 ---
 
 ## Uninstallation
 
-To remove the entire OpenCCU container setup (and clean up networks/configs), run the installer with the `uninstall` parameter:
+To remove the entire OpenCCU container setup (including networks and configurations on the host), run the installation script with the `uninstall` parameter:
 
 ```sh
 wget -qO - https://openccu.de/install-docker.sh | sudo bash -s uninstall
 ```
 
-This removes containers, networks, and related config files. After a reboot, only the **data volume** should remain.
+This removes containers, networks and related configuration files. After a reboot, only the **data volume** (`ccu_data`) should remain, which can be deleted with `docker volume rm ccu_data` if desired.
 
 ---
 
@@ -378,60 +376,60 @@ This removes containers, networks, and related config files. After a reboot, onl
 
 ### Additional `install-docker.sh` settings
 
-You can pass environment variables to override defaults at runtime:
+The defaults of the script can be adjusted via environment variables:
 
-- `CCU_DATA_VOLUME`  
-  Name of the Docker volume for persistent CCU data (can also point to a mounted NAS, cluster FS, etc.).  
+- `CCU_DATA_VOLUME`
+  Name of the Docker volume for persistent CCU data (can also point to a mounted NAS, a cluster file system, etc.).
   **Default:** `ccu_data`
 
-- `CCU_OCI_REPO`  
-  Container image repository to use.  
+- `CCU_OCI_REPO`
+  Container image repository to use.
   **Default:** `ghcr.io/openccu/openccu`
 
-- `CCU_OCI_TAG`  
-  Container image tag.  
+- `CCU_OCI_TAG`
+  Container image tag.
   **Default:** `latest`
 
-- `CCU_CONTAINER_NAME`  
-  Container instance name (also used as `--hostname`).  
+- `CCU_CONTAINER_NAME`
+  Name of the container instance (also used as `--hostname`).
   **Default:** `ccu`
 
-- `CCU_CONTAINER_IP`  
-  Static container IP (e.g., `192.168.178.4`), must be outside the DHCP range.  
+- `CCU_CONTAINER_IP`
+  Static IP address of the container (e.g. `192.168.178.4`), outside the DHCP range.
   **Default:** *(empty; prompted interactively)*
 
-- `CCU_CONTAINER_IP_AUX`  
-  Auxiliary host IP (e.g., `192.168.178.3`), same subnet as above, non-DHCP.  
+- `CCU_CONTAINER_IP_AUX`
+  Auxiliary IP address of the host (e.g. `192.168.178.3`), in the same subnet, outside the DHCP range.
   **Default:** *(empty; prompted interactively)*
 
-- `CCU_NETWORK_NAME`  
-  Name of the Docker **macvlan** network.  
+- `CCU_NETWORK_NAME`
+  Name of the Docker **macvlan** network.
   **Default:** `ccu`
 
-- `CCU_NETWORK_INTERFACE`  
-  Host interface (e.g., `eth0`, `ensXX`).  
+- `CCU_NETWORK_INTERFACE`
+  Network interface of the host (e.g. `eth0`, `ensXX`).
   **Default:** *(auto-detected or prompted)*
 
-- `CCU_NETWORK_SUBNET`  
-  Subnet (e.g., `192.168.178.0/24`).  
+- `CCU_NETWORK_SUBNET`
+  Subnet (e.g. `192.168.178.0/24`).
   **Default:** *(auto-detected or prompted)*
 
-- `CCU_NETWORK_GATEWAY`  
-  Gateway IP (e.g., `192.168.178.1`).  
+- `CCU_NETWORK_GATEWAY`
+  IP address of the gateway (e.g. `192.168.178.1`).
   **Default:** *(auto-detected or prompted)*
 
-- `CCU_DOCKER_RUN_OPTIONS`  
-  Additional options for `docker run`.  
+- `CCU_DOCKER_RUN_OPTIONS`
+  Additional options for `docker run`.
   **Default:** *(empty)*
 
-- `CCU_DOCKER_PULL_OPTIONS`  
-  Additional options for `docker pull`.  
+- `CCU_DOCKER_PULL_OPTIONS`
+  Additional options for `docker pull`.
   **Default:** *(empty)*
 
-- `CCU_DOCKER_PULL_REFRESH`  
-  Whether to run `docker pull` to refresh the image.  
+- `CCU_DOCKER_PULL_REFRESH`
+  Whether to refresh the image via `docker pull`.
   **Default:** `true`
 
-- `CCU_DOCKER_STOP_TIMEOUT`  
-  Time (seconds) allowed to stop the container before Docker kills it.  
+- `CCU_DOCKER_STOP_TIMEOUT`
+  Time (in seconds) allowed for the container to stop before Docker kills it.
   **Default:** `30`

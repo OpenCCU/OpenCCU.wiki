@@ -41,10 +41,10 @@ For the impatient or advanced CCU/Homematic/Linux users, the following quick sta
 4. Start the VM – OpenCCU boots up and is then accessible via the WebUI.
 
 **When using a container or the Home Assistant app:**
-* **Docker/OCI:** Installation and updates via the `install-docker.sh` script, see [Docker Container (OCI)](Installation-Docker-OCI).
-* **LXC:** Installation and updates via the `install-lxc.sh` script, see [Linux Container (LXC)](Installation-LXC) _(DE)_.
-* **Kubernetes:** Installation via the `openccu` Helm chart, see [Kubernetes/K8s](Installation-Kubernetes).
-* **Home Assistant:** Installation of the "OpenCCU" app from the "OpenCCU Apps" app repository, see [Home Assistant App](Installation-HomeAssistant).
+* **Docker/OCI:** Installation and updates via the `install-docker.sh` script, see [Docker Container (OCI)](en.Installation-Docker-OCI).
+* **LXC:** Installation and updates via the `install-lxc.sh` script, see [Linux Container (LXC)](en.Installation-LXC).
+* **Kubernetes:** Installation via the `openccu` Helm chart, see [Kubernetes/K8s](en.Installation-Kubernetes).
+* **Home Assistant:** Installation of the "OpenCCU" app from the "OpenCCU Apps" app repository, see [Home Assistant App](en.Installation-HomeAssistant).
 
 In the container variants, updates are performed via the respective platform and not via the update function of the WebUI.
 
@@ -73,11 +73,11 @@ In addition to installing on real hardware, OpenCCU can be run in modern virtual
 This is described separately for each supported platform below:
 
 * [Proxmox Virtual Environment](en.Installation-Proxmox-VE)
-* [Home Assistant App](Installation-HomeAssistant)
-* [Docker Container (OCI)](Installation-Docker-OCI)
-* [Linux Container (LXC)](Installation-LXC) _(DE)_
+* [Home Assistant App](en.Installation-HomeAssistant)
+* [Docker Container (OCI)](en.Installation-Docker-OCI)
+* [Linux Container (LXC)](en.Installation-LXC)
 * [QEMU/KVM](en.Installation-QEmu)
-* [Kubernetes/K8s](Installation-Kubernetes)
+* [Kubernetes/K8s](en.Installation-Kubernetes)
 * [Synology Virtual Machine Manager](en.Installation-Synology-VMM)
 * [QNAP Virtualization Station](en.Installation-QNAP-VirtualizationStation)
 * [Unraid](en.Installation-UNRAID)
@@ -163,9 +163,9 @@ For installations on hardware (Raspberry Pi, CCU3, ELV-Charly, ODROID, etc.) or 
 > Since version 3.87.6.20260509 automatically enlarges the root file system to 2 GB during the update and all RaspberryMatic versions are older than the required version 3.87.6.20260313, the update **may have to be performed twice** until OpenCCU is installed correctly. Be sure to create and download a backup (`*.sbk`) beforehand. Platforms that are no longer supported by OpenCCU (e.g. Raspberry Pi 2, ASUS Tinker Board) cannot be updated to OpenCCU.
 
 For the container variants, the following applies:
-* **Docker/OCI:** Run the `install-docker.sh` script again according to the [installation guide](Installation-Docker-OCI). It uses the same container (`ccu`) and volume name (`ccu_data`) as before, but replaces the previous RaspberryMatic image with the OpenCCU image `ghcr.io/openccu/openccu`. The configuration is preserved.
-* **LXC:** Install a new OpenCCU container according to the [installation guide](Installation-LXC) _(DE)_ and transfer the configuration via a backup (`*.sbk`) from the old RaspberryMatic container.
-* **Kubernetes:** Switch to the `openccu` Helm chart according to the [installation guide](Installation-Kubernetes) and transfer the configuration via a backup (`*.sbk`).
+* **Docker/OCI:** Run the `install-docker.sh` script again according to the [installation guide](en.Installation-Docker-OCI). It uses the same container (`ccu`) and volume name (`ccu_data`) as before, but replaces the previous RaspberryMatic image with the OpenCCU image `ghcr.io/openccu/openccu`. The configuration is preserved.
+* **LXC:** Install a new OpenCCU container according to the [installation guide](en.Installation-LXC) and transfer the configuration via a backup (`*.sbk`) from the old RaspberryMatic container.
+* **Kubernetes:** Switch to the `openccu` Helm chart according to the [installation guide](en.Installation-Kubernetes) and transfer the configuration via a backup (`*.sbk`).
 
 #### Migration of the RaspberryMatic HA Add-on
 

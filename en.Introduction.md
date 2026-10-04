@@ -32,11 +32,11 @@ or on the following self-assembled SBC/communication hardware or in the followin
 
     * _Virtualization environment_:
       * [Proxmox Virtual Environment](en.Installation-Proxmox-VE)
-      * [Home Assistant App](Installation-HomeAssistant)
-      * [Docker Container (OCI)](Installation-Docker-OCI)
-      * [Linux Container (LXC)](Installation-LXC) _(DE)_
+      * [Home Assistant App](en.Installation-HomeAssistant)
+      * [Docker Container (OCI)](en.Installation-Docker-OCI)
+      * [Linux Container (LXC)](en.Installation-LXC)
       * [QEMU/KVM](en.Installation-QEmu)
-      * [Kubernetes/K8s](Installation-Kubernetes)
+      * [Kubernetes/K8s](en.Installation-Kubernetes)
       * [Synology Virtual Machine Manager](en.Installation-Synology-VMM)
       * [QNAP Virtualization Station](en.Installation-QNAP-VirtualizationStation)
       * [Unraid](en.Installation-UNRAID)
@@ -100,7 +100,7 @@ or on the following self-assembled SBC/communication hardware or in the followin
    | __Not usable:__ | | | | |
    | [HmIP-WLAN-HAP](https://de.elv.com/p/homematic-ip-smart-home-wlan-access-point-hmip-wlan-hap-P153663/) | WLAN HmIP Access Point | :x: | :x: | :x: | :x: |
 
-   <sup>2)</sup> When using the [Home Assistant app](Installation-HomeAssistant), the additional "OpenCCU HAP/DRAP-Helper" app is required for `HmIP-HAP` or `HmIPW-DRAP`.
+   <sup>2)</sup> When using the [Home Assistant app](en.Installation-HomeAssistant), the additional "OpenCCU HAP/DRAP-Helper" app is required for `HmIP-HAP` or `HmIPW-DRAP`.
 
 5. Recommended: a reliable system time right at system startup. For this purpose, the `RPI-RF-MOD` has a built-in real-time clock (RTC); in all other setups, an NTP time source should be reachable at startup or an RTC module (see [Features](#improved-hardware-integration)) should be used, since some Homematic IP functions require a correct system time.
 

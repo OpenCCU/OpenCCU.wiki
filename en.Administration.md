@@ -37,9 +37,9 @@ Here, `-b` creates a backup in the default backup path before the update, `-a` d
 
 For the container variants, the update is not performed via the WebUI but via the respective platform. The configuration is preserved:
 
-* **Docker/OCI:** Run the `install-docker.sh` script again or update the image via `docker pull`/Docker Compose, see [Docker Container (OCI)](Installation-Docker-OCI).
-* **LXC:** Run the `install-lxc.sh` script with the `update` parameter, see [Linux Container (LXC)](Installation-LXC#update) _(DE)_.
-* **Kubernetes:** Update the Helm chart via `helm upgrade`, see [Kubernetes/K8s](Installation-Kubernetes).
+* **Docker/OCI:** Run the `install-docker.sh` script again or update the image via `docker pull`/Docker Compose, see [Docker Container (OCI)](en.Installation-Docker-OCI).
+* **LXC:** Run the `install-lxc.sh` script with the `update` parameter, see [Linux Container (LXC)](en.Installation-LXC#update).
+* **Kubernetes:** Update the Helm chart via `helm upgrade`, see [Kubernetes/K8s](en.Installation-Kubernetes).
 * **Home Assistant:** Update the OpenCCU app like any other Home Assistant app via the Home Assistant user interface. Returning to an older version is only possible via a previously created Home Assistant backup of the app.
 
 ### Procedure in Case of a Failed Update/Upgrade
