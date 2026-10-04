@@ -201,4 +201,4 @@ After the successful installation or configuration transfer, the following steps
 5. **Stay up to date:** [Update](en.Administration#firmware-updateupgrade) OpenCCU regularly. Available updates are shown on the start page of the WebUI.
 
 > [!NOTE]
-> The WebUI and all CCU services are only accessible from local/private networks by default (see [Improved Security Features](en.Introduction#improved-security-features)). For remote access, do not set up a port forwarding in your router, but use a VPN instead (e.g. the integrated Tailscale).
+> The WebUI and all CCU services are only accessible from local/private networks by default (see [Security Advice](en.Administration#security-advice)). For remote access, do not set up a port forwarding in your router, but use a VPN instead (e.g. the integrated Tailscale).
