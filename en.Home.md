@@ -50,7 +50,7 @@ _OpenCCU_ is an alternative, **open-source based** operating system for running 
      * [Migration from RaspberryMatic](en.Installation#migration-from-raspberrymatic)
      * [Migration of the RaspberryMatic HA Add-on](en.Installation#migration-of-the-raspberrymatic-ha-add-on)
    * [First Steps after Installation](en.Installation#first-steps-after-installation)
-   * [Uninstallation](Deinstallation) _(DE)_
+   * [Uninstallation](en.Uninstallation)
 3. [Administration](en.Administration)
    * [Firmware Update/Upgrade](en.Administration#firmware-updateupgrade)
    * [Backup/Restore](en.Administration#backup--restore)

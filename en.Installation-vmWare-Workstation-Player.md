@@ -58,4 +58,4 @@ Updates are performed via the [update function of the WebUI](en.Administration#f
 
 ## Uninstallation
 
-Information on uninstallation can be found under [Uninstallation](Deinstallation) _(DE)_.
+Information on uninstallation can be found under [Uninstallation](en.Uninstallation).

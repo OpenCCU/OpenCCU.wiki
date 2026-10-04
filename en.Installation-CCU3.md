@@ -32,4 +32,4 @@ The `*-ccu3.tgz` archive is **only required for the initial migration** from the
 
 ## Uninstallation
 
-If you want to return to the **official CCU3 firmware**, please follow the section **[Uninstallation](Deinstallation#ccu3-hardware)** _(DE)_.
+If you want to return to the **official CCU3 firmware**, please follow the section **[Uninstallation](en.Uninstallation#ccu3-hardware)**.

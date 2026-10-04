@@ -45,4 +45,4 @@ Updates are performed as usual **[via the WebUI](en.Administration#firmware-upda
 
 ## Uninstallation
 
-Information on uninstallation can be found under [Uninstallation](Deinstallation) _(DE)_.
+Information on uninstallation can be found under [Uninstallation](en.Uninstallation).
