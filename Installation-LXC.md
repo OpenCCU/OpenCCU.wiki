@@ -1,33 +1,33 @@
 <img src="images/lxc/lxc-step0.png" width="400px" align="right">
 
-Wenn du **OpenCCU** als **nativen, leichtgewichtigen Linux‑Container** auf einem bereits bestehenden Debian‑basierten Host (Debian, Ubuntu, Raspberry Pi OS, Armbian, …) betreiben möchtest, kannst du dies mit **Linux Containers (LXC)** umsetzen. Die nachfolgenden Schritte führen durch eine **teilautomatisierte Installation** eines OpenCCU‑LXC‑Systems.
+Wenn du **OpenCCU** als **nativen, leichtgewichtigen Linux-Container** auf einem bereits bestehenden Debian-basierten Host (Debian, Ubuntu, Raspberry Pi OS, Armbian, …) betreiben möchtest, kannst du dies mit **Linux Containers (LXC)** umsetzen. Die nachfolgenden Schritte führen durch eine **teilautomatisierte Installation** eines OpenCCU-LXC-Systems.
 
 ## Hinweis
 > [!IMPORTANT]
-> Im Gegensatz zu einer **vollwertigen VM** (z. B. unter [Proxmox VE](Installation-Proxmox-VE) oder mit [QEMU/KVM](Installation-QEmu)) erfordert LXC **zusätzliche Pakete und Anpassungen auf dem Host**. Diese sind nötig, damit OpenCCU auf die **Homematic‑Funkhardware** (z. B. `RPI‑RF‑MOD`, `HmIP‑RFUSB`, …) zugreifen kann. Zwar lassen sich alle Änderungen später wieder entfernen, doch **Host‑Updates** können sich auf den Betrieb des OpenCCU‑Containers **negativ auswirken**. Plane System‑Updates daher bewusst ein und teste sie, falls möglich, vorab.
+> Im Gegensatz zu einer **vollwertigen VM** (z. B. unter [Proxmox VE](Installation-Proxmox-VE) oder mit [QEMU/KVM](Installation-QEmu)) erfordert LXC **zusätzliche Pakete und Anpassungen auf dem Host**. Diese sind nötig, damit OpenCCU auf die **Homematic-Funkhardware** (z. B. `RPI-RF-MOD`, `HmIP-RFUSB`, …) zugreifen kann. Zwar lassen sich alle Änderungen später wieder entfernen, doch **Host-Updates** können sich auf den Betrieb des OpenCCU-Containers **negativ auswirken**. Plane System-Updates daher bewusst ein und teste sie, falls möglich, vorab.
 
 ## Voraussetzungen
 
 > [!NOTE]
-> **LXC bereits installiert** und eine **Netzwerk‑Bridge** (`br0`) als Hauptinterface vorhanden? Dann kannst du direkt zu **[Installation Container](#installation-container)** springen.
+> **LXC bereits installiert** und eine **Netzwerk-Bridge** (`br0`) als Hauptinterface vorhanden? Dann kannst du direkt zu **[Installation Container](#installation-container)** springen.
 
-Um einen OpenCCU‑LXC‑Container stabil zu betreiben, muss der Host vorab korrekt **netzwerktechnisch** vorbereitet sein. OpenCCU erwartet auf dem Host eine **Bridge** (`br0`) mit **statischer IP‑Adresse**, über die der Host ins LAN eingebunden ist. Je nach Distribution und Netzwerk‑Stack unterscheidet sich die Einrichtung.
+Um einen OpenCCU-LXC-Container stabil zu betreiben, muss der Host vorab korrekt **netzwerktechnisch** vorbereitet sein. OpenCCU erwartet auf dem Host eine **Bridge** (`br0`) mit **statischer IP-Adresse**, über die der Host ins LAN eingebunden ist. Je nach Distribution und Netzwerk-Stack unterscheidet sich die Einrichtung.
 
 Im Folgenden werden Platzhalter in spitzen Klammern **`<…>`** verwendet:
-- `<device>`: Name des primären Netzwerkinterfaces (z. B. `eth0`) des Hosts.
-- `<address>/<prefix>`: statische IPv4‑Adresse mit Netzwerkpräfix (z. B. `192.168.178.10/24`).
-- `<gateway>`: IPv4‑Adresse des **Default‑Gateways**/Routers (z. B. `192.168.178.1`).
-- `<dns1>,<dns2>`: IPv4‑Adresse(n) des/der **DNS‑Server** (z. B. `192.168.178.1`).
+- `<device>`: Name des primären Netzwerkinterfaces (z. B. `eth0`) des Hosts.
+- `<address>/<prefix>`: statische IPv4-Adresse mit Netzwerkpräfix (z. B. `192.168.178.10/24`).
+- `<gateway>`: IPv4-Adresse des **Default-Gateways**/Routers (z. B. `192.168.178.1`).
+- `<dns1>,<dns2>`: IPv4-Adresse(n) des/der **DNS-Server** (z. B. `192.168.178.1`).
 
-### NetworkManager‑Umgebungen (Armbian, Raspberry Pi OS)
+### NetworkManager-Umgebungen (Armbian, Raspberry Pi OS)
 
-Verwendest du **NetworkManager** (z. B. auf Armbian, Raspberry Pi OS), richte die Bridge wie folgt ein:
+Verwendest du **NetworkManager** (z. B. auf Armbian, Raspberry Pi OS), richte die Bridge wie folgt ein:
 
 1. **Aktives Interface ermitteln**
    ```bash
    nmcli con show --active
    ```
-   Notiere dir das **primäre Interface** (z. B. `eth0`) sowie die **künftige statische IP** (inkl. Präfix).
+   Notiere dir das **primäre Interface** (z. B. `eth0`) sowie die **künftige statische IP** (inkl. Präfix).
 
 2. **bridge-utils installieren**
    ```bash
@@ -40,7 +40,7 @@ Verwendest du **NetworkManager** (z. B. auf Armbian, Raspberry Pi OS), richt
    sudo nmcli con add type bridge-slave ifname <device> master br0
    sudo nmcli con modify br0 ipv4.addresses "<address>/<prefix>" ipv4.gateway "<gateway>" ipv4.dns "<dns1>,<dns2>" ipv4.method manual
    ```
-   > **Achtung:** Während der Umkonfiguration kann die **Netzwerkverbindung kurzzeitig ausfallen**. Bei Remote‑Zugriff ggf. **Konsole/Monitor** bereithalten.
+   > **Achtung:** Während der Umkonfiguration kann die **Netzwerkverbindung kurzzeitig ausfallen**. Bei Remote-Zugriff ggf. **Konsole/Monitor** bereithalten.
 
 4. **Neustart**
    Prüfe die Bridge mit `ip a` oder `nmcli`. Führe anschließend zur Sicherheit einen Neustart durch:
@@ -48,9 +48,9 @@ Verwendest du **NetworkManager** (z. B. auf Armbian, Raspberry Pi OS), richt
    sudo reboot
    ```
 
-### ifupdown‑Umgebungen (Debian x86_64)
+### ifupdown-Umgebungen (Debian x86_64)
 
-Auf Systemen mit **ifupdown** (z. B. klassisches Debian):
+Auf Systemen mit **ifupdown** (z. B. klassisches Debian):
 
 1. **bridge-utils installieren**
    ```bash
@@ -79,9 +79,9 @@ Auf Systemen mit **ifupdown** (z. B. klassisches Debian):
    sudo reboot
    ```
 
-### netplan‑Umgebungen (Ubuntu x86_64)
+### netplan-Umgebungen (Ubuntu x86_64)
 
-Auf Systemen mit **netplan** (z. B. Ubuntu):
+Auf Systemen mit **netplan** (z. B. Ubuntu):
 
 1. **`/etc/netplan/<file>.yaml` anpassen**
    ```yaml
@@ -124,7 +124,7 @@ Auf Systemen mit **netplan** (z. B. Ubuntu):
 
 ## Installation Container
 
-Sind die **Voraussetzungen** erfüllt und die Bridge `br0` aktiv, lässt sich der OpenCCU‑Container wie folgt installieren:
+Sind die **Voraussetzungen** erfüllt und die Bridge `br0` aktiv, lässt sich der OpenCCU-Container wie folgt installieren:
 
 1. **Installationsskript starten**
    In einer Shell (lokal oder per SSH) den **Downloader** ausführen:
@@ -132,36 +132,36 @@ Sind die **Voraussetzungen** erfüllt und die Bridge `br0` aktiv, lässt sich de
    sudo sh -c "wget -qO - https://openccu.de/install-lxc.sh | bash -"
    ```
 
-2. **Dependency‑Check bestätigen**
-   Das Skript prüft die erforderlichen **Pakete und Host‑Anpassungen** und zeigt einen Hinweisdialog. Mit **Yes** bestätigen, um fortzufahren.  
+2. **Dependency-Check bestätigen**
+   Das Skript prüft die erforderlichen **Pakete und Host-Anpassungen** und zeigt einen Hinweisdialog. Mit **Yes** bestätigen, um fortzufahren.  
    ![](images/lxc/lxc-step1.png)  
-   > **Hinweis:** Die durch das Skript vorgenommenen Änderungen lassen sich jederzeit rückgängig machen; siehe Abschnitt **[Deinstallation](#deinstallation)** (`uninstall`‑Option).
+   > **Hinweis:** Die durch das Skript vorgenommenen Änderungen lassen sich jederzeit rückgängig machen; siehe Abschnitt **[Deinstallation](#deinstallation)** (`uninstall`-Option).
 
-3. **Funkmodul‑Overlays (nur ARM/GPIO)**
-   Auf ARM‑Hosts mit **GPIO‑Funkmodul** (`RPI‑RF‑MOD` / `HM‑MOD‑RPI‑PCB`) fragt das Skript, ob die nötigen **Device‑Tree‑Overlays** installiert werden sollen.  
+3. **Funkmodul-Overlays (nur ARM/GPIO)**
+   Auf ARM-Hosts mit **GPIO-Funkmodul** (`RPI-RF-MOD` / `HM-MOD-RPI-PCB`) fragt das Skript, ob die nötigen **Device-Tree-Overlays** installiert werden sollen.  
    ![](images/lxc/lxc-step2.png)  
-   > **Hinweis:** Bei **USB‑** (`HmIP‑RFUSB`, `HB‑RF‑USB‑2`, …) oder **Ethernet‑Anbindung** (`HB‑RF‑ETH`) ist **keine** Overlay‑Installation nötig → **No** wählen.
+   > **Hinweis:** Bei **USB-** (`HmIP-RFUSB`, `HB-RF-USB-2`, …) oder **Ethernet-Anbindung** (`HB-RF-ETH`) ist **keine** Overlay-Installation nötig → **No** wählen.
 
 4. **Version wählen**
-   Wähle die gewünschte **OpenCCU‑Version** (Release oder Snapshot).  
+   Wähle die gewünschte **OpenCCU-Version** (Release oder Snapshot).  
    ![](images/lxc/lxc-step3.png)  
-   > **Empfehlung:** Für den produktiven Einsatz **Release‑Versionen** bevorzugen; Snapshots sind **experimentell**.
+   > **Empfehlung:** Für den produktiven Einsatz **Release-Versionen** bevorzugen; Snapshots sind **experimentell**.
 
-5. **Userdisk‑Pfad festlegen**
+5. **Userdisk-Pfad festlegen**
    Gib den Pfad für die **„Userdisk“** (persistente Daten) an, Standard: `/var/lib/openccu/userfs`.  
    ![](images/lxc/lxc-step4.png)  
    > **Achtung:** Ein bereits verwendetes `userfs` darf **nicht gleichzeitig** von mehreren Containern genutzt werden.
 
-6. **Container‑Name festlegen**
-   Vergib einen **eindeutigen Namen** für den OpenCCU‑Container.  
+6. **Container-Name festlegen**
+   Vergib einen **eindeutigen Namen** für den OpenCCU-Container.  
    ![](images/lxc/lxc-step5.png)
 
-7. **CPU‑Kerne zuweisen**
-   Wähle die Anzahl der CPU‑Kerne (**empfohlen ≥ 2**).  
+7. **CPU-Kerne zuweisen**
+   Wähle die Anzahl der CPU-Kerne (**empfohlen ≥ 2**).  
    ![](images/lxc/lxc-step6.png)
 
 8. **Arbeitsspeicher limitieren**
-   Lege das **RAM‑Limit** für den Container fest.  
+   Lege das **RAM-Limit** für den Container fest.  
    ![](images/lxc/lxc-step7.png)
 
 9. **Installation durchführen**
@@ -173,11 +173,11 @@ Sind die **Voraussetzungen** erfüllt und die Bridge `br0` aktiv, lässt sich de
     sudo reboot
     ```
 
-Nach dem Reboot startet der Host erneut; idealerweise wird der neue **OpenCCU‑LXC** direkt gestartet. **Konsole ansehen:** `lxc-console <name>`; **Shell betreten:** `lxc-attach <name>`. Weitere Hinweise findest du in der Skriptausgabe und in den offiziellen **[LXC‑Manpages](https://linuxcontainers.org/lxc/manpages/)**.
+Nach dem Reboot startet der Host erneut; idealerweise wird der neue **OpenCCU-LXC** direkt gestartet. **Konsole ansehen:** `lxc-console <name>`; **Shell betreten:** `lxc-attach <name>`. Weitere Hinweise findest du in der Skriptausgabe und in den offiziellen **[LXC-Manpages](https://linuxcontainers.org/lxc/manpages/)**.
 
 ## Update
 
-So aktualisierst du einen bestehenden OpenCCU‑LXC:
+So aktualisierst du einen bestehenden OpenCCU-LXC:
 
 1. **Container stoppen**
    ```bash
@@ -219,7 +219,7 @@ lxc-console <name>
 
 ## Deinstallation
 
-Da für den LXC‑Betrieb **Host‑Anpassungen** vorgenommen wurden (Pakete, Module, Overlays), kannst du diese mit der **Uninstall‑Option** des Skripts wieder entfernen:
+Da für den LXC-Betrieb **Host-Anpassungen** vorgenommen wurden (Pakete, Module, Overlays), kannst du diese mit der **Uninstall-Option** des Skripts wieder entfernen:
 
 1. **Deinstallation starten**
    ```bash

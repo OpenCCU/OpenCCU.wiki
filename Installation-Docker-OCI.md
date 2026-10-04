@@ -1,6 +1,6 @@
-It is possible to run **OpenCCU** as a **Docker/OCI container** on existing **amd64**, **aarch64/arm64**, or **arm** systems. While the container provides almost all functionality of a “normal” OpenCCU system, certain features—such as **network setup** or the **WebUI‑based update mechanism**—are intentionally disabled, since these operations are typically performed on the **host system** rather than inside the container.
+It is possible to run **OpenCCU** as a **Docker/OCI container** on existing **amd64**, **aarch64/arm64**, or **arm** systems. While the container provides almost all functionality of a “normal” OpenCCU system, certain features—such as **network setup** or the **WebUI-based update mechanism**—are intentionally disabled, since these operations are typically performed on the **host system** rather than inside the container.
 
-As with a standard OpenCCU installation, you will need compatible **Homematic RF modules**. However, the relevant **kernel drivers** for devices like `RPI-RF-MOD`, `HM-MOD-RPI-PCB`, `HmIP-RFUSB` as well as **HB‑RF‑USB / HB‑RF‑USB‑2** and **HB‑RF‑ETH** must be installed **on the host**, not inside the container. The container will then use these preloaded drivers.
+As with a standard OpenCCU installation, you will need compatible **Homematic RF modules**. However, the relevant **kernel drivers** for devices like `RPI-RF-MOD`, `HM-MOD-RPI-PCB`, `HmIP-RFUSB` as well as **HB-RF-USB / HB-RF-USB-2** and **HB-RF-ETH** must be installed **on the host**, not inside the container. The container will then use these preloaded drivers.
 You can install these drivers either via the dedicated **`install-docker.sh`** script or **manually**. In either case, the required kernel modules (kindly provided and maintained by **[@alexreinert](https://github.com/alexreinert)** via **[piVCCU](https://github.com/alexreinert/piVCCU)**) are installed on the host.
 
 > [!IMPORTANT]
@@ -20,7 +20,7 @@ You can install these drivers either via the dedicated **`install-docker.sh`** s
    sudo usermod -aG docker $USER
    exec su -l $USER
    ```
-3. **Verify Docker works** with the hello‑world example:
+3. **Verify Docker works** with the hello-world example:
    ```sh
    docker run hello-world
    ```
@@ -31,7 +31,7 @@ After completing these steps, your host is ready to run standard Docker containe
 
 ## Installation Procedure
 
-To set up all requirements and run the OpenCCU container you can either use the **script‑based** approach (`install-docker.sh`) or follow the **manual** steps using `docker pull`, `docker load`, or a `docker compose`‑based workflow.
+To set up all requirements and run the OpenCCU container you can either use the **script-based** approach (`install-docker.sh`) or follow the **manual** steps using `docker pull`, `docker load`, or a `docker compose`-based workflow.
 
 **Placeholders used below:** replace these with values that match your environment.
 
@@ -43,7 +43,7 @@ To set up all requirements and run the OpenCCU container you can either use the 
 
 ### Automatic Installation
 
-If you prefer a streamlined setup (or have limited Linux/Docker experience), use the all‑in‑one installer:
+If you prefer a streamlined setup (or have limited Linux/Docker experience), use the all-in-one installer:
 
 1. Run:
    ```sh
@@ -54,9 +54,9 @@ If you prefer a streamlined setup (or have limited Linux/Docker experience), use
    sudo sh -c "wget -qO - https://openccu.de/install-docker.sh | bash -"
    ```
    During installation, the script may prompt for:
-   - `<IP-ADDRESS>` — container IP (static, non‑DHCP)
-   - `<AUX-ADDRESS>` — auxiliary host IP (static, non‑DHCP)
-   - `<INTERFACE>`, `<SUBNET>`, `<GATEWAY>` — auto‑detected but can be adjusted
+   - `<IP-ADDRESS>` — container IP (static, non-DHCP)
+   - `<AUX-ADDRESS>` — auxiliary host IP (static, non-DHCP)
+   - `<INTERFACE>`, `<SUBNET>`, `<GATEWAY>` — auto-detected but can be adjusted
 
 2. Start the container:
    ```sh
@@ -72,7 +72,7 @@ If you prefer full control (or are using tools like **Docker Compose**), follow 
 
 #### Host Dependencies
 
-Install third‑party dependencies on the **Docker host** so the OpenCCU container can access Homematic RF hardware correctly:
+Install third-party dependencies on the **Docker host** so the OpenCCU container can access Homematic RF hardware correctly:
 
 1. **Install `pivccu-modules-dkms`** (drivers for `RPI-RF-MOD`, `HM-MOD-RPI-PCB`, `HmIP-RFUSB`):
    ```sh
@@ -82,8 +82,8 @@ Install third‑party dependencies on the **Docker host** so the OpenCCU contain
    sudo apt update
    sudo apt install pivccu-modules-dkms
    ```
-2. **Raspberry Pi with GPIO‑attached RF module** (`RPI-RF-MOD` / `HM-MOD-RPI-PCB`) — *not required for `HB-RF-USB`, `HB-RF-USB-2`, `HB-RF-ETH`, or `HmIP-RFUSB`*:
-   1. Install device‑tree patches:
+2. **Raspberry Pi with GPIO-attached RF module** (`RPI-RF-MOD` / `HM-MOD-RPI-PCB`) — *not required for `HB-RF-USB`, `HB-RF-USB-2`, `HB-RF-ETH`, or `HmIP-RFUSB`*:
+   1. Install device-tree patches:
       ```sh
       sudo apt install pivccu-modules-raspberrypi
       ```
@@ -134,7 +134,7 @@ Install third‑party dependencies on the **Docker host** so the OpenCCU contain
    sudo service pivccu-dkms start
    sudo modprobe eq3_char_loop
    ```
-   *Note:* If `modprobe eq3_char_loop` fails, update kernel headers (common on Raspberry Pi OS 64‑bit):
+   *Note:* If `modprobe eq3_char_loop` fails, update kernel headers (common on Raspberry Pi OS 64-bit):
    ```sh
    sudo apt update
    sudo apt install raspberrypi-kernel raspberrypi-kernel-headers raspberrypi-bootloader
@@ -160,7 +160,7 @@ Install third‑party dependencies on the **Docker host** so the OpenCCU contain
    sudo ip link set ccu-shim up
    sudo ip route add <IP-ADDRESS> dev ccu-shim protocol static
    ```
-   These `ip` commands are **not persistent**; run them on **every boot** or add them to a **boot‑time script**.
+   These `ip` commands are **not persistent**; run them on **every boot** or add them to a **boot-time script**.
 
    Example for Debian/Ubuntu: create `/etc/network/if-up.d/99-ccu-shim-network`:
    ```sh
@@ -318,7 +318,7 @@ You can create/run the container via **`docker pull`**, **`docker load`**, or **
    ```
 
 3. **(Partly obsolete) `cpu.rt_runtime_us == 0` errors** in `docker logs ccu`  
-   Your host kernel has `CONFIG_RT_GROUP_SCHED` enabled and the Docker daemon lacks sufficient real‑time runtime.
+   Your host kernel has `CONFIG_RT_GROUP_SCHED` enabled and the Docker daemon lacks sufficient real-time runtime.
 
    - Set Docker daemon option in `/etc/docker/daemon.json`:
      ```json
@@ -358,7 +358,7 @@ docker exec -it ccu /bin/sh
 ```
 
 ### Updating to newer versions
-Update from the **host** (the Docker‑native way) using the same approach you used initially—e.g., rerun `install-docker.sh`, `docker pull`, or update via Compose—to fetch and start the **latest** image.
+Update from the **host** (the Docker-native way) using the same approach you used initially—e.g., rerun `install-docker.sh`, `docker pull`, or update via Compose—to fetch and start the **latest** image.
 
 ---
 
@@ -401,7 +401,7 @@ You can pass environment variables to override defaults at runtime:
   **Default:** *(empty; prompted interactively)*
 
 - `CCU_CONTAINER_IP_AUX`  
-  Auxiliary host IP (e.g., `192.168.178.3`), same subnet as above, non‑DHCP.  
+  Auxiliary host IP (e.g., `192.168.178.3`), same subnet as above, non-DHCP.  
   **Default:** *(empty; prompted interactively)*
 
 - `CCU_NETWORK_NAME`  
@@ -410,15 +410,15 @@ You can pass environment variables to override defaults at runtime:
 
 - `CCU_NETWORK_INTERFACE`  
   Host interface (e.g., `eth0`, `ensXX`).  
-  **Default:** *(auto‑detected or prompted)*
+  **Default:** *(auto-detected or prompted)*
 
 - `CCU_NETWORK_SUBNET`  
   Subnet (e.g., `192.168.178.0/24`).  
-  **Default:** *(auto‑detected or prompted)*
+  **Default:** *(auto-detected or prompted)*
 
 - `CCU_NETWORK_GATEWAY`  
   Gateway IP (e.g., `192.168.178.1`).  
-  **Default:** *(auto‑detected or prompted)*
+  **Default:** *(auto-detected or prompted)*
 
 - `CCU_DOCKER_RUN_OPTIONS`  
   Additional options for `docker run`.  

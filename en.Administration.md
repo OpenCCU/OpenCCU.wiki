@@ -111,32 +111,32 @@ The following CCU add-on packages are fully or partially compatible with the var
 | [CUxD](https://github.com/jens-maus/cuxd/releases/latest) | 2.3.3 | :heavy_check_mark: | :heavy_check_mark: | Special version for x86 (Intel NUC & virtual) |
 | [XML-API](https://github.com/jens-maus/XML-API/releases/latest) | 1.2.0 | :heavy_check_mark: | :heavy_check_mark: | |
 | [hm_pdetect](https://github.com/jens-maus/hm_pdetect/releases/latest) | 1.7 | :heavy_check_mark: | :heavy_check_mark: | |
-| [E‑Mail Add‑on](https://github.com/jens-maus/hm_email/releases/latest) | 1.6.8c | :heavy_check_mark: | :heavy_check_mark: | |
-| [CUxD‑Highcharts](https://github.com/homematic-community/CUxD-Highcharts/releases/latest) | 1.4.5 | :heavy_check_mark: | :heavy_check_mark: | |
-| [HQ‑WebUI](https://github.com/homematic-community/hq-webui/releases/latest) | 2.5.7 | :heavy_check_mark: | :heavy_check_mark: | |
-| [DB‑Access](https://github.com/jens-maus/dbaccess/releases/latest) | 2.0b4 | :heavy_check_mark: | :heavy_check_mark: | |
+| [E-Mail Add-on](https://github.com/jens-maus/hm_email/releases/latest) | 1.6.8c | :heavy_check_mark: | :heavy_check_mark: | |
+| [CUxD-Highcharts](https://github.com/homematic-community/CUxD-Highcharts/releases/latest) | 1.4.5 | :heavy_check_mark: | :heavy_check_mark: | |
+| [HQ-WebUI](https://github.com/homematic-community/hq-webui/releases/latest) | 2.5.7 | :heavy_check_mark: | :heavy_check_mark: | |
+| [DB-Access](https://github.com/jens-maus/dbaccess/releases/latest) | 2.0b4 | :heavy_check_mark: | :heavy_check_mark: | |
 | [QuickAccess](https://github.com/jens-maus/quickaccess/releases/latest) | 2.1b3 | :heavy_check_mark: | :heavy_check_mark: | |
-| [Script‑Parser](https://github.com/litti/scriptparser/releases/latest) | 1.8 | :heavy_check_mark: | :heavy_check_mark: | |
+| [Script-Parser](https://github.com/litti/scriptparser/releases/latest) | 1.8 | :heavy_check_mark: | :heavy_check_mark: | |
 | [WebMatic](https://github.com/ldittmar81/webmatic/releases/latest) | 2.2.3 | :heavy_check_mark: | :heavy_check_mark: | |
-| [Sonos‑Player](https://github.com/jens-maus/hm-sonos/releases/latest) | 2.7 | :heavy_check_mark: | :heavy_check_mark: | |
+| [Sonos-Player](https://github.com/jens-maus/hm-sonos/releases/latest) | 2.7 | :heavy_check_mark: | :heavy_check_mark: | |
 | [hm2mqtt](https://github.com/owagner/hm2mqtt/releases/latest) | 0.18d | :heavy_check_mark: | :heavy_check_mark: | |
-| [CCU‑Historian](https://github.com/mdzio/ccu-historian/releases/latest) | 2.4.0 | :heavy_check_mark: | :heavy_check_mark: | |
-| [Philips Hue Add‑on](https://github.com/j-a-n/homematic-addon-hue) | 2.1.13 | :heavy_check_mark: | :heavy_check_mark: | |
-| [Velux Add‑on](https://github.com/j-a-n/homematic-addon-velux) | 0.9.15 | :heavy_check_mark: | :heavy_check_mark: | |
-| [LGTV Add‑on](https://github.com/j-a-n/homematic-addon-lgtv) | 0.8.12 | :heavy_check_mark: | :heavy_check_mark: | |
+| [CCU-Historian](https://github.com/mdzio/ccu-historian/releases/latest) | 2.4.0 | :heavy_check_mark: | :heavy_check_mark: | |
+| [Philips Hue Add-on](https://github.com/j-a-n/homematic-addon-hue) | 2.1.13 | :heavy_check_mark: | :heavy_check_mark: | |
+| [Velux Add-on](https://github.com/j-a-n/homematic-addon-velux) | 0.9.15 | :heavy_check_mark: | :heavy_check_mark: | |
+| [LGTV Add-on](https://github.com/j-a-n/homematic-addon-lgtv) | 0.8.12 | :heavy_check_mark: | :heavy_check_mark: | |
 | [homeputer CL Studio](http://www.cl-control.de/software-downloads.html) | ? | :heavy_check_mark: | :heavy_exclamation_mark: | |
 | [Print / ProgramsPrint](https://github.com/litti/hm-print/releases/latest) | 2.1 | :heavy_check_mark: | :heavy_check_mark: | |
-| [Check‑MK](https://github.com/alexreinert/homematic_check_mk) | 1.3.0 | :heavy_check_mark: | :heavy_check_mark: | [Check‑MK](https://checkmk.de/)‑Agent plugin for monitoring OpenCCU |
-| [hm‑tools](https://github.com/fhetty/hm-tools/releases/latest) | 0.5.0 | :heavy_check_mark: | :heavy_check_mark: | |
-| [JP‑HB‑Devices](https://github.com/jp112sdl/JP-HB-Devices-addon/releases/latest) | – | :heavy_check_mark: | :heavy_check_mark: | |
-| [HB‑UW‑Sen‑THPL Universal Sensor](https://github.com/jp112sdl/Wettersensor/tree/master/Contrib/CCURM) | – | :heavy_check_mark: | :heavy_check_mark: | |
-| [HB‑TM‑Devices](https://github.com/TomMajor/SmartHome/tree/master/HB-TM-Devices-AddOn) | – | :heavy_check_mark: | :heavy_check_mark: | |
-| [RedMatic](https://github.com/rdmtc/RedMatic/releases/latest) | 7.1.1 | :heavy_check_mark: | :heavy_check_mark: | OVA/Intel‑NUC compatible from 3.53.34.20201121 |
-| [Redis Add‑on](https://github.com/hobbyquaker/ccu-addon-redis) | 3.2.11+0 | :heavy_check_mark: | :heavy_exclamation_mark: | |
-| [CCU‑Jack](https://github.com/mdzio/ccu-jack/releases/latest) | – | :heavy_check_mark: | :heavy_check_mark: | One installation package per platform |
+| [Check-MK](https://github.com/alexreinert/homematic_check_mk) | 1.3.0 | :heavy_check_mark: | :heavy_check_mark: | [Check-MK](https://checkmk.de/)-Agent plugin for monitoring OpenCCU |
+| [hm-tools](https://github.com/fhetty/hm-tools/releases/latest) | 0.5.0 | :heavy_check_mark: | :heavy_check_mark: | |
+| [JP-HB-Devices](https://github.com/jp112sdl/JP-HB-Devices-addon/releases/latest) | – | :heavy_check_mark: | :heavy_check_mark: | |
+| [HB-UW-Sen-THPL Universal Sensor](https://github.com/jp112sdl/Wettersensor/tree/master/Contrib/CCURM) | – | :heavy_check_mark: | :heavy_check_mark: | |
+| [HB-TM-Devices](https://github.com/TomMajor/SmartHome/tree/master/HB-TM-Devices-AddOn) | – | :heavy_check_mark: | :heavy_check_mark: | |
+| [RedMatic](https://github.com/rdmtc/RedMatic/releases/latest) | 7.1.1 | :heavy_check_mark: | :heavy_check_mark: | OVA/Intel-NUC compatible from 3.53.34.20201121 |
+| [Redis Add-on](https://github.com/hobbyquaker/ccu-addon-redis) | 3.2.11+0 | :heavy_check_mark: | :heavy_exclamation_mark: | |
+| [CCU-Jack](https://github.com/mdzio/ccu-jack/releases/latest) | – | :heavy_check_mark: | :heavy_check_mark: | One installation package per platform |
 | [Mosquitto](https://github.com/hobbyquaker/ccu-addon-mosquitto/releases/latest) | 1.5.8+2 | :heavy_check_mark: | :heavy_exclamation_mark: | |
 | [HomeMatic Virtual Interface](https://github.com/thkl/Homematic-Virtual-Interface) | – | :heavy_check_mark: | :heavy_exclamation_mark: | |
-| [ioBroker Add‑on](https://github.com/zautrix/hm-iobroker) | – | :heavy_check_mark: | :heavy_exclamation_mark: | |
+| [ioBroker Add-on](https://github.com/zautrix/hm-iobroker) | – | :heavy_check_mark: | :heavy_exclamation_mark: | |
 | [HAP-HomeMatic](https://github.com/thkl/hap-homematic) | 0.0.11 | :heavy_check_mark: | ? | |
 | [hm-watchdog](https://github.com/jens-maus/hm-watchdog) | – | :heavy_exclamation_mark: | :heavy_exclamation_mark: | Functionality integrated into OpenCCU |
 

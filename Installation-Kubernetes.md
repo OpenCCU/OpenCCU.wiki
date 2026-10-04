@@ -1,14 +1,14 @@
-OpenCCU can be deployed on Kubernetes nodes running **x86_64**, **arm**, or **arm64**. This allows you to co‑locate OpenCCU with other home‑automation components and to leverage Kubernetes features such as high availability.
+OpenCCU can be deployed on Kubernetes nodes running **x86_64**, **arm**, or **arm64**. This allows you to co-locate OpenCCU with other home-automation components and to leverage Kubernetes features such as high availability.
 
 ---
 
 ## Requirements
 
-### Debian/Ubuntu‑based host system
+### Debian/Ubuntu-based host system
 
 #### Prepare the host to run Kubernetes (MicroK8s)
 
-> **Note:** There are official **[MicroK8s tutorials](https://microk8s.io/tutorials)** for non‑Linux platforms. They have **not** been tested with OpenCCU. If you try them, please share your experience and contribute to the wiki if you get it working.
+> **Note:** There are official **[MicroK8s tutorials](https://microk8s.io/tutorials)** for non-Linux platforms. They have **not** been tested with OpenCCU. If you try them, please share your experience and contribute to the wiki if you get it working.
 
 1. Ensure **snapd** is installed:
    ```sh
@@ -18,7 +18,7 @@ OpenCCU can be deployed on Kubernetes nodes running **x86_64**, **arm**, or **ar
    ```sh
    sudo snap install microk8s --classic
    ```
-3. Enable base add‑ons:
+3. Enable base add-ons:
    ```sh
    sudo microk8s enable dns helm storage
    ```
@@ -29,7 +29,7 @@ OpenCCU can be deployed on Kubernetes nodes running **x86_64**, **arm**, or **ar
 
 #### Prepare the host for Homematic / Homematic IP devices
 
-1. Install **piVCCU kernel modules** (required for GPIO/USB RF modules like `RPI‑RF‑MOD` / `HM‑MOD‑RPI‑PCB` / `HmIP‑RFUSB`):
+1. Install **piVCCU kernel modules** (required for GPIO/USB RF modules like `RPI-RF-MOD` / `HM-MOD-RPI-PCB` / `HmIP-RFUSB`):
    ```sh
    wget -qO - https://apt.pivccu.de/piVCCU/public.key | sudo gpg --dearmor -o /usr/share/keyrings/pivccu-archive-keyring.gpg
    sudo sh -c 'echo "deb [signed-by=/usr/share/keyrings/pivccu-archive-keyring.gpg] https://apt.pivccu.de/piVCCU stable main" >/etc/apt/sources.list.d/pivccu.list'
@@ -58,7 +58,7 @@ OpenCCU can be deployed on Kubernetes nodes running **x86_64**, **arm**, or **ar
 
 2. Install OpenCCU
 
-   The chart has been upgraded to use the **[bjw‑s common library chart](https://bjw-s-labs.github.io/helm-charts/docs/common-library/)**. This adds more tuning options and removes boilerplate from our chart, but it slightly changes **persistence** settings.
+   The chart has been upgraded to use the **[bjw-s common library chart](https://bjw-s-labs.github.io/helm-charts/docs/common-library/)**. This adds more tuning options and removes boilerplate from our chart, but it slightly changes **persistence** settings.
 
    - **New chart versions** (`> 3.65.11.20221005`):
 
@@ -78,7 +78,7 @@ OpenCCU can be deployed on Kubernetes nodes running **x86_64**, **arm**, or **ar
      ```sh
      sudo microk8s helm install openccu openccu/openccu
      ```
-     If you are **not** using the `storage` add‑on, provide a hostPath:
+     If you are **not** using the `storage` add-on, provide a hostPath:
      ```sh
      sudo microk8s helm install openccu openccu/openccu        --set persistence.hostPath=<persistent data directory>
      ```
