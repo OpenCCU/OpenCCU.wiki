@@ -1,77 +1,88 @@
-![OpenCCU](images/openccu-logo.png)<br>
+![OpenCCU](images/openccu-logo.png)
+### The flexible, cloud-free Homematic IP® CCU smart home solution
+
 <sub>[Hier drücken für 🇩🇪🇦🇹🇨🇭 deutschsprachige Dokumentation](Home)</sub>
 
-🚧 **WORK-IN-PROGRESS** 🚧 <br/>
-Please help to translate the mostly [german documentation](Home) to english!
+_OpenCCU_ is an alternative, **open-source based** operating system for running an **independent CCU central control unit** for the **cloud-free** control and management of **HomeMatic/BidCos-RF** and **Homematic IP** smart home/IoT hardware by the **eQ-3/ELV** group of companies.
 
-_OpenCCU_ is an alternative, open source based operating system for running an independent cloud-less _HomeMatic control center (CCU)_ for configuring/using HomeMatic/homematicIP IoT devices developed by eQ3/ELV.
+> [!NOTE]
+> The German documentation is the reference for all content and the English translation is still in progress. Pages marked with _(DE)_ are currently only available in German.
 
 ### Documentation
-1. [Introduction](Introduction)
+1. [Introduction](en.Introduction)
    * [Requirements](en.Introduction#requirements)
    * [Supported Devices](en.Supported-Devices)
-   * [Features](en.Introduction#features)
-   * [Limitations](en.Introduction#limitations)
-   * [License & Warranty](en.Introduction#license)
-   * [Commercial Distribution](en.Introduction#commercial-distribution)
+   * [Features](Einleitung#features) _(DE)_
+   * [Limitations](Einleitung#limitationeneinschränkungen) _(DE)_
+   * [License & Liability](Einleitung#lizenz--haftung) _(DE)_
+   * [Commercial Distribution](Einleitung#kommerzieller-vertrieb) _(DE)_
 2. [Installation](en.Installation)
-   * [Quick-Start](en.Installation#quick-start)
-   * [Basic Installation (Hardware)](en.Installation#basic-installation-hardware)
-     * [CCU3](en.Installation-CCU3)
-     * [ELV-Charly](en.Installation-ELV-Charly)
-     * [RaspberryPi](en.Installation-RaspberryPi)
-     * [ASUS Tinkerboard](en.Installation-Tinkerboard)
-     * [Generic x86_64](en.Installation-Generic-x86_64)
-   * [Basic Installation (Virtual)](en.Installation#basic-installation-virtual)
-     * [vmWare ESXi](en.Installation-vmWare-ESXi)
-     * [Proxmox Virtual Environment](en.Installation-Proxmox-VE)
-     * [Oracle VirtualBox](en.Installation-VirtualBox)
-     * [Synology Virtual Machine Manager](en.Installation-Synology-VMM)
-     * [QNAP VirtualizationStation](en.Installation-QNAP-VirtualizationStation)
-     * [vmWare Workstation Player](en.Installation-vmWare-Workstation-Player)
-     * [QEmu/KVM](en.Installation-QEmu)
-     * [UNRAID](en.Installation-UNRAID)
-     * [XCP-ng/XenServer](Installation-XCPng)
-     * [HyperV](en.Installation-HyperV)
-     * [Docker/OCI](Installation-Docker-OCI)
-     * [Linux Container (LXC)](Installation-LXC)
+   * [Quick Start](Installation#schnellstart) _(DE)_
+   * [Basic Installation (Hardware)](Installation#grundinstallation-hardware) _(DE)_
+     * [CCU3](Installation-CCU3) _(DE)_
+     * [ELV-Charly](Installation-ELV-Charly) _(DE)_
+     * [Raspberry Pi](en.Installation-RaspberryPi)
+     * [ASUS Tinker Board](Installation-Tinkerboard) _(DE)_
+     * [Generic x86_64](Installation-Generic-x86_64) _(DE)_
+   * [Basic Installation (Virtual)](Installation#grundinstallation-virtuell) _(DE)_
+     * [Proxmox Virtual Environment](Installation-Proxmox-VE) _(DE)_
+     * [Home Assistant App](Installation-HomeAssistant)
+     * [Docker Container (OCI)](Installation-Docker-OCI)
+     * [Linux Container (LXC)](Installation-LXC) _(DE)_
+     * [QEMU/KVM](Installation-QEmu) _(DE)_
      * [Kubernetes/K8s](Installation-Kubernetes)
-     * [Home Assistant Add-on](Installation-HomeAssistant)
-   * [Configuration Upgrade](en.Installation#config-upgrade)
-     * [Upgrade from CCU3](en.Installation#upgrade-from-ccu3)
-     * [Upgrade from CCU2](en.Installation#upgrade-from-ccu2)
-     * [Upgrade from CCU1](en.Installation#upgrade-from-ccu1)
-     * [Upgrade to virtual OpenCCU](en.Installation#virtual-upgrade)
-   * [Deinstallation](en.Deinstallation)
+     * [Synology Virtual Machine Manager](Installation-Synology-VMM) _(DE)_
+     * [QNAP Virtualization Station](Installation-QNAP-VirtualizationStation) _(DE)_
+     * [Unraid](Installation-UNRAID) _(DE)_
+     * [XCP-ng/XenServer](Installation-XCPng) _(DE)_
+     * [Oracle VirtualBox](Installation-VirtualBox) _(DE)_
+     * [VMware ESXi](Installation-vmWare-ESXi) _(DE)_
+     * [VMware Workstation Player](Installation-vmWare-Workstation-Player) _(DE)_
+     * [Hyper-V](Installation-HyperV) _(DE)_
+   * [Configuration Transfer](Installation#konfigurationsübernahme) _(DE)_
+     * [Upgrade from CCU3](Installation#umstieg-von-ccu3) _(DE)_
+     * [Upgrade from CCU2](Installation#umstieg-von-ccu2) _(DE)_
+     * [Upgrade from CCU1](Installation#umstieg-von-ccu1) _(DE)_
+     * [Upgrade to a virtual OpenCCU](Installation#umstieg-zu-virtuellem-openccu) _(DE)_
+     * [Migration from FHEM](Migration-FHEM) _(DE)_
+     * [Migration from RaspberryMatic](Installation#migration-von-raspberrymatic) _(DE)_
+     * [Migration of the RaspberryMatic HA add-on](Installation#migration-des-raspberrymatic-ha-add-ons) _(DE)_
+   * [Uninstallation](Deinstallation) _(DE)_
 3. [Administration](en.Administration)
    * [Firmware Update/Upgrade](en.Administration#firmware-updateupgrade)
    * [Backup/Restore](en.Administration#backup--restore)
-   * [Security Advices](en.Administration#security-advices)
-   * [CCU-Addon Software](en.Administration#ccu-add-ons--additional-software)
-4. Usage
-   * [WebUI Benutzung](en.WebUI-Usage)
-     * [Log-Level Setup](en.WebUI-Usage#log-level-setup)
-   * [Tipps&Tricks](en.Tipps)
-      * [HAP as HmIP-Gateway](en.Tipps#homematicip-accesspoint-hmip-hap-as-hmip-gateway)
-      * [Negated Conditions in Programs](en.Tipps#negated-conditions)
-      * [Time-Module with Astro functions](en.Tipps#timemodule-with-astrofunctions)
-      * [Disable Internet Monitoring](en.Tipps#disable-internet-monitoring)
-   * [Expert-Features](en.Expert-Features)
-     * [WLAN/WiFi Setup](en.Expert-Features#wlanwifi-usage)
-     * [Bluetooth Setup](en.Expert-Features#bluetooth-usage)
-     * [LAN-Gateway Mode](en.Expert-Features#lan-gateway-mode)
-     * [USV Client/Server Setup](en.Expert-Features#usv-clientserver-nut)
-     * [USB-Boot](en.Expert-Features#usb-boot)
-     * [Monit-WatchDog WebUI](en.Expert-Features#monit-watchdog-webui)
-     * [HB-RF-ETH Connection](en.Expert-Features#hb-rf-eth-connection)
-     * [Individual Diagramm/Backup-Path](en.Expert-Features#individual-diagrammbackup-path)
-     * [Own commands during bootup](en.Expert-Features#own-commands-during-bootup)
-5. [Support, Contributions](en.Support)
-   * [Known Issues](en.Support#known-issues)
-   * [Request Help](en.Support#request-help)
-   * [FAQ - Frequently Asked Questions](en.FAQ)
-   * [Report Issues](en.Support#bugreports)
-   * [Request Features](en.Support#featurerequests)
-   * [Contributions / Development](en.Support#contributions--development)
+   * [Home Assistant Integration](HomeAssistant-Integration)
+   * [Security Advice](en.Administration#security-advice)
+   * [CCU Add-ons / Additional Software](en.Administration#ccu-add-ons--additional-software)
+   * [Status LEDs](en.Administration#status-led-function)
+4. [Usage](en.Usage)
+   * [WebUI Usage](WebUI-Benutzung) _(DE)_
+     * [Log Data and Log Level](WebUI-Benutzung#log-daten-und-log-level) _(DE)_
+   * [Tips & Tricks](en.Tips)
+      * [HmIP-HAP as HmIP Gateway](en.Tips)
+      * [Negated Conditions in Programs](Tipps#negierte-bedingungen-in-programmen) _(DE)_
+      * [Time Module with Extended Astro Function](Tipps#zeitmodul-mit-erweiterter-astro-funktion-offset-und-limit) _(DE)_
+      * [Disable Internet Connection Monitoring](Tipps#überwachung-der-internet-verbindung-deaktivieren) _(DE)_
+   * [Expert Features](Experten-Features) _(DE)_
+     * [WLAN/WiFi Support](Experten-Features#wlanwifi-nutzung) _(DE)_
+     * [Bluetooth Support](Experten-Features#bluetooth-nutzung) _(DE)_
+     * [LAN Gateway Mode](Experten-Features#lan-gateway-betrieb) _(DE)_
+     * [UPS Client/Server Mode](Experten-Features#usv-clientserver-nut) _(DE)_
+     * [USB Boot](Experten-Features#usb-boot) _(DE)_
+     * [Monit WatchDog Web Interface](Experten-Features#monit-watchdog-weboberfläche) _(DE)_
+     * [HB-RF-ETH Connection](Experten-Features#hb-rf-eth-anbindung) _(DE)_
+     * [Individual Diagram/Backup Storage Path](Experten-Features#individueller-diagrammbackup-speicherpfad) _(DE)_
+     * [Custom Actions during Boot](Experten-Features#eigene-aktionen-während-des-bootvorgangs) _(DE)_
+     * [Custom Actions during Shutdown](Experten-Features#eigene-aktionen-während-des-herunterfahrens) _(DE)_
+5. [Support, Contributions](Support) _(DE)_
+   * [Known Issues](Support#bekannte-probleme) _(DE)_
+   * [Request Help](Support#hilfe-suchen) _(DE)_
+   * [FAQ – Frequently Asked Questions](FAQ) _(DE)_
+   * [Report Issues](Support#bugreports) _(DE)_
+   * [Request Features](Support#featurerequests) _(DE)_
+   * [Contributions / Development](Support#mitarbeit--weiterentwicklung) _(DE)_
 6. [Miscellaneous](en.Miscellaneous)
    * [Acknowledgements](en.Miscellaneous#acknowledgements)
+   * [Project History](en.Miscellaneous#project-history)
+   * [Literature & Talks](en.Miscellaneous#literature--talks)
+   * [Further Links](en.Miscellaneous#further-links)

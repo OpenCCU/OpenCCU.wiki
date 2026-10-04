@@ -1,7 +1,7 @@
 ![OpenCCU](images/openccu-logo.png)
 ### Die flexible, cloudfreie Homematic IP® CCU-Smart-Home-Lösung
 
-<sub>[Click here for 🇬🇧/🇺🇸 english documentation](Home-‐-EN)</sub>
+<sub>[Click here for 🇬🇧/🇺🇸 english documentation](en.Home)</sub>
 
 _OpenCCU_ ist ein alternatives, **Open-Source-basiertes** Betriebssystem für den Betrieb einer **unabhängigen CCU-Zentrale** zur **cloudfreien** Steuerung und Verwaltung von **HomeMatic/BidCos-RF**- bzw. **Homematic IP**-Smart-Home/IoT-Hardware der Firmengruppe **eQ-3/ELV**.
 
@@ -52,7 +52,7 @@ _OpenCCU_ ist ein alternatives, **Open-Source-basiertes** Betriebssystem für de
    * [Sicherheitshinweise](Administration#sicherheitshinweise)
    * [CCU-Add-ons / Zusatzsoftware](Administration#ccu-addons--zusatzsoftware)
    * [Status-LEDs](Administration#status-led-funktion)
-4. Nutzung
+4. [Nutzung](Nutzung)
    * [WebUI-Benutzung](WebUI-Benutzung)
      * [Log-Daten & Log-Level](WebUI-Benutzung#log-daten-und-log-level)
    * [Tipps & Tricks](Tipps)
@@ -80,3 +80,6 @@ _OpenCCU_ ist ein alternatives, **Open-Source-basiertes** Betriebssystem für de
    * [Mitarbeit / Weiterentwicklung](Support#mitarbeit--weiterentwicklung)
 6. [Sonstiges](Sonstiges)
    * [Danksagungen](Sonstiges#danksagungen)
+   * [Projekthistorie](Sonstiges#projekthistorie)
+   * [Literatur & Vorträge](Sonstiges#literatur--vorträge)
+   * [Weiterführende Links](Sonstiges#weiterführende-links)
