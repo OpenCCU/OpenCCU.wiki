@@ -11,7 +11,7 @@ If you want to run **OpenCCU** on powerful standard hardware – e.g. an **Intel
 * For the initial installation, a connected **monitor** to read the IP address (alternatively, look up the IP address in your router).
 
 > [!NOTE]
-> The **Generic aarch64** image is also used for virtual machines on ARM-based hypervisors, e.g. with [Proxmox VE on ARM](Installation-Proxmox-VE) _(DE)_.
+> The **Generic aarch64** image is also used for virtual machines on ARM-based hypervisors, e.g. with [Proxmox VE on ARM](en.Installation-Proxmox-VE).
 
 ## Installation
 

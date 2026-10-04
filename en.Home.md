@@ -27,20 +27,20 @@ _OpenCCU_ is an alternative, **open-source based** operating system for running 
      * [ASUS Tinker Board 2/2S](en.Installation-Tinkerboard2)
      * [Generic x86_64/aarch64](en.Installation-Generic-x86_64)
    * [Basic Installation (Virtual)](en.Installation#basic-installation-virtual)
-     * [Proxmox Virtual Environment](Installation-Proxmox-VE) _(DE)_
+     * [Proxmox Virtual Environment](en.Installation-Proxmox-VE)
      * [Home Assistant App](Installation-HomeAssistant)
      * [Docker Container (OCI)](Installation-Docker-OCI)
      * [Linux Container (LXC)](Installation-LXC) _(DE)_
-     * [QEMU/KVM](Installation-QEmu) _(DE)_
+     * [QEMU/KVM](en.Installation-QEmu)
      * [Kubernetes/K8s](Installation-Kubernetes)
-     * [Synology Virtual Machine Manager](Installation-Synology-VMM) _(DE)_
-     * [QNAP Virtualization Station](Installation-QNAP-VirtualizationStation) _(DE)_
-     * [Unraid](Installation-UNRAID) _(DE)_
-     * [XCP-ng/XenServer](Installation-XCPng) _(DE)_
-     * [Oracle VirtualBox](Installation-VirtualBox) _(DE)_
-     * [VMware ESXi](Installation-vmWare-ESXi) _(DE)_
-     * [VMware Workstation Player](Installation-vmWare-Workstation-Player) _(DE)_
-     * [Hyper-V](Installation-HyperV) _(DE)_
+     * [Synology Virtual Machine Manager](en.Installation-Synology-VMM)
+     * [QNAP Virtualization Station](en.Installation-QNAP-VirtualizationStation)
+     * [Unraid](en.Installation-UNRAID)
+     * [XCP-ng/XenServer](en.Installation-XCPng)
+     * [Oracle VirtualBox](en.Installation-VirtualBox)
+     * [VMware ESXi](en.Installation-vmWare-ESXi)
+     * [VMware Workstation Player](en.Installation-vmWare-Workstation-Player)
+     * [Hyper-V](en.Installation-HyperV)
    * [Configuration Transfer](en.Installation#configuration-transfer)
      * [Upgrade from CCU3](en.Installation#upgrade-from-ccu3)
      * [Upgrade from CCU2](en.Installation#upgrade-from-ccu2)

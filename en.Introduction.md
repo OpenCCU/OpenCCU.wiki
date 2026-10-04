@@ -31,20 +31,20 @@ or on the following self-assembled SBC/communication hardware or in the followin
       * [Generic aarch64](en.Installation-Generic-x86_64) – standard ARM64 systems with UEFI boot
 
     * _Virtualization environment_:
-      * [Proxmox Virtual Environment](Installation-Proxmox-VE) _(DE)_
+      * [Proxmox Virtual Environment](en.Installation-Proxmox-VE)
       * [Home Assistant App](Installation-HomeAssistant)
       * [Docker Container (OCI)](Installation-Docker-OCI)
       * [Linux Container (LXC)](Installation-LXC) _(DE)_
-      * [QEMU/KVM](Installation-QEmu) _(DE)_
+      * [QEMU/KVM](en.Installation-QEmu)
       * [Kubernetes/K8s](Installation-Kubernetes)
-      * [Synology Virtual Machine Manager](Installation-Synology-VMM) _(DE)_
-      * [QNAP Virtualization Station](Installation-QNAP-VirtualizationStation) _(DE)_
-      * [Unraid](Installation-UNRAID) _(DE)_
-      * [XCP-ng/XenServer](Installation-XCPng) _(DE)_
-      * [Oracle VirtualBox](Installation-VirtualBox) _(DE)_
-      * [VMware ESXi](Installation-vmWare-ESXi) _(DE)_
-      * [VMware Workstation Player](Installation-vmWare-Workstation-Player) _(DE)_
-      * [Hyper-V](Installation-HyperV) _(DE)_
+      * [Synology Virtual Machine Manager](en.Installation-Synology-VMM)
+      * [QNAP Virtualization Station](en.Installation-QNAP-VirtualizationStation)
+      * [Unraid](en.Installation-UNRAID)
+      * [XCP-ng/XenServer](en.Installation-XCPng)
+      * [Oracle VirtualBox](en.Installation-VirtualBox)
+      * [VMware ESXi](en.Installation-vmWare-ESXi)
+      * [VMware Workstation Player](en.Installation-vmWare-Workstation-Player)
+      * [Hyper-V](en.Installation-HyperV)
 
     > **Note:** Since version 3.87.6.20260313, OpenCCU is provided exclusively as a 64-bit system. Container variants (Docker/OCI, LXC, Kubernetes, Home Assistant) are therefore only available for **amd64** and **arm64** hosts. The following are no longer supported:
     > * Raspberry Pi 1, Raspberry Pi Zero/Zero W and Raspberry Pi 2 (last supported version: 3.85.7.20260131)

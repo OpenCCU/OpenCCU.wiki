@@ -35,7 +35,7 @@ For the impatient or advanced CCU/Homematic/Linux users, the following quick sta
 4. Power up the device – OpenCCU starts and boots up.
 
 **When using a virtualization environment (Proxmox VE, VMware ESXi, VirtualBox, etc.):**
-1. Download the latest version as `OpenCCU-X.XX.XX.YYYYMMDD.ova` from [Releases](https://github.com/OpenCCU/OpenCCU/releases/latest) (**not** the `*-ova.zip` file, which is only required for later updates via the WebUI). For Proxmox VE, an [installation script](Installation-Proxmox-VE) _(DE)_ is available as an alternative; for ARM-based hypervisors, use the `*-generic-aarch64.zip` image.
+1. Download the latest version as `OpenCCU-X.XX.XX.YYYYMMDD.ova` from [Releases](https://github.com/OpenCCU/OpenCCU/releases/latest) (**not** the `*-ova.zip` file, which is only required for later updates via the WebUI). For Proxmox VE, an [installation script](en.Installation-Proxmox-VE) is available as an alternative; for ARM-based hypervisors, use the `*-generic-aarch64.zip` image.
 2. Import the `*.ova` file in the administration interface of the virtualization environment and adjust the basic settings of the virtual OpenCCU VM.
 3. Connect a suitable **Homematic / Homematic IP** radio module via USB to the host and pass it through to the VM (or connect an `HB-RF-ETH` via the network).
 4. Start the VM – OpenCCU boots up and is then accessible via the WebUI.
@@ -72,20 +72,20 @@ In addition to installing on real hardware, OpenCCU can be run in modern virtual
 
 This is described separately for each supported platform below:
 
-* [Proxmox Virtual Environment](Installation-Proxmox-VE) _(DE)_
+* [Proxmox Virtual Environment](en.Installation-Proxmox-VE)
 * [Home Assistant App](Installation-HomeAssistant)
 * [Docker Container (OCI)](Installation-Docker-OCI)
 * [Linux Container (LXC)](Installation-LXC) _(DE)_
-* [QEMU/KVM](Installation-QEmu) _(DE)_
+* [QEMU/KVM](en.Installation-QEmu)
 * [Kubernetes/K8s](Installation-Kubernetes)
-* [Synology Virtual Machine Manager](Installation-Synology-VMM) _(DE)_
-* [QNAP Virtualization Station](Installation-QNAP-VirtualizationStation) _(DE)_
-* [Unraid](Installation-UNRAID) _(DE)_
-* [XCP-ng/XenServer](Installation-XCPng) _(DE)_
-* [Oracle VirtualBox](Installation-VirtualBox) _(DE)_
-* [VMware ESXi](Installation-vmWare-ESXi) _(DE)_
-* [VMware Workstation Player](Installation-vmWare-Workstation-Player) _(DE)_
-* [Hyper-V](Installation-HyperV) _(DE)_
+* [Synology Virtual Machine Manager](en.Installation-Synology-VMM)
+* [QNAP Virtualization Station](en.Installation-QNAP-VirtualizationStation)
+* [Unraid](en.Installation-UNRAID)
+* [XCP-ng/XenServer](en.Installation-XCPng)
+* [Oracle VirtualBox](en.Installation-VirtualBox)
+* [VMware ESXi](en.Installation-vmWare-ESXi)
+* [VMware Workstation Player](en.Installation-vmWare-Workstation-Player)
+* [Hyper-V](en.Installation-HyperV)
 
 ## Configuration Transfer
 
