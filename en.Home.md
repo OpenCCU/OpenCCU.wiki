@@ -10,12 +10,13 @@ _OpenCCU_ is an alternative, **open-source based** operating system for running 
 
 ### Documentation
 1. [Introduction](en.Introduction)
+   * [Release Variants](en.Introduction#release-variants)
    * [Requirements](en.Introduction#requirements)
    * [Supported Devices](en.Supported-Devices)
-   * [Features](Einleitung#features) _(DE)_
-   * [Limitations](Einleitung#limitationeneinschränkungen) _(DE)_
-   * [License & Liability](Einleitung#lizenz--haftung) _(DE)_
-   * [Commercial Distribution](Einleitung#kommerzieller-vertrieb) _(DE)_
+   * [Features](en.Introduction#features)
+   * [Limitations](en.Introduction#limitations)
+   * [License & Liability](en.Introduction#license--liability)
+   * [Commercial Distribution](en.Introduction#commercial-distribution)
 2. [Installation](en.Installation)
    * [Quick Start](Installation#schnellstart) _(DE)_
    * [Basic Installation (Hardware)](Installation#grundinstallation-hardware) _(DE)_
