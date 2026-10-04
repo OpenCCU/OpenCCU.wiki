@@ -25,10 +25,10 @@ oder auf folgender selbst zusammengestellter SBC/Kommunikationshardware bzw. unt
 1. Hardware/Virtualisierungsumgebung:
     * _Hardware_:
       * [Raspberry Pi](Installation-RaspberryPi) – Raspberry Pi 5, Raspberry Pi 4/400/CM4, Raspberry Pi 3/3+/CM3 sowie Raspberry Pi Zero 2 W
-      * Hardkernel ODROID – ODROID-N2/N2+, ODROID-C4, ODROID-C2
-      * ASUS Tinker Board 2/2S
+      * [Hardkernel ODROID](Installation-ODROID) – ODROID-N2/N2+, ODROID-C4, ODROID-C2
+      * [ASUS Tinker Board 2/2S](Installation-Tinkerboard2)
       * [Generic x86_64](Installation-Generic-x86_64) – handelsübliche x86_64-Systeme (z. B. Intel NUC) mit UEFI-Boot
-      * Generic aarch64 – handelsübliche ARM64-Systeme mit UEFI-Boot
+      * [Generic aarch64](Installation-Generic-x86_64) – handelsübliche ARM64-Systeme mit UEFI-Boot
 
     * _Virtualisierungsumgebung_:
       * [Proxmox Virtual Environment](Installation-Proxmox-VE)
@@ -48,9 +48,9 @@ oder auf folgender selbst zusammengestellter SBC/Kommunikationshardware bzw. unt
 
     > **Hinweis:** Seit Version 3.87.6.20260313 wird OpenCCU ausschließlich als 64-Bit-System bereitgestellt. Container-Varianten (Docker/OCI, LXC, Kubernetes, Home Assistant) stehen daher nur noch für **amd64**- und **arm64**-Hosts zur Verfügung. Nicht mehr unterstützt werden:
     > * Raspberry Pi 1, Raspberry Pi Zero/Zero W und Raspberry Pi 2 (letzte unterstützte Version: 3.85.7.20260131)
-    > * ASUS Tinker Board/Tinker Board S (Nachfolger: ASUS Tinker Board 2/2S)
+    > * [ASUS Tinker Board/Tinker Board S](Installation-Tinkerboard) (Nachfolger: ASUS Tinker Board 2/2S)
 
-2. Eine microSD/USB-Stick/SSD/eMMC oder virtuelle Festplattengröße von minimal 8 GB. Speichermedien mit nur 4 GB reichen seit Version 3.87.6.20260509 (2 GB großes Root-Dateisystem) nicht mehr aus.
+2. Eine microSD-Karte, ein USB-Stick, eine SSD bzw. ein eMMC-Speicher mit mindestens 8 GB bzw. bei virtuellen Maschinen eine virtuelle Festplatte mit mindestens 6 GB (empfohlen: 8 GB). Speichermedien mit nur 4 GB reichen seit Version 3.87.6.20260509 (2 GB großes Root-Dateisystem) nicht mehr aus.
 3. Mindestens 1 GB Arbeitsspeicher (absolutes Minimum), empfohlen sind 2 GB oder mehr.
 4. Um die Kommunikation mit HomeMatic/BidCos-RF/Homematic IP bzw. HomeMatic-Wired/Homematic IP-Wired Geräten der Firma eQ-3/ELV zu ermöglichen, muss eine oder eine Kombination der folgenden Funk/Wired-Access-Hardware zum Einsatz kommen:
 

@@ -54,10 +54,10 @@ In den folgenden Abschnitten wird beschrieben, wie man OpenCCU auf dedizierter H
 * [CCU3](Installation-CCU3)
 * [ELV-Charly](Installation-ELV-Charly)
 * [Raspberry Pi](Installation-RaspberryPi) – Raspberry Pi 5, Raspberry Pi 4/400/CM4, Raspberry Pi 3/3+/3 A+/CM3 sowie Raspberry Pi Zero 2 W
-* Hardkernel ODROID – ODROID-N2/N2+, ODROID-C4, ODROID-C2
-* ASUS Tinker Board 2/2S
+* [Hardkernel ODROID](Installation-ODROID) – ODROID-N2/N2+, ODROID-C4, ODROID-C2
+* [ASUS Tinker Board 2/2S](Installation-Tinkerboard2)
 * [Generic x86_64](Installation-Generic-x86_64) – handelsübliche x86_64-Systeme (z. B. Intel NUC) mit UEFI-Boot
-* Generic aarch64 – handelsübliche ARM64-Systeme mit UEFI-Boot
+* [Generic aarch64](Installation-Generic-x86_64) – handelsübliche ARM64-Systeme mit UEFI-Boot
 
 ## Grundinstallation (Virtuell)
 
