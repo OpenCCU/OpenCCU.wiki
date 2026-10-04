@@ -4,25 +4,51 @@
 
 **Wichtig:** Vor **jedem** Update/Upgrade ein [Backup erstellen](#backup--restore) und sicher aufbewahren.
 
-Ein reguläres Firmware-Update/Upgrade erfolgt analog zu CCU2/CCU3 wie folgt:
+Ein reguläres Firmware-Update/Upgrade erfolgt über **Einstellungen → Systemsteuerung → Zentralen-Wartung**. Dort werden die aktuell installierte sowie die neueste verfügbare Software-Version und der für das Update verfügbare Speicherplatz angezeigt. Ist nicht genügend Speicherplatz vorhanden, wird der Upload gesperrt.
 
-1. Auf der vorhandenen OpenCCU-Installation in der WebUI anmelden und unter **Einstellungen → Systemsteuerung → Sicherheit → Backup erstellen** ein Backup der aktuellen Konfiguration erzeugen. Die heruntergeladene `*.sbk`-Datei sicher verwahren.
-2. Unter **Einstellungen → Systemsteuerung → Zentralen-Wartung → Herunterladen** zur **[Download-Seite](https://github.com/OpenCCU/OpenCCU/releases/latest)** wechseln und die **passende** Update-Datei für die eingesetzte Plattform herunterladen.  
+**Automatisches Update (empfohlen):**
+
+1. In der WebUI anmelden und unter **Einstellungen → Systemsteuerung → Sicherheit → Backup erstellen** ein Backup der aktuellen Konfiguration erzeugen. Die heruntergeladene `*.sbk`-Datei sicher verwahren.
+2. Unter **Einstellungen → Systemsteuerung → Zentralen-Wartung** auf **Automatisches Update durchführen** klicken. OpenCCU lädt daraufhin die zur eingesetzten Plattform passende Update-Datei direkt herunter.
+3. Anschließend das Update mit **Update starten** auslösen. Der Vorgang kann mehrere Minuten dauern und ggf. **mehrere Neustarts** erfordern. Bei Bedarf nach einigen Minuten die WebUI aktualisieren; es erscheint eine Statusseite zum Firmware-Update oder eine Aufforderung, bis zum Neustart zu warten.
+
+**Manuelles Update:**
+
+1. Wie oben ein Backup der aktuellen Konfiguration erzeugen und sicher verwahren.
+2. Unter **Einstellungen → Systemsteuerung → Zentralen-Wartung → Herunterladen** zur **[Download-Seite](https://github.com/OpenCCU/OpenCCU/releases/latest)** wechseln und die **passende** Update-Datei für die eingesetzte Plattform herunterladen (z. B. `*-rpi3.zip` für CCU3/ELV-Charly/Raspberry Pi 3 oder `*-ova.zip` für virtuelle Maschinen).
    **Achtung:** Unbedingt die korrekte Datei für die Zielplattform auswählen.
-3. Unter **Einstellungen → Systemsteuerung → Zentralen-Wartung → Heruntergeladene Software auswählen** die **ZIP-Datei** auswählen und anschließend **Hochladen**.  
-   **Achtung:** Wirklich die **`*.zip`** hochladen – **kein** entpacktes Archiv.
-4. Je nach Netzwerkverbindung kann das Hochladen **10–60 Minuten** dauern.  
-   **Achtung:** Browser/Tab währenddessen **nicht** schließen oder neu laden.
-5. Nach Abschluss des Uploads mit **Start Update** das Update auslösen. Der Vorgang kann mehrere Minuten dauern und ggf. **mehrere Neustarts** erfordern. Bei Bedarf nach einigen Minuten die WebUI aktualisieren; es erscheint eine Statusseite zum Firmware-Update oder eine Aufforderung, bis zum Neustart zu warten.
-6. Nach erfolgreichem Update erscheint wieder der WebUI-Login. Ein zusätzlicher Indikator für ein gestartetes System ist (bei Raspberry Pi/Tinker Board) die **grüne Board-LED**, die im **Heartbeat-Modus** pulsiert. Bei NUC/OVA hilft ggf. ein Blick auf die Konsole.
+3. Unter **Heruntergeladene Software auswählen** die **ZIP-Datei** auswählen und anschließend **Hochladen**.
+   **Achtung:** Wirklich die **`*.zip`** hochladen – **kein** entpacktes Archiv. Browser/Tab während des Uploads **nicht** schließen oder neu laden.
+4. Nach Abschluss des Uploads das Update mit **Update starten** auslösen (Ablauf wie oben).
 
-Treten nach dem Update Darstellungs-/Funktionsprobleme in der WebUI auf, bitte den **Browser-Cache leeren**.
+Nach erfolgreichem Update erscheint wieder der WebUI-Login. Ein zusätzlicher Indikator für ein gestartetes System ist bei Einplatinencomputern (z. B. Raspberry Pi) die **grüne Board-LED**, die im **Heartbeat-Modus** pulsiert (siehe [Status-LED-Funktion](#status-led-funktion)). Bei virtuellen Maschinen hilft ggf. ein Blick auf die Konsole. Treten nach dem Update Darstellungs-/Funktionsprobleme in der WebUI auf, bitte den **Browser-Cache leeren**.
+
+### Firmware-Update über die Kommandozeile (SSH)
+
+Alternativ kann ein Update auch per SSH (siehe [Manuelles Backup über die Kommandozeile](#manuelles-backup-über-die-kommandozeile-ssh)) mit dem Skript `checkFirmwareUpdate.sh` durchgeführt werden:
+
+```
+/bin/checkFirmwareUpdate.sh -b -a -r
+```
+
+Dabei erstellt `-b` vor dem Update ein Backup im Standard-Backuppfad, `-a` lädt die neueste Version herunter und spielt sie ein und `-r` startet das System anschließend direkt neu. Ohne Optionen wird lediglich geprüft, ob eine neue Version verfügbar ist.
+
+### Firmware-Update bei Container-Varianten
+
+Bei den Container-Varianten erfolgt das Update nicht über die WebUI, sondern über die jeweilige Plattform. Die Konfiguration bleibt dabei erhalten:
+
+* **Docker/OCI:** Das Skript `install-docker.sh` erneut ausführen bzw. das Image per `docker pull`/Docker Compose aktualisieren, siehe [Docker Container (OCI)](Installation-Docker-OCI).
+* **LXC:** Das Skript `install-lxc.sh` mit dem Parameter `update` ausführen, siehe [Linux Container (LXC)](Installation-LXC#update).
+* **Kubernetes:** Den Helm-Chart per `helm upgrade` aktualisieren, siehe [Kubernetes/K8s](Installation-Kubernetes).
+* **Home Assistant:** Die OpenCCU App wie jede andere Home Assistant App über die Home-Assistant-Oberfläche aktualisieren. Ein Zurückkehren zu einer älteren Version ist nur über ein vorher erstelltes Home-Assistant-Backup der App möglich.
 
 ### Vorgehen bei fehlgeschlagenem Update/Upgrade
 
-Schlägt ein Update/Upgrade **wider Erwarten** fehl, kann es über das **Recovery-System** durchgeführt werden. Dazu unter **Einstellungen → Systemsteuerung → Zentralen-Wartung → In Recovery-Modus neu starten** den Neustart auslösen. Anschließend ist die Recovery-WebUI erreichbar, über die administrative Aktionen – inkl. Firmware-Update – möglich sind.
+Schlägt ein Update/Upgrade **wider Erwarten** fehl, kann es über das **Recovery-System** durchgeführt werden. Dazu unter **Einstellungen → Systemsteuerung → Zentralen-Wartung → Neustart im Recovery Modus** den Neustart auslösen. Anschließend ist die Recovery-WebUI erreichbar, über die administrative Aktionen – inkl. Firmware-Update – möglich sind.
 
-Funktioniert auch dieser Weg nicht, bleibt jederzeit die **Neuinstallation** (z. B. beim Raspberry Pi/Tinker Board mit neuer SD-Karte, bei OVA mithilfe einer neuen VM) gemäß **[Installation](Installation)**. Danach kann das zuvor gesicherte Backup über **Einstellungen → Systemsteuerung → Sicherheit → Backup** wiederhergestellt werden.
+Startet das System nach einem Update zwar, treten aber Probleme auf, die durch installierte CCU-Add-ons verursacht werden könnten, kann über **Einstellungen → Systemsteuerung → Zentralen-Wartung → Neustart im abgesicherten Modus** ein Neustart durchgeführt werden, bei dem OpenCCU ohne aktive CCU-Add-ons (bzw. ohne deren Startskripte) hochfährt.
+
+Funktioniert auch dieser Weg nicht, bleibt jederzeit die **Neuinstallation** (z. B. bei Einplatinencomputern mit neuer SD-Karte, bei virtuellen Maschinen mithilfe einer neuen VM) gemäß **[Installation](Installation)**. Danach kann das zuvor gesicherte Backup über **Einstellungen → Systemsteuerung → Sicherheit** wiederhergestellt werden.
 
 ## Backup & Restore
 
@@ -36,7 +62,7 @@ Ein Backup enthält alle Nutzungs-/Konfigurationsdaten der OpenCCU (Programme, E
 
 1. In der WebUI anmelden.
 2. Zu **Einstellungen → Systemsteuerung → Sicherheit** navigieren.
-3. **Backup erstellen** auswählen.  
+3. **Backup erstellen** auswählen.
    Je nach Größe und Hardware benötigt die Erstellung einige Sekunden bis mehrere Minuten. Währenddessen die WebUI bzw. den Tab **nicht verlassen**.
 4. Nach Abschluss bietet der Browser die Datei zum Download an – anschließend **sicher archivieren**.
 
@@ -44,38 +70,46 @@ Ein Backup enthält alle Nutzungs-/Konfigurationsdaten der OpenCCU (Programme, E
 
 Voraussetzung: Ein **USB-Datenträger** (unterstütztes Dateisystem) ist eingesteckt **oder** ein externer Speicher (z. B. NAS via NFS/CIFS) ist gemountet.
 
-1. SSH in der WebUI unter **Einstellungen → Systemsteuerung → Sicherheit** aktivieren und ein Passwort setzen.
+1. SSH in der WebUI unter **Einstellungen → Systemsteuerung → Sicherheit** aktivieren (standardmäßig deaktiviert) und ein Passwort setzen.
 2. Als Benutzer `root` per SSH oder lokal an der Konsole anmelden.
 3. Backup mit folgendem Befehl in ein Zielverzeichnis erstellen:
    ```
    /bin/createBackup.sh <BACKUPDIR>
    ```
-   `<BACKUPDIR>` z. B. durch `/mnt/usb0` ersetzen.
+   `<BACKUPDIR>` z. B. durch `/media/usb0` (angeschlossener USB-Datenträger) ersetzen. Die Backup-Datei wird dort nach dem Muster `<Hostname>-<Version>-JJJJ-MM-TT-HHMM.sbk` abgelegt.
 
 ### Automatisches Backup (CronBackup)
 
-Im Normalfall erzeugt OpenCCU jede Nacht ein automatisches Konfigurations- und Datenbackup und legt es je nach eingesetztem System (Hardware- oder Virtualisierungssystem) und korrektem Vorhandensein des mitunter notwendigen Datenträgers in einem vordefinierten Backupverzeichnis **jede Nacht um 00:07** ab. Wenn dies nicht gewünscht ist kann diese Funktion jedoch via `Einstellungen -> Systemsteuerung -> Erweiterte Einstellungen -> Automatische Backups` deaktiviert werden. Des Weiteren können unter `Erweiterte Einstellungen` auch ein ggf. alternatives Backupverzeichnis sowie die maximale Anzahl von in diesem Pfad aufzubewahrenden Backups definiert werden. Bei diesem Backupverzeichnis kann es sich auch im ein z.B. via NFS oder CIFS Protokoll angebundenes Netzwerklaufwerk eines NAS-Systems oder ähnliches handeln.
+OpenCCU erzeugt **jede Nacht um 00:07 Uhr** automatisch ein Konfigurationsbackup (`*.sbk`) und legt es in einem Backupverzeichnis ab. Standardmäßig ist dies:
+
+* `/media/usb0/backup` – auf einem angeschlossenen USB-Datenträger (siehe unten),
+* `/backup/openccu` – beim Betrieb als Home Assistant App (siehe unten).
+
+Im Backupverzeichnis werden standardmäßig maximal **30** Backups aufbewahrt; ältere Backups werden automatisch gelöscht. Unter **Einstellungen → Systemsteuerung → Erweiterte Einstellungen** kann das automatische Backup über **Automatische Backups** deaktiviert, über **Backup-Speicherpfad** ein alternatives Backupverzeichnis und über **Backup-Anzahl (max.)** die maximale Anzahl aufzubewahrender Backups festgelegt werden. Bei dem Backupverzeichnis kann es sich auch um ein z. B. via NFS oder CIFS eingebundenes Netzwerklaufwerk eines NAS-Systems handeln (siehe [Eigene Aktionen während des Bootvorgangs](Experten-Features#eigene-aktionen-während-des-bootvorgangs)).
 
 #### Auf angeschlossenem USB-Stick
 
-Ist dauerhaft ein USB-Datenträger mit unterstütztem Dateisystem (FAT32, NTFS, ext4, F2FS) an das Hardwaresystem (z.B. RaspberryPi, CCU3, etc.) angeschlossen auf dem OpenCCU exklusiv läuft, so erstellt OpenCCU automatisch ein Backup und legt es dort ab.
+Ist dauerhaft ein USB-Datenträger mit unterstütztem Dateisystem (FAT32, exFAT, NTFS, ext2/3/4, F2FS, HFS+) an das System angeschlossen, auf dem OpenCCU läuft, so erstellt OpenCCU automatisch jede Nacht ein Backup und legt es dort im Verzeichnis `backup` ab.
 
 #### Home-Assistant Add-on (/backup/openccu)
 
-Betreibt man OpenCCU als HomeAssistant Add-on so werden die automatischen Konfigurationsbackups innerhalb von HomeAssistant unter dessen vorkonfiguriertem Backupfad (intern: `/backup/openccu`) abgelegt.
+Betreibt man OpenCCU als Home Assistant App, so werden die automatischen Konfigurationsbackups innerhalb von Home Assistant unter dessen vorkonfiguriertem Backuppfad (intern: `/backup/openccu`) abgelegt.
 
-Wenn man auf diese innerhalb von HomeAssistant erstellten OpenCCU Konfigurationsbackups zugreifen möchte, so muss man hierfür wie folgt vorgehen:
+> [!NOTE]
+> Läuft OpenCCU auf einem separaten System (z. B. Raspberry Pi oder CCU3) und ist lediglich über die Integration mit Home Assistant verbunden, enthalten die Backups von Home Assistant **kein** OpenCCU-Konfigurationsbackup. In diesem Fall die Backups wie oben beschrieben direkt in OpenCCU einrichten.
 
-1. **Advanced SSH & Web Terminal Add-on** installieren  
-   Damit man die Konfigurationsbackup via SCP oder SFTP von seiner HomeAssistant Zentrale herunterladen kann muss man als erstes das sogenannte `Advanced SSH & Web Terminal` Add-on vom HomeAssistant Community Add-ons store installieren:
+Wenn man auf diese innerhalb von Home Assistant erstellten OpenCCU-Konfigurationsbackups zugreifen möchte, muss man wie folgt vorgehen:
+
+1. **Advanced SSH & Web Terminal App** installieren
+   Damit man die Konfigurationsbackups via SCP oder SFTP von seiner Home-Assistant-Zentrale herunterladen kann, muss man als Erstes die App `Advanced SSH & Web Terminal` aus dem Home Assistant Community Store installieren:
    ![](images/ha/ha-addon-backup-step0.png)
 
-2. **SCP/SFTP aktivieren**  
-   Um im späteren Verlauf die Konfigurationsbackupdateien (`*.sbk`) von HomeAssistant via SCP oder SFTP herunterladen zu können muss man im Add-on noch den Nutzername auf `root` ändern, ein Passwort vergeben sowie die `sftp` Option einschalten:
+2. **SCP/SFTP aktivieren**
+   Um im späteren Verlauf die Konfigurationsbackupdateien (`*.sbk`) von Home Assistant via SCP oder SFTP herunterladen zu können, muss man in der App noch den Nutzernamen auf `root` ändern, ein Passwort vergeben sowie die Option `sftp` einschalten:
    ![](images/ha/ha-addon-backup-step1.png)
 
-3. **sbk-Backup mit SCP/SFTP-Client herunterladen**  
-   Nachdem der SCP/SFTP Zugang im SSH Add-on freigeschalten ist, kann man nun mit einem geeigneten SCP/SFTP Client sich mit dem Home Assistant Host verbinden und z.B. via `scp` Kommando die `*.sbk` Datei von einem anderen System herunterladen:
+3. **sbk-Backup mit SCP/SFTP-Client herunterladen**
+   Nachdem der SCP/SFTP-Zugang freigeschaltet ist, kann man sich mit einem geeigneten SCP/SFTP-Client mit dem Home-Assistant-Host verbinden und z. B. via `scp`-Kommando die `*.sbk`-Datei von einem anderen System herunterladen:
    ![](images/ha/ha-addon-backup-step2.png)
 
 ## Restore / Wiederherstellung
@@ -84,67 +118,90 @@ Wenn man auf diese innerhalb von HomeAssistant erstellten OpenCCU Konfigurations
 
 1. In der WebUI anmelden.
 2. Zu **Einstellungen → Systemsteuerung → Sicherheit** navigieren.
-3. Im Bereich **Backup-Verwaltung** über **Durchsuchen** die gewünschte Backup-Datei auswählen.
-4. Mit **Backup einspielen** den Vorgang starten; die Übertragung kann einen Moment dauern.  
+3. Im Bereich **Backup-Verwaltung** die gewünschte Backup-Datei auswählen.
+4. Mit **Backup einspielen** den Vorgang starten; die Übertragung kann einen Moment dauern.
    **Zu beachten:** Wurde ein eigener **Sicherheitsschlüssel** vergeben, muss dieser eingegeben werden.
 5. **System-Backup einspielen** löst den Neustart aus und übernimmt das Backup.
 
 ### Restore über die Kommandozeile (SSH)
 
-Die Backup-Datei muss zuvor per **SCP** auf die OpenCCU kopiert oder auf einem **angeschlossenen/ eingebundenen Datenträger** (z. B. USB-Stick, NFS-Share) vorhanden sein.
+Die Backup-Datei muss zuvor per **SCP** auf die OpenCCU kopiert oder auf einem **angeschlossenen/eingebundenen Datenträger** (z. B. USB-Stick, NFS-Share) vorhanden sein.
 
 1. Per SSH als Nutzer `root` anmelden.
 2. Restore starten:
    ```
-   /bin/restoreBackup.sh <PFAD_ZUM_BACKUP>
+   /bin/restoreBackup.sh [-c] [-b] [-r] [-f] <PFAD_ZUM_BACKUP>
    ```
-   Beispiel:  
-   `/bin/restoreBackup.sh /mnt/usb0/OpenCCU-3.51.6.20200621-2020-07-22-0110.sbk`
-3. Nach erfolgreichem Restore mit `reboot` neu starten.
+   Optionen:
+   * `-c` – nur die Gültigkeit der Backup-Datei prüfen, ohne sie einzuspielen
+   * `-b` – vor dem Einspielen ein Backup des aktuellen Zustands im Standard-Backuppfad erstellen
+   * `-r` – nach dem Einspielen sofort neu starten
+   * `-f` – Einspielen erzwingen (Prüfung des Sicherheitsschlüssels übergehen)
+
+   Beispiel:
+   `/bin/restoreBackup.sh -r /media/usb0/backup/openccu-3.89.11.20260919-2026-10-04-0007.sbk`
+3. Ohne Option `-r` anschließend mit `reboot` neu starten.
 
 Anschließend startet OpenCCU neu und spielt das ausgewählte Backup ein.
 
+## Sicherheitshinweise
+
+OpenCCU bringt bereits ab Werk eine Reihe von [Sicherheitsfunktionen](Einleitung#verbesserte-sicherheitsfunktionen) mit. Für einen sicheren Betrieb sollten zusätzlich folgende Hinweise beachtet werden:
+
+* **Passwort setzen:** Unter **Einstellungen → Benutzerverwaltung** für den Benutzer `Admin` (und ggf. weitere Benutzer) ein sicheres Passwort vergeben. Ohne Passwort ist die WebUI für jeden im lokalen Netzwerk ohne Anmeldung zugänglich.
+* **Kein Zugriff aus dem Internet:** Die WebUI und alle CCU-Dienste sind standardmäßig nur aus lokalen/privaten Netzen erreichbar. Diese Einschränkung kann unter **Einstellungen → Systemsteuerung → Erweiterte Einstellungen → Schutz vor externen Internetzugriffen** zwar deaktiviert werden, dies wird jedoch **ausdrücklich nicht empfohlen**.
+* **Keine Port-Weiterleitung:** OpenCCU niemals über eine Port-Weiterleitung im Router aus dem Internet erreichbar machen. OpenCCU prüft regelmäßig, ob eine solche Port-Weiterleitung besteht, und meldet dies mit der WebUI-Alarmmeldung `WatchDog: security-portforward`. In diesem Fall die Port-Weiterleitung im Router entfernen. Die Prüfung kann unter **Erweiterte Einstellungen → Sicherheitsüberprüfung (Port-Forwarding)** deaktiviert werden.
+* **Fernzugriff per VPN:** Für einen Zugriff von unterwegs stattdessen ein VPN nutzen, z. B. das in OpenCCU integrierte Tailscale-VPN oder ein VPN des eigenen Routers.
+* **Firewall:** Unter **Einstellungen → Systemsteuerung → Firewall konfigurieren** lässt sich für die Programmierschnittstellen (**Homematic XML-RPC API**, **Remote Homematic-Script API**) sowie weitere Dienste festlegen, ob **Vollzugriff**, ein auf bestimmte IP-Adressen **eingeschränkter** Zugriff oder **kein Zugriff** erlaubt ist. Nicht benötigte Schnittstellen sollten möglichst eingeschränkt werden.
+* **SSH nur bei Bedarf:** Der SSH-Zugang ist standardmäßig deaktiviert. Er sollte nur bei Bedarf unter **Einstellungen → Systemsteuerung → Sicherheit** aktiviert und mit einem sicheren Passwort versehen werden.
+* **Verschlüsselte Verbindung:** Für den Zugriff auf die WebUI möglichst HTTPS verwenden. Wie sich ein eigenes Zertifikat einbinden lässt, beschreibt die [WebUI-Benutzung](WebUI-Benutzung#installation-eines-zertifikats-einer-privaten-pki).
+* **Aktuell bleiben:** OpenCCU regelmäßig [aktualisieren](#firmware-updateupgrade), da Sicherheitskorrekturen ausschließlich für die jeweils aktuelle Version bereitgestellt werden.
+
+Sicherheitslücken können gemäß der [Security Policy](https://github.com/OpenCCU/OpenCCU/blob/master/SECURITY.md) über den [Issue-Tracker](https://github.com/OpenCCU/OpenCCU/issues) gemeldet werden.
+
 ## CCU-Addons / Zusatzsoftware
 
-Folgende CCU-Add-on-Pakete sind für die verschiedenen Hardwarevarianten von OpenCCU voll- oder mit Einschränkungen kompatibel:
+Folgende CCU-Add-on-Pakete sind mit OpenCCU voll- oder mit Einschränkungen kompatibel. Die Installation erfolgt über **Einstellungen → Systemsteuerung → Zusatzsoftware** und funktioniert in allen OpenCCU-Varianten (inkl. Container und Home Assistant App) gleichermaßen. Auf ARM64-Systemen sind auch für 32-Bit-ARM (z. B. CCU2/CCU3) übersetzte Add-ons dank der integrierten 32-Bit-Unterstützung in der Regel lauffähig.
 
-| Add-on | min.<br/>Version | CCU3/ELV-Charly<br/>Raspberry Pi/Tinker Board | Virtuell/OVA<br/>Intel NUC | Bemerkung |
+Die Spalte **Status** gibt den Pflegestand des jeweiligen Projekts wieder: _aktiv_ (Änderungen in den letzten zwei Jahren), _letzte Änderung JJJJ_ oder _archiviert_ (Projekt eingestellt).
+
+| Add-on | ARM64<br/><sub>CCU3, ELV-Charly, Raspberry Pi,<br/>ODROID, Tinker Board 2</sub> | x86_64<br/><sub>Generic x86_64, OVA</sub> | Status | Bemerkung |
 | --- | :---: | :---: | :---: | :--- |
-| [CUxD](https://github.com/jens-maus/cuxd/releases/latest) | 2.3.3 | :heavy_check_mark: | :heavy_check_mark: | Spezielle Version für x86 (Intel NUC & virtuell) |
-| [XML-API](https://github.com/jens-maus/XML-API/releases/latest) | 1.2.0 | :heavy_check_mark: | :heavy_check_mark: |  |
-| [hm_pdetect](https://github.com/jens-maus/hm_pdetect/releases/latest) | 1.7 | :heavy_check_mark: | :heavy_check_mark: |  |
-| [E-Mail-Add-on](https://github.com/jens-maus/hm_email/releases/latest) | 1.6.8c | :heavy_check_mark: | :heavy_check_mark: |  |
-| [CUxD-Highcharts](https://github.com/homematic-community/CUxD-Highcharts/releases/latest) | 1.4.5 | :heavy_check_mark: | :heavy_check_mark: |  |
-| [HQ-WebUI](https://github.com/homematic-community/hq-webui/releases/latest) | 2.5.7 | :heavy_check_mark: | :heavy_check_mark: |  |
-| [DB-Access](https://github.com/jens-maus/dbaccess/releases/latest) | 2.0b4 | :heavy_check_mark: | :heavy_check_mark: |  |
-| [QuickAccess](https://github.com/jens-maus/quickaccess/releases/latest) | 2.1b3 | :heavy_check_mark: | :heavy_check_mark: |  |
-| [Script-Parser](https://github.com/litti/scriptparser/releases/latest) | 1.8 | :heavy_check_mark: | :heavy_check_mark: |  |
-| [WebMatic](https://github.com/ldittmar81/webmatic/releases/latest) | 2.2.3 | :heavy_check_mark: | :heavy_check_mark: |  |
-| [Sonos-Player](https://github.com/jens-maus/hm-sonos/releases/latest) | 2.7 | :heavy_check_mark: | :heavy_check_mark: |  |
-| [hm2mqtt](https://github.com/owagner/hm2mqtt/releases/latest) | 0.18d | :heavy_check_mark: | :heavy_check_mark: |  |
-| [CCU-Historian](https://github.com/mdzio/ccu-historian/releases/latest) | 2.4.0 | :heavy_check_mark: | :heavy_check_mark: |  |
-| [Philips Hue Add-on](https://github.com/j-a-n/homematic-addon-hue) | 2.1.13 | :heavy_check_mark: | :heavy_check_mark: |  |
-| [Velux Add-on](https://github.com/j-a-n/homematic-addon-velux) | 0.9.15 | :heavy_check_mark: | :heavy_check_mark: |  |
-| [LGTV Add-on](https://github.com/j-a-n/homematic-addon-lgtv) | 0.8.12 | :heavy_check_mark: | :heavy_check_mark: |  |
-| [homeputer CL Studio](http://www.cl-control.de/software-downloads.html) | ? | :heavy_check_mark: | :heavy_exclamation_mark: |  |
-| [Print / ProgrammeDrucken](https://github.com/litti/hm-print/releases/latest) | 2.1 | :heavy_check_mark: | :heavy_check_mark: |  |
-| [Check-MK](https://github.com/alexreinert/homematic_check_mk) | 1.3.0 | :heavy_check_mark: | :heavy_check_mark: | [Check-MK](https://checkmk.de/)-Agent-Plugin für das Monitoring von OpenCCU |
-| [hm-tools](https://github.com/fhetty/hm-tools/releases/latest) | 0.5.0 | :heavy_check_mark: | :heavy_check_mark: |  |
-| [JP-HB-Devices](https://github.com/jp112sdl/JP-HB-Devices-addon/releases/latest) | – | :heavy_check_mark: | :heavy_check_mark: |  |
-| [HB-UW-Sen-THPL Universalsensor](https://github.com/jp112sdl/Wettersensor/tree/master/Contrib/CCURM) | – | :heavy_check_mark: | :heavy_check_mark: |  |
-| [HB-TM-Devices](https://github.com/TomMajor/SmartHome/tree/master/HB-TM-Devices-AddOn) | – | :heavy_check_mark: | :heavy_check_mark: |  |
-| [RedMatic](https://github.com/rdmtc/RedMatic/releases/latest) | 7.1.1 | :heavy_check_mark: | :heavy_check_mark: | OVA/Intel-NUC kompatibel ab 3.53.34.20201121 |
-| [Redis Add-on](https://github.com/hobbyquaker/ccu-addon-redis) | 3.2.11+0 | :heavy_check_mark: | :heavy_exclamation_mark: |  |
-| [CCU-Jack](https://github.com/mdzio/ccu-jack/releases/latest) | – | :heavy_check_mark: | :heavy_check_mark: | Pro Plattform ein Installationspaket |
-| [Mosquitto](https://github.com/hobbyquaker/ccu-addon-mosquitto/releases/latest) | 1.5.8+2 | :heavy_check_mark: | :heavy_exclamation_mark: |  |
-| [HomeMatic Virtual Interface](https://github.com/thkl/Homematic-Virtual-Interface) | – | :heavy_check_mark: | :heavy_exclamation_mark: |  |
-| [ioBroker Add-on](https://github.com/zautrix/hm-iobroker) | – | :heavy_check_mark: | :heavy_exclamation_mark: |  |
-| [HAP-HomeMatic](https://github.com/thkl/hap-homematic) | 0.0.11 | :heavy_check_mark: | ? |  |
-| [hm-watchdog](https://github.com/jens-maus/hm-watchdog) | – | :heavy_exclamation_mark: | :heavy_exclamation_mark: | Funktionalität in OpenCCU integriert |
+| [CUxD](https://github.com/jens-maus/cuxd/releases/latest) | :heavy_check_mark: | :heavy_check_mark: | letzte Änderung 2023 | Eigenes Installationspaket für x86_64 |
+| [XML-API](https://github.com/homematic-community/XML-API/releases/latest) | :heavy_check_mark: | :heavy_check_mark: | letzte Änderung 2023 |  |
+| [hm_pdetect](https://github.com/homematic-community/hm_pdetect/releases/latest) | :heavy_check_mark: | :heavy_check_mark: | letzte Änderung 2023 |  |
+| [E-Mail-Add-on](https://github.com/homematic-community/hm_email/releases/latest) | :heavy_check_mark: | :heavy_check_mark: | letzte Änderung 2023 |  |
+| [CUxD-Highcharts](https://github.com/homematic-community/CUxD-Highcharts/releases/latest) | :heavy_check_mark: | :heavy_check_mark: | letzte Änderung 2019 |  |
+| [HQ-WebUI](https://github.com/homematic-community/hq-webui/releases/latest) | :heavy_check_mark: | :heavy_check_mark: | letzte Änderung 2022 |  |
+| [DB-Access](https://github.com/homematic-community/dbaccess/releases/latest) | :heavy_check_mark: | :heavy_check_mark: | letzte Änderung 2018 |  |
+| [QuickAccess](https://github.com/homematic-community/quickaccess/releases/latest) | :heavy_check_mark: | :heavy_check_mark: | letzte Änderung 2018 |  |
+| [Script-Parser](https://github.com/litti/scriptparser) | :heavy_check_mark: | :heavy_check_mark: | letzte Änderung 2020 |  |
+| [WebMatic](https://github.com/ldittmar81/webmatic/releases/latest) | :heavy_check_mark: | :heavy_check_mark: | letzte Änderung 2020 |  |
+| [Sonos-Player](https://github.com/homematic-community/hm-sonos/releases/latest) | :heavy_check_mark: | :heavy_check_mark: | letzte Änderung 2022 |  |
+| [hm2mqtt](https://github.com/owagner/hm2mqtt/releases/latest) | :heavy_check_mark: | :heavy_check_mark: | letzte Änderung 2017 |  |
+| [CCU-Historian](https://github.com/mdzio/ccu-historian/releases/latest) | :heavy_check_mark: | :heavy_check_mark: | aktiv |  |
+| [Philips Hue Add-on](https://github.com/j-a-n/homematic-addon-hue) | :heavy_check_mark: | :heavy_check_mark: | archiviert |  |
+| [Velux Add-on](https://github.com/j-a-n/homematic-addon-velux) | :heavy_check_mark: | :heavy_check_mark: | archiviert |  |
+| [LGTV Add-on](https://github.com/j-a-n/homematic-addon-lgtv) | :heavy_check_mark: | :heavy_check_mark: | archiviert |  |
+| [homeputer CL Studio](http://www.cl-control.de/software-downloads.html) | :heavy_check_mark: | :heavy_exclamation_mark: | – | Kommerzielles Produkt |
+| [Print / ProgrammeDrucken](https://github.com/homematic-community/hm-print/releases/latest) | :heavy_check_mark: | :heavy_check_mark: | letzte Änderung 2022 |  |
+| [Check-MK](https://github.com/alexreinert/homematic_check_mk) | :heavy_check_mark: | :heavy_check_mark: | letzte Änderung 2018 | [Check-MK](https://checkmk.de/)-Agent-Plugin für das Monitoring von OpenCCU |
+| [hm-tools](https://github.com/fhetty/hm-tools/releases/latest) | :heavy_check_mark: | :heavy_check_mark: | letzte Änderung 2023 |  |
+| [JP-HB-Devices](https://github.com/jp112sdl/JP-HB-Devices-addon/releases/latest) | :heavy_check_mark: | :heavy_check_mark: | aktiv |  |
+| [HB-UW-Sen-THPL Universalsensor](https://github.com/jp112sdl/Wettersensor/tree/master/Contrib/CCURM) | :heavy_check_mark: | :heavy_check_mark: | letzte Änderung 2018 |  |
+| [HB-TM-Devices](https://github.com/TomMajor/SmartHome/tree/master/HB-TM-Devices-AddOn) | :heavy_check_mark: | :heavy_check_mark: | aktiv |  |
+| [RedMatic](https://github.com/rdmtc/RedMatic/releases/latest) | :heavy_check_mark: | :heavy_check_mark: | aktiv |  |
+| [Redis Add-on](https://github.com/hobbyquaker/ccu-addon-redis) | :heavy_check_mark: | :heavy_exclamation_mark: | archiviert |  |
+| [CCU-Jack](https://github.com/mdzio/ccu-jack/releases/latest) | :heavy_check_mark: | :heavy_check_mark: | aktiv | Pro Plattform ein Installationspaket |
+| [Mosquitto](https://github.com/homematic-community/ccu-addon-mosquitto/releases/latest) | :heavy_check_mark: | :heavy_exclamation_mark: | aktiv |  |
+| [HomeMatic Virtual Interface](https://github.com/thkl/Homematic-Virtual-Interface) | :heavy_check_mark: | :heavy_exclamation_mark: | archiviert |  |
+| [ioBroker Add-on](https://github.com/zautrix/hm-iobroker) | :heavy_check_mark: | :heavy_exclamation_mark: | letzte Änderung 2019 |  |
+| [HAP-HomeMatic](https://github.com/thkl/hap-homematic) | :heavy_check_mark: | ? | archiviert |  |
+| [hm-watchdog](https://github.com/homematic-community/hm-watchdog) | :heavy_exclamation_mark: | :heavy_exclamation_mark: | – | Nicht mehr nötig, Funktionalität in OpenCCU integriert |
 
 ## Status-LED-Funktion
 
-Je nach Hardware (Raspberry Pi, Tinker Board, ODROID, …) nutzt OpenCCU die **Board-LEDs** für Statusanzeigen, sofern OpenCCU direkt auf der Platine installiert ist.
+Je nach Hardware (Raspberry Pi, ODROID, ASUS Tinker Board 2, …) nutzt OpenCCU die **Board-LEDs** für Statusanzeigen, sofern OpenCCU direkt auf der Platine installiert ist.
 
 **Beim Hoch-/Herunterfahren**
 - **Grüne LED:** blinkt bei Zugriff auf die SD-Karte bzw. den verwendeten Datenträger.
@@ -161,6 +218,8 @@ Je nach Hardware (Raspberry Pi, Tinker Board, ODROID, …) nutzt OpenCCU die **B
 **Recovery-System ordnungsgemäß gestartet**
 - **Grüne LED:** blinkt bei Datenträgerzugriff.
 - **Grüne LED:** Heartbeat-Modus (Auslastungsanzeige).
+
+Bei den ODROID-Modellen übernimmt die blaue Status-LED die Funktion der grünen LED; eine rote LED steht dort nicht zur Verfügung. Die Nutzung der Board-LEDs bzw. der LEDs des Funkmoduls kann unter **Einstellungen → Systemsteuerung → Erweiterte Einstellungen → LED-Nutzung (Onboard)** bzw. **LED-Nutzung (Funkmodul)** deaktiviert werden.
 
 Zusätzlich besitzen manche **Funkmodule** (z. B. `RPI-RF-MOD`, HomeMatic LAN-Gateway) LEDs mit gerätespezifischen Statusanzeigen.
 

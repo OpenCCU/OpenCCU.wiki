@@ -198,4 +198,4 @@ Nach der erfolgreichen Installation bzw. Konfigurationsübernahme empfehlen sich
 5. **Aktuell bleiben:** OpenCCU regelmäßig [aktualisieren](Administration#firmware-updateupgrade). Verfügbare Updates werden auf der Startseite der WebUI angezeigt.
 
 > [!NOTE]
-> Die WebUI und alle CCU-Dienste sind standardmäßig nur aus lokalen/privaten Netzen erreichbar (siehe [Verbesserte Sicherheitsfunktionen](Einleitung#verbesserte-sicherheitsfunktionen)). Für einen Fernzugriff sollte keine Port-Weiterleitung im Router eingerichtet, sondern stattdessen ein VPN (z. B. das integrierte Tailscale) verwendet werden.
+> Die WebUI und alle CCU-Dienste sind standardmäßig nur aus lokalen/privaten Netzen erreichbar (siehe [Sicherheitshinweise](Administration#sicherheitshinweise)). Für einen Fernzugriff sollte keine Port-Weiterleitung im Router eingerichtet, sondern stattdessen ein VPN (z. B. das integrierte Tailscale) verwendet werden.
