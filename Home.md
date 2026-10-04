@@ -45,6 +45,7 @@ _OpenCCU_ ist ein alternatives, **Open-Source-basiertes** Betriebssystem für de
      * [Migration von FHEM](Migration-FHEM)
      * [Migration von RaspberryMatic](Installation#migration-von-raspberrymatic)
      * [Migration des RaspberryMatic HA-Add-ons](Installation#migration-des-raspberrymatic-ha-add-ons)
+   * [Erste Schritte nach der Installation](Installation#erste-schritte-nach-der-installation)
    * [Deinstallation](Deinstallation)
 3. [Administration](Administration)
    * [Firmware-Update/-Upgrade](Administration#firmware-updateupgrade)
