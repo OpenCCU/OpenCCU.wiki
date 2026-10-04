@@ -9,6 +9,7 @@ _OpenCCU_ is an alternative, open source based operating system for running an i
 ### Documentation
 1. [Introduction](Introduction)
    * [Requirements](en.Introduction#requirements)
+   * [Supported Devices](en.Supported-Devices)
    * [Features](en.Introduction#features)
    * [Limitations](en.Introduction#limitations)
    * [License & Warranty](en.Introduction#license)
