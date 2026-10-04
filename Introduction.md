@@ -27,6 +27,8 @@ Or on the following self-assembled SBC/communication hardware or under the follo
 * [vmWare Workstation Player](https://github.com/OpenCCU/OpenCCU/wiki/Installation-vmWare-Workstation-Player)
 * [HyperV](https://github.com/OpenCCU/OpenCCU/wiki/Installation-HyperV)
 
+Which HomeMatic and Homematic IP devices are supported by OpenCCU is shown in the list of [supported devices](en.Supported-Devices).
+
 # Transferring the configuration
 
 If you have successfully completed the basic installation on your own hardware or in your virtualization environment and you already have a different or older CCU central control unit from eQ3/ELV, you can find out how to adopt your existing configuration in the following sections.
