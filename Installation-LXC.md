@@ -11,6 +11,11 @@ Wenn du **OpenCCU** als **nativen, leichtgewichtigen Linux-Container** auf einem
 > [!NOTE]
 > **LXC bereits installiert** und eine **Netzwerk-Bridge** (`br0`) als Hauptinterface vorhanden? Dann kannst du direkt zu **[Installation Container](#installation-container)** springen.
 
+* Ein Debian-basiertes **amd64**- oder **arm64**-Host-System (32-Bit-Systeme werden seit OpenCCU 3.87.6.20260313 nicht mehr unterstützt).
+* Für den Container: mindestens 1 GB, empfohlen 2 GB Arbeitsspeicher sowie 2 CPU-Kerne.
+* Die vom Skript installierten Kernel-Module `pivccu-modules-dkms` müssen mindestens in Version **1.0.88** vorliegen; bei älteren Installationen ggf. per `sudo apt update && sudo apt install --only-upgrade pivccu-modules-dkms` aktualisieren.
+* Ein [unterstütztes Funkmodul](Einleitung#voraussetzungen).
+
 Um einen OpenCCU-LXC-Container stabil zu betreiben, muss der Host vorab korrekt **netzwerktechnisch** vorbereitet sein. OpenCCU erwartet auf dem Host eine **Bridge** (`br0`) mit **statischer IP-Adresse**, über die der Host ins LAN eingebunden ist. Je nach Distribution und Netzwerk-Stack unterscheidet sich die Einrichtung.
 
 Im Folgenden werden Platzhalter in spitzen Klammern **`<…>`** verwendet:
@@ -161,7 +166,7 @@ Sind die **Voraussetzungen** erfüllt und die Bridge `br0` aktiv, lässt sich de
    ![](images/lxc/lxc-step6.png)
 
 8. **Arbeitsspeicher limitieren**
-   Lege das **RAM-Limit** für den Container fest.  
+   Lege das **RAM-Limit** für den Container fest (Minimum **1024 MB**, Vorgabe **2048 MB**).  
    ![](images/lxc/lxc-step7.png)
 
 9. **Installation durchführen**
@@ -173,7 +178,7 @@ Sind die **Voraussetzungen** erfüllt und die Bridge `br0` aktiv, lässt sich de
     sudo reboot
     ```
 
-Nach dem Reboot startet der Host erneut; idealerweise wird der neue **OpenCCU-LXC** direkt gestartet. **Konsole ansehen:** `lxc-console <name>`; **Shell betreten:** `lxc-attach <name>`. Weitere Hinweise findest du in der Skriptausgabe und in den offiziellen **[LXC-Manpages](https://linuxcontainers.org/lxc/manpages/)**.
+Nach dem Reboot startet der Host erneut; idealerweise wird der neue **OpenCCU-LXC** direkt gestartet. **Konsole ansehen:** `lxc-console <name>`; **Shell betreten:** `lxc-attach <name>`. Weitere Hinweise findest du in der Skriptausgabe und in den offiziellen **[LXC-Manpages](https://linuxcontainers.org/lxc/manpages/)**. Die WebUI ist anschließend unter **`http://openccu/`** bzw. der IP-Adresse des Containers erreichbar; danach helfen die [ersten Schritte nach der Installation](Installation#erste-schritte-nach-der-installation) bei der weiteren Einrichtung.
 
 ## Update
 
@@ -232,6 +237,8 @@ Da für den LXC-Betrieb **Host-Anpassungen** vorgenommen wurden (Pakete, Module,
 3. **Rückbau durchführen lassen**
    ![](images/lxc/lxc-step10.png)  
    > **Hinweis:** Bei Fehlermeldungen den Vorgang ggf. **erneut** ausführen; das Skript prüft vor jedem Schritt, ob die jeweilige Komponente noch vorhanden ist.
+
+Der OpenCCU-Container selbst sowie dessen Userdisk werden dabei **nicht** entfernt. Bei Bedarf den Container mit `sudo lxc-destroy <name>` löschen und das Userdisk-Verzeichnis (Standard: `/var/lib/openccu/userfs`) manuell entfernen.
 
 Nach erfolgreicher Deinstallation einen **Neustart** einplanen. Nicht mehr benötigte Abhängigkeiten lassen sich optional per
 ```bash
