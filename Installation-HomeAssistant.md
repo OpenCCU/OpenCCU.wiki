@@ -8,7 +8,7 @@ Running OpenCCU as HA-App embeds the full CCU functionality directly into **Home
 > If you already have a working OpenCCU on seperate hardware or in a VM (e.g. under **Proxmox VE**) and you only want Homematic / Homematic IP devices to appear in Home Assistant, follow the **[Home Assistant Integration](https://github.com/OpenCCU/OpenCCU/wiki/HomeAssistant-Integration)** guide and also consider using the dedicated **OpenCCU Proxy** HA-App to make the OpenCCU WebUI available from within Home Assistant UI.
 
 > [!IMPORTANT]
-> Because Home Assistant Apps (due to Docker-based technology limitations) cannot route **Multicast UDP** traffic between networks, the normal OpenCCU App **cannot** teach-in or use a **`HmIPW-DRAP`** (HomematicIP Wired) or a **`HmIP-HAP`** (as an HmIP range extender) device since these devices rely on Multicast UDP network communication functionality. However, if `HmIP-HAP`/`HmIPW-DRAP` connectivity is mandatory in your case and you still want to use OpenCCU as a direct integrated App within Home Assistant, you have to use the dedicated **[OpenCCU HAP/DRAP-Helper](Installation-HomeAssistant#hmiphaphmipwdrap-support-patch)** App.
+> Because Home Assistant Apps (due to Docker-based technology limitations) cannot route **Multicast UDP** traffic between networks, the normal OpenCCU App **cannot** teach-in or use a **`HmIPW-DRAP`** (HomematicIP Wired) or a **`HmIP-HAP`** (as an HmIP range extender) device since these devices rely on Multicast UDP network communication functionality. However, if `HmIP-HAP`/`HmIPW-DRAP` connectivity is mandatory in your case and you still want to use OpenCCU as a direct integrated App within Home Assistant, you have to use the dedicated **[OpenCCU HAP/DRAP-Helper](Installation-HomeAssistant#hmip-haphmipw-drap-support-patch)** App.
 
 ---
 
@@ -149,7 +149,7 @@ Because of Docker-related networking limitations in Home Assistant Apps, the Ope
 
 To setup this special **OpenCCU HAP/DRAP-Helper** App, please perform the following steps:
 
-1. Install and start the regular "OpenCCU" HA-App (see [OpenCCU HA-App installation](https://github.com/OpenCCU/OpenCCU/wiki/Installation-HomeAssistant#addon-installation-steps)
+1. Install and start the regular "OpenCCU" HA-App (see [OpenCCU HA-App installation](https://github.com/OpenCCU/OpenCCU/wiki/Installation-HomeAssistant#add-on-installation-steps)
 2. Additionally install the **OpenCCU HAP/DRAP-Helper** HA-App from the same repository.
 3. Set the "OpenCCU IP" config option in the HAP/DRAP-Helper App to a free, dedicated and static IPv4 address of your LAN.
 4. Ensure to disable the "Protection Mode" for this helper app.

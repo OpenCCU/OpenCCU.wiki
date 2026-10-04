@@ -38,7 +38,7 @@ In den folgenden Abschnitten wird beschrieben, wie man OpenCCU mit dedizierter H
 
 ## Grundinstallation (Virtuell)
 
-Zusätzlich zur Installation auf echter Hardware kann OpenCCU in modernen Virtualisierungsumgebungen wie **VMware ESXi**, **Proxmox VE**, **VirtualBox**, **Synology VMM** usw. als virtuelle **x86-Maschine** betrieben und zusammen mit einem passenden [USB-basierten Homematic-Funkmodul](Einleitung#vorraussetzungen) verwendet werden. OpenCCU wird hierfür als `*.ova`-Archiv bereitgestellt, das sich in gängigen Virtualisierungslösungen mit wenigen Klicks importieren lässt. Im Folgenden wird dies für jede unterstützte Virtualisierungsplattform separat beschrieben:
+Zusätzlich zur Installation auf echter Hardware kann OpenCCU in modernen Virtualisierungsumgebungen wie **VMware ESXi**, **Proxmox VE**, **VirtualBox**, **Synology VMM** usw. als virtuelle **x86-Maschine** betrieben und zusammen mit einem passenden [USB-basierten Homematic-Funkmodul](Einleitung#voraussetzungen) verwendet werden. OpenCCU wird hierfür als `*.ova`-Archiv bereitgestellt, das sich in gängigen Virtualisierungslösungen mit wenigen Klicks importieren lässt. Im Folgenden wird dies für jede unterstützte Virtualisierungsplattform separat beschrieben:
 
 * [Proxmox Virtual Environment](Installation-Proxmox-VE)
 * [Home Assistant Add-on](Installation-HomeAssistant)

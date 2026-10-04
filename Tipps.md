@@ -3,7 +3,7 @@ Nachfolgend findest du praxisnahe Hinweise rund um OpenCCU – von Gateway-Beson
 
 ---
 
-## homematicIP Access Point (HmIP-HAP) als HmIP-Gateway
+## homematicIP AccessPoint (HmIP-HAP) als HmIP-Gateway
 
 Ab **Firmware 3.53.30.x** kann der **HmIP-HAP** als **Gateway zur Reichweitenerweiterung** von **Homematic IP**-Geräten genutzt werden (ausschließlich HmIP; für klassisches HomeMatic sind weiterhin BidCos-RF-LAN-Gateways nötig).
 
@@ -71,7 +71,7 @@ Siehe auch: [HomeMatic-Forum](https://homematic-forum.de/forum/viewtopic.php?f=6
 
 ---
 
-## Zeitmodul: erweiterte Astro-Funktion (Offset & Limit)
+## Zeitmodul mit erweiterter Astro-Funktion (Offset und Limit)
 
 Seit **OpenCCU 3.51.x** unterstützt die Astro-Funktion **Offsets** und **Limits**. Damit kann ein Programm z. B. **30 Minuten vor Sonnenaufgang** auslösen und die Bedingung **30 Minuten nach Sonnenaufgang** wieder **unwahr** werden lassen.
 

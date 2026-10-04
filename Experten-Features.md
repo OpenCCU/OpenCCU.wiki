@@ -151,7 +151,7 @@ Danach ist Monit über folgende URL erreichbar:
 
 # HB-RF-ETH Anbindung
 
-Mit dem [HB-RF-ETH von Alexander Reinert](https://github.com/alexreinert/PCB#hb-rf-eth) (siehe auch **[Einleitung → Voraussetzungen](Einleitung#vorraussetzungen)**) ist es ab **3.55.10.20210213** möglich, ein Funkmodul (`RPI-RF-MOD` oder `HM-MOD-RPI-PCB`) **abgesetzt über das Netzwerk** zu betreiben – z. B. für **virtualisierte OpenCCU** oder um das Funkmodul **entstört** (weg vom Pi/Tinkerboard) zu platzieren.
+Mit dem [HB-RF-ETH von Alexander Reinert](https://github.com/alexreinert/PCB#hb-rf-eth) (siehe auch **[Einleitung → Voraussetzungen](Einleitung#voraussetzungen)**) ist es ab **3.55.10.20210213** möglich, ein Funkmodul (`RPI-RF-MOD` oder `HM-MOD-RPI-PCB`) **abgesetzt über das Netzwerk** zu betreiben – z. B. für **virtualisierte OpenCCU** oder um das Funkmodul **entstört** (weg vom Pi/Tinkerboard) zu platzieren.
 
 **Bitte beachten:**
 * HB-RF-ETH ausschließlich über **verkabeltes Netzwerk** betreiben. **WLAN/VPN** kann aufgrund höherer Latenzen unzuverlässig sein.

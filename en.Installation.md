@@ -1,6 +1,3 @@
-Installation
- 
-Jens Maus edited this page2 weeks ago · [52 revisions](https://github.com/OpenCCU/OpenCCU/wiki/Installation/_history)
 After the necessary hardware and software requirements for the installation of OpenCCU have been checked and met, you can proceed with the actual installation of OpenCCU using the following sections. The installation process differs depending on the hardware platform used, so in the following sections the installation is explained separately for each hardware platform using step-by-step instructions.
 
 Quick Start
@@ -37,7 +34,7 @@ The following sections describe how you can install and operate OpenCCU using de
 [ASUS Tinkerboard](https://github.com/OpenCCU/OpenCCU/wiki/Installation-Tinkerboard)
 [Generic x86_64](https://github.com/OpenCCU/OpenCCU/wiki/Installation-Generic-x86_64)
 Basic installation (virtual)
-In addition to installations on real hardware, there is also the option of installing OpenCCU in modern virtualization environments such as vmWare ESXi, Proxmox, VirtualBox, Synology VMM, etc. as a virtual x86 machine and using it together with a suitable [USB-based HomeMatic radio module](https://github.com/OpenCCU/OpenCCU/wiki/Einleitung#vorraussetzungen) . OpenCCU is *.ovareleased as a so-called archive that can be imported directly into common virtualization solutions with just a few clicks. This will be described separately for each supported virtualization platform below:
+In addition to installations on real hardware, there is also the option of installing OpenCCU in modern virtualization environments such as vmWare ESXi, Proxmox, VirtualBox, Synology VMM, etc. as a virtual x86 machine and using it together with a suitable [USB-based HomeMatic radio module](https://github.com/OpenCCU/OpenCCU/wiki/Einleitung#voraussetzungen) . OpenCCU is *.ovareleased as a so-called archive that can be imported directly into common virtualization solutions with just a few clicks. This will be described separately for each supported virtualization platform below:
 
 [Proxmox Virtual Environment](https://github.com/OpenCCU/OpenCCU/wiki/Installation-Proxmox-VE)
 [Home Assistant Add-on](https://github.com/OpenCCU/OpenCCU/wiki/Installation-HomeAssistant)
@@ -57,7 +54,7 @@ Configuration takeover
 If you have successfully completed the basic installation on your own hardware or in your virtualization environment and you already have a different or older CCU center from eQ3/ELV, you can find out in the following sections how you can adopt your existing configuration.
 
 Switching from CCU3
-Due to the extensive compatibility between the operating system/firmware used on the CCU3 and OpenCCU, when switching from a CCU3 firmware to OpenCCU, manual adjustments are generally only necessary if you switch directly from your CCU3 to a virtual OpenCCU system. More information about switching to a virtual OpenCCU can be found [here .](https://github.com/OpenCCU/OpenCCU/wiki/Installation#umstieg-zu-virtuellem-raspberryMatic)
+Due to the extensive compatibility between the operating system/firmware used on the CCU3 and OpenCCU, when switching from a CCU3 firmware to OpenCCU, manual adjustments are generally only necessary if you switch directly from your CCU3 to a virtual OpenCCU system. More information about switching to a virtual OpenCCU can be found [here .](https://github.com/OpenCCU/OpenCCU/wiki/Installation#umstieg-zu-virtuellem-openccu)
 
 If you have installed OpenCCU directly on your existing CCU3 hardware using the [installation instructions](https://github.com/OpenCCU/OpenCCU/wiki/Installation-CCU3) , the configuration including the installed CCU add-ons should have been automatically adopted and no further steps are necessary. However, if you switch from the CCU3 hardware to another ARM-based hardware (RaspberryPi, Tinkerboard), after the fresh basic installation on this new hardware you can *.sbkimport the system backup ( ) previously exported via CCU3 WebUI into the new OpenCCU via WebUI. Further steps are then no longer necessary.
 

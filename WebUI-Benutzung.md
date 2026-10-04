@@ -1,4 +1,4 @@
-## Log-Daten & Log-Level
+## Log-Daten und Log-Level
 
 Meldungen und Ereignisse auf Geräteebene (z. B. zyklische Statusmeldungen von Aktoren/Sensoren) findest du hier:
 

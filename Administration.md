@@ -104,7 +104,7 @@ Die Backup-Datei muss zuvor per **SCP** auf die OpenCCU kopiert oder auf einem *
 
 Anschließend startet OpenCCU neu und spielt das ausgewählte Backup ein.
 
-## CCU-Add-ons / Zusatzsoftware
+## CCU-Addons / Zusatzsoftware
 
 Folgende CCU-Add-on-Pakete sind für die verschiedenen Hardwarevarianten von OpenCCU voll- oder mit Einschränkungen kompatibel:
 

@@ -16,7 +16,7 @@ oder auf folgender selbst zusammengestellter SBC/Kommunikations Hardware- bzw. u
 1. Hardware/Virtualisierungsumgebung:
     * _Hardware_:
       * [Raspberry Pi](Installation-RaspberryPi)
-      * [ASUS Tinker Board](Installation-TinkerBoard)
+      * [ASUS Tinker Board](Installation-Tinkerboard)
       * [Generic x86_64](Installation-Generic-x86_64)
 
     * _Virtualisierungsumgebung_:
@@ -24,16 +24,16 @@ oder auf folgender selbst zusammengestellter SBC/Kommunikations Hardware- bzw. u
       * [Home Assistant Add-on](Installation-HomeAssistant)
       * [Docker Container (OCI)](Installation-Docker-OCI)
       * [Linux Container (LXC)](Installation-LXC)
-      * [QEMU/KVM](Installation-QEMU)
+      * [QEMU/KVM](Installation-QEmu)
       * [Kubernetes/K8s](Installation-Kubernetes)
       * [Synology Virtual Machine Manager](Installation-Synology-VMM)
       * [QNAP VirtualizationStation](Installation-QNAP-VirtualizationStation)
-      * [Unraid](Installation-Unraid)
+      * [Unraid](Installation-UNRAID)
       * [XCP-ng/XenServer](Installation-XCPng)
       * [Oracle VirtualBox](Installation-VirtualBox)
-      * [VMware ESXi](Installation-VMware-ESXi)
-      * [VMware Workstation Player](Installation-VMware-Workstation-Player)
-      * [Hyper-V](Installation-Hyper-V)
+      * [VMware ESXi](Installation-vmWare-ESXi)
+      * [VMware Workstation Player](Installation-vmWare-Workstation-Player)
+      * [Hyper-V](Installation-HyperV)
 
 2. Eine microSD/USB-Stick/SSD/eMMC oder virtuelle Festplattengröße von minimal 8 GB.
 3. Um die Kommunikation mit HomeMatic/BidCos-RF/Homematic IP bzw. HomeMatic-Wired/Homematic IP-Wired Geräten der Firma eQ-3/ELV zu ermöglichen, muss eine oder eine Kombination der folgenden Funk/Wired-Access-Hardware zum Einsatz kommen:

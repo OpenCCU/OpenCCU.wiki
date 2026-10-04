@@ -44,7 +44,7 @@ Datenträgers per Alarmmeldung zu warnen. Unter bestimmten Umständen kann jedoc
 Ausführen der Prüfung zum Absturz oder Neustart der OpenCCU führen.
 
 In diesem Fall ist davon auszugehen, dass der Datenträger (z. B. **SD-Karte**) bereits
-**defekt** ist. Daher umgehend ein **[Backup erstellen](BackupRestore)**, anschließend OpenCCU
+**defekt** ist. Daher umgehend ein **[Backup erstellen](Administration#backup--restore)**, anschließend OpenCCU
 auf einer **neuen SD-Karte** [frisch installieren](Installation#grundinstallation-hardware)
-und das zuvor erstellte Backup **[wiederherstellen](BackupRestore)**. Empfohlen wird die
+und das zuvor erstellte Backup **[wiederherstellen](Administration#restore--wiederherstellung)**. Empfohlen wird die
 Verwendung hochwertiger **„High-Endurance“-SD-Karten**.
