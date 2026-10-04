@@ -70,6 +70,7 @@ _OpenCCU_ ist ein alternatives, **Open-Source-basiertes** Betriebssystem für de
      * [USV-Client/Server-Betrieb](Experten-Features#usv-clientserver-nut)
      * [USB-Boot](Experten-Features#usb-boot)
      * [Monit-WatchDog-Weboberfläche](Experten-Features#monit-watchdog-weboberfl%C3%A4che)
+     * [SNMP](Experten-Features#snmp)
      * [HB-RF-ETH-Anbindung](Experten-Features#hb-rf-eth-anbindung)
      * [Individueller Diagramm-/Backup-Speicherpfad](Experten-Features#individueller-diagrammbackup-speicherpfad)
      * [Eigene Aktionen während des Bootvorgangs](Experten-Features#eigene-aktionen-während-des-bootvorgangs)
