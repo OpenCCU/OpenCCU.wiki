@@ -14,7 +14,7 @@ The following apps are available in the "**OpenCCU Apps**" repository:
 | **OpenCCU (Proxy)** | Does not provide a central unit of its own, but integrates the WebUI of an **externally** running OpenCCU into the Home Assistant sidebar (see [below](#openccu-proxy-app)). |
 
 > [!NOTE]
-> If OpenCCU is already running on separate hardware or in a VM (e.g. under **Proxmox VE**) and you only want the Homematic/Homematic IP devices to appear in Home Assistant, the **[Home Assistant integration](HomeAssistant-Integration)** is sufficient. In addition, the **OpenCCU (Proxy)** app can be used to open the OpenCCU WebUI within Home Assistant.
+> If OpenCCU is already running on separate hardware or in a VM (e.g. under **Proxmox VE**) and you only want the Homematic/Homematic IP devices to appear in Home Assistant, the **[Home Assistant integration](en.HomeAssistant-Integration)** is sufficient. In addition, the **OpenCCU (Proxy)** app can be used to open the OpenCCU WebUI within Home Assistant.
 
 > [!IMPORTANT]
 > Since Home Assistant apps (due to the underlying container technology) cannot route **multicast UDP** traffic between networks, the regular OpenCCU app **cannot** pair or use an **`HmIPW-DRAP`** (Homematic IP Wired) or an **`HmIP-HAP`** (as a Homematic IP range extender), since these devices rely on multicast UDP communication. If connecting an `HmIP-HAP`/`HmIPW-DRAP` is mandatory, the **[OpenCCU HAP/DRAP-Helper](#hmip-haphmipw-drap-support)** app must be used additionally.
@@ -50,7 +50,7 @@ The following apps are available in the "**OpenCCU Apps**" repository:
 ## App Installation
 
 > [!IMPORTANT]
-> If you already run a virtualization environment such as Proxmox VE with **Home Assistant OS** as a VM, it is recommended to install OpenCCU as a separate virtual machine rather than as an app within Home Assistant. Running OpenCCU as a Home Assistant app comes with limitations and additional administrative overhead. In this case, [install OpenCCU as a separate VM](en.Installation#basic-installation-virtual) and then connect it to Home Assistant via the [**Homematic(IP) Local for OpenCCU** integration](HomeAssistant-Integration).
+> If you already run a virtualization environment such as Proxmox VE with **Home Assistant OS** as a VM, it is recommended to install OpenCCU as a separate virtual machine rather than as an app within Home Assistant. Running OpenCCU as a Home Assistant app comes with limitations and additional administrative overhead. In this case, [install OpenCCU as a separate VM](en.Installation#basic-installation-virtual) and then connect it to Home Assistant via the [**Homematic(IP) Local for OpenCCU** integration](en.HomeAssistant-Integration).
 
 1. **Open the app store**
    In the Home Assistant user interface (`http://homeassistant.local:8123/`), open the **app store** under **Settings → Apps** (in older Home Assistant versions: **Add-ons**) and select **Repositories** via the **⋮** menu (top right).
@@ -91,7 +91,7 @@ The OpenCCU app is updated like any other Home Assistant app via the Home Assist
 
 ## Home Assistant Integration Setup
 
-To make the Homematic/Homematic IP devices available as **entities in Home Assistant**, add the integration after the app has been set up. The step-by-step guide can be found under **[Home Assistant Integration](HomeAssistant-Integration)**.
+To make the Homematic/Homematic IP devices available as **entities in Home Assistant**, add the integration after the app has been set up. The step-by-step guide can be found under **[Home Assistant Integration](en.HomeAssistant-Integration)**.
 
 ---
 

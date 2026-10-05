@@ -1,6 +1,3 @@
-> [!NOTE]
-> Pages marked with _(DE)_ are currently only available in German.
-
 ## Known Issues
 
 The following lists known issues (bugs, limitations) together with possible workarounds. **Please note:** some of the suggested measures are aimed at **experienced HomeMatic/Linux users**. Changes are made at your own risk; always create a [backup](en.Administration#backup--restore) beforehand.

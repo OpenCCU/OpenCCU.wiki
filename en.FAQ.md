@@ -1,6 +1,3 @@
-> [!NOTE]
-> Pages marked with _(DE)_ are currently only available in German.
-
 ## General
 
 ### Where can I find help with problems?
@@ -111,4 +108,4 @@ Only if OpenCCU is run as a **Home Assistant app**. If OpenCCU runs on a separat
 
 ### The Home Assistant integration reports "Password is not valid" although the password is correct. What is the reason?
 
-Certain special characters in the password of the CCU user are accepted by OpenCCU, but can cause problems when logging in with the Home Assistant integration. In this case, set a password without special characters in OpenCCU and set up the integration again (see [Home Assistant Integration](HomeAssistant-Integration)).
+Certain special characters in the password of the OpenCCU user are accepted by OpenCCU, but cause problems when logging in with the **Homematic(IP) Local for OpenCCU** integration. For this, the password may only contain the characters `A-Z`, `a-z`, `0-9` and `. ! $ ( ) : ; # -`. In this case, set an appropriate password in OpenCCU and set up the integration again (see [Home Assistant Integration](en.HomeAssistant-Integration#requirements)).

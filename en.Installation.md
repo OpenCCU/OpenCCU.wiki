@@ -1,8 +1,5 @@
 Once the necessary [hardware and software requirements](en.Introduction#requirements) for installing _OpenCCU_ have been checked and met, you can proceed with the actual installation. The procedure differs depending on the hardware platform used; therefore, the installation is explained for each platform **separately as a step-by-step guide** in the following sections. Users of a _CCU3_ or _ELV-Charly_ can alternatively install the more conservatively updated [OpenCCU-LTS](en.Introduction#release-variants).
 
-> [!NOTE]
-> Pages marked with _(DE)_ are currently only available in German.
-
 ## Quick Start
 
 For the impatient or advanced CCU/Homematic/Linux users, the following quick start guide explains the basic steps, which can be found in a similar form in every platform-specific guide:
@@ -148,7 +145,7 @@ If you want to switch directly from an older CCU2/CCU3 or from a hardware-based 
 
 ### Migration from FHEM
 
-If you want to switch the control of your Homematic / Homematic IP devices from the now heavily outdated FHEM home automation platform directly to OpenCCU, you can use the separate [Migration from FHEM](Migration-FHEM) _(DE)_ quick guide in this documentation wiki.
+If you want to switch the control of your Homematic / Homematic IP devices from the now heavily outdated FHEM home automation platform directly to OpenCCU, you can use the separate [Migration from FHEM](en.Migration-FHEM) quick guide in this documentation wiki.
 
 ### Migration from RaspberryMatic
 

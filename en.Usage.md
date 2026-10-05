@@ -1,8 +1,5 @@
 After a successful [installation](en.Installation) and the basic [administration](en.Administration), the following pages describe the daily use of OpenCCU as well as additional functionality for advanced users.
 
-> [!NOTE]
-> Pages marked with _(DE)_ are currently only available in German.
-
 ## [WebUI Usage](en.WebUI-Usage)
 Notes on using the OpenCCU WebUI beyond the functionality of the vendor CCU firmware:
 * [Log Data and Log Level](en.WebUI-Usage#log-data-and-log-level)

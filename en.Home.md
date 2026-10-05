@@ -6,7 +6,7 @@
 _OpenCCU_ is an alternative, **open-source based** operating system for running an **independent CCU central control unit** for the **cloud-free** control and management of **HomeMatic/BidCos-RF** and **Homematic IP** smart home/IoT hardware by the **eQ-3/ELV** group of companies.
 
 > [!NOTE]
-> The German documentation is the reference for all content and the English translation is still in progress. Pages marked with _(DE)_ are currently only available in German.
+> The German documentation is the reference for all content.
 
 ### Documentation
 1. [Introduction](en.Introduction)
@@ -46,7 +46,7 @@ _OpenCCU_ is an alternative, **open-source based** operating system for running 
      * [Upgrade from CCU2](en.Installation#upgrade-from-ccu2)
      * [Upgrade from CCU1](en.Installation#upgrade-from-ccu1)
      * [Upgrade to a Virtual OpenCCU](en.Installation#upgrade-to-a-virtual-openccu)
-     * [Migration from FHEM](Migration-FHEM) _(DE)_
+     * [Migration from FHEM](en.Migration-FHEM)
      * [Migration from RaspberryMatic](en.Installation#migration-from-raspberrymatic)
      * [Migration of the RaspberryMatic HA Add-on](en.Installation#migration-of-the-raspberrymatic-ha-add-on)
    * [First Steps after Installation](en.Installation#first-steps-after-installation)
@@ -54,7 +54,7 @@ _OpenCCU_ is an alternative, **open-source based** operating system for running 
 3. [Administration](en.Administration)
    * [Firmware Update/Upgrade](en.Administration#firmware-updateupgrade)
    * [Backup/Restore](en.Administration#backup--restore)
-   * [Home Assistant Integration](HomeAssistant-Integration)
+   * [Home Assistant Integration](en.HomeAssistant-Integration)
    * [Security Advice](en.Administration#security-advice)
    * [CCU Add-ons / Additional Software](en.Administration#ccu-add-ons--additional-software)
    * [Status LEDs](en.Administration#status-led-function)
