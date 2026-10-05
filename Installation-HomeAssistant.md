@@ -145,5 +145,5 @@ Die OpenCCU App wird über die Home-Assistant-Oberfläche (Seite der App → **D
 ## Weitere Informationen
 
 Weitere Hilfe zur Installation der App:
-- **YouTube (🇩🇪)** – „RaspberryMatic AddOn auf Home Assistant installieren und einrichten 2022“ (noch unter dem früheren Namen RaspberryMatic)
+- **YouTube (🇩🇪)** – „RaspberryMatic AddOn auf Home Assistant installieren und einrichten 2022“ vom Kanal **simon42** (noch unter dem früheren Namen RaspberryMatic)
   [![RaspberryMatic AddOn auf Home Assistant](https://img.youtube.com/vi/6HNJyGrAEmQ/mqdefault.jpg)](https://www.youtube.com/watch?v=6HNJyGrAEmQ)

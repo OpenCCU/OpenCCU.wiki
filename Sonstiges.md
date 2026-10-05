@@ -14,8 +14,10 @@ Hinweise zum Umstieg einer bestehenden RaspberryMatic-Installation finden sich u
 
 Wer die Vor- und Nachteile von OpenCCU gegenüber der herstellerseitigen CCU-Firmware oder die zusätzlichen Funktionen von OpenCCU vertieft kennenlernen möchte, findet in den folgenden (noch unter dem Namen RaspberryMatic gehaltenen) Vorträgen weitere Informationen:
 
-<a href="https://www.youtube.com/watch?v=regDw7rcIb0"><img alt="HomeMatic-Usertreffen Kassel 2019" src="https://img.youtube.com/vi/regDw7rcIb0/hqdefault.jpg" width="320"></a>
-<a href="https://www.youtube.com/watch?v=hSmDcrkHb7M"><img alt="HomeMatic-Usertreffen Kassel 2018" src="https://img.youtube.com/vi/hSmDcrkHb7M/hqdefault.jpg" width="320"></a>
+* **YouTube (🇩🇪)** – „Homematic User Treffen 2019: RaspberryMatic“ vom Kanal **HomeMatic INSIDE**  
+  <a href="https://www.youtube.com/watch?v=regDw7rcIb0"><img alt="Homematic User Treffen 2019: RaspberryMatic" src="https://img.youtube.com/vi/regDw7rcIb0/hqdefault.jpg" width="320"></a>
+* **YouTube (🇩🇪)** – „Homematic User Treffen 2018: RaspberryMatic“ vom Kanal **HomeMatic INSIDE**  
+  <a href="https://www.youtube.com/watch?v=hSmDcrkHb7M"><img alt="Homematic User Treffen 2018: RaspberryMatic" src="https://img.youtube.com/vi/hSmDcrkHb7M/hqdefault.jpg" width="320"></a>
 
 * [Vortragsfolien HomeMatic-Usertreffen 2019](https://homematic-forum.de/forum/download/file.php?id=59500)
 * [Vortragsfolien HomeMatic-Usertreffen 2018](https://homematic-forum.de/forum/download/file.php?id=48428)

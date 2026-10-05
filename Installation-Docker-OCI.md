@@ -98,12 +98,21 @@ Folgende Abhängigkeiten auf dem **Docker-Host** installieren, damit der OpenCCU
         ```sh
         sudo apt install pivccu-modules-raspberrypi
         ```
-     2. Bluetooth deaktivieren (nicht beim Raspberry Pi 5):
-        ```sh
-        sudo bash -c 'cat <<EOT >>/boot/firmware/config.txt
-        dtoverlay=miniuart-bt
-        EOT'
-        ```
+     2. Serielle Schnittstelle für das Funkmodul freigeben (nicht beim Raspberry Pi 5): Beim Raspberry Pi 3/4 belegt das integrierte Bluetooth die serielle Schnittstelle (`ttyAMA0`), die das Funkmodul an GPIO 14/15 benötigt.
+        * **Variante A (empfohlen, entspricht der Konfiguration von OpenCCU selbst):** Bluetooth auf die Mini-UART verlegen; Bluetooth bleibt eingeschränkt nutzbar.
+          ```sh
+          sudo bash -c 'cat <<EOT >>/boot/firmware/config.txt
+          enable_uart=1
+          dtoverlay=miniuart-bt
+          EOT'
+          ```
+        * **Variante B (falls Bluetooth nicht benötigt wird oder Probleme auftreten):** Bluetooth vollständig deaktivieren.
+          ```sh
+          sudo bash -c 'cat <<EOT >>/boot/firmware/config.txt
+          dtoverlay=disable-bt
+          EOT'
+          sudo systemctl disable hciuart
+          ```
      3. Serielle Konsole deaktivieren:
         ```sh
         sudo sed -i /boot/firmware/cmdline.txt -e "s/console=\(serial0\|ttyAMA0\),[0-9]\+ //"
