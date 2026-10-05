@@ -1,4 +1,4 @@
-Viele Anwender betreiben bereits ein Smart-Home-System und möchten zu **OpenCCU** wechseln (oder OpenCCU als Add-on in **Home Assistant** einsetzen). Häufig liest man in Tutorials und Videos, dass **Homematic-Geräte** dafür an der alten Zentrale **abgelernt** oder sogar **auf Werkseinstellungen** zurückgesetzt werden müssten. Das ist nicht zwingend notwendig: Mit etwas Aufwand lassen sich **Homematic-Geräte (klassisch, nicht Homematic IP)** auf OpenCCU **übernehmen**, und ein **Parallelbetrieb** von OpenCCU und dem bisherigen System ist grundsätzlich möglich.
+Viele Anwender betreiben bereits ein Smart-Home-System und möchten zu **OpenCCU** wechseln (oder OpenCCU als App in **Home Assistant** einsetzen). Häufig liest man in Tutorials und Videos, dass **Homematic-Geräte** dafür an der alten Zentrale **abgelernt** oder sogar **auf Werkseinstellungen** zurückgesetzt werden müssten. Das ist nicht zwingend notwendig: Mit etwas Aufwand lassen sich **Homematic-Geräte (klassisch, nicht Homematic IP)** auf OpenCCU **übernehmen**, und ein **Parallelbetrieb** von OpenCCU und dem bisherigen System ist grundsätzlich möglich.
 
 > **Hinweis:** Diese Anleitung beschreibt exemplarisch die Migration **von FHEM** zu **OpenCCU**. **AES-Verschlüsselung** wird nicht behandelt. Für die Schritte sind **Grundkenntnisse in Linux** erforderlich (SSH-Zugriff, Navigation im Dateisystem, Bearbeiten von Dateien z. B. mit `vi`).
 
@@ -11,13 +11,13 @@ Jedes Gerät, das von einer Zentrale gesteuert wird, ist mit dieser **gepaired**
 Unter FHEM wird häufig ein **HM-MOD-RPI-PCB** auf einem **Raspberry Pi** verwendet. Dieses Setup kann weiterhin genutzt werden:
 
 - OpenCCU **direkt** auf dem Raspberry Pi betreiben (als eigenständige Zentrale), **oder**
-- den Raspberry Pi als **LAN-Gateway** konfigurieren und in die eigentliche Zentrale einbinden (z. B. OpenCCU als **Home-Assistant-Add-on**).
+- den Raspberry Pi als **LAN-Gateway** konfigurieren und in die eigentliche Zentrale einbinden (z. B. OpenCCU als **Home Assistant App**).
 
-**Nicht unterstützt** sind Lösungen, die ein HM-MOD-RPI-PCB mit einem **ESP8266** (z. B. Wemos D1 mini als WLAN-Homematic-Interface) kombinieren. Wer ein ähnlich kompaktes Setup wünscht, nutzt den **Raspberry Pi Zero** mit HM-MOD-RPI-PCB.
+**Nicht unterstützt** sind Lösungen, die ein HM-MOD-RPI-PCB mit einem **ESP8266** (z. B. Wemos D1 mini als WLAN-Homematic-Interface) kombinieren. Wer ein ähnlich kompaktes Setup wünscht, nutzt einen **Raspberry Pi Zero 2 W** (Image `rpi3`) mit HM-MOD-RPI-PCB. Der ursprüngliche Raspberry Pi Zero (W) wird von OpenCCU nicht mehr unterstützt, da OpenCCU nur noch als 64-Bit-System erhältlich ist.
 
 ## Setup
 
-Installiere OpenCCU wie in der Dokumentation beschrieben. Wenn OpenCCU mit einem **LAN-Gateway** betrieben wird, sollte dieses bereits mit der Zentrale verbunden sein. Auf **Zentrale** und (falls vorhanden) **Gateway** muss **SSH** aktiviert sein. Der Zugriff erfolgt mit dem Benutzer **`root`** und dem **gesetzten SSH-Passwort**.
+Installiere OpenCCU wie in der Dokumentation beschrieben. Wenn OpenCCU mit einem **LAN-Gateway** betrieben wird, sollte dieses bereits mit der Zentrale verbunden sein. Auf **Zentrale** und (falls vorhanden) **Gateway** muss **SSH** aktiviert sein (WebUI: **Einstellungen → Systemsteuerung → Sicherheit → SSH**). Der Zugriff erfolgt mit dem Benutzer **`root`** und dem **gesetzten SSH-Passwort**.
 
 ## HM-ID ändern
 
@@ -37,14 +37,21 @@ In der Datei wird die HM-ID als **`BidCos-Address`** bezeichnet. **Beide Dateien
 
 Sind die HM-IDs in **Zentrale** und **LAN-Gateway** aktualisiert, **beide Geräte neu starten**. Nach dem Hochfahren sollte die Zentrale das Gateway wieder als **verbunden** anzeigen.
 
-## OpenCCU als Home-Assistant-Add-on
+## OpenCCU als Home Assistant App
 
-Ist OpenCCU als **Add-on** in Home Assistant installiert, ist **kein direkter SSH-Zugriff** auf das Add-on möglich. Die HM-ID kann daher nicht direkt in den Dateien geändert werden. **Workaround:**
+Wird OpenCCU als **App** in Home Assistant betrieben, ist der SSH-Port der App standardmäßig nicht nach außen freigegeben. Um die HM-ID wie oben beschrieben per SSH ändern zu können:
 
-1. **Backup** im OpenCCU-Add-on erstellen.
+1. In Home Assistant unter **Einstellungen → Apps → OpenCCU** im Reiter **Konfiguration** im Bereich **Netzwerk** dem Container-Port **`22/tcp`** einen freien Host-Port zuweisen (z. B. `2222`) und die App neu starten.
+2. In der OpenCCU-WebUI unter **Einstellungen → Systemsteuerung → Sicherheit** **SSH aktivieren** und ein SSH-Passwort setzen.
+3. Per SSH als Benutzer **`root`** auf den zugewiesenen Port verbinden (z. B. `ssh -p 2222 root@<HA-IP-Adresse>`) und die HM-ID wie oben beschrieben ändern.
+4. Nach Abschluss der Migration die Portfreigabe wieder entfernen bzw. SSH wieder deaktivieren.
+
+**Alternative ohne SSH-Freigabe:**
+
+1. **Backup** in der OpenCCU App erstellen.
 2. Backup auf einer **separaten OpenCCU-Installation** (z. B. Raspberry Pi mit OpenCCU) **wiederherstellen**.
 3. **Dort** per SSH die HM-ID wie oben beschrieben **ändern**.
-4. Anschließend **erneut ein Backup** erstellen und dieses wieder im **OpenCCU-Add-on** **wiederherstellen**.
+4. Anschließend **erneut ein Backup** erstellen und dieses wieder in der **OpenCCU App** **wiederherstellen**.
 
 ## Geräte anlernen
 

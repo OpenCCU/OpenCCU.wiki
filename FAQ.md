@@ -108,4 +108,4 @@ Nur wenn OpenCCU als **Home Assistant App** betrieben wird. Läuft OpenCCU auf e
 
 ### Die Home-Assistant-Integration meldet „Password is not valid“, obwohl das Passwort stimmt. Woran liegt das?
 
-Bestimmte Sonderzeichen im Passwort des CCU-Benutzers werden zwar von OpenCCU akzeptiert, können aber bei der Anmeldung der Home-Assistant-Integration zu Problemen führen. In diesem Fall in OpenCCU ein Passwort ohne Sonderzeichen vergeben und die Integration erneut einrichten (siehe [Home-Assistant-Integration](HomeAssistant-Integration)).
+Bestimmte Sonderzeichen im Passwort des OpenCCU-Benutzers werden zwar von OpenCCU akzeptiert, führen aber bei der Anmeldung der Integration **Homematic(IP) Local for OpenCCU** zu Problemen. Das Passwort darf dafür ausschließlich die Zeichen `A-Z`, `a-z`, `0-9` sowie `. ! $ ( ) : ; # -` enthalten. In diesem Fall in OpenCCU ein entsprechendes Passwort vergeben und die Integration erneut einrichten (siehe [Home-Assistant-Integration](HomeAssistant-Integration#voraussetzungen)).
