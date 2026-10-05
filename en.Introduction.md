@@ -24,7 +24,7 @@ or on the following self-assembled SBC/communication hardware or in the followin
 
 1. Hardware/virtualization environment:
     * _Hardware_:
-      * [Raspberry Pi](en.Installation-RaspberryPi) – Raspberry Pi 5, Raspberry Pi 4/400/CM4, Raspberry Pi 3/3+/CM3 as well as Raspberry Pi Zero 2 W
+      * [Raspberry Pi](en.Installation-RaspberryPi) – Raspberry Pi 5, Raspberry Pi 4/400/CM4, Raspberry Pi 3/3+/3 A+/CM3 as well as Raspberry Pi Zero 2 W
       * [Hardkernel ODROID](en.Installation-ODROID) – ODROID-N2/N2+, ODROID-C4, ODROID-C2
       * [ASUS Tinker Board 2/2S](en.Installation-Tinkerboard2)
       * [Generic x86_64](en.Installation-Generic-x86_64) – standard x86_64 systems (e.g. Intel NUC) with UEFI boot
@@ -117,9 +117,9 @@ An excerpt of these partly exclusive features that OpenCCU offers compared to a 
 ### Improved Hardware Integration
   * Runs on current single-board computers (Raspberry Pi 3/4/5, ODROID, ASUS Tinker Board 2/2S) as well as generic x86_64/aarch64 systems (see [Requirements](#requirements)).
   * Can be run as a virtual machine in virtualization environments such as Proxmox VE, VMware ESXi, VirtualBox, Synology VMM, etc., as a container (Docker/OCI, LXC, Kubernetes) or as a Home Assistant app. For Proxmox VE/QEMU and XCP-ng, the respective guest agents are already integrated.
-  * Use of the onboard LEDs to display the health status of the running system, so that the green LED flashes in the rhythm of the system load during normal operation and the red LED either flashes regularly during startup or signals an error.
+  * Use of the onboard LEDs to display the health status of the running system, so that the green LED flashes in the rhythm of the system load during normal operation and the red LED flashes regularly during startup or indicates storage access during operation.
   * Unlike the standard CCU, OpenCCU allows several connected radio modules to be combined into one system. For example, an `HmIP-RFUSB` can be operated together with an `HM-CFG-USB-2` to control Homematic IP and HomeMatic/BidCos-RF devices respectively, thus also ensuring optimized duty cycle behavior.
-  * In combination with an `HM-MOD-RPI-PCB` radio module, an OpenCCU central unit can also be turned into a pure LAN gateway (`HM-LGW-O-TW-W-EU`), so that it can be used as an additional LAN gateway for HomeMatic/BidCos-RF communication with a main CCU system.
+  * In combination with an `HM-MOD-RPI-PCB`, `RPI-RF-MOD` or `HmIP-RFUSB` radio module, an OpenCCU central unit can also be turned into a pure LAN gateway (`HM-LGW-O-TW-W-EU`), so that it can be used as an additional LAN gateway for HomeMatic/BidCos-RF communication with a main CCU system.
   * Support for running OpenCCU completely without a GPIO/USB radio module and using it as a purely LAN-based main CCU, thus operating it together with BidCos-RF LAN gateways (`HM-LGW-O-TW-W-EU`) in a network.
   * Support for running the system from externally USB-connected devices (USB stick, USB SSD, etc.), from an NVMe SSD (Raspberry Pi 5) or from internal eMMC storage (e.g. ODROID).
   * Optional WLAN/WiFi connectivity using the onboard WiFi functionality of a Raspberry Pi or via externally connected USB WLAN sticks.
@@ -158,7 +158,7 @@ An excerpt of these partly exclusive features that OpenCCU offers compared to a 
   * Use of the latest Linux LTS kernel for improved system integration.
 
 ### Improved WebUI Functionality
-Integration of now around 90 additional modifications to the WebUI, providing the following additional features/improvements:
+Integration of now more than 80 additional modifications to the WebUI, providing the following additional features/improvements:
   * Firmware updates can be downloaded and installed directly from within the WebUI, without having to download the update file manually beforehand.
   * Additional control panel page "Advanced Settings" to configure various OpenCCU-specific functions (e.g. internet connection monitoring, LED control, automatic backups, HB-RF-ETH connection) directly in the WebUI.
   * Setup of the integrated Tailscale VPN access directly via the WebUI control panel.
@@ -192,7 +192,7 @@ Integration of now around 90 additional modifications to the WebUI, providing th
 
 ### Improved CCU Functionality
   * Automatic generation of a `DutyCycle` system variable for the onboard radio module as well as every additional LAN RF gateway for direct monitoring of the prescribed radio utilization, including automatic WebUI alarms if the duty cycle value rises above 98% and a temporary suspension of radio communication is therefore imminent.
-  * Weekly consistency check of the registration of all Homematic IP devices including WebUI alarms in case of detected inconsistencies.
+  * Weekly consistency check of the registration of all Homematic IP devices including WebUI alarms in case of detected inconsistencies (not in the LXC container).
   * Restoration of the last known system time at system startup if neither an RTC nor an NTP time source is available.
 
 ### Improved Security Features

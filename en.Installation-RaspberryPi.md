@@ -14,6 +14,7 @@ If you want to use your own **Raspberry Pi** based hardware for running **OpenCC
 
   Older models (Raspberry Pi 1, Raspberry Pi Zero/Zero W, Raspberry Pi 2) are no longer supported since version 3.87.6.20260313; the last version available for these models is 3.85.7.20260131.
 * A **microSD card** (or a USB stick, a USB SSD or, with the Raspberry Pi 5, also an NVMe SSD, see [USB Boot](en.Expert-Features#usb-boot)) with at least **8 GB**.
+* The choice of the [release variant](en.Introduction#release-variants): regular **OpenCCU** or – for the models operated with the `rpi3` image – **OpenCCU-LTS**. For OpenCCU-LTS, download the `OpenCCU-LTS-*-rpi3.zip` archive from the [OpenCCU-LTS Releases](https://github.com/homematicip/OpenCCU-LTS/releases/latest) and select it in the Raspberry Pi Imager via "Use custom".
 * A suitable **power supply** – an insufficient power supply leads to instabilities and is reported with the alarm message `WatchDog: low-voltage`.
 * A [supported radio module](en.Introduction#requirements), e.g. `RPI-RF-MOD`, `HmIP-RFUSB` or `HB-RF-USB-2`.
 * A computer with a card reader and the [Raspberry Pi Imager](https://www.raspberrypi.com/software/).

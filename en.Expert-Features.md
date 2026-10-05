@@ -39,7 +39,7 @@ touch /etc/config/enableBluetooth
 reboot
 ```
 
-On the Raspberry Pi, the onboard Bluetooth is connected via the **mini UART**, since the main UART is required for a GPIO radio module (`RPI-RF-MOD`, `HM-MOD-RPI-PCB`). To disable it, delete the file again (`rm -f /etc/config/enableBluetooth`) and restart.
+On the Raspberry Pi 3/4, the onboard Bluetooth is connected via the **mini UART**, since the main UART is required for a GPIO radio module (`RPI-RF-MOD`, `HM-MOD-RPI-PCB`). To disable it, delete the file again (`rm -f /etc/config/enableBluetooth`) and restart.
 
 ## LAN Gateway Mode
 
@@ -61,7 +61,7 @@ Anyone who wants to extend the range of **HmIP** has to do this via devices/mean
    ```
 4. **Restart** OpenCCU (e.g. with `reboot`).
 
-After the restart, OpenCCU boots normally, but shows **`LAN-GW Mode (<IP address>)`** in the version line. This IP address can then be entered in the **LAN gateway configuration** of the "main CCU/OpenCCU".
+After the restart, OpenCCU boots normally, but shows **`LAN-Gateway Mode (IP: <IP address>, Serial: <serial number>)`** in the version line of the startup screen. This IP address and serial number can then be entered in the **LAN gateway configuration** of the "main CCU/OpenCCU".
 
 ### Return to Non-LAN-Gateway Mode
 To run OpenCCU in **normal mode** again, delete the file **`/usr/local/HMLGW`** and restart. Alternatively, log in locally (e.g. monitor+keyboard, `ALT+F2`, login `root`) and run:
@@ -82,7 +82,7 @@ If you use an **uninterruptible power supply (UPS)**, OpenCCU can either be conn
    ```
    MONITOR ups@bigserver 1 <USERNAME> <PASSWORD> secondary
    ```
-   Instead of `ups@bigserver`, use e.g. `ups@<IP-ADDRESS>`. For a **Synology NAS**: username `monuser`, password `secret` (**no** user needs to be created on the NAS). In older configurations, the equivalent, deprecated term `slave` is still used instead of `secondary`.
+   Instead of `ups@bigserver`, use e.g. `ups@<IP-ADDRESS>`. For a **Synology NAS**: username `monuser`, password `secret` (**no** user needs to be created on the NAS). In older configurations – and also in the template shipped with OpenCCU – the equivalent, deprecated term `slave` is still used instead of `secondary`.
 4. Restart the NUT service:
    ```
    /etc/init.d/S51nut restart
@@ -97,8 +97,8 @@ Afterwards, the NUT daemon **`upsmon`** runs and monitors the UPS. In case of a 
 With a **Raspberry Pi 3/4/5**, it is possible to run OpenCCU **completely from a USB medium** (USB stick or USB hard disk/SSD), and with the **Raspberry Pi 5** additionally from an **NVMe SSD** (e.g. via an M.2 HAT). To do so, write the `*.img` file to the **USB storage device** or the NVMe SSD **instead of** a microSD card using the same imaging tool (e.g. the [Raspberry Pi Imager](https://www.raspberrypi.com/software/)) and **connect** it to the Raspberry Pi.
 
 **Please note:**
-* With a **Raspberry Pi 3** that has **never** booted via USB (e.g. brand new), a **one-time start from microSD** is necessary – this enables USB boot. Then remove the microSD and boot from the USB medium. With the Pi 3, **lower I/O performance** than with microSD is to be expected due to **USB 2.0**.
-* The **Raspberry Pi 4/5** must have a **current bootloader firmware (EEPROM)** that supports booting from USB or NVMe (see the **[Raspberry Pi documentation](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#usb-mass-storage-boot)**). OpenCCU checks whether a current EEPROM version is installed when booting from USB.
+* The **Raspberry Pi 3 B+** and **3 A+** can boot from USB out of the box. On the **Raspberry Pi 3 B**, USB boot must first be enabled once by starting the Pi from a microSD card with the entry `program_usb_boot_mode=1` in the `config.txt` file (see the **[Raspberry Pi documentation](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#usb-mass-storage-boot)**); then remove the microSD and boot from the USB medium. With the Pi 3, **lower I/O performance** than with microSD is to be expected due to **USB 2.0**.
+* The **Raspberry Pi 4/5** must have a **current bootloader firmware (EEPROM)** that supports booting from USB or NVMe (see the **[Raspberry Pi documentation](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#usb-mass-storage-boot)**). For this, the OpenCCU image contains a bootloader update (`pieeprom.upd`/`recovery.bin`) that the Raspberry Pi applies by itself during startup; a one-time start from microSD may be necessary for this.
 * When starting **without** an SD card, the following entry may be necessary in the **`config.txt`** file of the boot partition to avoid warnings such as `mmc0: timeout waiting for hardware interrupt`:
   ```
   dtparam=sd_poll_once=on
@@ -202,7 +202,7 @@ Alternatively, the IP address can be entered via SSH in **`/etc/config/hb_rf_eth
 
 ## Individual Diagram/Backup Storage Path
 
-Via **Settings → Control panel → Advanced settings → Custom Storage Path** or the file **`/etc/config/CustomStoragePath`**, the **default storage directory** for diagrams and backups (usually a USB stick or `/usr/local/sdcard` with USB boot, virtual machines and containers) can be changed to any **user directory** – locally or on a **mounted network drive** (e.g. NAS).
+Via **Settings → Control panel → Advanced settings → Custom Storage Path** or the file **`/etc/config/CustomStoragePath`**, the **default storage directory** for diagrams and – unless a separate backup storage path is set – the automatic backups (usually a USB stick or `/usr/local/sdcard` with USB boot, virtual machines and containers) can be changed to any **user directory** – locally or on a **mounted network drive** (e.g. NAS).
 
 Content of **`/etc/config/CustomStoragePath`**: absolute path, e.g.
 * `/mnt` (e.g. for a mounted network drive)

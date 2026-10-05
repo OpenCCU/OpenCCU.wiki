@@ -10,7 +10,7 @@ Messages and events at device level (e.g. cyclic status messages of actuators/se
 Further log functions can be found under:
 
 - **Settings → Control panel → CCU maintenance → Error log**
-  Here, the **log level** can be set separately for the system, the logic tier (ReGaHss) and the Homematic IP service (HMIPServer). In addition, a computer to which OpenCCU forwards its log messages via **syslog** can be specified under **Syslog server address** (appropriate software must be installed on that computer). Via **Download log file**, the current log messages can be downloaded as a text file for diagnostic purposes, e.g. for a [help request](en.Support#request-help).
+  Here, the **log level** can be set separately for the components Homematic IP (HMIPServer), BidCos-RF, BidCos-Wired, the CCU control and the logic tier (ReGaHss). In addition, a computer to which OpenCCU forwards its log messages via **syslog** can be specified under **Syslog server address** (appropriate software must be installed on that computer). Via **Download log file**, the current log messages can be downloaded as a text file for diagnostic purposes, e.g. for a [help request](en.Support#request-help).
 
 A third source of log data and possibly own log settings depends on the installed additional software:
 
@@ -41,12 +41,12 @@ Under **Settings → Control panel → Advanced settings**, various OpenCCU-spec
 | Duty-Cycle system variables | Automatically creates system variables with the duty cycle values of all radio modules or gateways and updates them regularly (see [Duty Cycle](en.FAQ#duty-cycle)). |
 | LED use (RF module) | Uses the LED of an `RPI-RF-MOD` or a LAN gateway to indicate alarm and service messages. |
 | LED use (Onboard) | Uses the LEDs of the system board (e.g. Raspberry Pi) to indicate the system status (see [Status LED Function](en.Administration#status-led-function)). |
-| Security check (Portforwarding) | Checks every Sunday at 04:00 whether OpenCCU is reachable from the internet via port forwarding and generates an alarm message if so (see [Security Advice](en.Administration#security-advice)). |
+| Security check (Portforwarding) | Checks every Sunday at 04:00 whether OpenCCU is reachable from the internet via port forwarding and generates an alarm message if so (see [Security Advice](en.Administration#security-advice)). Not in the LXC container. |
 | Protect from external internet access | Blocks access to the WebUI and programming interfaces from the internet via the firewall. **Should always remain enabled.** |
 | Check for additional software updates (ccu-addons) | Checks once a day whether new versions are available for installed CCU add-ons and shows them on the start page. |
-| Storage check (Bad Blocks) | Checks the system storage for defective blocks every night at 01:59 and generates an alarm message in case of errors. |
-| Storage check (FSTRIM) | Releases unused storage blocks on supported storage media (e.g. SSD) every Saturday at 04:00. |
-| Custom Storage Path | Custom storage path for larger amounts of data (e.g. diagram data, add-on data) instead of the default (requires restart, see [Expert Features](en.Expert-Features#individual-diagrambackup-storage-path)). |
+| Storage check (Bad Blocks) | Checks the system storage for defective blocks every night at 01:59 and generates an alarm message in case of errors. Not in containers (Docker/OCI, Kubernetes, Home Assistant app, LXC). |
+| Storage check (FSTRIM) | Releases unused storage blocks on supported storage media (e.g. SSD) every Saturday at 04:00. Not in containers (Docker/OCI, Kubernetes, Home Assistant app, LXC). |
+| Custom Storage Path | Custom storage path instead of the USB medium, e.g. for diagram data and – unless a separate backup storage path is set – the automatic backups (requires restart, see [Expert Features](en.Expert-Features#individual-diagrambackup-storage-path)). |
 | Mediola NEO-Server Autostartup | Automatically starts the Mediola NEO server during startup if it has been configured. |
 | CloudMatic Autostartup | Automatically sets up and starts the CloudMatic service during startup. |
 | IP address (HB-RF-ETH) | IP address of an `HB-RF-ETH` in use (requires restart, see [HB-RF-ETH Connection](en.Expert-Features#hb-rf-eth-connection)). |

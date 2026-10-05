@@ -91,7 +91,7 @@ By default, a maximum of **30** backups are kept in the backup directory; older 
 
 If a USB storage device with a supported file system (FAT32, exFAT, NTFS, ext2/3/4, F2FS, HFS+) is permanently connected to the system running OpenCCU, OpenCCU automatically creates a backup every night and stores it in the `backup` directory there.
 
-#### Home Assistant Add-on (/backup/openccu)
+#### Home Assistant App (/backup/openccu)
 
 When running OpenCCU as a Home Assistant app, the automatic configuration backups are stored within Home Assistant in its preconfigured backup path (internally: `/backup/openccu`).
 
@@ -217,7 +217,7 @@ Depending on the hardware (Raspberry Pi, ODROID, ASUS Tinker Board 2, …), Open
 
 **Recovery system started properly**
 - **Green LED:** flashes when the storage device is accessed.
-- **Green LED:** heartbeat mode (load indication).
+- **Red LED:** heartbeat mode (load indication).
 
 On the ODROID models, the blue status LED takes over the function of the green LED; a red LED is not available there. The use of the board LEDs or the LEDs of the radio module can be disabled under **Settings → Control panel → Advanced settings → LED use (Onboard)** or **LED use (RF module)**.
 

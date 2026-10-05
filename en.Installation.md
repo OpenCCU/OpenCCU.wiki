@@ -7,7 +7,7 @@ For the impatient or advanced CCU/Homematic/Linux users, the following quick sta
 **When using CCU3 hardware:**
 1. Download the latest version as an `OpenCCU-X.XX.XX.YYYYMMDD-ccu3.tgz` archive from [Releases](https://github.com/OpenCCU/OpenCCU/releases/latest) (or, for OpenCCU-LTS, the `OpenCCU-LTS-X.XX.XX.YYYYMMDD-ccu3.tgz` archive from [OpenCCU-LTS Releases](https://github.com/homematicip/OpenCCU-LTS/releases/latest)).
 2. Log in to the WebUI of the running CCU3.
-3. Under `Settings → Control panel → CCU maintenance`, select the downloaded `*.tgz` file like a regular firmware update and start the installation via `Upload`.
+3. Under `Settings → Control panel → CCU maintenance`, select the downloaded `*.tgz` file like a regular firmware update via `Choose File…` and then start the installation via `Upload`.
 4. OpenCCU is then installed on the CCU3 hardware and ready for use.
 
 > [!NOTE]
@@ -153,11 +153,11 @@ Due to the renaming of "RaspberryMatic" to "OpenCCU" in October 2025 with versio
 
 For installations on hardware (Raspberry Pi, CCU3, ELV-Charly, ODROID, etc.) or as a virtual machine (OVA), proceed as follows:
 1. Download the appropriate update archive for the platform currently used from **[Releases](https://github.com/OpenCCU/OpenCCU/releases)** (e.g. `OpenCCU-X.XX.XX.YYYYMMDD-rpi3.zip` for CCU3/ELV-Charly/Raspberry Pi 3 or `OpenCCU-X.XX.XX.YYYYMMDD-ova.zip` for virtual machines).
-2. In the RaspberryMatic WebUI, open `Settings → Control panel → CCU maintenance`, select and upload the archive, and start the firmware update.
+2. In the RaspberryMatic WebUI, open `Settings → Control panel → CCU maintenance → Choose File…`, upload the archive and start the firmware update.
 3. After the successful update, OpenCCU is installed. **Future updates** can be installed again as usual via the **automatic update function**.
 
 > [!IMPORTANT]
-> Since version 3.87.6.20260509 automatically enlarges the root file system to 2 GB during the update and all RaspberryMatic versions are older than the required version 3.87.6.20260313, the update **may have to be performed twice** until OpenCCU is installed correctly. Be sure to create and download a backup (`*.sbk`) beforehand. Platforms that are no longer supported by OpenCCU (e.g. Raspberry Pi 2, ASUS Tinker Board) cannot be updated to OpenCCU.
+> Since version 3.87.6.20260509 enlarges the root file system to 2 GB automatically during the update and all RaspberryMatic versions are older than the version 3.87.6.20260313 required for this, the update **may have to be performed twice** until OpenCCU is installed correctly. Be sure to create and download a backup (`*.sbk`) beforehand. Platforms that are no longer supported by OpenCCU (e.g. Raspberry Pi 2, ASUS Tinker Board) cannot be updated to OpenCCU.
 
 For the container variants, the following applies:
 * **Docker/OCI:** Run the `install-docker.sh` script again according to the [installation guide](en.Installation-Docker-OCI). It uses the same container (`ccu`) and volume name (`ccu_data`) as before, but replaces the previous RaspberryMatic image with the OpenCCU image `ghcr.io/openccu/openccu`. The configuration is preserved.
@@ -176,7 +176,7 @@ The switch is performed manually once as follows:
 
 1. In the running **RaspberryMatic add-on**, create a **manual backup** in the CCU WebUI under `Settings → Control panel → Security → Backup management` and download it as `*.sbk`.
    > **NOTE**
-   > If the RaspberryMatic add-on has already been uninstalled or deleted before the new OpenCCU app was set up, you can try to download the last automatic configuration backup (`*.sbk`) from `/backup/raspberrymatic` using the [guide for downloading configuration backups from Home Assistant](en.Administration#home-assistant-add-on-backupopenccu).
+   > If the RaspberryMatic add-on has already been uninstalled or deleted before the new OpenCCU app was set up, you can try to download the last automatic configuration backup (`*.sbk`) from `/backup/raspberrymatic` using the [guide for downloading configuration backups from Home Assistant](en.Administration#home-assistant-app-backupopenccu).
 2. **Stop the RaspberryMatic add-on**, **disable autostart** and write down the **port settings** enabled in the add-on.
 3. Additionally **install** the **OpenCCU app** in **Home Assistant**.
 4. Enable **autostart** and **show in sidebar** for the OpenCCU app and set up the previously noted **ports** again in the app configuration. **Important:** without enabled ports, the Home Assistant integration cannot connect to OpenCCU later.

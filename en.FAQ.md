@@ -40,7 +40,7 @@ OpenCCU shows the carrier sense value on the **WebUI start page** next to the du
 
 * **0% up to a few percent:** normal state – the radio channel is largely free.
 * **Permanently increased values:** indicate **radio interference** near the radio module. Commands to actuators are then delayed or not transmitted at all, even though the duty cycle is low.
-* **From 80%:** OpenCCU logs a warning in the system log.
+* **From 80%:** OpenCCU logs a warning in the log file (see [Log Data and Log Level](en.WebUI-Usage#log-data-and-log-level)).
 * **From 98%:** OpenCCU additionally generates the WebUI alarm message `WatchDog: carriersense-…`.
 * **100%:** From the perspective of the radio module, the radio channel is completely occupied; it can no longer find a free point in time to transmit.
 

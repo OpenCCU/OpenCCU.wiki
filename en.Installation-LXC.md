@@ -138,39 +138,39 @@ Once the **requirements** are met and the `br0` bridge is active, the OpenCCU co
    ```
 
 2. **Confirm the dependency check**
-   The script checks the required **packages and host modifications** and shows an information dialog. Confirm with **Yes** to continue.
-   ![](images/lxc/lxc-step1.png)
+   The script checks the required **packages and host modifications** and shows an information dialog. Confirm with **Yes** to continue.  
+   ![](images/lxc/lxc-step1.png)  
    > **Note:** The changes made by the script can be undone at any time; see section **[Uninstallation](#uninstallation)** (`uninstall` option).
 
 3. **Radio module overlays (ARM/GPIO only)**
-   On ARM hosts with a **GPIO radio module** (`RPI-RF-MOD` / `HM-MOD-RPI-PCB`), the script asks whether the required **device tree overlays** should be installed.
-   ![](images/lxc/lxc-step2.png)
+   On ARM hosts with a **GPIO radio module** (`RPI-RF-MOD` / `HM-MOD-RPI-PCB`), the script asks whether the required **device tree overlays** should be installed.  
+   ![](images/lxc/lxc-step2.png)  
    > **Note:** With a **USB** (`HmIP-RFUSB`, `HB-RF-USB-2`, …) or **Ethernet connection** (`HB-RF-ETH`), **no** overlay installation is necessary → select **No**.
 
 4. **Select the version**
-   Select the desired **OpenCCU version** (release or snapshot).
-   ![](images/lxc/lxc-step3.png)
+   Select the desired **OpenCCU version** (release or snapshot).  
+   ![](images/lxc/lxc-step3.png)  
    > **Recommendation:** For productive use, prefer **release versions**; snapshots are **experimental**.
 
 5. **Define the userdisk path**
-   Enter the path for the **"userdisk"** (persistent data), default: `/var/lib/openccu/userfs`.
-   ![](images/lxc/lxc-step4.png)
+   Enter the path for the **"userdisk"** (persistent data), default: `/var/lib/openccu/userfs`.  
+   ![](images/lxc/lxc-step4.png)  
    > **Caution:** An already used `userfs` must **not** be used by several containers **at the same time**.
 
 6. **Define the container name**
-   Assign a **unique name** to the OpenCCU container.
+   Assign a **unique name** to the OpenCCU container.  
    ![](images/lxc/lxc-step5.png)
 
 7. **Assign CPU cores**
-   Select the number of CPU cores (**recommended ≥ 2**).
+   Select the number of CPU cores (**recommended ≥ 2**).  
    ![](images/lxc/lxc-step6.png)
 
 8. **Limit the memory**
-   Define the **RAM limit** for the container (minimum **1024 MB**, default **2048 MB**).
+   Define the **RAM limit** for the container (minimum **1024 MB**, default **2048 MB**).  
    ![](images/lxc/lxc-step7.png)
 
 9. **Perform the installation**
-   The script creates and configures the container.
+   The script creates and configures the container.  
    ![](images/lxc/lxc-step8.png)
 
 10. **Restart (if overlays/modules were installed)**
@@ -204,7 +204,7 @@ To update an existing OpenCCU LXC:
    ![](images/lxc/lxc-step12.png)
 
 5. **Select the target version**
-   ![](images/lxc/lxc-step13.png)
+   ![](images/lxc/lxc-step13.png)  
    > **Note:** For productive systems, select **release** instead of **snapshot**.
 
 6. **Confirm the update**
@@ -235,7 +235,7 @@ Since **host modifications** were made for LXC operation (packages, modules, ove
    ![](images/lxc/lxc-step9.png)
 
 3. **Let the removal be performed**
-   ![](images/lxc/lxc-step10.png)
+   ![](images/lxc/lxc-step10.png)  
    > **Note:** In case of error messages, run the process **again** if necessary; the script checks before each step whether the respective component still exists.
 
 The OpenCCU container itself and its userdisk are **not** removed in the process. If desired, delete the container with `sudo lxc-destroy <name>` and remove the userdisk directory (default: `/var/lib/openccu/userfs`) manually.
