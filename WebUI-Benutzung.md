@@ -10,7 +10,7 @@ Meldungen und Ereignisse auf Geräteebene (z. B. zyklische Statusmeldungen von A
 Weiterführende Log-Funktionen findest du unter:
 
 - **Einstellungen → Systemsteuerung → Zentralen-Wartung → Fehlerprotokoll**
-  Hier lässt sich der **Log-Level** getrennt für das System, die Logikschicht (ReGaHss) und den Homematic IP-Dienst (HMIPServer) einstellen. Zusätzlich kann unter **Syslog-Server Adresse** ein Rechner angegeben werden, an den OpenCCU seine Logmeldungen per **Syslog** weiterleitet (auf diesem Rechner muss eine entsprechende Software installiert sein). Über **Logdatei herunterladen** lassen sich die aktuellen Logmeldungen zu Diagnosezwecken als Textdatei herunterladen, z. B. für eine [Hilfeanfrage](Support#hilfe-suchen).
+  Hier lässt sich der **Log-Level** getrennt für die Komponenten Homematic IP (HMIPServer), BidCos-RF, BidCos-Wired, die CCU-Steuerung und die Logikschicht (ReGaHss) einstellen. Zusätzlich kann unter **Syslog-Server Adresse** ein Rechner angegeben werden, an den OpenCCU seine Logmeldungen per **Syslog** weiterleitet (auf diesem Rechner muss eine entsprechende Software installiert sein). Über **Logdatei herunterladen** lassen sich die aktuellen Logmeldungen zu Diagnosezwecken als Textdatei herunterladen, z. B. für eine [Hilfeanfrage](Support#hilfe-suchen).
 
 Eine dritte Quelle für Log-Daten und ggf. eigene Log-Einstellungen ergibt sich abhängig von installierter Zusatzsoftware:
 
@@ -41,12 +41,12 @@ Unter **Einstellungen → Systemsteuerung → Erweiterte Einstellungen** lassen 
 | Duty-Cycle Systemvariablen | Legt automatisch Systemvariablen mit den Duty-Cycle-Werten aller Funkmodule bzw. Gateways an und aktualisiert diese regelmäßig (siehe [Duty Cycle](FAQ#duty-cycle)). |
 | LED-Nutzung (Funkmodul) | Nutzt die LED eines `RPI-RF-MOD` bzw. eines LAN-Gateways zur Anzeige von Alarm- und Servicemeldungen. |
 | LED-Nutzung (Onboard) | Nutzt die LEDs des Systemboards (z. B. Raspberry Pi) zur Anzeige des Systemstatus (siehe [Status-LED-Funktion](Administration#status-led-funktion)). |
-| Sicherheitsüberprüfung (Port-Forwarding) | Prüft jeden Sonntag um 04:00 Uhr, ob OpenCCU per Port-Weiterleitung aus dem Internet erreichbar ist, und erzeugt ggf. eine Alarmmeldung (siehe [Sicherheitshinweise](Administration#sicherheitshinweise)). |
+| Sicherheitsüberprüfung (Port-Forwarding) | Prüft jeden Sonntag um 04:00 Uhr, ob OpenCCU per Port-Weiterleitung aus dem Internet erreichbar ist, und erzeugt ggf. eine Alarmmeldung (siehe [Sicherheitshinweise](Administration#sicherheitshinweise)). Nicht im LXC-Container. |
 | Schutz vor externen Internetzugriffen | Unterbindet Zugriffe auf WebUI und Programmierschnittstellen aus dem Internet per Firewall. **Sollte immer aktiviert bleiben.** |
 | Prüfung auf aktualisierte Zusatzsoftware (CCU-Addons) | Prüft einmal täglich, ob für installierte CCU-Add-ons neue Versionen verfügbar sind, und zeigt diese auf der Startseite an. |
-| Speicherüberprüfung (Bad-Blocks) | Prüft jede Nacht um 01:59 Uhr den Systemspeicher auf defekte Blöcke und erzeugt bei Fehlern eine Alarmmeldung. |
-| Speicherüberprüfung (FSTRIM) | Gibt jeden Samstag um 04:00 Uhr auf unterstützten Speichermedien (z. B. SSD) ungenutzte Speicherblöcke frei. |
-| Alternativer Speicherpfad | Eigener Speicherpfad für größere Datenmengen (z. B. Diagrammdaten, Add-on-Daten) anstelle der Systemvorgabe (benötigt Neustart, siehe [Experten-Features](Experten-Features#individueller-diagrammbackup-speicherpfad)). |
+| Speicherüberprüfung (Bad-Blocks) | Prüft jede Nacht um 01:59 Uhr den Systemspeicher auf defekte Blöcke und erzeugt bei Fehlern eine Alarmmeldung. Nicht in Containern (Docker/OCI, Kubernetes, Home Assistant App, LXC). |
+| Speicherüberprüfung (FSTRIM) | Gibt jeden Samstag um 04:00 Uhr auf unterstützten Speichermedien (z. B. SSD) ungenutzte Speicherblöcke frei. Nicht in Containern (Docker/OCI, Kubernetes, Home Assistant App, LXC). |
+| Alternativer Speicherpfad | Eigener Speicherpfad anstelle des USB-Mediums, z. B. für Diagrammdaten und – sofern kein eigener Backup-Speicherpfad gesetzt ist – die automatischen Backups (benötigt Neustart, siehe [Experten-Features](Experten-Features#individueller-diagrammbackup-speicherpfad)). |
 | Mediola NEO-Server Autostart | Startet beim Hochfahren automatisch den Mediola NEO Server, sofern dieser konfiguriert wurde. |
 | CloudMatic Autostart | Richtet beim Hochfahren automatisch den CloudMatic-Dienst ein und startet ihn. |
 | IP-Adresse (HB-RF-ETH) | IP-Adresse eines verwendeten `HB-RF-ETH` (benötigt Neustart, siehe [HB-RF-ETH-Anbindung](Experten-Features#hb-rf-eth-anbindung)). |

@@ -40,7 +40,7 @@ OpenCCU zeigt den Carrier-Sense-Wert auf der **WebUI-Startseite** neben dem Duty
 
 * **0 % bis wenige Prozent:** Normalzustand – der Funkkanal ist weitgehend frei.
 * **Dauerhaft erhöhte Werte:** deuten auf eine **Funkstörung** in der Nähe des Funkmoduls hin. Befehle an Aktoren werden dann verzögert oder gar nicht mehr übertragen, obwohl der Duty Cycle niedrig ist.
-* **Ab 80 %:** OpenCCU protokolliert eine Warnung im Systemprotokoll.
+* **Ab 80 %:** OpenCCU protokolliert eine Warnung in der Logdatei (siehe [Log-Daten und Log-Level](WebUI-Benutzung#log-daten-und-log-level)).
 * **Ab 98 %:** OpenCCU erzeugt zusätzlich die WebUI-Alarmmeldung `WatchDog: carriersense-…`.
 * **100 %:** Aus Sicht des Funkmoduls ist der Funkkanal vollständig belegt; es findet keinen freien Zeitpunkt mehr zum Senden.
 
@@ -50,7 +50,7 @@ Ein hoher Carrier-Sense-Wert wird nahezu immer durch eine **externe Störquelle*
 
 1. Das Funkmodul bzw. die Antenne testweise an einem anderen Ort platzieren – z. B. mithilfe einer Adapterplatine (`HB-RF-USB-2`, `HB-RF-ETH`) abgesetzt vom Rechner.
 2. In der Nähe befindliche Geräte (USB-Geräte, Netzteile, Router usw.) nacheinander ausschalten und beobachten, ob der Carrier-Sense-Wert sinkt.
-3. Weitere Hinweise und Erfahrungen finden sich im [OpenCCU-Unterforum](https://homematic-forum.de/forum/viewforum.php?f=65).
+3. Weitere Hinweise und Erfahrungen finden sich im [OpenCCU-Unterforum](https://homematic-forum.de/forum/viewforum.php?f=65) bzw. in den [GitHub Discussions](https://github.com/OpenCCU/OpenCCU/discussions).
 
 ## Abstürze / Instabilitäten
 

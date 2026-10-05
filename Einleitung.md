@@ -24,7 +24,7 @@ oder auf folgender selbst zusammengestellter SBC/Kommunikationshardware bzw. unt
 
 1. Hardware/Virtualisierungsumgebung:
     * _Hardware_:
-      * [Raspberry Pi](Installation-RaspberryPi) – Raspberry Pi 5, Raspberry Pi 4/400/CM4, Raspberry Pi 3/3+/CM3 sowie Raspberry Pi Zero 2 W
+      * [Raspberry Pi](Installation-RaspberryPi) – Raspberry Pi 5, Raspberry Pi 4/400/CM4, Raspberry Pi 3/3+/3 A+/CM3 sowie Raspberry Pi Zero 2 W
       * [Hardkernel ODROID](Installation-ODROID) – ODROID-N2/N2+, ODROID-C4, ODROID-C2
       * [ASUS Tinker Board 2/2S](Installation-Tinkerboard2)
       * [Generic x86_64](Installation-Generic-x86_64) – handelsübliche x86_64-Systeme (z. B. Intel NUC) mit UEFI-Boot
@@ -117,9 +117,9 @@ Ein Auszug dieser teilweise exklusiven Features, die OpenCCU gegenüber einer CC
 ### Verbesserte Hardwareintegration
   * Lauffähig auf aktuellen Single-Board-Computern (Raspberry Pi 3/4/5, ODROID, ASUS Tinker Board 2/2S) sowie generischen x86_64/aarch64-Systemen (siehe [Voraussetzungen](#voraussetzungen)).
   * Kann als virtuelle Maschine unter Virtualisierungsumgebungen wie Proxmox VE, VMware ESXi, VirtualBox, Synology VMM, etc., als Container (Docker/OCI, LXC, Kubernetes) oder als Home Assistant App betrieben werden. Für Proxmox VE/QEMU und XCP-ng sind die jeweiligen Gast-Agenten bereits integriert.
-  * Nutzung der Onboard-LEDs zur Darstellung des Gesundheitsstatus des laufenden Systems, sodass die grüne LED im Normalzustand im Rhythmus der Systemauslastung blinkt und die rote LED entweder beim Hochfahren regelmäßig blinkt oder einen Fehler signalisiert.
+  * Nutzung der Onboard-LEDs zur Darstellung des Gesundheitsstatus des laufenden Systems, sodass die grüne LED im Normalzustand im Rhythmus der Systemauslastung blinkt und die rote LED beim Hochfahren regelmäßig blinkt bzw. im Betrieb Zugriffe auf den Datenträger anzeigt.
   * Entgegen der Standard-CCU können mit OpenCCU mehrere angeschlossene Funkmodule zu einem System kombiniert werden. So kann z. B. ein `HmIP-RFUSB` zusammen mit einem `HM-CFG-USB-2` betrieben werden, um jeweils Homematic IP und HomeMatic/BidCos-RF Geräte anzusteuern und damit auch ein optimiertes DutyCycle-Verhalten zu gewährleisten.
-  * Eine OpenCCU-Zentrale kann auch in Kombination mit einem `HM-MOD-RPI-PCB` Funkmodul zu einem reinen LAN-Gateway (`HM-LGW-O-TW-W-EU`) umgewandelt werden, sodass dieses als zusätzliches LAN-Gateway für die HomeMatic/BidCos-RF Kommunikation mit einem Haupt-CCU-System genutzt werden kann.
+  * Eine OpenCCU-Zentrale kann auch in Kombination mit einem `HM-MOD-RPI-PCB`, `RPI-RF-MOD` oder `HmIP-RFUSB` Funkmodul zu einem reinen LAN-Gateway (`HM-LGW-O-TW-W-EU`) umgewandelt werden, sodass dieses als zusätzliches LAN-Gateway für die HomeMatic/BidCos-RF Kommunikation mit einem Haupt-CCU-System genutzt werden kann.
   * Unterstützung, um OpenCCU auch komplett ohne GPIO/USB-Funkmodul zu betreiben und als reine LAN-basierte Haupt-CCU zu verwenden und somit mit BidCos-RF LAN-Gateways (`HM-LGW-O-TW-W-EU`) in einem Netzwerk zu betreiben.
   * Unterstützung, um das System auch von extern via USB angeschlossenen Geräten (USB-Stick, USB-SSD, etc.), von einer NVMe-SSD (Raspberry Pi 5) oder von einem internen eMMC-Speicher (z. B. ODROID) zu betreiben.
   * Mögliche WLAN/WiFi-Anbindung mittels der Onboard-WiFi-Funktionalität eines Raspberry Pi oder via extern angeschlossener USB-WLAN-Sticks.
@@ -158,7 +158,7 @@ Ein Auszug dieser teilweise exklusiven Features, die OpenCCU gegenüber einer CC
   * Nutzung des jeweils aktuellsten Linux-LTS-Kernels für eine verbesserte Systemintegration.
 
 ### Verbesserte WebUI-Funktionalitäten
-Integration von inzwischen rund 90 zusätzlichen Modifikationen an der WebUI, um die folgenden zusätzlichen Features/Verbesserungen zu erhalten:
+Integration von inzwischen über 80 zusätzlichen Modifikationen an der WebUI, um die folgenden zusätzlichen Features/Verbesserungen zu erhalten:
   * Firmware-Updates können direkt aus der WebUI heraus heruntergeladen und installiert werden, ohne die Update-Datei vorher manuell herunterladen zu müssen.
   * Zusätzliche Systemsteuerungsseite „Erweiterte Einstellungen“, um verschiedene OpenCCU-spezifische Funktionen (z. B. Überwachung der Internetverbindung, LED-Steuerung, automatische Backups, HB-RF-ETH-Anbindung) direkt in der WebUI zu konfigurieren.
   * Einrichtung des integrierten Tailscale-VPN-Zugangs direkt über die WebUI-Systemsteuerung.
@@ -192,7 +192,7 @@ Integration von inzwischen rund 90 zusätzlichen Modifikationen an der WebUI, um
 
 ### Verbesserte CCU-Funktionalität
   * Automatisches Generieren einer `DutyCycle`-Systemvariablen für das Onboard-Funkmodul sowie jedes weitere LAN-RF-Gateway zur direkten Überwachung der vorgeschriebenen Funkauslastung sowie automatische WebUI-Alarmierung, falls der DutyCycle-Wert über 98% steigt und damit ein vorübergehendes Aussetzen der Funkkommunikation bevorsteht.
-  * Wöchentliche Konsistenzprüfung der Registrierung aller Homematic IP Geräte inkl. WebUI-Alarmierung bei erkannten Unstimmigkeiten.
+  * Wöchentliche Konsistenzprüfung der Registrierung aller Homematic IP Geräte inkl. WebUI-Alarmierung bei erkannten Unstimmigkeiten (nicht im LXC-Container).
   * Wiederherstellung der zuletzt bekannten Systemzeit beim Systemstart, falls weder eine RTC noch eine NTP-Zeitquelle verfügbar ist.
 
 ### Verbesserte Sicherheitsfunktionen

@@ -112,7 +112,7 @@ Beim Umstieg von einer älteren **CCU2** mit Firmware-Version 2.x auf OpenCCU si
 9. Die Zwischenversion herunterfahren.
 10. Den **Browser-Cache** des genutzten Browsers vollständig löschen und den Browser **neu starten**.
 11. In der WebUI der frisch installierten, **aktuellen** OpenCCU einloggen und unter `Einstellungen → Systemsteuerung → Sicherheit → Backup einspielen` das in Schritt 8 erstellte Backup einspielen.
-12. Nach dem durch das Backup ausgelösten Neustart wieder mit der WebUI verbinden und unter `Einstellungen → Systemsteuerung → Zeit-/Positionseinstellungen → NTP-Server` prüfen, dass gültige NTP-Server eingetragen sind, z. B.:
+12. Nach dem durch das Backup ausgelösten Neustart wieder mit der WebUI verbinden und unter `Einstellungen → Systemsteuerung → Zeit-/Positionseinstellung → NTP-Server` prüfen, dass gültige NTP-Server eingetragen sind, z. B.:
     ```
     0.de.pool.ntp.org 1.de.pool.ntp.org 2.de.pool.ntp.org 3.de.pool.ntp.org
     ```
@@ -131,7 +131,7 @@ Aufgrund des sehr großen Versionssprungs von einer **CCU1** zu einer aktuellen 
 Möchte man von einer älteren CCU2/CCU3 oder von einem hardwarebasierten OpenCCU direkt auf ein **virtuelles** OpenCCU wechseln – oder generell OpenCCU auf eine andere Plattform umziehen (z. B. von einem Raspberry Pi auf Proxmox VE oder von einer SD-Karte auf eine SSD) – geht man wie folgt vor:
 
 1. Zuerst gemäß der jeweiligen **[Grundinstallationsanleitung](#grundinstallation-virtuell)** sicherstellen, dass das neue OpenCCU **ordnungsgemäß hochfährt** und die WebUI erreichbar ist.
-2. In der alten Installation/Zentrale unter `Einstellungen → Systemsteuerung → Sicherheit → Backup` ein System-Backup (`*.sbk`) erstellen und herunterladen.
+2. In der alten Installation/Zentrale unter `Einstellungen → Systemsteuerung → Sicherheit → Backup erstellen` ein System-Backup (`*.sbk`) erstellen und herunterladen.
 3. Unter `Einstellungen → Systemsteuerung → Zusatzsoftware` die Liste der Zusatzpakete/CCU-Add-ons durchgehen und **alle** deinstallieren. **Ausnahmen** (nicht deinstallieren, da sonst Konfiguration verloren geht; diese können später in Schritt 8 wieder installiert werden):
    * [CUxD](https://github.com/jens-maus/cuxd)
    * [JP-HB-Devices-addon](https://github.com/jp112sdl/JP-HB-Devices-addon)
@@ -176,7 +176,7 @@ Die Umstellung erfolgt einmalig manuell wie folgt:
 
 1. Im laufenden **RaspberryMatic-Add-on** ein **manuelles Backup** in der CCU-WebUI unter `Einstellungen → Systemsteuerung → Sicherheit → Backup-Verwaltung` erstellen und als `*.sbk` herunterladen.
    > **HINWEIS**
-   > Falls das RaspberryMatic-Add-on bereits vor Inbetriebnahme der neuen OpenCCU App deinstalliert oder gelöscht wurde, kann man versuchen, das letzte automatische Konfigurations-Backup (`*.sbk`) unter `/backup/raspberrymatic` mithilfe der [Anleitung zum Download von Konfigurationsbackups aus Home Assistant](Administration#home-assistant-add-on-backupopenccu) herunterzuladen.
+   > Falls das RaspberryMatic-Add-on bereits vor Inbetriebnahme der neuen OpenCCU App deinstalliert oder gelöscht wurde, kann man versuchen, das letzte automatische Konfigurations-Backup (`*.sbk`) unter `/backup/raspberrymatic` mithilfe der [Anleitung zum Download von Konfigurationsbackups aus Home Assistant](Administration#home-assistant-app-backupopenccu) herunterzuladen.
 2. Das **RaspberryMatic-Add-on stoppen**, **Autostart deaktivieren** und die im Add-on freigegebenen **Port-Einstellungen** notieren.
 3. Die **OpenCCU App** zusätzlich in **Home Assistant** **installieren**.
 4. Für die OpenCCU App **Autostart** und **Seitenleistenanzeige** aktivieren sowie die zuvor notierten **Freigabe-Ports** in der App-Konfiguration wieder einrichten. **Wichtig:** Ohne freigegebene Ports kann die Home-Assistant-Integration später keine Verbindung zu OpenCCU herstellen.
@@ -193,7 +193,7 @@ Nach der erfolgreichen Installation bzw. Konfigurationsübernahme empfehlen sich
 
 1. **WebUI aufrufen:** Die WebUI ist im Webbrowser unter `http://openccu/` (Standard-Hostname) bzw. über die IP-Adresse des Systems erreichbar. Die IP-Adresse lässt sich z. B. in der Geräteübersicht des eigenen Routers ermitteln. Bei der Home Assistant App erfolgt der Zugriff über die Seitenleiste von Home Assistant.
 2. **Passwort setzen:** Unter `Einstellungen → Benutzerverwaltung` für den Benutzer `Admin` ein sicheres Passwort vergeben. Ohne Passwort ist die WebUI für jeden im lokalen Netzwerk ohne Anmeldung zugänglich.
-3. **Zeit und Standort prüfen:** Unter `Einstellungen → Systemsteuerung → Zeit-/Positionseinstellungen` Zeitzone, Standort (für Astro-Funktionen) und NTP-Server kontrollieren.
+3. **Zeit und Standort prüfen:** Unter `Einstellungen → Systemsteuerung → Zeit-/Positionseinstellung` Zeitzone, Standort (für Astro-Funktionen) und NTP-Server kontrollieren.
 4. **Backups einrichten:** Regelmäßige Backups der Konfiguration erstellen bzw. das [automatische Backup](Administration#automatisches-backup-cronbackup) einrichten.
 5. **Aktuell bleiben:** OpenCCU regelmäßig [aktualisieren](Administration#firmware-updateupgrade). Verfügbare Updates werden auf der Startseite der WebUI angezeigt.
 

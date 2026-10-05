@@ -91,7 +91,7 @@ Im Backupverzeichnis werden standardmäßig maximal **30** Backups aufbewahrt; �
 
 Ist dauerhaft ein USB-Datenträger mit unterstütztem Dateisystem (FAT32, exFAT, NTFS, ext2/3/4, F2FS, HFS+) an das System angeschlossen, auf dem OpenCCU läuft, so erstellt OpenCCU automatisch jede Nacht ein Backup und legt es dort im Verzeichnis `backup` ab.
 
-#### Home-Assistant Add-on (/backup/openccu)
+#### Home Assistant App (/backup/openccu)
 
 Betreibt man OpenCCU als Home Assistant App, so werden die automatischen Konfigurationsbackups innerhalb von Home Assistant unter dessen vorkonfiguriertem Backuppfad (intern: `/backup/openccu`) abgelegt.
 
@@ -217,7 +217,7 @@ Je nach Hardware (Raspberry Pi, ODROID, ASUS Tinker Board 2, …) nutzt OpenCCU 
 
 **Recovery-System ordnungsgemäß gestartet**
 - **Grüne LED:** blinkt bei Datenträgerzugriff.
-- **Grüne LED:** Heartbeat-Modus (Auslastungsanzeige).
+- **Rote LED:** Heartbeat-Modus (Auslastungsanzeige).
 
 Bei den ODROID-Modellen übernimmt die blaue Status-LED die Funktion der grünen LED; eine rote LED steht dort nicht zur Verfügung. Die Nutzung der Board-LEDs bzw. der LEDs des Funkmoduls kann unter **Einstellungen → Systemsteuerung → Erweiterte Einstellungen → LED-Nutzung (Onboard)** bzw. **LED-Nutzung (Funkmodul)** deaktiviert werden.
 

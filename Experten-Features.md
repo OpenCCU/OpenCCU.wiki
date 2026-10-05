@@ -39,11 +39,11 @@ touch /etc/config/enableBluetooth
 reboot
 ```
 
-Beim Raspberry Pi wird das Onboard-Bluetooth dabei über die **Mini-UART** angebunden, da die Haupt-UART für ein GPIO-Funkmodul (`RPI-RF-MOD`, `HM-MOD-RPI-PCB`) benötigt wird. Zum Deaktivieren die Datei wieder löschen (`rm -f /etc/config/enableBluetooth`) und neu starten.
+Beim Raspberry Pi 3/4 wird das Onboard-Bluetooth dabei über die **Mini-UART** angebunden, da die Haupt-UART für ein GPIO-Funkmodul (`RPI-RF-MOD`, `HM-MOD-RPI-PCB`) benötigt wird. Zum Deaktivieren die Datei wieder löschen (`rm -f /etc/config/enableBluetooth`) und neu starten.
 
 ## LAN-Gateway Betrieb
 
-OpenCCU kann auch als reines **BidCos-LAN-Gateway** betrieben und an eine **CCU** oder eine andere **OpenCCU** angebunden werden, um die **Reichweite** für **BidCos-RF (HomeMatic)**-Geräte – analog zum `HM-LGW-O-TW-W-EU` – zu vergrößern. Aufgrund technischer Einschränkungen des LAN-Gateway-Protokolls ist **keine Reichweitenverlängerung** für **Homematic IP (HmIP)** möglich. Der LAN-Gateway-Betrieb funktioniert mit `HM-MOD-RPI-PCB`, `RPI-RF-MOD` und `HmIP-RFUSB` (letztere seit Version 3.67.10.20230114).
+OpenCCU kann auch als reines **BidCos-LAN-Gateway** betrieben und an eine **CCU** oder eine andere **OpenCCU** angebunden werden, um die **Reichweite** für **BidCos-RF (HomeMatic)**-Geräte – analog zum `HM-LGW-O-TW-W-EU` – zu vergrößern. Aufgrund technischer Einschränkungen des LAN-Gateway-Protokolls ist **keine Reichweitenverlängerung** für **Homematic IP (HmIP)** möglich. Der LAN-Gateway-Betrieb funktioniert mit `HM-MOD-RPI-PCB`, `RPI-RF-MOD` und `HmIP-RFUSB` (die beiden letzteren seit Version 3.67.10.20230114).
 
 Wer die Reichweite von **HmIP** erhöhen möchte, muss dies über dafür vorgesehene Geräte/Wege tun (z. B. **„reichweitenverlängerte“** Aktoren wie `HmIP-PSM` oder über einen [`HmIP-HAP`](Tipps#homematicip-accesspoint-hmip-hap-als-hmip-gateway), der an OpenCCU angelernt wird).
 
@@ -61,7 +61,7 @@ Wer die Reichweite von **HmIP** erhöhen möchte, muss dies über dafür vorgese
    ```
 4. OpenCCU **neu starten** (z. B. mit `reboot`).
 
-Nach dem Neustart fährt OpenCCU normal hoch, zeigt in der Versionszeile jedoch **`LAN-GW Mode (<IP-Adresse>)`** an. Diese IP-Adresse kann anschließend in der „Haupt-CCU/OpenCCU“ bei der **LAN-Gateway-Konfiguration** eingetragen werden.
+Nach dem Neustart fährt OpenCCU normal hoch, zeigt auf dem Startbildschirm in der Versionszeile jedoch **`LAN-Gateway Mode (IP: <IP-Adresse>, Serial: <Seriennummer>)`** an. Diese IP-Adresse und Seriennummer können anschließend in der „Haupt-CCU/OpenCCU“ bei der **LAN-Gateway-Konfiguration** eingetragen werden.
 
 ### Rückkehr zu „Nicht-LAN-Gateway-Betrieb“
 Soll OpenCCU wieder im **Normalbetrieb** laufen, die Datei **`/usr/local/HMLGW`** löschen und neu starten. Alternativ lokal anmelden (z. B. Monitor+Tastatur, `ALT+F2`, Login `root`) und ausführen:
@@ -82,7 +82,7 @@ Wer eine **unterbrechungsfreie Stromversorgung (USV)** nutzt, kann OpenCCU entwe
    ```
    MONITOR ups@bigserver 1 <USERNAME> <PASSWORD> secondary
    ```
-   Statt `ups@bigserver` z. B. `ups@<IP-ADRESSE>` verwenden. Für **Synology NAS** gilt: Benutzername `monuser`, Passwort `secret` (es ist **kein** Benutzer auf dem NAS anzulegen). In älteren Konfigurationen wird statt `secondary` noch die gleichbedeutende, veraltete Bezeichnung `slave` verwendet.
+   Statt `ups@bigserver` z. B. `ups@<IP-ADRESSE>` verwenden. Für **Synology NAS** gilt: Benutzername `monuser`, Passwort `secret` (es ist **kein** Benutzer auf dem NAS anzulegen). In älteren Konfigurationen – und auch in der mit OpenCCU ausgelieferten Vorlage – wird statt `secondary` noch die gleichbedeutende, veraltete Bezeichnung `slave` verwendet.
 4. NUT-Dienst neu starten:
    ```
    /etc/init.d/S51nut restart
@@ -97,8 +97,8 @@ Danach läuft der NUT-Daemon **`upsmon`** und überwacht die USV. Bei Stromausfa
 Mit einem **Raspberry Pi 3/4/5** ist es möglich, OpenCCU **vollständig von einem USB-Medium** (USB-Stick bzw. USB-Festplatte/SSD) zu betreiben, beim **Raspberry Pi 5** zusätzlich auch von einer **NVMe-SSD** (z. B. über einen M.2-HAT). Dazu die `*.img`-Datei **statt** auf eine microSD-Karte mit demselben Imaging-Tool (z. B. dem [Raspberry Pi Imager](https://www.raspberrypi.com/software/)) auf den **USB-Datenträger** bzw. die NVMe-SSD schreiben und diese am Raspberry Pi **anschließen**.
 
 **Bitte beachten:**
-* Beim **Raspberry Pi 3**, der **noch nie** per USB gebootet hat (z. B. fabrikneu), ist ein **einmaliger Start von microSD** nötig – dabei wird der USB-Boot aktiviert. Anschließend die microSD entfernen und vom USB-Medium booten. Beim Pi 3 ist aufgrund von **USB 2.0** mit **geringerer I/O-Leistung** als bei microSD zu rechnen.
-* Beim **Raspberry Pi 4/5** muss eine **aktuelle Bootloader-Firmware (EEPROM)** vorhanden sein, die den Start von USB bzw. NVMe unterstützt (siehe **[Raspberry-Pi-Dokumentation](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#usb-mass-storage-boot)**). OpenCCU prüft beim Booten von USB, ob eine aktuelle EEPROM-Version installiert ist.
+* Der **Raspberry Pi 3 B+** und **3 A+** können ab Werk von USB starten. Beim **Raspberry Pi 3 B** muss der USB-Boot zuvor einmalig aktiviert werden, indem der Pi mit dem Eintrag `program_usb_boot_mode=1` in der Datei `config.txt` von einer microSD-Karte gestartet wird (siehe **[Raspberry-Pi-Dokumentation](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#usb-mass-storage-boot)**); anschließend die microSD entfernen und vom USB-Medium booten. Beim Pi 3 ist aufgrund von **USB 2.0** mit **geringerer I/O-Leistung** als bei microSD zu rechnen.
+* Beim **Raspberry Pi 4/5** muss eine **aktuelle Bootloader-Firmware (EEPROM)** vorhanden sein, die den Start von USB bzw. NVMe unterstützt (siehe **[Raspberry-Pi-Dokumentation](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#usb-mass-storage-boot)**). Das OpenCCU-Image enthält dazu ein Bootloader-Update (`pieeprom.upd`/`recovery.bin`), das der Raspberry Pi beim Start selbstständig einspielt; ggf. ist dafür ein einmaliger Start von microSD nötig.
 * Beim Start **ohne** SD-Karte kann folgender Eintrag in der Datei **`config.txt`** der Boot-Partition nötig sein, um Warnungen wie `mmc0: timeout waiting for hardware interrupt` zu vermeiden:
   ```
   dtparam=sd_poll_once=on
@@ -202,7 +202,7 @@ Alternativ kann die IP-Adresse per SSH in **`/etc/config/hb_rf_eth`** eingetrage
 
 ## Individueller Diagramm/Backup-Speicherpfad
 
-Über **Einstellungen → Systemsteuerung → Erweiterte Einstellungen → Alternativer Speicherpfad** bzw. die Datei **`/etc/config/CustomStoragePath`** kann das **Standard-Speicherverzeichnis** für Diagramme und Backups (i. d. R. ein USB-Stick bzw. `/usr/local/sdcard` bei USB-Boot, virtuellen Maschinen und Containern) auf ein beliebiges **Nutzerverzeichnis** umgestellt werden – lokal oder auf ein **gemountetes Netzlaufwerk** (z. B. NAS).
+Über **Einstellungen → Systemsteuerung → Erweiterte Einstellungen → Alternativer Speicherpfad** bzw. die Datei **`/etc/config/CustomStoragePath`** kann das **Standard-Speicherverzeichnis** für Diagramme und – sofern kein eigener Backup-Speicherpfad gesetzt ist – die automatischen Backups (i. d. R. ein USB-Stick bzw. `/usr/local/sdcard` bei USB-Boot, virtuellen Maschinen und Containern) auf ein beliebiges **Nutzerverzeichnis** umgestellt werden – lokal oder auf ein **gemountetes Netzlaufwerk** (z. B. NAS).
 
 Inhalt von **`/etc/config/CustomStoragePath`**: absoluter Pfad, z. B.
 * `/mnt` (z. B. für ein gemountetes Netzwerklaufwerk)

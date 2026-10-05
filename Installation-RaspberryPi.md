@@ -14,6 +14,7 @@ Wenn du eigene **Raspberry-Pi**-basierte Hardware für den Betrieb von **OpenCCU
 
   Ältere Modelle (Raspberry Pi 1, Raspberry Pi Zero/Zero W, Raspberry Pi 2) werden seit Version 3.87.6.20260313 nicht mehr unterstützt; die letzte für diese Modelle verfügbare Version ist 3.85.7.20260131.
 * Eine **microSD-Karte** (bzw. ein USB-Stick, eine USB-SSD oder beim Raspberry Pi 5 auch eine NVMe-SSD, siehe [USB-Boot](Experten-Features#usb-boot)) mit mindestens **8 GB**.
+* Die Wahl der [Release-Variante](Einleitung#release-varianten): reguläres **OpenCCU** oder – für die mit dem Image `rpi3` betriebenen Modelle – **OpenCCU-LTS**. Für OpenCCU-LTS wird das Archiv `OpenCCU-LTS-*-rpi3.zip` von den [OpenCCU-LTS Releases](https://github.com/homematicip/OpenCCU-LTS/releases/latest) heruntergeladen und im Raspberry Pi Imager über „Eigenes Image“ ausgewählt.
 * Ein passendes **Netzteil** – eine zu schwache Stromversorgung führt zu Instabilitäten und wird mit der Alarmmeldung `WatchDog: low-voltage` gemeldet.
 * Ein [unterstütztes Funkmodul](Einleitung#voraussetzungen), z. B. `RPI-RF-MOD`, `HmIP-RFUSB` oder `HB-RF-USB-2`.
 * Ein Rechner mit Kartenleser und dem [Raspberry Pi Imager](https://www.raspberrypi.com/software/).

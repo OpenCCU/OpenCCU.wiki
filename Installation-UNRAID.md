@@ -48,7 +48,7 @@ Mit **[Unraid](https://unraid.net/)** kannst du eine **virtuelle OpenCCU** komfo
    - **Primary vDisk Location:** **Manual** → Pfad: **`/mnt/user/domains/OpenCCU/OpenCCU.qcow2`**
    - **Primary vDisk Bus:** **VirtIO**
    - **Machine:** **Q35-x.x**
-   - **VNC Keyboard:** **German (de)**
+   - **VNC Keyboard:** nach Wunsch (z. B. **German (de)**)
    - **USB Controller:** **2.0 (EHCI)**
    - **OS Install ISO:** *leer lassen*
 
