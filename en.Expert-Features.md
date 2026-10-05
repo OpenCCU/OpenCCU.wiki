@@ -43,7 +43,7 @@ On the Raspberry Pi, the onboard Bluetooth is connected via the **mini UART**, s
 
 ## LAN Gateway Mode
 
-OpenCCU can also be operated as a pure **BidCos LAN gateway** and connected to a **CCU** or another **OpenCCU** to extend the **range** for **BidCos-RF (HomeMatic)** devices – analogous to the `HM-LGW-O-TW-W-EU`. Due to technical limitations of the LAN gateway protocol, **no range extension** is possible for **Homematic IP (HmIP)**. The LAN gateway mode works with `HM-MOD-RPI-PCB`, `RPI-RF-MOD` and `HmIP-RFUSB` (the latter two since RaspberryMatic 3.67.10.20230114).
+OpenCCU can also be operated as a pure **BidCos LAN gateway** and connected to a **CCU** or another **OpenCCU** to extend the **range** for **BidCos-RF (HomeMatic)** devices – analogous to the `HM-LGW-O-TW-W-EU`. Due to technical limitations of the LAN gateway protocol, **no range extension** is possible for **Homematic IP (HmIP)**. The LAN gateway mode works with `HM-MOD-RPI-PCB`, `RPI-RF-MOD` and `HmIP-RFUSB` (the latter two since version 3.67.10.20230114).
 
 Anyone who wants to extend the range of **HmIP** has to do this via devices/means intended for this purpose (e.g. **"range-extending"** actuators such as the `HmIP-PSM` or via an [`HmIP-HAP`](en.Tips#homematicip-accesspoint-hmip-hap-as-hmip-gateway) paired with OpenCCU).
 

@@ -59,13 +59,16 @@ _OpenCCU_ is an alternative, **open-source based** operating system for running 
    * [CCU Add-ons / Additional Software](en.Administration#ccu-add-ons--additional-software)
    * [Status LEDs](en.Administration#status-led-function)
 4. [Usage](en.Usage)
-   * [WebUI Usage](WebUI-Benutzung) _(DE)_
-     * [Log Data and Log Level](WebUI-Benutzung#log-daten-und-log-level) _(DE)_
+   * [WebUI Usage](en.WebUI-Usage)
+     * [Log Data and Log Level](en.WebUI-Usage#log-data-and-log-level)
+     * [Advanced Settings](en.WebUI-Usage#advanced-settings)
+     * [Remote Access via Tailscale](en.WebUI-Usage#remote-access-via-tailscale)
+     * [Custom HTTPS Certificate](en.WebUI-Usage#installing-a-certificate-of-a-private-pki)
    * [Tips & Tricks](en.Tips)
-      * [HmIP-HAP as HmIP Gateway](en.Tips)
-      * [Negated Conditions in Programs](Tipps#negierte-bedingungen-in-programmen) _(DE)_
-      * [Time Module with Extended Astro Function](Tipps#zeitmodul-mit-erweiterter-astro-funktion-offset-und-limit) _(DE)_
-      * [Disable Internet Connection Monitoring](Tipps#überwachung-der-internet-verbindung-deaktivieren) _(DE)_
+      * [HmIP-HAP as HmIP Gateway](en.Tips#homematicip-accesspoint-hmip-hap-as-hmip-gateway)
+      * [Negated Conditions in Programs](en.Tips#negated-conditions-in-programs)
+      * [Time Module with Extended Astro Function](en.Tips#time-module-with-extended-astro-function-offset-and-limit)
+      * [Disable Internet Connection Monitoring](en.Tips#disabling-the-internet-connection-monitoring)
    * [Expert Features](en.Expert-Features)
      * [WLAN/WiFi Support](en.Expert-Features#wlanwifi-usage)
      * [Bluetooth Support](en.Expert-Features#bluetooth-usage)

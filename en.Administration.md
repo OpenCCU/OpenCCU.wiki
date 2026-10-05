@@ -154,7 +154,7 @@ OpenCCU already comes with a number of [security features](en.Introduction#impro
 * **Remote access via VPN:** For access from on the road, use a VPN instead, e.g. the Tailscale VPN integrated in OpenCCU or a VPN of your own router.
 * **Firewall:** Under **Settings → Control panel → Configure firewall**, you can define for the programming interfaces (**Homematic XML-RPC API**, **Remote Homematic script API**) as well as other services whether **full access**, access **restricted** to certain IP addresses or **no access** is allowed. Interfaces that are not required should be restricted where possible.
 * **SSH only when needed:** SSH access is disabled by default. It should only be enabled under **Settings → Control panel → Security** when needed and protected with a secure password.
-* **Encrypted connection:** Use HTTPS to access the WebUI wherever possible. How to integrate your own certificate is described in [WebUI Usage](WebUI-Benutzung#installation-eines-zertifikats-einer-privaten-pki) _(DE)_.
+* **Encrypted connection:** Use HTTPS to access the WebUI wherever possible. How to integrate your own certificate is described in [WebUI Usage](en.WebUI-Usage#installing-a-certificate-of-a-private-pki).
 * **Stay up to date:** [Update](#firmware-updateupgrade) OpenCCU regularly, since security fixes are only provided for the latest version.
 
 Security vulnerabilities can be reported via the [issue tracker](https://github.com/OpenCCU/OpenCCU/issues) in accordance with the [security policy](https://github.com/OpenCCU/OpenCCU/blob/master/SECURITY.md).

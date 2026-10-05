@@ -3,17 +3,19 @@ After a successful [installation](en.Installation) and the basic [administration
 > [!NOTE]
 > Pages marked with _(DE)_ are currently only available in German.
 
-## [WebUI Usage](WebUI-Benutzung) _(DE)_
+## [WebUI Usage](en.WebUI-Usage)
 Notes on using the OpenCCU WebUI beyond the functionality of the vendor CCU firmware:
-* [Log Data and Log Level](WebUI-Benutzung#log-daten-und-log-level) _(DE)_
-* [Installing a Certificate of a Private PKI](WebUI-Benutzung#installation-eines-zertifikats-einer-privaten-pki) _(DE)_
+* [Log Data and Log Level](en.WebUI-Usage#log-data-and-log-level)
+* [Advanced Settings](en.WebUI-Usage#advanced-settings)
+* [Remote Access via Tailscale](en.WebUI-Usage#remote-access-via-tailscale)
+* [Installing a Certificate of a Private PKI](en.WebUI-Usage#installing-a-certificate-of-a-private-pki)
 
 ## [Tips & Tricks](en.Tips)
 Proven tips for the daily use of OpenCCU:
-* [HmIP-HAP as HmIP Gateway](en.Tips)
-* [Negated Conditions in Programs](Tipps#negierte-bedingungen-in-programmen) _(DE)_
-* [Time Module with Extended Astro Function](Tipps#zeitmodul-mit-erweiterter-astro-funktion-offset-und-limit) _(DE)_
-* [Disable Internet Connection Monitoring](Tipps#überwachung-der-internet-verbindung-deaktivieren) _(DE)_
+* [HmIP-HAP as HmIP Gateway](en.Tips#homematicip-accesspoint-hmip-hap-as-hmip-gateway)
+* [Negated Conditions in Programs](en.Tips#negated-conditions-in-programs)
+* [Time Module with Extended Astro Function](en.Tips#time-module-with-extended-astro-function-offset-and-limit)
+* [Disable Internet Connection Monitoring](en.Tips#disabling-the-internet-connection-monitoring)
 
 ## [Expert Features](en.Expert-Features)
 Functionality that is set up via configuration files or SSH and is aimed at experienced users:

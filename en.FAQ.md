@@ -78,8 +78,8 @@ OpenCCU continuously monitors important system services and system states using 
 | Message | Meaning | Remedy |
 | --- | --- | --- |
 | `security-portforward` | OpenCCU is reachable unprotected from the internet (e.g. due to a port forwarding in the router). | Remove the port forwarding in the router, see [Security Advice](en.Administration#security-advice). |
-| `no-internet` | The internet connection has not been available for a longer period of time. | Check network/router or, if internet access is intentionally missing, [disable the monitoring](Tipps#überwachung-der-internet-verbindung-deaktivieren) _(DE)_. |
-| `lighttpd-expired-sslcert` | The HTTPS certificate of the WebUI expires in less than 30 days. | Renew your own certificate (see [WebUI Usage](WebUI-Benutzung#installation-eines-zertifikats-einer-privaten-pki) _(DE)_); OpenCCU automatically replaces an expired certificate with a self-generated one. |
+| `no-internet` | The internet connection has not been available for a longer period of time. | Check network/router or, if internet access is intentionally missing, [disable the monitoring](en.Tips#disabling-the-internet-connection-monitoring). |
+| `lighttpd-expired-sslcert` | The HTTPS certificate of the WebUI expires in less than 30 days. | Renew your own certificate (see [WebUI Usage](en.WebUI-Usage#installing-a-certificate-of-a-private-pki)); OpenCCU automatically replaces an expired certificate with a self-generated one. |
 | `dutycycle-…` | The duty cycle of a radio module or gateway is 98% or higher. | See [What to do in case of a high duty cycle?](#what-to-do-in-case-of-a-high-duty-cycle) |
 | `carriersense-…` | The carrier sense of a radio module or access point is 98% or higher. | See [What to do in case of a high carrier sense?](#what-to-do-in-case-of-a-high-carrier-sense) |
 | `hb-rf-eth-connection` | The connection to a configured `HB-RF-ETH` is interrupted. | Check the network connection and power supply of the `HB-RF-ETH`. |
@@ -95,7 +95,7 @@ OpenCCU continuously monitors important system services and system states using 
 
 ### Why does OpenCCU access google.com?
 
-To monitor the internet connection, OpenCCU regularly checks whether `google.com` is reachable. The result is used, among other things, for the status display of the `RPI-RF-MOD` and the alarm message `WatchDog: no-internet`. This check can be disabled under **Settings → Control panel → Advanced settings → Internet Monitoring** (see also [Tips](Tipps#überwachung-der-internet-verbindung-deaktivieren) _(DE)_).
+To monitor the internet connection, OpenCCU regularly checks whether `google.com` is reachable. The result is used, among other things, for the status display of the `RPI-RF-MOD` and the alarm message `WatchDog: no-internet`. This check can be disabled under **Settings → Control panel → Advanced settings → Internet Monitoring** (see also [Tips](en.Tips#disabling-the-internet-connection-monitoring)).
 
 ## Updates & Backups
 

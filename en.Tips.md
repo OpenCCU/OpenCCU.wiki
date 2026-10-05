@@ -1,23 +1,100 @@
-HomematicIP Access Point (HmIP-HAP) as HmIP Gateway
-As of firmware 3.53.30.x, the HAP can be used as a gateway for extending the range of HmIP devices (exclusively for HmIP devices, for classic HM you still need one or more traditional BidCos-RF LAN gateways).
+Below you will find practical tips around OpenCCU – from gateway specifics and program tricks to system options.
 
-Attention! An RPI-RF-MOD or HmIP-RFUSB radio module is mandatory for the use of an HmIP-HAP on a OpenCCU. An HM-MOD-RPI-PCB or other radio modules are not compatible.
+---
 
-Procedure for this:
+## homematicIP AccessPoint (HmIP-HAP) as HmIP Gateway
 
-Reset the HmIP-HAP twice:
-Disconnect the HmIP-HAP from power.
-Reconnect the power and press the button simultaneously (4 sec.) -> LED flashes yellow.
-Briefly release the button and press again (4 sec.) -> LED should flash green briefly.
-Wait at least 10 seconds until the LED lights up blue continuously, then repeat steps i. - iii.
-In the OpenCCU, under "Access points with incompatible FW", the AP should now appear -> perform firmware update.
-Once the update is complete, you can now teach the AP like a normal HmIP device. However, it may only appear in the "Inbox" after a central restart.
-In case of problems with teaching or firmware update of a HmIP-HAP
+The **HmIP-HAP** can be used with OpenCCU as a **gateway for extending the range** of **Homematic IP** devices (Homematic IP only; for classic HomeMatic, BidCos-RF LAN gateways are still required). For this purpose, the HAP is paired directly with OpenCCU like **any other Homematic IP device**. Afterwards, further Homematic IP devices can be added that communicate via the HAP.
 
-Here's what you should try or check in case of problems:
+> **Important:** Operating an HmIP-HAP with OpenCCU requires an **`RPI-RF-MOD`** **or** an **`HmIP-RFUSB`**. An **`HM-MOD-RPI-PCB`** or other older radio modules are **not compatible**.
 
-If you are using the firewall of the OpenCCU, the following port must be released: 9293
-It might help with problems to block the HAP's internet connection in the router right after the beginning of step 2 so that it has no problems with the cloud software update and therefore does not end up in a red flashing LED.
-Assign a fixed IP to the HAP if possible, e.g. via the router or via the eQ3 NetFinder tool.
-Switches with enterprise functions that interfere with multicast traffic (such as IGMP Snooping) can also cause problems, as can the use of DLAN/PowerLine connections between CCU and HmIP-HAP. In case of any teaching problems, "IGMP Snooping" should therefore be completely deactivated in the used switch components and/or completely refrained from using DLAN/PowerLine.
-If the HmIP-HAP does not appear in the inbox immediately, it may be necessary to restart the CCU central 1-2 times, after which the HmIP-HAP should then land in the inbox accordingly.
+The same applies to the Homematic IP Wired Access Point **`HmIPW-DRAP`**. If OpenCCU is run as a **Home Assistant app**, the [OpenCCU HAP/DRAP-Helper](en.Installation-HomeAssistant#hmip-haphmipw-drap-support) app is additionally required for an `HmIP-HAP` or `HmIPW-DRAP`.
+
+### Troubleshooting (Pairing / Firmware Update)
+
+- With an active **OpenCCU firewall**, open **port 9293**.
+- Directly after starting a firmware update, block the **internet access** of the HAP in the router for testing, so that no cloud update interferes (may prevent a flashing red LED).
+- Assign a **fixed IP address** to the HAP (router DHCP reservation or **eQ-3 NetFinder**).
+- **IGMP snooping** in switches can interfere with multicast traffic; if problems occur, **disable** snooping. Avoid **DLAN/powerline** if possible.
+- If the HAP does not appear in the inbox: **restart** OpenCCU **1–2 times**.
+
+---
+
+## Negated Conditions in Programs
+
+Since version 3.53.x, conditions in programs can be **negated**. A program then **only triggers** if the specified condition is **not** true.
+
+For this purpose, there is an additional drop-down field between **system variable/device** and **state**:
+
+![rm_negation1](https://user-images.githubusercontent.com/2418128/94142031-ea0f8f00-fe6d-11ea-8b46-101abc98b3b5.png)
+
+The default is **empty**; select **"not"** to negate the condition:
+
+![rm_negation2](https://user-images.githubusercontent.com/2418128/94142032-eb40bc00-fe6d-11ea-9cd5-5adf26a37ae5.png)
+
+**Example – window not closed (window handle sensor):**
+
+_Conventional:_
+```text
+If:
+  Device "My window handle" at "Tilted"  "Trigger on change"
+OR
+  Device "My window handle" at "Open"    "Trigger on change"
+Then:
+  ...
+```
+
+_With negation:_
+```text
+If:
+  Device "My window handle" "Not" at "Closed"  "Trigger on change"
+Then:
+  ...
+```
+
+This also makes it easy to express "everything except …" for **value list system variables** – as well as for **string system variables**.
+
+See also: [HomeMatic forum](https://homematic-forum.de/forum/viewtopic.php?f=65&t=58295) (German).
+
+---
+
+## Time Module with Extended Astro Function (Offset and Limit)
+
+Since version 3.51.x, the astro function supports **offsets** and **limits**. This allows a program, for example, to trigger **30 minutes before sunrise** and to let the condition become **false** again **30 minutes after sunrise**.
+
+**Example:**
+
+![tipps_astro_offset](https://user-images.githubusercontent.com/2418128/94141286-cc8df580-fe6c-11ea-88dc-526144cab0a9.png)
+
+If you leave the value after **"or for"** empty, the condition remains valid as before until the **next** change of **sunrise/sunset**.
+
+---
+
+## Disabling the Internet Connection Monitoring
+
+By default, OpenCCU regularly checks the internet connection and reports with the alarm message **`WatchDog: no-internet`** if the internet connection fails for a longer period of time (see also [FAQ](en.FAQ#why-does-openccu-access-googlecom)). If OpenCCU is deliberately operated without internet access, this monitoring can conveniently be disabled in the WebUI under **Settings → Control panel → Advanced settings → Internet Monitoring**. Alternatively, this is also possible via the **command line** or a **ReGa script**.
+
+> **Note:** **Pairing Homematic IP** devices requires a **working internet connection** (key exchange with eQ-3 servers). Keys are also **renewed** online when **changing the radio module**.
+
+### Variant 1 – via SSH
+
+```sh
+# Disable monitoring
+touch /etc/config/internetCheckDisabled
+
+# Re-enable monitoring
+rm -f /etc/config/internetCheckDisabled
+monit monitor internetCheck
+```
+
+### Variant 2 – via ReGa script (WebUI → Test script)
+
+```c++
+! Disable
+system.Exec("touch /etc/config/internetCheckDisabled");
+```
+
+```c++
+! Enable
+system.Exec("rm -f /etc/config/internetCheckDisabled; monit monitor internetCheck");
+```

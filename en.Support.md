@@ -10,7 +10,7 @@ The following lists known issues (bugs, limitations) together with possible work
 The range of radio modules plugged directly onto a single-board computer (`RPI-RF-MOD`, `HM-MOD-RPI-PCB`) may be lower than expected depending on the installation situation. Whether communication is affected by radio interference can be seen with the `RPI-RF-MOD` or `HmIP-RFUSB` from the [carrier sense value](en.FAQ#carrier-sense) on the WebUI start page. Possible remedies:
 
 * Place the radio module **remotely** and as centrally as possible in the building using an adapter board (`HB-RF-USB-2`, `HB-RF-ETH`).
-* Use additional **radio gateways** or access points (e.g. HM-LGW for HomeMatic, [HmIP-HAP](Tipps#homematicip-accesspoint-hmip-hap-als-hmip-gateway) _(DE)_ for Homematic IP).
+* Use additional **radio gateways** or access points (e.g. HM-LGW for HomeMatic, [HmIP-HAP](en.Tips#homematicip-accesspoint-hmip-hap-as-hmip-gateway) for Homematic IP).
 * On a **Raspberry Pi 4**, devices connected to the **USB 3 ports** (e.g. USB SSDs) can considerably interfere with the radio reception of a GPIO radio module. OpenCCU detects this constellation and warns with the alarm message `WatchDog: rpi4-usb3`. In this case, connect the USB devices to a USB 2 port or operate the radio module remotely using an adapter board.
 
 ### 2) Homematic IP Devices Unreachable after Restart/Power Failure
@@ -47,7 +47,7 @@ To get help quickly, a request should contain the following information:
 * the **platform** (e.g. Raspberry Pi 5, Proxmox VE, Docker, Home Assistant app),
 * the **radio module** or adapter board used (e.g. `RPI-RF-MOD`, `HmIP-RFUSB`, `HB-RF-ETH`),
 * a description of the problem that is as precise as possible, including the steps that led to it,
-* relevant excerpts from the **log files** (**Settings → Control panel → CCU maintenance → Download log file**, see also [Log Data and Log Level](WebUI-Benutzung#log-daten-und-log-level) _(DE)_).
+* relevant excerpts from the **log files** (**Settings → Control panel → CCU maintenance → Download log file**, see also [Log Data and Log Level](en.WebUI-Usage#log-data-and-log-level)).
 
 ## FAQ
 
