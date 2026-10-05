@@ -66,7 +66,7 @@ The settings are each stored as files under `/etc/config` (e.g. `NoCronBackup`, 
 For secure remote access to OpenCCU from on the road – without port forwarding in the router – OpenCCU includes an integrated **[Tailscale](https://tailscale.com/) VPN** client. A (free) Tailscale account is required.
 
 1. In the WebUI under **Settings → Control panel → Network settings**, enable the **Tailscale VPN functionality** option and apply the settings.
-2. Then click **Authentification**. The Tailscale login page opens, via which OpenCCU is connected to your own Tailscale account and added to your personal VPN network.
+2. Then click **Authentication**. The Tailscale login page opens, via which OpenCCU is connected to your own Tailscale account and added to your personal VPN network.
 3. Afterwards, OpenCCU is accessible from all devices connected to the same Tailscale network via its Tailscale IP address (or its Tailscale name).
 
 Access via the Tailscale network is treated as local access by the OpenCCU firewall. If the VPN connection is interrupted, the alarm message `WatchDog: tailscale0-down` is generated.
