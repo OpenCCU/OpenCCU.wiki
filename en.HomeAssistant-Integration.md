@@ -123,5 +123,5 @@ The **Homematic / Homematic IP** devices are now available in Home Assistant for
 ## Additional Resources
 
 - **[Documentation of the integration](https://sukramj.github.io/aiohomematic/user/homeassistant_integration/)**
-- **YouTube (🇩🇪)** – "RaspberryMatic AddOn auf Home Assistant installieren und einrichten 2022" (German, still under the former name RaspberryMatic)
+- **YouTube (🇩🇪)** – "RaspberryMatic AddOn auf Home Assistant installieren und einrichten 2022" from the channel **simon42** (German, still under the former name RaspberryMatic)
   [![RaspberryMatic AddOn on Home Assistant](https://img.youtube.com/vi/6HNJyGrAEmQ/mqdefault.jpg)](https://www.youtube.com/watch?v=6HNJyGrAEmQ)

@@ -14,8 +14,10 @@ Information on how to migrate an existing RaspberryMatic installation can be fou
 
 If you would like to learn more about the pros and cons of OpenCCU compared to the vendor CCU firmware, or explore the additional features of OpenCCU in more depth, please refer to the following (German-language, still held under the name RaspberryMatic) talks:
 
-<a href="https://www.youtube.com/watch?v=regDw7rcIb0"><img alt="HomeMatic user meeting Kassel 2019" src="https://img.youtube.com/vi/regDw7rcIb0/hqdefault.jpg" width="320"></a>
-<a href="https://www.youtube.com/watch?v=hSmDcrkHb7M"><img alt="HomeMatic user meeting Kassel 2018" src="https://img.youtube.com/vi/hSmDcrkHb7M/hqdefault.jpg" width="320"></a>
+* **YouTube (🇩🇪)** – "Homematic User Treffen 2019: RaspberryMatic" from the channel **HomeMatic INSIDE**  
+  <a href="https://www.youtube.com/watch?v=regDw7rcIb0"><img alt="Homematic User Treffen 2019: RaspberryMatic" src="https://img.youtube.com/vi/regDw7rcIb0/hqdefault.jpg" width="320"></a>
+* **YouTube (🇩🇪)** – "Homematic User Treffen 2018: RaspberryMatic" from the channel **HomeMatic INSIDE**  
+  <a href="https://www.youtube.com/watch?v=hSmDcrkHb7M"><img alt="Homematic User Treffen 2018: RaspberryMatic" src="https://img.youtube.com/vi/hSmDcrkHb7M/hqdefault.jpg" width="320"></a>
 
 * [Slides HomeMatic user meeting 2019](https://homematic-forum.de/forum/download/file.php?id=59500)
 * [Slides HomeMatic user meeting 2018](https://homematic-forum.de/forum/download/file.php?id=48428)

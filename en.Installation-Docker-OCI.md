@@ -98,12 +98,21 @@ Install the following dependencies on the **Docker host** so that the OpenCCU co
         ```sh
         sudo apt install pivccu-modules-raspberrypi
         ```
-     2. Move Bluetooth to the mini UART (not on the Raspberry Pi 5):
-        ```sh
-        sudo bash -c 'cat <<EOT >>/boot/firmware/config.txt
-        dtoverlay=miniuart-bt
-        EOT'
-        ```
+     2. Free the serial interface for the radio module (not on the Raspberry Pi 5): On the Raspberry Pi 3/4, the onboard Bluetooth occupies the serial interface (`ttyAMA0`) that the radio module requires on GPIO 14/15.
+        * **Variant A (recommended, matches the configuration of OpenCCU itself):** Move Bluetooth to the mini UART; Bluetooth remains usable with limitations.
+          ```sh
+          sudo bash -c 'cat <<EOT >>/boot/firmware/config.txt
+          enable_uart=1
+          dtoverlay=miniuart-bt
+          EOT'
+          ```
+        * **Variant B (if Bluetooth is not needed or problems occur):** Disable Bluetooth completely.
+          ```sh
+          sudo bash -c 'cat <<EOT >>/boot/firmware/config.txt
+          dtoverlay=disable-bt
+          EOT'
+          sudo systemctl disable hciuart
+          ```
      3. Disable the serial console:
         ```sh
         sudo sed -i /boot/firmware/cmdline.txt -e "s/console=\(serial0\|ttyAMA0\),[0-9]\+ //"
