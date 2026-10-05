@@ -43,7 +43,7 @@ Beim Raspberry Pi wird das Onboard-Bluetooth dabei über die **Mini-UART** angeb
 
 ## LAN-Gateway Betrieb
 
-OpenCCU kann auch als reines **BidCos-LAN-Gateway** betrieben und an eine **CCU** oder eine andere **OpenCCU** angebunden werden, um die **Reichweite** für **BidCos-RF (HomeMatic)**-Geräte – analog zum `HM-LGW-O-TW-W-EU` – zu vergrößern. Aufgrund technischer Einschränkungen des LAN-Gateway-Protokolls ist **keine Reichweitenverlängerung** für **Homematic IP (HmIP)** möglich. Der LAN-Gateway-Betrieb funktioniert mit `HM-MOD-RPI-PCB`, `RPI-RF-MOD` und `HmIP-RFUSB` (letztere seit RaspberryMatic 3.67.10.20230114).
+OpenCCU kann auch als reines **BidCos-LAN-Gateway** betrieben und an eine **CCU** oder eine andere **OpenCCU** angebunden werden, um die **Reichweite** für **BidCos-RF (HomeMatic)**-Geräte – analog zum `HM-LGW-O-TW-W-EU` – zu vergrößern. Aufgrund technischer Einschränkungen des LAN-Gateway-Protokolls ist **keine Reichweitenverlängerung** für **Homematic IP (HmIP)** möglich. Der LAN-Gateway-Betrieb funktioniert mit `HM-MOD-RPI-PCB`, `RPI-RF-MOD` und `HmIP-RFUSB` (letztere seit Version 3.67.10.20230114).
 
 Wer die Reichweite von **HmIP** erhöhen möchte, muss dies über dafür vorgesehene Geräte/Wege tun (z. B. **„reichweitenverlängerte“** Aktoren wie `HmIP-PSM` oder über einen [`HmIP-HAP`](Tipps#homematicip-accesspoint-hmip-hap-als-hmip-gateway), der an OpenCCU angelernt wird).
 

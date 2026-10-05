@@ -3,6 +3,8 @@ Nach der erfolgreichen [Installation](Installation) und der grundlegenden [Admin
 ## [WebUI-Benutzung](WebUI-Benutzung)
 Hinweise zur Bedienung der OpenCCU-WebUI, die über die Funktionen der herstellerseitigen CCU-Firmware hinausgehen:
 * [Log-Daten und Log-Level](WebUI-Benutzung#log-daten-und-log-level)
+* [Erweiterte Einstellungen](WebUI-Benutzung#erweiterte-einstellungen)
+* [Fernzugriff per Tailscale](WebUI-Benutzung#fernzugriff-per-tailscale)
 * [Installation eines Zertifikats einer privaten PKI](WebUI-Benutzung#installation-eines-zertifikats-einer-privaten-pki)
 
 ## [Tipps & Tricks](Tipps)
