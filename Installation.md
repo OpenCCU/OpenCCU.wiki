@@ -15,7 +15,7 @@ Für Ungeduldige bzw. fortgeschrittene CCU-/Homematic-/Linux-Nutzer erklärt die
 
 **Bei Einsatz eines Einplatinencomputers (Raspberry Pi, ELV-Charly, ODROID, ASUS Tinker Board 2/2S) oder eines Generic x86_64/aarch64-Systems:**
 1. Das passende Image auf eine geeignete microSD-Karte, einen USB-Stick bzw. eine SSD (mind. 8 GB) schreiben:
-   * **Raspberry Pi:** Am einfachsten mit dem [Raspberry Pi Imager](https://www.raspberrypi.com/software/): dort das verwendete Raspberry-Pi-Modell und anschließend _OpenCCU_ als Betriebssystem auswählen.
+   * **Raspberry Pi:** Am einfachsten mit dem [Raspberry Pi Imager](https://www.raspberrypi.com/software/): dort das verwendete Raspberry-Pi-Modell und anschließend _OpenCCU_ als Betriebssystem auswählen (unter _Other specific-purpose OS_ > _Home automation_).
    * **Alle Plattformen:** Unter [Releases](https://github.com/OpenCCU/OpenCCU/releases/latest) die aktuellste Version als `OpenCCU-X.XX.XX.YYYYMMDD-ZZZ.zip`-Archiv herunterladen, entpacken und die enthaltene `*.img`-Datei mit einem Imaging-Tool (z. B. Raspberry Pi Imager über „Eigenes Image“) schreiben. `ZZZ` entspricht dabei der Zielplattform:
 
      | Plattform | `ZZZ` |
