@@ -192,6 +192,75 @@ Folgende Abhängigkeiten auf dem **Docker-Host** installieren, damit der OpenCCU
    nmcli device status
    ip route show
    ```
+      
+   **Beispiel für Ubuntu mit Netplan (z. B. Ubuntu Server 24.04/26.04):**
+   
+   Ubuntu verwendet standardmäßig Netplan mit `systemd-networkd` oder NetworkManager. Die klassischen `if-up.d`-Skripte werden dabei nicht automatisch ausgeführt. Alternativ lässt sich die Shim-Verbindung über einen eigenen systemd-Service beim Systemstart einrichten.
+   
+   Dazu die Datei `/usr/local/sbin/ccu-shim-network` anlegen:
+   
+   ```sh
+   #!/bin/sh
+   if ! ip link show ccu-shim >/dev/null 2>&1; then
+     ip link add ccu-shim link <INTERFACE> address 02:cc:00:00:00:07 type macvlan mode bridge
+     echo 1 > /proc/sys/net/ipv6/conf/ccu-shim/disable_ipv6
+     ip addr add <AUX-ADDRESS>/32 dev ccu-shim
+     ip link set ccu-shim up
+     ip route add <IP-ADDRESS>/32 dev ccu-shim protocol static
+   fi
+   ```
+   
+   Dabei ist `02:cc:00:00:00:07` eine beispielhafte, lokal verwaltete MAC-Adresse, die im Netzwerk eindeutig sein muss. Die feste MAC-Adresse verhindert einen Wechsel bei jedem Systemstart. Die Zeile `disable_ipv6` deaktiviert IPv6 ausschließlich auf dem Shim-Interface und kann entfallen, falls IPv6 benötigt wird.
+   
+   Das Skript ausführbar machen:
+   
+   ```sh
+   sudo chmod +x /usr/local/sbin/ccu-shim-network
+   ```
+   
+   Anschließend die Datei `/etc/systemd/system/ccu-shim.service` erstellen:
+   
+   ```ini
+   [Unit]
+   Description=OpenCCU macvlan host shim
+   Wants=network-online.target
+   After=network-online.target
+   
+   [Service]
+   Type=oneshot
+   ExecStart=/usr/local/sbin/ccu-shim-network
+   RemainAfterExit=yes
+   
+   [Install]
+   WantedBy=multi-user.target
+   ```
+   
+   Den Service aktivieren und starten:
+   
+   ```sh
+   sudo systemctl daemon-reload
+   sudo systemctl enable --now ccu-shim.service
+   ```
+   
+   Die Konfiguration überprüfen:
+   
+   ```sh
+   ip addr show ccu-shim
+   ip route show dev ccu-shim
+   ```
+   
+   **Optional – ARP-Konflikte vermeiden:**
+   
+   Bei mehreren Interfaces im gleichen IPv4-Subnetz kann Linux standardmäßig ARP-Anfragen auch für IP-Adressen anderer Interfaces beantworten (ARP Flux). Mit `arp_ignore=1` lässt sich dieses Verhalten einschränken:
+   
+   ```sh
+   echo "net.ipv4.conf.all.arp_ignore = 1" | sudo tee /etc/sysctl.d/90-ccu-shim.conf
+   sudo sysctl -p /etc/sysctl.d/90-ccu-shim.conf
+   ```
+   
+   Diese Einstellung gilt für den gesamten IPv4-Netzwerkstack des Hosts und sollte nur bei Bedarf verwendet werden. Sie verhindert nicht sämtliche IP-Konflikte. Bei einer Shim-Adresse mit `/32` sollte `arp_ignore=2` vermieden werden, da dies ARP-Antworten zusätzlich anhand des Absender-Subnetzes einschränkt.
+
+
 
 #### Container einrichten / starten
 
