@@ -14,7 +14,7 @@ Alle 628 Homematic (BidCos-RF, BidCos-Wired) und Homematic IP (HmIP-RF, HmIP-Wir
 - [Eingeschränkte Unterstützung (ohne WebUI-Integration)](#limited) – 149
 - [Nicht unterstützt (nur WebUI-Eintrag vorhanden)](#unsupported) – 22
 
-**Datenbasis:** OpenCCU 3.89.14 · [OpenCCU-Base](https://github.com/OpenCCU/OpenCCU-Base/tree/93cf44b1356aca9d6b265beefcb316d1966d8292) `93cf44b1356a` (Gerätebeschreibungen von `rfd`/`hs485d`, WebUI-Gerätedatenbank) · `HMIPServer.jar` `1.5.2-SNAPSHOT 2026-11-19T07:39:34Z` · [HMDeviceFirmware](https://github.com/OpenCCU/HMDeviceFirmware/tree/53ae74e7b4fcffcdd0e3c06629f20b2d6b1d0ed2) `53ae74e7b4fc` · Stand 2026-12-02
+**Datenbasis:** OpenCCU 3.89.14 · [OpenCCU-Base](https://github.com/OpenCCU/OpenCCU-Base/tree/93cf44b1356aca9d6b265beefcb316d1966d8292) `93cf44b1356a` (Gerätebeschreibungen von `rfd`/`hs485d`, WebUI-Gerätedatenbank) · `HMIPServer.jar` `1.5.2-SNAPSHOT 2026-11-19T07:39:34Z` · [HMDeviceFirmware](https://github.com/OpenCCU/HMDeviceFirmware/tree/0359e686d582ea363a3bb8ae9545b504b85ff509) `0359e686d582` · Stand 2026-12-03
 
 <a name="hmip-rf"></a>
 
@@ -558,7 +558,7 @@ Alle 628 Homematic (BidCos-RF, BidCos-Wired) und Homematic IP (HmIP-RF, HmIP-Wir
 |  | [`HM-WDS20-TH-O`](https://de.elv.com/search?q=HM-WDS20-TH-O) | Funk-Temperatur-/Feuchtesensor außen | BidCos-RF | – |
 |  | [`HmIP-DRI2`](https://de.elv.com/search?q=HmIP-DRI2) | Input module for DIN rail mount – 2 channels | HmIP-RF | – |
 |  | [`HmIP-E27`](https://de.elv.com/search?q=HmIP-E27) | Homematic IP Leuchtmittel - RGBWW | HmIP-RF | [1.0.28](https://openccu.github.io/HMDeviceFirmware/changelogs/changelog_HmIP-E27_update_V1_0_28_260305.html) |
-|  | [`HmIP-ESI-I`](https://de.elv.com/search?q=HmIP-ESI-I) | Inductive Sensors for water and gas meters | HmIP-RF | – |
+|  | [`HmIP-ESI-I`](https://de.elv.com/search?q=HmIP-ESI-I) | Inductive Sensors for water and gas meters | HmIP-RF | [1.0.22](https://openccu.github.io/HMDeviceFirmware/changelogs/changelog_HmIP-ESI-I_update_V1_0_22_261127.html) |
 |  | [`HmIP-ESI-Linky`](https://de.elv.com/search?q=HmIP-ESI-Linky) | Homematic IP Schnittstelle für Linky-Stromzähler | HmIP-RF | – |
 |  | [`HmIP-GU10`](https://de.elv.com/search?q=HmIP-GU10) | Homematic IP Leuchtmittel - RGBWW | HmIP-RF | [1.0.28](https://openccu.github.io/HMDeviceFirmware/changelogs/changelog_HmIP-GU10_update_V1_0_28_260305.html) |
 |  | [`HmIP-HDM1`](https://de.elv.com/search?q=HmIP-HDM1) | Modul für Hunter-Douglas-Antriebe (OEM: HunterDouglas) | HmIP-RF | – |
