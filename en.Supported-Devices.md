@@ -15,7 +15,7 @@ All 628 Homematic (BidCos-RF, BidCos-Wired), Homematic IP (HmIP-RF, HmIP-Wired) 
 - [Limited support (no WebUI integration)](#limited) – 62
 - [Not supported (WebUI entry only)](#unsupported) – 21
 
-**Data basis:** OpenCCU 3.89.14 · [OpenCCU-Base](https://github.com/OpenCCU/OpenCCU-Base/tree/a551367427f84297de4564bc9e5863956b869b5c) `a551367427f8` (`rfd`/`hs485d` device descriptions, WebUI device database) · `HMIPServer.jar` `1.5.3 2026-12-16T13:41:13Z` · [HMDeviceFirmware](https://github.com/OpenCCU/HMDeviceFirmware/tree/dcc1896be30a7316b8a4a0ab54a781bc4738847e) `dcc1896be30a` · as of 2026-12-20
+**Data basis:** OpenCCU 3.89.14 · [OpenCCU-Base](https://github.com/OpenCCU/OpenCCU-Base/tree/a551367427f84297de4564bc9e5863956b869b5c) `a551367427f8` (`rfd`/`hs485d` device descriptions, WebUI device database) · `HMIPServer.jar` `1.5.3 2026-12-16T13:41:13Z` · [HMDeviceFirmware](https://github.com/OpenCCU/HMDeviceFirmware/tree/e8c641668efd7c12707ffef4acd1a1ba5929fa12) `e8c641668efd` · as of 2026-12-21
 
 <a name="hmip-rf"></a>
 
@@ -499,7 +499,7 @@ All 628 Homematic (BidCos-RF, BidCos-Wired), Homematic IP (HmIP-RF, HmIP-Wired) 
 
 <details open><summary><b>Homebrew devices (DIY, AskSin++)</b> – 86 device types</summary>
 
-Do-it-yourself devices of the Homematic community based on [AskSin++](https://github.com/pa-pa/AskSinPP), using BidCos-RF. OpenCCU supports them without an additional addon (formerly the [JP-HB-Devices addon](https://github.com/jp112sdl/JP-HB-Devices-addon)). The type name links to the project page with build instructions and firmware.
+Do-it-yourself devices of the Homematic community based on [AskSin++](https://github.com/pa-pa/AskSinPP), using BidCos-RF. OpenCCU supports them without an additional addon (formerly the [JP-HB-Devices addon](https://github.com/jp112sdl/JP-HB-Devices-addon) or the [HB-TM-Devices-AddOn](https://github.com/TomMajor/SmartHome/tree/master/HB-TM-Devices-AddOn)). The type name links to the project page with build instructions and firmware.
 
 | Image | Type | Description |
 | --- | --- | --- |

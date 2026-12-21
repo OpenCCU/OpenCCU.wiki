@@ -15,7 +15,7 @@ Alle 628 Homematic (BidCos-RF, BidCos-Wired), Homematic IP (HmIP-RF, HmIP-Wired)
 - [Eingeschränkte Unterstützung (ohne WebUI-Integration)](#limited) – 62
 - [Nicht unterstützt (nur WebUI-Eintrag vorhanden)](#unsupported) – 21
 
-**Datenbasis:** OpenCCU 3.89.14 · [OpenCCU-Base](https://github.com/OpenCCU/OpenCCU-Base/tree/a551367427f84297de4564bc9e5863956b869b5c) `a551367427f8` (Gerätebeschreibungen von `rfd`/`hs485d`, WebUI-Gerätedatenbank) · `HMIPServer.jar` `1.5.3 2026-12-16T13:41:13Z` · [HMDeviceFirmware](https://github.com/OpenCCU/HMDeviceFirmware/tree/dcc1896be30a7316b8a4a0ab54a781bc4738847e) `dcc1896be30a` · Stand 2026-12-20
+**Datenbasis:** OpenCCU 3.89.14 · [OpenCCU-Base](https://github.com/OpenCCU/OpenCCU-Base/tree/a551367427f84297de4564bc9e5863956b869b5c) `a551367427f8` (Gerätebeschreibungen von `rfd`/`hs485d`, WebUI-Gerätedatenbank) · `HMIPServer.jar` `1.5.3 2026-12-16T13:41:13Z` · [HMDeviceFirmware](https://github.com/OpenCCU/HMDeviceFirmware/tree/e8c641668efd7c12707ffef4acd1a1ba5929fa12) `e8c641668efd` · Stand 2026-12-21
 
 <a name="hmip-rf"></a>
 
@@ -499,7 +499,7 @@ Alle 628 Homematic (BidCos-RF, BidCos-Wired), Homematic IP (HmIP-RF, HmIP-Wired)
 
 <details open><summary><b>Homebrew-Geräte (Selbstbau, AskSin++)</b> – 86 Gerätetypen</summary>
 
-Selbstbaugeräte der Homematic-Community auf Basis von [AskSin++](https://github.com/pa-pa/AskSinPP), die über BidCos-RF funken. OpenCCU unterstützt sie ohne zusätzliches Addon (früher [JP-HB-Devices-Addon](https://github.com/jp112sdl/JP-HB-Devices-addon)). Die Typbezeichnung verlinkt auf die Projektseite mit Bauanleitung und Firmware.
+Selbstbaugeräte der Homematic-Community auf Basis von [AskSin++](https://github.com/pa-pa/AskSinPP), die über BidCos-RF funken. OpenCCU unterstützt sie ohne zusätzliches Addon (früher [JP-HB-Devices-Addon](https://github.com/jp112sdl/JP-HB-Devices-addon) bzw. [HB-TM-Devices-AddOn](https://github.com/TomMajor/SmartHome/tree/master/HB-TM-Devices-AddOn)). Die Typbezeichnung verlinkt auf die Projektseite mit Bauanleitung und Firmware.
 
 | Bild | Typ | Beschreibung |
 | --- | --- | --- |
